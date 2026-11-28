@@ -14326,6 +14326,40 @@
         return { dias, bruto, liquido, aliquota, totalInvestido, meses };
       }
 
+      // Mesma simulação de simularTitulo(), mas devolvendo uma linha por MÊS
+      // (não só o total final) — pro relatório em PDF "aportes mês a mês".
+      // Loop idêntico de propósito: a última linha tem que bater exatamente
+      // com o que simularTitulo() calcularia pro mesmo título (por isso usa
+      // os DIAS reais até o vencimento na última linha, não a aproximação de
+      // 30,44 dias/mês que as linhas do meio usam pra estimar "quanto IR eu
+      // pagaria se resgatasse neste mês exato").
+      function simularTituloMesAMes(t, valor, aporteMensal) {
+        if (!(valor > 0) || !(aporteMensal > 0) || !t.vencimento || !window.vrRendaFixa) return [];
+        if (pagaEmParcelas(t)) return [];
+        const dias = Math.round((new Date(t.vencimento + 'T00:00:00') - new Date()) / 86400000);
+        if (!(dias > 0)) return [];
+        const taxaBruta = window.vrRendaFixa.taxaDoTesouro(t);
+        const custodia = window.vrRendaFixa.custodiaAnualPct(t, valor);
+        const taxaLiquidaCustodia = taxaBruta - custodia;
+        const meses = Math.max(1, Math.floor(dias / 30.44));
+        const taxaMensal = Math.pow(1 + taxaLiquidaCustodia / 100, 1 / 12) - 1;
+        let saldo = valor;
+        const linhas = [];
+        for (let m = 0; m < meses; m++) {
+          saldo = saldo * (1 + taxaMensal) + aporteMensal;
+          const mes = m + 1;
+          const totalInvestido = valor + aporteMensal * mes;
+          const bruto = saldo;
+          const rendimento = bruto - totalInvestido;
+          const diasNestaLinha = mes === meses ? dias : Math.round(mes * 30.44);
+          const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(diasNestaLinha);
+          const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
+          const liquido = bruto - ir;
+          linhas.push({ mes, totalInvestido, bruto, rendimento, aliquota, ir, liquido });
+        }
+        return linhas;
+      }
+
       function celulaSimulacao(t) {
         const valor = hgValorMascarado(inSimular);
         if (!(valor > 0)) return '—';
@@ -14439,6 +14473,41 @@
               headStyles: { fillColor: [119, 119, 119], textColor: 255, halign: 'center' },
               columnStyles: { 0: { fontStyle: 'bold', fillColor: [119, 119, 119], textColor: 255 }, 1: { halign: 'center' } },
             });
+
+            // Aportes mês a mês — pedido do usuário, o relatório baixado só
+            // trazia o total final. Pode render em várias páginas (títulos
+            // de vencimento distante viram centenas de linhas); o autoTable
+            // já pagina sozinho, mesmo padrão já usado no "Mês a mês" da
+            // Calculadora de Renda Fixa.
+            const linhasMes = simularTituloMesAMes(t, valorSimulado, aporteMensalPdf);
+            if (linhasMes.length) {
+              const yMesAMes = doc.lastAutoTable.finalY + 24;
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(11);
+              doc.setTextColor(0);
+              doc.text('Aportes mês a mês', 40, yMesAMes);
+              doc.setFont('helvetica', 'italic');
+              doc.setFontSize(7.5);
+              doc.setTextColor(90);
+              doc.text('"Saldo líquido" é quanto você resgataria se vendesse naquele mês exato (já descontado o IR da faixa correspondente), não um saque mensal.', 40, yMesAMes + 10);
+              doc.setTextColor(0);
+              doc.autoTable({
+                startY: yMesAMes + 16,
+                head: [['Mês', 'Investido', 'Saldo bruto', 'Rendimento', 'Alíquota IR', 'Saldo líquido']],
+                body: linhasMes.map(l => [
+                  String(l.mes),
+                  hgFormatMoeda(l.totalInvestido),
+                  hgFormatMoeda(l.bruto),
+                  hgFormatMoeda(l.rendimento),
+                  `${hgFormatNumero(l.aliquota)}%`,
+                  hgFormatMoeda(l.liquido),
+                ]),
+                theme: 'striped',
+                styles: { fontSize: 7.5, cellPadding: 4, halign: 'center' },
+                headStyles: { fillColor: [43, 43, 43], fontSize: 8 },
+                columnStyles: { 0: { fontStyle: 'bold' } },
+              });
+            }
           }
         }
 
