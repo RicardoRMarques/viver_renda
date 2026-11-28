@@ -14326,11 +14326,163 @@
         return { dias, bruto, liquido, aliquota, totalInvestido, meses };
       }
 
+      // Mesma simulação de simularTitulo(), mas devolvendo uma linha por MÊS
+      // (não só o total final) — pro relatório em PDF "aportes mês a mês".
+      // Loop idêntico de propósito: a última linha tem que bater exatamente
+      // com o que simularTitulo() calcularia pro mesmo título (por isso usa
+      // os DIAS reais até o vencimento na última linha, não a aproximação de
+      // 30,44 dias/mês que as linhas do meio usam pra estimar "quanto IR eu
+      // pagaria se resgatasse neste mês exato").
+      function simularTituloMesAMes(t, valor, aporteMensal) {
+        if (!(valor > 0) || !(aporteMensal > 0) || !t.vencimento || !window.vrRendaFixa) return [];
+        if (pagaEmParcelas(t)) return [];
+        const dias = Math.round((new Date(t.vencimento + 'T00:00:00') - new Date()) / 86400000);
+        if (!(dias > 0)) return [];
+        const taxaBruta = window.vrRendaFixa.taxaDoTesouro(t);
+        const custodia = window.vrRendaFixa.custodiaAnualPct(t, valor);
+        const taxaLiquidaCustodia = taxaBruta - custodia;
+        const meses = Math.max(1, Math.floor(dias / 30.44));
+        const taxaMensal = Math.pow(1 + taxaLiquidaCustodia / 100, 1 / 12) - 1;
+        let saldo = valor;
+        const linhas = [];
+        for (let m = 0; m < meses; m++) {
+          saldo = saldo * (1 + taxaMensal) + aporteMensal;
+          const mes = m + 1;
+          const totalInvestido = valor + aporteMensal * mes;
+          const bruto = saldo;
+          const rendimento = bruto - totalInvestido;
+          const diasNestaLinha = mes === meses ? dias : Math.round(mes * 30.44);
+          const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(diasNestaLinha);
+          const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
+          const liquido = bruto - ir;
+          linhas.push({ mes, totalInvestido, bruto, rendimento, aliquota, ir, liquido });
+        }
+        return linhas;
+      }
+
+      // Educa+ e Renda+ não pagam tudo de uma vez: acumulam até uma "data de
+      // conversão" e, a partir dela, pagam uma renda mensal fixa (em termos
+      // reais) por 5 anos (Educa+, 60 parcelas) ou 20 anos (Renda+, 240
+      // parcelas). Essas duas datas e o total de parcelas não vêm prontos
+      // no JSON do robô, mas dá pra derivar: todo título dessa família usa
+      // dia 15 — a 1ª parcela sai em 15/jan do ano_referencia (o ano que dá
+      // nome ao título, ex: "Renda+ 2030") e a última é o próprio
+      // vencimento (15/dez). A conversão acontece exatamente 1 mês antes da
+      // 1ª parcela, em 15/dez do ano anterior.
+      function datasParceladoDe(t) {
+        if (!t.ano_referencia || !t.vencimento) return null;
+        const anoVenc = Number(t.vencimento.slice(0, 4));
+        if (!(anoVenc > 0)) return null;
+        const nTotal = (anoVenc - t.ano_referencia + 1) * 12;
+        return {
+          nTotal,
+          dataConversao: new Date(t.ano_referencia - 1, 11, 15),
+          primeiraParcela: new Date(t.ano_referencia, 0, 15),
+        };
+      }
+
+      // Simula Educa+/Renda+: acumula até a conversão (com ou sem aporte
+      // mensal, mesma composição de simularTitulo) e então converte o saldo
+      // numa anuidade de parcelas mensais fixas, com o IR calculado parcela
+      // por parcela (alíquota regressiva pelos dias decorridos desde HOJE —
+      // é uma aplicação nova, não importa quando o título foi emitido).
+      //
+      // ATENÇÃO — aproximação NÃO verificada contra a metodologia oficial
+      // do Tesouro: não consegui acessar o documento oficial nem simuladores
+      // de terceiros pra confirmar a convenção exata da fórmula de anuidade
+      // (rede do sandbox bloqueou os dois). Usei a fórmula padrão de
+      // anuidade postecipada (matemática financeira básica) — pode haver
+      // uma pequena diferença em relação ao valor real que o Tesouro
+      // pagaria. Avisa isso no glossário e no rodapé do PDF.
+      function simularTituloParcelado(t, valor, aporteMensal) {
+        if (!(valor > 0) || !window.vrRendaFixa) return null;
+        const datas = datasParceladoDe(t);
+        if (!datas) return null;
+        const hoje = new Date();
+        const taxaBruta = window.vrRendaFixa.taxaDoTesouro(t);
+        const custodia = window.vrRendaFixa.custodiaAnualPct(t, valor);
+        const taxaLiquida = taxaBruta - custodia;
+        const i = Math.pow(1 + taxaLiquida / 100, 1 / 12) - 1;
+
+        let vc, n, totalInvestido, aindaAcumulando, diasAteConversaoOuHoje;
+        if (hoje < datas.dataConversao) {
+          aindaAcumulando = true;
+          const diasAcumulacao = Math.round((datas.dataConversao - hoje) / 86400000);
+          const mesesAcumulacao = Math.max(1, Math.round(diasAcumulacao / 30.44));
+          if (aporteMensal > 0) {
+            let saldo = valor;
+            for (let m = 0; m < mesesAcumulacao; m++) saldo = saldo * (1 + i) + aporteMensal;
+            vc = saldo;
+            totalInvestido = valor + aporteMensal * mesesAcumulacao;
+          } else {
+            vc = valor * Math.pow(1 + taxaLiquida / 100, diasAcumulacao / 365);
+            totalInvestido = valor;
+          }
+          n = datas.nTotal;
+          diasAteConversaoOuHoje = diasAcumulacao;
+        } else {
+          // Já passou da conversão: quem compra hoje está comprando o
+          // direito às parcelas que ainda faltam — o PU de hoje já É o
+          // valor presente delas. Não dá pra "aportar mais" numa anuidade
+          // que já começou a pagar, então aporte mensal não se aplica aqui.
+          aindaAcumulando = false;
+          vc = valor;
+          totalInvestido = valor;
+          const diasRestantes = Math.round((new Date(t.vencimento + 'T00:00:00') - hoje) / 86400000);
+          n = Math.max(1, Math.round(diasRestantes / 30.44));
+          diasAteConversaoOuHoje = 0;
+        }
+
+        if (!(n > 0) || !isFinite(vc) || vc <= 0) return null;
+        const pmtBruto = vc * i / (1 - Math.pow(1 + i, -n));
+
+        let saldoRemanescente = vc;
+        let totalBruto = 0, totalLiquido = 0, totalIr = 0;
+        const parcelas = [];
+        for (let k = 1; k <= n; k++) {
+          const jurosDaParcela = saldoRemanescente * i;
+          saldoRemanescente = saldoRemanescente * (1 + i) - pmtBruto;
+          const diasDestaParcela = Math.max(1, Math.round(diasAteConversaoOuHoje + k * 30.44));
+          const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(diasDestaParcela);
+          const ir = jurosDaParcela > 0 ? jurosDaParcela * aliquota / 100 : 0;
+          const liquido = pmtBruto - ir;
+          totalBruto += pmtBruto;
+          totalIr += ir;
+          totalLiquido += liquido;
+          parcelas.push({ parcela: k, juros: jurosDaParcela, aliquota, ir, liquido });
+        }
+        // Alíquota/parcela líquida "estável" — depois dos 2 primeiros anos
+        // de recebimento (ou direto, se a 1ª parcela já nascer lá) a
+        // alíquota regressiva vira 15% fixo; é o número mais representativo
+        // pra mostrar como "a parcela mensal", já que a maioria das 60/240
+        // parcelas vai estar nessa faixa.
+        const ultimaParcela = parcelas[parcelas.length - 1];
+        return {
+          pmtBruto,
+          parcelaLiquidaEstavel: ultimaParcela.liquido,
+          aliquotaEstavel: ultimaParcela.aliquota,
+          n,
+          totalBruto,
+          totalLiquido,
+          totalIr,
+          totalInvestido,
+          aindaAcumulando,
+          dataConversao: datas.dataConversao,
+          parcelas,
+        };
+      }
+
       function celulaSimulacao(t) {
         const valor = hgValorMascarado(inSimular);
         if (!(valor > 0)) return '—';
         if (pagaEmParcelas(t)) {
-          return '<span class="tesouro-sub" title="Este título paga renda mensal, não um valor único no vencimento — a simulação de valor final não se aplica aqui.">paga em parcelas</span>';
+          const aporteParcelado = hgValorMascarado(inAporteMensal);
+          const rp = simularTituloParcelado(t, valor, aporteParcelado);
+          if (!rp) return '<span class="tesouro-sub">paga em parcelas</span>';
+          const dataInicioTexto = (rp.aindaAcumulando ? rp.dataConversao : new Date()).toLocaleDateString('pt-BR');
+          return hgFormatMoeda(rp.parcelaLiquidaEstavel) + '/mês ' +
+            '<button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="tesouro-parcelado-estimativa" aria-label="O que é isso?" title="">?</button>' +
+            '<div class="tesouro-sub">' + rp.n + ' parcelas a partir de ' + dataInicioTexto + ' · IR ' + hgFormatNumero(rp.aliquotaEstavel) + '%</div>';
         }
         const aporteMensal = hgValorMascarado(inAporteMensal);
         const r = simularTitulo(t, valor, aporteMensal);
@@ -14405,14 +14557,77 @@
 
         const valorSimulado = hgValorMascarado(inSimular);
         if (pagaEmParcelas(t)) {
-          doc.autoTable({
-            startY: doc.lastAutoTable.finalY + 18,
-            head: [['Simulação']],
-            body: [['Este título paga renda mensal por anos, não um valor único no vencimento — a simulação de valor final não se aplica aqui.']],
-            theme: 'grid',
-            styles: { fontSize: 9, cellPadding: 6 },
-            headStyles: { fillColor: [119, 119, 119], textColor: 255 },
-          });
+          const aporteParceladoPdf = hgValorMascarado(inAporteMensal);
+          const rp = valorSimulado > 0 ? simularTituloParcelado(t, valorSimulado, aporteParceladoPdf) : null;
+          if (!rp) {
+            doc.autoTable({
+              startY: doc.lastAutoTable.finalY + 18,
+              head: [['Simulação']],
+              body: [['Este título paga renda mensal por anos, não um valor único no vencimento — preencha "Primeiro investimento" pra estimar a parcela mensal.']],
+              theme: 'grid',
+              styles: { fontSize: 9, cellPadding: 6 },
+              headStyles: { fillColor: [119, 119, 119], textColor: 255 },
+            });
+          } else {
+            const linhasAportePdf = (rp.aindaAcumulando && aporteParceladoPdf > 0)
+              ? [
+                  ['Primeiro investimento', hgFormatMoeda(valorSimulado)],
+                  ['Aporte mensal', hgFormatMoeda(aporteParceladoPdf)],
+                  ['Total investido até a conversão', hgFormatMoeda(rp.totalInvestido)],
+                ]
+              : [['Valor investido', hgFormatMoeda(valorSimulado)]];
+            doc.autoTable({
+              startY: doc.lastAutoTable.finalY + 18,
+              head: [['', 'Simulação de renda mensal (ESTIMATIVA APROXIMADA)']],
+              body: [
+                ...linhasAportePdf,
+                [rp.aindaAcumulando ? 'Data de conversão' : 'Parcelas restantes a partir de', rp.aindaAcumulando ? rp.dataConversao.toLocaleDateString('pt-BR') : 'hoje'],
+                ['Número de parcelas', String(rp.n)],
+                ['Parcela mensal bruta estimada', hgFormatMoeda(rp.pmtBruto)],
+                ['Parcela mensal líquida estimada (alíquota estável)', `${hgFormatMoeda(rp.parcelaLiquidaEstavel)} (IR ${hgFormatNumero(rp.aliquotaEstavel)}%)`],
+                ['Total bruto a receber (todas as parcelas)', hgFormatMoeda(rp.totalBruto)],
+                ['Total líquido a receber (todas as parcelas)', hgFormatMoeda(rp.totalLiquido)],
+              ],
+              theme: 'grid',
+              styles: { fontSize: 9, cellPadding: 6 },
+              headStyles: { fillColor: [119, 119, 119], textColor: 255, halign: 'center' },
+              columnStyles: { 0: { fontStyle: 'bold', fillColor: [119, 119, 119], textColor: 255 }, 1: { halign: 'center' } },
+            });
+
+            const yAvisoParcelado = doc.lastAutoTable.finalY + 14;
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(8);
+            doc.setTextColor(180, 60, 60);
+            doc.text(
+              '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — esta simulação usa uma fórmula de anuidade padrão que NÃO foi verificada contra a metodologia oficial do Tesouro Direto (pode haver diferença em relação ao valor real).',
+              40, yAvisoParcelado, { maxWidth: doc.internal.pageSize.getWidth() - 80 }
+            );
+            doc.setTextColor(0);
+
+            // Parcela a parcela — mesma ideia do "mês a mês" dos outros
+            // títulos, mas aqui cada linha já É um recebimento (não uma
+            // simulação de resgate antecipado).
+            const yParcelas = doc.lastAutoTable.finalY + 24;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(0);
+            doc.text('Parcelas mês a mês', 40, yParcelas);
+            doc.autoTable({
+              startY: yParcelas + 10,
+              head: [['Parcela', 'Bruta', 'Alíquota IR', 'IR', 'Líquida']],
+              body: rp.parcelas.map(p => [
+                String(p.parcela),
+                hgFormatMoeda(rp.pmtBruto),
+                `${hgFormatNumero(p.aliquota)}%`,
+                hgFormatMoeda(p.ir),
+                hgFormatMoeda(p.liquido),
+              ]),
+              theme: 'striped',
+              styles: { fontSize: 7.5, cellPadding: 4, halign: 'center' },
+              headStyles: { fillColor: [43, 43, 43], fontSize: 8 },
+              columnStyles: { 0: { fontStyle: 'bold' } },
+            });
+          }
         } else if (valorSimulado > 0) {
           const aporteMensalPdf = hgValorMascarado(inAporteMensal);
           const r = simularTitulo(t, valorSimulado, aporteMensalPdf);
@@ -14439,6 +14654,41 @@
               headStyles: { fillColor: [119, 119, 119], textColor: 255, halign: 'center' },
               columnStyles: { 0: { fontStyle: 'bold', fillColor: [119, 119, 119], textColor: 255 }, 1: { halign: 'center' } },
             });
+
+            // Aportes mês a mês — pedido do usuário, o relatório baixado só
+            // trazia o total final. Pode render em várias páginas (títulos
+            // de vencimento distante viram centenas de linhas); o autoTable
+            // já pagina sozinho, mesmo padrão já usado no "Mês a mês" da
+            // Calculadora de Renda Fixa.
+            const linhasMes = simularTituloMesAMes(t, valorSimulado, aporteMensalPdf);
+            if (linhasMes.length) {
+              const yMesAMes = doc.lastAutoTable.finalY + 24;
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(11);
+              doc.setTextColor(0);
+              doc.text('Aportes mês a mês', 40, yMesAMes);
+              doc.setFont('helvetica', 'italic');
+              doc.setFontSize(7.5);
+              doc.setTextColor(90);
+              doc.text('"Saldo líquido" é quanto você resgataria se vendesse naquele mês exato (já descontado o IR da faixa correspondente), não um saque mensal.', 40, yMesAMes + 10);
+              doc.setTextColor(0);
+              doc.autoTable({
+                startY: yMesAMes + 16,
+                head: [['Mês', 'Investido', 'Saldo bruto', 'Rendimento', 'Alíquota IR', 'Saldo líquido']],
+                body: linhasMes.map(l => [
+                  String(l.mes),
+                  hgFormatMoeda(l.totalInvestido),
+                  hgFormatMoeda(l.bruto),
+                  hgFormatMoeda(l.rendimento),
+                  `${hgFormatNumero(l.aliquota)}%`,
+                  hgFormatMoeda(l.liquido),
+                ]),
+                theme: 'striped',
+                styles: { fontSize: 7.5, cellPadding: 4, halign: 'center' },
+                headStyles: { fillColor: [43, 43, 43], fontSize: 8 },
+                columnStyles: { 0: { fontStyle: 'bold' } },
+              });
+            }
           }
         }
 
@@ -14737,7 +14987,12 @@
         if (chave === 'vencimento') return t.vencimento || null;
         if (chave === 'pu') return typeof puDe(t) === 'number' ? puDe(t) : null;
         if (chave === 'minimo') return typeof t.investimento_minimo === 'number' ? t.investimento_minimo : null;
-        if (chave === 'simulacao') return simularTitulo(t, hgValorMascarado(inSimular), hgValorMascarado(inAporteMensal))?.liquido ?? null;
+        if (chave === 'simulacao') {
+          const valorOrd = hgValorMascarado(inSimular);
+          const aporteOrd = hgValorMascarado(inAporteMensal);
+          if (pagaEmParcelas(t)) return simularTituloParcelado(t, valorOrd, aporteOrd)?.parcelaLiquidaEstavel ?? null;
+          return simularTitulo(t, valorOrd, aporteOrd)?.liquido ?? null;
+        }
         return null;
       }
 
@@ -24445,8 +24700,9 @@
         'tesouro-rentabilidade-col': 'A taxa combinada na compra, mas o que ela significa muda com o indexador — por isso vem escrita por extenso:\n\n• Tesouro Selic: um spread sobre a Selic (ex: "Selic + 0,05%") — rende perto da taxa básica de juros.\n• Tesouro IPCA+: uma taxa REAL acima da inflação (ex: "IPCA + 6,68%") — o que sobra depois de corrigir pelo IPCA.\n• Tesouro Prefixado: a taxa nominal cheia (ex: "13,27% a.a.") — já inclui a inflação esperada, sem reajuste.\n\nNão dá pra comparar os três pelo número cru: 0,05% do Selic não é "pior" que 6,68% do IPCA+, são grandezas diferentes.',
         'tesouro-pu-col': 'Preço Unitário (PU) = quanto custa 1 título inteiro hoje, se você comprasse 100% dele.\n\nNinguém precisa pagar esse valor todo: o Tesouro Direto permite comprar frações (a partir de 1%), que é exatamente o que a coluna "Investimento mínimo" ao lado mostra.',
         'tesouro-minimo-col': 'O menor valor que dá pra investir nesse título — geralmente 1% do Preço Unitário (PU).\n\nCálculo: PU ÷ 100. É por isso que títulos de PU mais alto (como os IPCA+ de vencimento distante) ainda têm investimento mínimo baixo.',
-        'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) aparecem como "paga em parcelas" aqui, porque não entregam um valor único no fim — o cálculo de "valor final" não se aplica a eles.',
-        'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
+        'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) mostram, em vez disso, uma estimativa da parcela mensal — veja o "?" ao lado do valor pra entender como é calculada e por que é uma aproximação.',
+        'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento (ou até a data de conversão, no caso de Educa+/Renda+) — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
+        'tesouro-parcelado-estimativa': 'Educa+ e Renda+ não pagam tudo de uma vez: você acumula até uma "data de conversão" (15/dez do ano anterior ao início dos pagamentos) e, a partir dali, recebe uma renda mensal fixa por 5 anos (Educa+, 60 parcelas) ou 20 anos (Renda+, 240 parcelas).\n\nEsse valor aqui é uma ESTIMATIVA: calculamos quanto o saldo acumulado (hoje + aporte mensal, se preenchido, crescendo até a conversão) daria de parcela mensal fixa pelos anos restantes, usando a taxa de HOJE e uma fórmula de anuidade padrão de matemática financeira.\n\n⚠️ Diferente do resto da calculadora, essa fórmula NÃO foi conferida contra a metodologia oficial do Tesouro Direto — não consegui acessar o documento de metodologia (bloqueio de rede). Pode haver uma diferença real em relação ao valor que o Tesouro pagaria. Para um número confiável, confira o simulador oficial em tesourodireto.com.br antes de decidir qualquer coisa.',
 
         'dy-acoes': 'Dividend Yield (DY) = quanto a empresa pagou em dividendos/proventos nos últimos 12 meses, em relação à cotação atual da ação.\n\nCálculo: dividendos pagos em 12 meses / cotação atual × 100',
         'valor-mercado': 'Valor de Mercado (Market Cap) = valor total da empresa negociado na bolsa.\n\nCálculo: cotação atual × número total de ações em circulação.',
