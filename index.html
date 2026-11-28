@@ -14462,7 +14462,7 @@
           totalBruto += bruto;
           totalIr += ir;
           totalLiquido += liquido;
-          return { parcela: idx + 1, bruto, aliquota, ir, liquido };
+          return { parcela: idx + 1, data: dataParcela, bruto, aliquota, ir, liquido };
         });
 
         // Parcela "representativa" pra mostrar como resumo: a 1ª parcela
@@ -14475,6 +14475,10 @@
           parcelaLiquidaEstavel: parcelaRepresentativa.liquido,
           aliquotaEstavel: parcelaRepresentativa.aliquota,
           n,
+          nTotal: datas.nTotal,
+          anos: datas.nTotal / 12,
+          primeiraData: parcelas[0].data,
+          ultimaData: parcelas[parcelas.length - 1].data,
           totalBruto,
           totalLiquido,
           totalIr,
@@ -14596,7 +14600,10 @@
               body: [
                 ...linhasAportePdf,
                 [rp.aindaAcumulando ? 'Data de conversão' : 'Parcelas restantes a partir de', rp.aindaAcumulando ? rp.dataConversao.toLocaleDateString('pt-BR') : 'hoje'],
-                ['Número de parcelas', String(rp.n)],
+                ['Número de parcelas', (rp.n === rp.nTotal
+                  ? `${rp.n} (${rp.anos} anos)`
+                  : `${rp.n} restantes de ${rp.nTotal} totais (${rp.anos} anos)`
+                  ) + ` · de ${mesAnoBr(rp.primeiraData)} a ${mesAnoBr(rp.ultimaData)}`],
                 ['Parcela mensal bruta (1ª parcela)', hgFormatMoeda(rp.parcelas[0].bruto)],
                 ['Parcela mensal líquida estimada (alíquota estável)', `${hgFormatMoeda(rp.parcelaLiquidaEstavel)} (IR ${hgFormatNumero(rp.aliquotaEstavel)}%)`],
                 ['Total bruto a receber (todas as parcelas)', hgFormatMoeda(rp.totalBruto)],
@@ -15116,6 +15123,14 @@
         if (!iso) return '—';
         const [a, m, d] = String(iso).split('-');
         return `${d}/${m}/${a}`;
+      }
+
+      // Mês/ano de um objeto Date (não uma string ISO, diferente de dataBr
+      // acima) — usado no resumo de parcelas do Educa+/Renda+, cujas datas
+      // são sempre calculadas, não lidas do JSON.
+      function mesAnoBr(data) {
+        if (!data) return '—';
+        return String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
       }
 
       // Como o título paga. Vem do robô no campo `pagamento`; o `cupom` é o
