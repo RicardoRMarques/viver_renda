@@ -5473,13 +5473,23 @@
 
       <div class="tesouro-simular-wrap">
         <div class="calc-campo">
-          <label for="tesouroSimularValor">Simular com quanto?</label>
+          <label for="tesouroSimularValor">Primeiro investimento</label>
           <div class="calc-input-prefixado">
             <span class="calc-prefixo">R$</span>
             <input type="text" inputmode="numeric" id="tesouroSimularValor" placeholder="10.000,00" />
           </div>
         </div>
-        <span class="calc-ajuda" style="margin:0;">preenche a coluna "Simulação" com o valor líquido estimado no vencimento de cada título, pela taxa de hoje.</span>
+        <div class="calc-campo">
+          <label for="tesouroAporteMensal">
+            Aporte mensal (opcional)
+            <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="tesouro-aporte-mensal" aria-label="O que é isso?" title="">?</button>
+          </label>
+          <div class="calc-input-prefixado">
+            <span class="calc-prefixo">R$</span>
+            <input type="text" inputmode="numeric" id="tesouroAporteMensal" placeholder="0,00" />
+          </div>
+        </div>
+        <span class="calc-ajuda" style="margin:0;">preenche a coluna "Simulação" com o valor líquido estimado no vencimento de cada título, pela taxa de hoje — com aporte mensal, acumula até o vencimento.</span>
       </div>
 
       <div class="hg-chips" id="tesouroFiltros"></div>
@@ -5507,8 +5517,8 @@
       <p class="calc-ajuda" style="margin-top:0;">
         Escolha um título de cada tipo pra ver lado a lado: o Selic acompanha a Selic dia a dia, o Prefixado
         trava uma taxa fixa até o vencimento, e o IPCA+ garante um ganho real acima da inflação — cada um reage
-        diferente ao que acontece com os juros e a inflação pela frente. Usa o mesmo valor de "Simular com
-        quanto?" acima.
+        diferente ao que acontece com os juros e a inflação pela frente. Usa o mesmo "Primeiro investimento"
+        (e o aporte mensal, se preenchido) de cima.
       </p>
       <div class="tesouro-comparar-combos">
         <div class="calc-campo">
@@ -14227,12 +14237,17 @@
       const statusEl = document.getElementById('tesouroStatus');
       const rodapeEl = document.getElementById('tesouroRodape');
       const inSimular = document.getElementById('tesouroSimularValor');
+      const inAporteMensal = document.getElementById('tesouroAporteMensal');
       if (!secao || !tabelaEl) return;
 
       // Valor digitado pra simular — pré-preenchido com um valor redondo
       // só pra a coluna já nascer com números, em vez de uma tabela cheia
       // de "—" na primeira visita.
       hgAplicarMascaraMoeda(inSimular, 10000);
+      // Aporte mensal começa vazio (0) — diferente do valor inicial acima,
+      // não tem um "padrão razoável" óbvio, e a maioria de quem só quer
+      // ver o preço/taxa de hoje nem usa esse campo.
+      hgAplicarMascaraMoeda(inAporteMensal, 0);
 
       let dados = null;
       let carregando = null;
@@ -14272,7 +14287,16 @@
       // Pena" já deixa claro). Reaproveita window.vrRendaFixa em vez de
       // duplicar a conta de taxaDoTesouro/custódia/IR aqui: é a mesma
       // regra "só pode haver uma conta" já usada nessa comparação.
-      function simularTitulo(t, valor) {
+      //
+      // Com aporteMensal > 0, acumula mês a mês (composição à taxa de
+      // hoje) até o vencimento, igual a Calculadora de Renda Fixa já faz
+      // (simularProduto) — mesma aproximação de lá: a alíquota do IR usa
+      // o PRAZO TOTAL (não FIFO aporte por aporte, que exigiria rastrear
+      // a data de cada um). Pra um título de Tesouro, o prazo típico é de
+      // anos, então quase todo aporte já cairia nos 15% mesmo com o
+      // cálculo exato — o erro fica restrito aos ~2 últimos anos antes do
+      // vencimento.
+      function simularTitulo(t, valor, aporteMensal) {
         if (!(valor > 0) || !t.vencimento || !window.vrRendaFixa) return null;
         if (pagaEmParcelas(t)) return null; // paga renda mensal, não 1 valor único no vencimento
         const dias = Math.round((new Date(t.vencimento + 'T00:00:00') - new Date()) / 86400000);
@@ -14280,12 +14304,26 @@
         const taxaBruta = window.vrRendaFixa.taxaDoTesouro(t);
         const custodia = window.vrRendaFixa.custodiaAnualPct(t, valor);
         const taxaLiquidaCustodia = taxaBruta - custodia;
-        const bruto = valor * Math.pow(1 + taxaLiquidaCustodia / 100, dias / 365);
-        const rendimento = bruto - valor;
         const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(dias);
+
+        if (!(aporteMensal > 0)) {
+          const bruto = valor * Math.pow(1 + taxaLiquidaCustodia / 100, dias / 365);
+          const rendimento = bruto - valor;
+          const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
+          const liquido = bruto - ir;
+          return { dias, bruto, liquido, aliquota, totalInvestido: valor, meses: 0 };
+        }
+
+        const meses = Math.max(1, Math.floor(dias / 30.44));
+        const taxaMensal = Math.pow(1 + taxaLiquidaCustodia / 100, 1 / 12) - 1;
+        let saldo = valor;
+        for (let m = 0; m < meses; m++) saldo = saldo * (1 + taxaMensal) + aporteMensal;
+        const totalInvestido = valor + aporteMensal * meses;
+        const bruto = saldo;
+        const rendimento = bruto - totalInvestido;
         const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
         const liquido = bruto - ir;
-        return { dias, bruto, liquido, aliquota };
+        return { dias, bruto, liquido, aliquota, totalInvestido, meses };
       }
 
       function celulaSimulacao(t) {
@@ -14294,10 +14332,15 @@
         if (pagaEmParcelas(t)) {
           return '<span class="tesouro-sub" title="Este título paga renda mensal, não um valor único no vencimento — a simulação de valor final não se aplica aqui.">paga em parcelas</span>';
         }
-        const r = simularTitulo(t, valor);
+        const aporteMensal = hgValorMascarado(inAporteMensal);
+        const r = simularTitulo(t, valor, aporteMensal);
         if (!r) return '—';
+        const linhaAporte = aporteMensal > 0
+          ? '<div class="tesouro-sub">investido ' + hgFormatMoeda(r.totalInvestido) + ' (' + r.meses + ' aportes)</div>'
+          : '';
         return hgFormatMoeda(r.liquido) +
-          '<div class="tesouro-sub">bruto ' + hgFormatMoeda(r.bruto) + ' · IR ' + hgFormatNumero(r.aliquota) + '%</div>';
+          '<div class="tesouro-sub">bruto ' + hgFormatMoeda(r.bruto) + ' · IR ' + hgFormatNumero(r.aliquota) + '%</div>' +
+          linhaAporte;
       }
 
       function nomeArquivoPdfTitulo(t) {
@@ -14309,8 +14352,8 @@
 
       // PDF de UM título só — pedido do usuário ao lado do nome na tabela,
       // com os dados do título e a simulação (mesmo valor digitado em
-      // "Simular com quanto?"), pra quem quer guardar/imprimir/mandar por
-      // WhatsApp sem precisar printar a tela.
+      // "Primeiro investimento"/"Aporte mensal"), pra quem quer guardar/
+      // imprimir/mandar por WhatsApp sem precisar printar a tela.
       async function montarDocumentoPdfTitulo(t) {
         if (!window.jspdf) {
           alert('O gerador de PDF ainda está carregando, tente novamente em alguns segundos.');
@@ -14371,13 +14414,21 @@
             headStyles: { fillColor: [119, 119, 119], textColor: 255 },
           });
         } else if (valorSimulado > 0) {
-          const r = simularTitulo(t, valorSimulado);
+          const aporteMensalPdf = hgValorMascarado(inAporteMensal);
+          const r = simularTitulo(t, valorSimulado, aporteMensalPdf);
           if (r) {
+            const linhasAporte = aporteMensalPdf > 0
+              ? [
+                  ['Primeiro investimento', hgFormatMoeda(valorSimulado)],
+                  ['Aporte mensal', `${hgFormatMoeda(aporteMensalPdf)} (${r.meses}x)`],
+                  ['Total investido', hgFormatMoeda(r.totalInvestido)],
+                ]
+              : [['Valor investido', hgFormatMoeda(valorSimulado)]];
             doc.autoTable({
               startY: doc.lastAutoTable.finalY + 18,
-              head: [['', `Simulação com ${hgFormatMoeda(valorSimulado)}`]],
+              head: [['', `Simulação${aporteMensalPdf > 0 ? ' com aporte mensal' : ` com ${hgFormatMoeda(valorSimulado)}`}`]],
               body: [
-                ['Valor investido', hgFormatMoeda(valorSimulado)],
+                ...linhasAporte,
                 ['Dias até o vencimento', String(r.dias)],
                 ['Valor bruto estimado', hgFormatMoeda(r.bruto)],
                 ['IR estimado', `${hgFormatNumero(r.aliquota)}%`],
@@ -14484,11 +14535,13 @@
         }
         const pu = puDe(t);
         const valor = hgValorMascarado(inSimular);
-        let destaqueHtml = '<span class="calc-ajuda" style="margin:0;">Preencha "Simular com quanto?" acima.</span>';
+        const aporteMensalCard = hgValorMascarado(inAporteMensal);
+        let destaqueHtml = '<span class="calc-ajuda" style="margin:0;">Preencha "Primeiro investimento" acima.</span>';
+        let r = null;
         if (pagaEmParcelas(t)) {
           destaqueHtml = '<span class="calc-ajuda" style="margin:0;" title="Este título paga renda mensal, não um valor único no vencimento.">Paga em parcelas — não se aplica</span>';
         } else if (valor > 0) {
-          const r = simularTitulo(t, valor);
+          r = simularTitulo(t, valor, aporteMensalCard);
           if (r) {
             destaqueHtml =
               '<span>Valor líquido estimado</span>' +
@@ -14497,7 +14550,7 @@
           }
         }
         const linhaValorInvestido = valor > 0
-          ? '<div class="tesouro-comparar-card-linha"><span>Valor investido</span><strong>' + hgFormatMoeda(valor) + '</strong></div>'
+          ? '<div class="tesouro-comparar-card-linha"><span>' + (aporteMensalCard > 0 ? 'Total investido' : 'Valor investido') + '</span><strong>' + hgFormatMoeda(aporteMensalCard > 0 && r ? r.totalInvestido : valor) + '</strong></div>'
           : '';
         return (
           '<div class="tesouro-comparar-card">' +
@@ -14579,24 +14632,33 @@
 
         const valorSimulado = hgValorMascarado(inSimular);
         if (valorSimulado > 0) {
+          const aporteMensalComparar = hgValorMascarado(inAporteMensal);
+          const simDe = (t) => pagaEmParcelas(t) ? null : simularTitulo(t, valorSimulado, aporteMensalComparar);
           const celulaSim = (t, campo) => {
             if (pagaEmParcelas(t)) return campo === 'liquido' ? 'paga em parcelas' : '—';
-            const r = simularTitulo(t, valorSimulado);
+            const r = simDe(t);
             if (!r) return '—';
             if (campo === 'bruto') return hgFormatMoeda(r.bruto);
             if (campo === 'ir') return `${hgFormatNumero(r.aliquota)}%`;
+            if (campo === 'investido') return hgFormatMoeda(r.totalInvestido);
             return hgFormatMoeda(r.liquido);
           };
           const ySimulacao = doc.lastAutoTable.finalY + 24;
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(11);
           doc.setTextColor(0);
-          doc.text(`Simulação com ${hgFormatMoeda(valorSimulado)}`, 40, ySimulacao);
+          doc.text(
+            aporteMensalComparar > 0
+              ? `Simulação com ${hgFormatMoeda(valorSimulado)} + ${hgFormatMoeda(aporteMensalComparar)}/mês`
+              : `Simulação com ${hgFormatMoeda(valorSimulado)}`,
+            40, ySimulacao
+          );
           doc.autoTable({
             startY: ySimulacao + 10,
             head: [cabecalho],
             body: [
-              ['Valor investido', ...titulos.map(t => t ? hgFormatMoeda(valorSimulado) : '—')],
+              [aporteMensalComparar > 0 ? 'Total investido' : 'Valor investido',
+                ...titulos.map(t => t ? (aporteMensalComparar > 0 ? celulaSim(t, 'investido') : hgFormatMoeda(valorSimulado)) : '—')],
               ['Valor bruto estimado', ...titulos.map(t => t ? celulaSim(t, 'bruto') : '—')],
               ['IR estimado', ...titulos.map(t => t ? celulaSim(t, 'ir') : '—')],
               ['Valor líquido estimado', ...titulos.map(t => t ? celulaSim(t, 'liquido') : '—')],
@@ -14675,7 +14737,7 @@
         if (chave === 'vencimento') return t.vencimento || null;
         if (chave === 'pu') return typeof puDe(t) === 'number' ? puDe(t) : null;
         if (chave === 'minimo') return typeof t.investimento_minimo === 'number' ? t.investimento_minimo : null;
-        if (chave === 'simulacao') return simularTitulo(t, hgValorMascarado(inSimular))?.liquido ?? null;
+        if (chave === 'simulacao') return simularTitulo(t, hgValorMascarado(inSimular), hgValorMascarado(inAporteMensal))?.liquido ?? null;
         return null;
       }
 
@@ -14966,6 +15028,11 @@
       });
 
       inSimular?.addEventListener('input', () => {
+        if (!dados) return;
+        montarTabela();
+        montarComparacao();
+      });
+      inAporteMensal?.addEventListener('input', () => {
         if (!dados) return;
         montarTabela();
         montarComparacao();
@@ -24378,7 +24445,8 @@
         'tesouro-rentabilidade-col': 'A taxa combinada na compra, mas o que ela significa muda com o indexador — por isso vem escrita por extenso:\n\n• Tesouro Selic: um spread sobre a Selic (ex: "Selic + 0,05%") — rende perto da taxa básica de juros.\n• Tesouro IPCA+: uma taxa REAL acima da inflação (ex: "IPCA + 6,68%") — o que sobra depois de corrigir pelo IPCA.\n• Tesouro Prefixado: a taxa nominal cheia (ex: "13,27% a.a.") — já inclui a inflação esperada, sem reajuste.\n\nNão dá pra comparar os três pelo número cru: 0,05% do Selic não é "pior" que 6,68% do IPCA+, são grandezas diferentes.',
         'tesouro-pu-col': 'Preço Unitário (PU) = quanto custa 1 título inteiro hoje, se você comprasse 100% dele.\n\nNinguém precisa pagar esse valor todo: o Tesouro Direto permite comprar frações (a partir de 1%), que é exatamente o que a coluna "Investimento mínimo" ao lado mostra.',
         'tesouro-minimo-col': 'O menor valor que dá pra investir nesse título — geralmente 1% do Preço Unitário (PU).\n\nCálculo: PU ÷ 100. É por isso que títulos de PU mais alto (como os IPCA+ de vencimento distante) ainda têm investimento mínimo baixo.',
-        'tesouro-simulacao-col': 'Quanto o valor digitado em "Simular com quanto?" renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) aparecem como "paga em parcelas" aqui, porque não entregam um valor único no fim — o cálculo de "valor final" não se aplica a eles.',
+        'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) aparecem como "paga em parcelas" aqui, porque não entregam um valor único no fim — o cálculo de "valor final" não se aplica a eles.',
+        'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
 
         'dy-acoes': 'Dividend Yield (DY) = quanto a empresa pagou em dividendos/proventos nos últimos 12 meses, em relação à cotação atual da ação.\n\nCálculo: dividendos pagos em 12 meses / cotação atual × 100',
         'valor-mercado': 'Valor de Mercado (Market Cap) = valor total da empresa negociado na bolsa.\n\nCálculo: cotação atual × número total de ações em circulação.',
