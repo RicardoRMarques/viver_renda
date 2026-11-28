@@ -14609,13 +14609,18 @@
             });
 
             const yAvisoParcelado = doc.lastAutoTable.finalY + 14;
+            const larguraAvisoParcelado = doc.internal.pageSize.getWidth() - 80;
+            const textoAvisoParcelado = '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — segue a metodologia oficial do Tesouro (VNI corrigido pelo IPCA + amortização igual por parcela), mas com dias CORRIDOS em vez de dias ÚTEIS (não temos calendário de feriados) e IPCA/taxa de hoje projetados constantes. A parcela bruta CRESCE mês a mês junto com o IPCA projetado — não é um valor fixo.';
             doc.setFont('helvetica', 'italic');
             doc.setFontSize(8);
             doc.setTextColor(180, 60, 60);
-            doc.text(
-              '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — segue a metodologia oficial do Tesouro (VNI corrigido pelo IPCA + amortização igual por parcela), mas com dias CORRIDOS em vez de dias ÚTEIS (não temos calendário de feriados) e IPCA/taxa de hoje projetados constantes. A parcela bruta CRESCE mês a mês junto com o IPCA projetado — não é um valor fixo.',
-              40, yAvisoParcelado, { maxWidth: doc.internal.pageSize.getWidth() - 80 }
-            );
+            // splitTextToSize() pra saber em quantas linhas o aviso vai
+            // quebrar ANTES de posicionar o próximo elemento — sem isso, o
+            // título "Parcelas mês a mês" usava um deslocamento fixo que não
+            // sabia que esse aviso (texto longo) quebra em 3-4 linhas, e
+            // ficava desenhado por cima dele (reportado em 28/11/2026).
+            const linhasAvisoParcelado = doc.splitTextToSize(textoAvisoParcelado, larguraAvisoParcelado);
+            doc.text(linhasAvisoParcelado, 40, yAvisoParcelado);
             doc.setTextColor(0);
 
             // Parcela a parcela — mesma ideia do "mês a mês" dos outros
@@ -14623,7 +14628,9 @@
             // simulação de resgate antecipado). A parcela bruta cresce mês a
             // mês (corrigida pelo IPCA projetado), diferente do "mês a mês"
             // dos títulos comuns.
-            const yParcelas = doc.lastAutoTable.finalY + 24;
+            // Mesma convenção de espaçamento por linha (11pt) já usada no
+            // resto do site pra texto quebrado com splitTextToSize().
+            const yParcelas = yAvisoParcelado + linhasAvisoParcelado.length * 11 + 14;
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
             doc.setTextColor(0);
