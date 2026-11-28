@@ -14617,7 +14617,14 @@
 
             const yAvisoParcelado = doc.lastAutoTable.finalY + 14;
             const larguraAvisoParcelado = doc.internal.pageSize.getWidth() - 80;
-            const textoAvisoParcelado = '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — segue a metodologia oficial do Tesouro (VNI corrigido pelo IPCA + amortização igual por parcela), mas com dias CORRIDOS em vez de dias ÚTEIS (não temos calendário de feriados) e IPCA/taxa de hoje projetados constantes. A parcela bruta CRESCE mês a mês junto com o IPCA projetado — não é um valor fixo.';
+            // "Atenção:" em texto puro, sem emoji — a fonte padrão do jsPDF
+            // (helvetica) não suporta o "⚠️" (é um emoji de vários
+            // codepoints), e mede a largura dele errado. Isso fazia o
+            // splitTextToSize() calcular a quebra de linha com base numa
+            // largura menor do que a real, e o texto da 1ª linha (que inclui
+            // a palavra "Tesouro") estourava a margem da página e ficava
+            // cortado (reportado em 28/11/2026).
+            const textoAvisoParcelado = 'Atenção: Educa+/Renda+ pagam renda mensal, não um valor único — segue a metodologia oficial do Tesouro (VNI corrigido pelo IPCA + amortização igual por parcela), mas com dias CORRIDOS em vez de dias ÚTEIS (não temos calendário de feriados) e IPCA/taxa de hoje projetados constantes. A parcela bruta CRESCE mês a mês junto com o IPCA projetado — não é um valor fixo.';
             doc.setFont('helvetica', 'italic');
             doc.setFontSize(8);
             doc.setTextColor(180, 60, 60);
