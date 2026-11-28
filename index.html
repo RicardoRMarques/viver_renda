@@ -14361,112 +14361,126 @@
       }
 
       // Educa+ e Renda+ não pagam tudo de uma vez: acumulam até uma "data de
-      // conversão" e, a partir dela, pagam uma renda mensal fixa (em termos
-      // reais) por 5 anos (Educa+, 60 parcelas) ou 20 anos (Renda+, 240
-      // parcelas). Essas duas datas e o total de parcelas não vêm prontos
-      // no JSON do robô, mas dá pra derivar: todo título dessa família usa
-      // dia 15 — a 1ª parcela sai em 15/jan do ano_referencia (o ano que dá
-      // nome ao título, ex: "Renda+ 2030") e a última é o próprio
-      // vencimento (15/dez). A conversão acontece exatamente 1 mês antes da
-      // 1ª parcela, em 15/dez do ano anterior.
+      // conversão" e, a partir dela, pagam o principal em 60 (Educa+) ou 240
+      // (Renda+) amortizações mensais IGUAIS, cada uma corrigida pelo VNI
+      // (índice que só acompanha o IPCA — ver nota abaixo). Essas datas e o
+      // total de parcelas não vêm prontos no JSON do robô, mas dá pra
+      // derivar: todo título dessa família usa dia 15 — a 1ª parcela sai em
+      // 15/jan do ano_referencia (o ano que dá nome ao título, ex: "Renda+
+      // 2030") e a última é o próprio vencimento (15/dez). A conversão
+      // acontece exatamente 1 mês antes da 1ª parcela, em 15/dez do ano
+      // anterior.
       function datasParceladoDe(t) {
         if (!t.ano_referencia || !t.vencimento) return null;
         const anoVenc = Number(t.vencimento.slice(0, 4));
         if (!(anoVenc > 0)) return null;
         const nTotal = (anoVenc - t.ano_referencia + 1) * 12;
-        return {
-          nTotal,
-          dataConversao: new Date(t.ano_referencia - 1, 11, 15),
-          primeiraParcela: new Date(t.ano_referencia, 0, 15),
-        };
+        const primeiraParcela = new Date(t.ano_referencia, 0, 15);
+        const parcelas = [];
+        for (let k = 0; k < nTotal; k++) parcelas.push(new Date(t.ano_referencia, k, 15));
+        return { nTotal, dataConversao: new Date(t.ano_referencia - 1, 11, 15), primeiraParcela, parcelas };
       }
 
-      // Simula Educa+/Renda+: acumula até a conversão (com ou sem aporte
-      // mensal, mesma composição de simularTitulo) e então converte o saldo
-      // numa anuidade de parcelas mensais fixas, com o IR calculado parcela
-      // por parcela (alíquota regressiva pelos dias decorridos desde HOJE —
-      // é uma aplicação nova, não importa quando o título foi emitido).
+      // "Cotação": % do VNI que equivale ao valor presente, numa data de
+      // referência, das amortizações ainda não pagas — é a mesma fórmula do
+      // documento oficial do Tesouro (anexo "Cálculo da Rentabilidade —
+      // Tesouro Educa+ (NTN-B1)"), só que descontando por dias CORRIDOS/365
+      // em vez de dias ÚTEIS/252 (não temos calendário de feriados; mesma
+      // aproximação usada em todo o resto desta calculadora — dá um número
+      // ligeiramente diferente do oficial, na faixa de 0,1 ponto percentual
+      // no exemplo do próprio documento).
+      function cotacaoPctEm(parcelas, dataReferencia, taxaCompraPct, nTotal) {
+        let soma = 0;
+        for (const dataParcela of parcelas) {
+          const dias = (dataParcela - dataReferencia) / 86400000;
+          if (dias <= 0) continue; // já paga antes da data de referência
+          soma += (100 / nTotal) / Math.pow(1 + taxaCompraPct / 100, dias / 365);
+        }
+        return soma;
+      }
+
+      // Simula Educa+/Renda+ seguindo a metodologia oficial do Tesouro
+      // (documento "Cálculo da Rentabilidade dos Títulos Públicos — Tesouro
+      // Educa+ (NTN-B1)", a mesma regra vale pro Renda+ com datas/nº de
+      // parcelas diferentes): o VNI (índice-base R$1.000 em 15/07/2000) só
+      // acompanha o IPCA; o preço (PU) que você paga hoje é VNI × Cotação%,
+      // onde Cotação% embute a taxa pactuada (quanto mais barato em relação
+      // ao VNI, maior a taxa). Cada amortização futura paga, por título
+      // inteiro, 1/N do VNI vigente NA DATA DO PAGAMENTO — ou seja, a taxa
+      // pactuada define quantos títulos seu dinheiro compra hoje, não o
+      // tamanho de cada parcela futura (que é só a correção pelo IPCA).
       //
-      // ATENÇÃO — aproximação NÃO verificada contra a metodologia oficial
-      // do Tesouro: não consegui acessar o documento oficial nem simuladores
-      // de terceiros pra confirmar a convenção exata da fórmula de anuidade
-      // (rede do sandbox bloqueou os dois). Usei a fórmula padrão de
-      // anuidade postecipada (matemática financeira básica) — pode haver
-      // uma pequena diferença em relação ao valor real que o Tesouro
-      // pagaria. Avisa isso no glossário e no rodapé do PDF.
+      // Como não temos o VNI isolado nos dados (só o PU final), ele é
+      // derivado por trás: VNI_hoje = PU_hoje ÷ (Cotação%_hoje ÷ 100), e daí
+      // em diante projetado só pelo IPCA de hoje (mesma fonte usada no resto
+      // da calculadora).
       function simularTituloParcelado(t, valor, aporteMensal) {
-        if (!(valor > 0) || !window.vrRendaFixa) return null;
+        if (!(valor > 0) || !window.vrRendaFixa || !(t.pu_compra > 0)) return null;
         const datas = datasParceladoDe(t);
         if (!datas) return null;
         const hoje = new Date();
-        const taxaBruta = window.vrRendaFixa.taxaDoTesouro(t);
-        const custodia = window.vrRendaFixa.custodiaAnualPct(t, valor);
-        const taxaLiquida = taxaBruta - custodia;
-        const i = Math.pow(1 + taxaLiquida / 100, 1 / 12) - 1;
+        const taxaCompra = t.taxa_compra || 0;
+        const ipcaAnualPct = window.vrRendaFixa.ipcaAnual();
 
-        let vc, n, totalInvestido, aindaAcumulando, diasAteConversaoOuHoje;
-        if (hoje < datas.dataConversao) {
-          aindaAcumulando = true;
-          const diasAcumulacao = Math.round((datas.dataConversao - hoje) / 86400000);
-          const mesesAcumulacao = Math.max(1, Math.round(diasAcumulacao / 30.44));
-          if (aporteMensal > 0) {
-            let saldo = valor;
-            for (let m = 0; m < mesesAcumulacao; m++) saldo = saldo * (1 + i) + aporteMensal;
-            vc = saldo;
-            totalInvestido = valor + aporteMensal * mesesAcumulacao;
-          } else {
-            vc = valor * Math.pow(1 + taxaLiquida / 100, diasAcumulacao / 365);
-            totalInvestido = valor;
+        const cotacaoHojePct = cotacaoPctEm(datas.parcelas, hoje, taxaCompra, datas.nTotal);
+        if (!(cotacaoHojePct > 0)) return null;
+        const vniHojeImplicito = t.pu_compra / (cotacaoHojePct / 100);
+
+        const vniEm = (data) => vniHojeImplicito * Math.pow(1 + ipcaAnualPct / 100, (data - hoje) / (365 * 86400000));
+        const puEm = (data) => {
+          const cot = cotacaoPctEm(datas.parcelas, data, taxaCompra, datas.nTotal);
+          return cot > 0 ? vniEm(data) * cot / 100 : null;
+        };
+
+        const aindaAcumulando = hoje < datas.dataConversao;
+        let quantidade = valor / t.pu_compra;
+        let totalInvestido = valor;
+        let mesesAcumulacao = 0;
+        if (aindaAcumulando && aporteMensal > 0) {
+          mesesAcumulacao = Math.max(1, Math.round((datas.dataConversao - hoje) / 86400000 / 30.44));
+          for (let m = 1; m <= mesesAcumulacao; m++) {
+            const dataMes = new Date(hoje.getFullYear(), hoje.getMonth() + m, hoje.getDate());
+            const pu = puEm(dataMes);
+            if (pu > 0) quantidade += aporteMensal / pu;
+            totalInvestido += aporteMensal;
           }
-          n = datas.nTotal;
-          diasAteConversaoOuHoje = diasAcumulacao;
-        } else {
-          // Já passou da conversão: quem compra hoje está comprando o
-          // direito às parcelas que ainda faltam — o PU de hoje já É o
-          // valor presente delas. Não dá pra "aportar mais" numa anuidade
-          // que já começou a pagar, então aporte mensal não se aplica aqui.
-          aindaAcumulando = false;
-          vc = valor;
-          totalInvestido = valor;
-          const diasRestantes = Math.round((new Date(t.vencimento + 'T00:00:00') - hoje) / 86400000);
-          n = Math.max(1, Math.round(diasRestantes / 30.44));
-          diasAteConversaoOuHoje = 0;
         }
 
-        if (!(n > 0) || !isFinite(vc) || vc <= 0) return null;
-        const pmtBruto = vc * i / (1 - Math.pow(1 + i, -n));
+        const parcelasRestantes = datas.parcelas.filter(d => d > hoje);
+        const n = parcelasRestantes.length;
+        if (!(n > 0)) return null;
+        const custoBasePorParcela = totalInvestido / n;
 
-        let saldoRemanescente = vc;
         let totalBruto = 0, totalLiquido = 0, totalIr = 0;
-        const parcelas = [];
-        for (let k = 1; k <= n; k++) {
-          const jurosDaParcela = saldoRemanescente * i;
-          saldoRemanescente = saldoRemanescente * (1 + i) - pmtBruto;
-          const diasDestaParcela = Math.max(1, Math.round(diasAteConversaoOuHoje + k * 30.44));
-          const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(diasDestaParcela);
-          const ir = jurosDaParcela > 0 ? jurosDaParcela * aliquota / 100 : 0;
-          const liquido = pmtBruto - ir;
-          totalBruto += pmtBruto;
+        const parcelas = parcelasRestantes.map((dataParcela, idx) => {
+          const bruto = quantidade * vniEm(dataParcela) / datas.nTotal;
+          const dias = Math.max(1, Math.round((dataParcela - hoje) / 86400000));
+          const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(dias);
+          const rendimento = bruto - custoBasePorParcela;
+          const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
+          const liquido = bruto - ir;
+          totalBruto += bruto;
           totalIr += ir;
           totalLiquido += liquido;
-          parcelas.push({ parcela: k, juros: jurosDaParcela, aliquota, ir, liquido });
-        }
-        // Alíquota/parcela líquida "estável" — depois dos 2 primeiros anos
-        // de recebimento (ou direto, se a 1ª parcela já nascer lá) a
-        // alíquota regressiva vira 15% fixo; é o número mais representativo
-        // pra mostrar como "a parcela mensal", já que a maioria das 60/240
-        // parcelas vai estar nessa faixa.
-        const ultimaParcela = parcelas[parcelas.length - 1];
+          return { parcela: idx + 1, bruto, aliquota, ir, liquido };
+        });
+
+        // Parcela "representativa" pra mostrar como resumo: a 1ª parcela
+        // depois de 2 anos de recebimento (alíquota já estabilizada em
+        // 15%), ou a última disponível, se a série for mais curta que isso.
+        const indiceRepresentativo = Math.min(parcelas.length - 1, 23);
+        const parcelaRepresentativa = parcelas[indiceRepresentativo];
         return {
-          pmtBruto,
-          parcelaLiquidaEstavel: ultimaParcela.liquido,
-          aliquotaEstavel: ultimaParcela.aliquota,
+          pmtBrutoRepresentativo: parcelaRepresentativa.bruto,
+          parcelaLiquidaEstavel: parcelaRepresentativa.liquido,
+          aliquotaEstavel: parcelaRepresentativa.aliquota,
           n,
           totalBruto,
           totalLiquido,
           totalIr,
           totalInvestido,
           aindaAcumulando,
+          mesesAcumulacao,
           dataConversao: datas.dataConversao,
           parcelas,
         };
@@ -14583,7 +14597,7 @@
                 ...linhasAportePdf,
                 [rp.aindaAcumulando ? 'Data de conversão' : 'Parcelas restantes a partir de', rp.aindaAcumulando ? rp.dataConversao.toLocaleDateString('pt-BR') : 'hoje'],
                 ['Número de parcelas', String(rp.n)],
-                ['Parcela mensal bruta estimada', hgFormatMoeda(rp.pmtBruto)],
+                ['Parcela mensal bruta (1ª parcela)', hgFormatMoeda(rp.parcelas[0].bruto)],
                 ['Parcela mensal líquida estimada (alíquota estável)', `${hgFormatMoeda(rp.parcelaLiquidaEstavel)} (IR ${hgFormatNumero(rp.aliquotaEstavel)}%)`],
                 ['Total bruto a receber (todas as parcelas)', hgFormatMoeda(rp.totalBruto)],
                 ['Total líquido a receber (todas as parcelas)', hgFormatMoeda(rp.totalLiquido)],
@@ -14599,14 +14613,16 @@
             doc.setFontSize(8);
             doc.setTextColor(180, 60, 60);
             doc.text(
-              '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — esta simulação usa uma fórmula de anuidade padrão que NÃO foi verificada contra a metodologia oficial do Tesouro Direto (pode haver diferença em relação ao valor real).',
+              '⚠️ Educa+/Renda+ pagam renda mensal, não um valor único — segue a metodologia oficial do Tesouro (VNI corrigido pelo IPCA + amortização igual por parcela), mas com dias CORRIDOS em vez de dias ÚTEIS (não temos calendário de feriados) e IPCA/taxa de hoje projetados constantes. A parcela bruta CRESCE mês a mês junto com o IPCA projetado — não é um valor fixo.',
               40, yAvisoParcelado, { maxWidth: doc.internal.pageSize.getWidth() - 80 }
             );
             doc.setTextColor(0);
 
             // Parcela a parcela — mesma ideia do "mês a mês" dos outros
             // títulos, mas aqui cada linha já É um recebimento (não uma
-            // simulação de resgate antecipado).
+            // simulação de resgate antecipado). A parcela bruta cresce mês a
+            // mês (corrigida pelo IPCA projetado), diferente do "mês a mês"
+            // dos títulos comuns.
             const yParcelas = doc.lastAutoTable.finalY + 24;
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
@@ -14617,7 +14633,7 @@
               head: [['Parcela', 'Bruta', 'Alíquota IR', 'IR', 'Líquida']],
               body: rp.parcelas.map(p => [
                 String(p.parcela),
-                hgFormatMoeda(rp.pmtBruto),
+                hgFormatMoeda(p.bruto),
                 `${hgFormatNumero(p.aliquota)}%`,
                 hgFormatMoeda(p.ir),
                 hgFormatMoeda(p.liquido),
@@ -24702,7 +24718,7 @@
         'tesouro-minimo-col': 'O menor valor que dá pra investir nesse título — geralmente 1% do Preço Unitário (PU).\n\nCálculo: PU ÷ 100. É por isso que títulos de PU mais alto (como os IPCA+ de vencimento distante) ainda têm investimento mínimo baixo.',
         'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) mostram, em vez disso, uma estimativa da parcela mensal — veja o "?" ao lado do valor pra entender como é calculada e por que é uma aproximação.',
         'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento (ou até a data de conversão, no caso de Educa+/Renda+) — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
-        'tesouro-parcelado-estimativa': 'Educa+ e Renda+ não pagam tudo de uma vez: você acumula até uma "data de conversão" (15/dez do ano anterior ao início dos pagamentos) e, a partir dali, recebe uma renda mensal fixa por 5 anos (Educa+, 60 parcelas) ou 20 anos (Renda+, 240 parcelas).\n\nEsse valor aqui é uma ESTIMATIVA: calculamos quanto o saldo acumulado (hoje + aporte mensal, se preenchido, crescendo até a conversão) daria de parcela mensal fixa pelos anos restantes, usando a taxa de HOJE e uma fórmula de anuidade padrão de matemática financeira.\n\n⚠️ Diferente do resto da calculadora, essa fórmula NÃO foi conferida contra a metodologia oficial do Tesouro Direto — não consegui acessar o documento de metodologia (bloqueio de rede). Pode haver uma diferença real em relação ao valor que o Tesouro pagaria. Para um número confiável, confira o simulador oficial em tesourodireto.com.br antes de decidir qualquer coisa.',
+        'tesouro-parcelado-estimativa': 'Educa+ e Renda+ não pagam tudo de uma vez: você acumula até uma "data de conversão" (15/dez do ano anterior ao início dos pagamentos) e, a partir dali, o principal é devolvido em 60 (Educa+) ou 240 (Renda+) parcelas mensais IGUAIS, cada uma corrigida pelo IPCA — por isso o valor da parcela em reais cresce mês a mês (o "poder de compra" dela é que fica constante).\n\nEssa conta segue a metodologia oficial do Tesouro Direto (documento "Cálculo da Rentabilidade — Tesouro Educa+/Renda+ NTN-B1"): o preço do título é o VNI (um índice que só acompanha o IPCA) vezes uma "Cotação %" que embute a taxa contratada — quanto mais barato em relação ao VNI, maior a taxa. A taxa pactuada define quantos títulos seu dinheiro compra hoje, não o tamanho de cada parcela futura.\n\n⚠️ Duas aproximações ainda ficam por conta desta calculadora: (1) usamos dias CORRIDOS em vez de dias ÚTEIS pra descontar as parcelas (não temos calendário de feriados) — no exemplo do próprio documento oficial, isso gera uma diferença de ~0,1 ponto percentual na "Cotação"; (2) o IPCA usado pra projetar as parcelas futuras é o projetado de HOJE, mantido constante — o IPCA real do futuro certamente vai ser diferente. Pra um número 100% preciso, confira o simulador oficial em tesourodireto.com.br antes de decidir qualquer coisa.',
 
         'dy-acoes': 'Dividend Yield (DY) = quanto a empresa pagou em dividendos/proventos nos últimos 12 meses, em relação à cotação atual da ação.\n\nCálculo: dividendos pagos em 12 meses / cotação atual × 100',
         'valor-mercado': 'Valor de Mercado (Market Cap) = valor total da empresa negociado na bolsa.\n\nCálculo: cotação atual × número total de ações em circulação.',
