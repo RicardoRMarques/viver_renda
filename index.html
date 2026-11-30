@@ -20737,6 +20737,7 @@
         { chave: 'data_vencimento', rotulo: 'Vencimento', tipo: 'data', glos: 'cri-vencimento' },
         { chave: 'spread',       rotulo: 'Remuneração', tipo: 'numero', glos: 'cri-remuneracao' },
         { chave: 'taxa_indicativa', rotulo: 'Taxa hoje (ANBIMA)', tipo: 'numero', glos: 'cri-taxa-indicativa' },
+        { chave: 'pct_par',      rotulo: '% do par',    tipo: 'numero', glos: 'cri-pct-par' },
         { chave: 'volume_emissao', rotulo: 'Volume emitido', tipo: 'numero', glos: 'cri-volume' },
       ];
 
@@ -20888,11 +20889,14 @@
           const classe = 'deb-ord' + (ordem.coluna === c.chave ? (ordem.desc ? ' ordenado-desc' : ' ordenado-asc') : '');
           return `<th class="${classe}" data-coluna="${c.chave}" title="Ordenar por ${c.rotulo}">${c.rotulo}` +
             `<button type="button" class="hg-info-btn" data-glossario="${c.glos}" aria-label="O que é ${c.rotulo}?" title="">?</button></th>`;
-        }).join('');
+        }).join('') +
+          `<th>Seu saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cri-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
+          `<th>Valor de mercado hoje<button type="button" class="hg-info-btn" data-glossario="cri-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
 
         const linhas = daPagina.map(c => {
           const emissao = c.data_emissao ? c.data_emissao.split('-').reverse().join('/') : '—';
           const venc = c.data_vencimento ? c.data_vencimento.split('-').reverse().join('/') : '—';
+          const semTaxaHoje = typeof c.pct_par !== 'number';
           return `
             <tr>
               <td class="deb-num" title="ISIN: ${c.isin || '—'}">${c.anbima_tem_dados
@@ -20903,7 +20907,10 @@
               <td class="deb-num">${venc}</td>
               <td class="deb-num deb-taxa">${c.rotulo_remuneracao || '—'}</td>
               <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}</td>
+              <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${formatarVolume(c.volume_emissao)}</td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="Ex: 10.000,00" style="width:110px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num cri-valor-hoje">—</td>
             </tr>`;
         }).join('');
 
@@ -20917,6 +20924,19 @@
           ${montarPaginacao(ordenada.length)}`;
 
         if (typeof window.ligarGlossario === 'function') window.ligarGlossario(conteudoEl);
+
+        conteudoEl.querySelectorAll('.cri-input-saldo').forEach((input, i) => {
+          const c = daPagina[i];
+          input.addEventListener('input', () => {
+            const saida = input.closest('tr').querySelector('.cri-valor-hoje');
+            if (!saida) return;
+            const texto = input.value.trim();
+            if (!texto) { saida.textContent = '—'; return; }
+            const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
+            if (!isFinite(valor) || valor <= 0 || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
+            saida.textContent = hgFormatMoeda(valor * c.pct_par / 100);
+          });
+        });
 
         conteudoEl.querySelectorAll('th.deb-ord').forEach(th => {
           th.addEventListener('click', () => {
@@ -20967,6 +20987,10 @@
             quando a ANBIMA precifica o papel — a maioria dos CRIs cadastrados na B3 mostra "—" porque a ANBIMA
             não negocia todo papel todo dia. Passe o mouse ou toque no código para ver o ISIN completo; quando o
             código vem como link, clique pra ver o histórico de preços desse papel direto no site da ANBIMA.
+            As colunas "Seu saldo" e "Valor de mercado hoje" são uma calculadora: digite o saldo que sua
+            corretora mostra (normalmente "na curva", pela taxa contratada) e vemos uma estimativa de quanto
+            esse papel valeria se fosse vendido agora, pelo preço de mercado — não considera cupom pro-rata
+            nem custos de negociação, e só funciona pros papéis com "% do par" disponível hoje.
             Conteúdo educativo: o site publica dados públicos, não indica onde investir.
           </p>`;
       }
@@ -20993,6 +21017,7 @@
                 dados.cris.forEach(c => {
                   const p = porCodigo.get(c.codigo);
                   c.taxa_indicativa = p ? p.taxa_indicativa : null;
+                  c.pct_par = p ? p.pct_par : null;
                   // true mesmo quando taxa_indicativa é null (papel listado pela
                   // ANBIMA mas sem negócio no dia) — ainda assim existe um link
                   // válido pra ele na busca da ANBIMA (ver montarTabela).
@@ -24755,6 +24780,9 @@
         'cri-remuneracao': 'A taxa CONTRATADA no lançamento do papel — não uma taxa de mercado secundário atualizada hoje (a B3 não publica isso para CRI, diferente da tela de Debêntures).\n\nEx: "IPCA + 6,53%" paga a inflação (IPCA) mais 6,53% ao ano; "100% do DI + 3,50%" paga o CDI acumulado mais um spread fixo de 3,50%.\n\nPara papel pós-fixado (DI/IPCA/IGP-M/TR + spread) essa conta ainda vale hoje, porque só o indexador-base flutua — o spread contratado não muda. Para Prefixado não há essa garantia: a taxa fixada lá atrás pode estar bem diferente do que o mercado pagaria por um papel parecido hoje. Quando aparece "—", o arquivo da B3 não trouxe a remuneração desse papel.',
         'cri-taxa-indicativa': 'A taxa INDICATIVA de mercado secundário publicada pela ANBIMA — onde o papel está sendo negociado hoje entre instituições, diferente da coluna "Remuneração" (contratada na emissão, ao lado).\n\nA ANBIMA não precifica todo CRI cadastrado na B3: só uma fração pequena (por volta de 300, de um total de milhares) negocia o bastante para ter taxa do dia. A maioria mostra "—" aqui — isso não quer dizer que o papel deixou de existir, só que não houve negócio relevante registrado nesse dia.\n\nPara papel indexado ao DI, o número vem no formato "% do DI" (ex: 130% do DI); para IPCA e IGP-M, é a taxa real acima do índice. NÃO é uma oferta disponível para compra.',
         'cri-volume': 'Quanto a securitizadora captou ao emitir essa série — o valor total de face de todas as cotas/unidades do papel, somado.\n\nÉ o volume de EMISSÃO, de quando o papel nasceu — não quanto dele ainda está em circulação hoje (parte pode já ter sido amortizada) nem quanto está disponível para compra na sua corretora.',
+        'cri-pct-par': 'O preço de mercado hoje (ANBIMA), em relação ao valor de face atualizado pela taxa contratada do papel (% do par).\n\n• Acima de 100% — ágio: a taxa contratada é melhor que a de mercado hoje.\n• Abaixo de 100% — deságio: o mercado pede desconto para carregar o papel.\n\nSó aparece pros papéis que a ANBIMA precifica — a maioria dos CRIs cadastrados na B3 mostra "—".',
+        'cri-saldo-hoje': 'Digite aqui o saldo que sua corretora mostra para esse papel — geralmente calculado "na curva", ou seja, crescendo pela taxa CONTRATADA que você travou na compra, sem levar em conta o preço de mercado de hoje.\n\nCom esse valor, calculamos ao lado uma estimativa de quanto ele valeria se fosse vendido agora, pelo preço de mercado (ANBIMA).',
+        'cri-valor-mercado-hoje': 'Estimativa: valor que você digitou × "% do par" de hoje.\n\nComo o "% do par" já é a razão entre o preço de mercado e o valor de face atualizado pela taxa contratada, multiplicar por ele converte um saldo "na curva" numa estimativa de preço de mercado — sem precisar saber a taxa contratada do seu papel.\n\nÉ uma aproximação: não considera cupom pro-rata entre datas de pagamento, nem custos de negociação. Só aparece quando o papel tem "% do par" disponível hoje.',
 
         // --- Colunas da tabela de CRA ---
         'cra-codigo': 'Código do papel no arquivo de preços da ANBIMA. Diferente do CRI, não existe um cadastro público de emissão de CRA na B3 — este código vem só da ANBIMA, junto com a taxa de mercado secundário.\n\nClique no código para ver o histórico de preços dele direto no site da ANBIMA — todo papel desta tela vem de lá, então o link funciona sempre.',
