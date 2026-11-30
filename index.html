@@ -13309,9 +13309,9 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
+        const larguraPagina = doc.internal.pageSize.getWidth();
         const logoBase64 = await carregarLogoSiteBase64();
         if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
           doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
         }
 
@@ -13324,6 +13324,10 @@
         doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
         doc.setFontSize(8);
         doc.text('Aviso: simulação educativa com base em dados históricos (12 meses). Dividendos futuros não são garantidos.', 40, 70);
+        const textoIsencao = 'Os ativos, quantidades e preços médios desta carteira foram cadastrados por você mesmo — o site não valida nem se responsabiliza pela exatidão desses dados, nem pelos valores de mercado exibidos, e não recomenda a compra ou venda de nenhum ativo.';
+        const linhasIsencao = doc.splitTextToSize(textoIsencao, larguraPagina - 80);
+        doc.text(linhasIsencao, 40, 81);
+        const yAposAvisos = 81 + linhasIsencao.length * 10 + 7;
         doc.setTextColor(0);
 
         let totalInvestido = 0, totalProventos = 0;
@@ -13333,7 +13337,7 @@
         });
 
         doc.autoTable({
-          startY: 88,
+          startY: yAposAvisos,
           head: [['', 'Valores']],
           body: [
             ['Total investido', hgFormatMoeda(totalInvestido)],
