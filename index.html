@@ -21840,10 +21840,13 @@
           const classe = 'deb-ord' + (ordem.coluna === c.chave ? (ordem.desc ? ' ordenado-desc' : ' ordenado-asc') : '');
           return `<th class="${classe}" data-coluna="${c.chave}" title="Ordenar por ${c.rotulo}">${c.rotulo}` +
             `<button type="button" class="hg-info-btn" data-glossario="${c.glos}" aria-label="O que é ${c.rotulo}?" title="">?</button></th>`;
-        }).join('');
+        }).join('') +
+          `<th>Seu saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cra-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
+          `<th>Valor de mercado hoje<button type="button" class="hg-info-btn" data-glossario="cra-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
 
         const linhas = daPagina.map(c => {
           const venc = c.vencimento ? c.vencimento.split('-').reverse().join('/') : '—';
+          const semTaxaHoje = typeof c.pct_par !== 'number';
           return `
             <tr>
               <td class="deb-num"><a href="${linkAnbima(c.codigo)}" class="deb-link-codigo" target="_blank" rel="noopener noreferrer" title="Ver este papel no site da ANBIMA">${c.codigo}</a></td>
@@ -21853,6 +21856,8 @@
               <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${typeof c.duration === 'number' ? hgFormatNumero(c.duration) + ' dias' : '—'}</td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="Ex: 10.000,00" style="width:110px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num cra-valor-hoje">—</td>
             </tr>`;
         }).join('');
 
@@ -21866,6 +21871,19 @@
           ${montarPaginacao(ordenada.length)}`;
 
         if (typeof window.ligarGlossario === 'function') window.ligarGlossario(conteudoEl);
+
+        conteudoEl.querySelectorAll('.cra-input-saldo').forEach((input, i) => {
+          const c = daPagina[i];
+          input.addEventListener('input', () => {
+            const saida = input.closest('tr').querySelector('.cra-valor-hoje');
+            if (!saida) return;
+            const texto = input.value.trim();
+            if (!texto) { saida.textContent = '—'; return; }
+            const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
+            if (!isFinite(valor) || valor <= 0 || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
+            saida.textContent = hgFormatMoeda(valor * c.pct_par / 100);
+          });
+        });
 
         conteudoEl.querySelectorAll('th.deb-ord').forEach(th => {
           th.addEventListener('click', () => {
@@ -21915,6 +21933,10 @@
             bastante nesse dia para ter preço. Não existe cadastro público de emissão de CRA como o da B3 para CRI,
             então esta tela só mostra os papéis que a ANBIMA efetivamente precifica. Clique no código pra ver o
             histórico de preços desse papel direto no site da ANBIMA e confirmar que ele existe de verdade.
+            As colunas "Seu saldo" e "Valor de mercado hoje" são uma calculadora: digite o saldo que sua
+            corretora mostra (normalmente "na curva", pela taxa contratada) e vemos uma estimativa de quanto
+            esse papel valeria se fosse vendido agora, pelo preço de mercado — não considera cupom pro-rata
+            nem custos de negociação, e só funciona pros papéis com "% do par" disponível hoje.
             Conteúdo educativo: o site publica dados públicos, não indica onde investir.
           </p>`;
       }
@@ -24742,6 +24764,8 @@
         'cra-taxa-indicativa': 'A taxa INDICATIVA de mercado secundário publicada pela ANBIMA — onde o papel está sendo negociado hoje entre instituições. NÃO é uma oferta disponível para compra, nem preço de emissão nova.\n\nPara papel indexado ao DI, o número vem no formato "% do DI" (ex: 130% do DI); para IPCA e IGP-M, é a taxa real acima do índice. Quando aparece "—", a ANBIMA listou o papel mas ele não negociou o bastante nesse dia para ter preço.',
         'cra-pu': 'O preço unitário do papel, em reais, e o quanto isso representa em relação ao valor de face (% do par).\n\n• Acima de 100% do par — ágio: a taxa contratada é melhor que a de mercado hoje.\n• Abaixo de 100% do par — deságio: o mercado pede desconto para carregar o papel, seja por efeito de juros, seja por risco de crédito.',
         'cra-duration': 'Uma medida do prazo médio do papel, em dias — quanto menor, mais rápido o dinheiro investido retorna (via juros e amortizações). Não é o mesmo que o prazo até o vencimento: papéis que amortizam ao longo do caminho têm duration menor que o tempo até a data final.',
+        'cra-saldo-hoje': 'Digite aqui o saldo que sua corretora mostra para esse papel — geralmente calculado "na curva", ou seja, crescendo pela taxa CONTRATADA que você travou na compra, sem levar em conta o preço de mercado de hoje.\n\nCom esse valor, calculamos ao lado uma estimativa de quanto ele valeria se fosse vendido agora, pelo preço de mercado (ANBIMA).',
+        'cra-valor-mercado-hoje': 'Estimativa: valor que você digitou × "% do par" de hoje.\n\nComo o "% do par" já é a razão entre o preço de mercado e o valor de face atualizado pela taxa contratada, multiplicar por ele converte um saldo "na curva" numa estimativa de preço de mercado — sem precisar saber a taxa contratada do seu papel.\n\nÉ uma aproximação: não considera cupom pro-rata entre datas de pagamento, nem custos de negociação. Só aparece quando o papel tem "% do par" disponível hoje.',
 
         // --- Colunas da tabela do Tesouro Direto ---
         'tesouro-titulo-col': 'Nome do título público, seguido do ano de referência. O texto menor embaixo diz como e quando você recebe o dinheiro: "paga tudo no vencimento" (zero cupom) ou "paga juros a cada 6 meses" (com cupom semestral).\n\nClique no nome pra ver o gráfico de marcação a mercado — como o preço desse título oscilou nos últimos meses.',
