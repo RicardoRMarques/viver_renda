@@ -4322,7 +4322,7 @@
     .deb-resumo-nota { font-size: 0.75rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
     .deb-tabela { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.83rem; }
-    .deb-tabela th, .deb-tabela td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deb-tabela th, .deb-tabela td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
     .deb-tabela th:first-child, .deb-tabela td:first-child,
     .deb-tabela th:nth-child(2), .deb-tabela td:nth-child(2) { text-align: left; }
     .deb-tabela thead th { color: var(--primary); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -4331,7 +4331,7 @@
     .deb-tabela td.deb-taxa { font-weight: 700; color: var(--accent); }
     /* Nome de empresa é longo e empurrava a tabela para 1200px de largura.
        Corta com reticências e o nome inteiro fica no title. */
-    .deb-tabela td.deb-emissor { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+    .deb-tabela td.deb-emissor { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
     .deb-alerta { color: var(--danger); }
     /* Coluna do código congelada — só no celular.
        No desktop a tabela inteira cabe na tela e congelar não resolve
@@ -20736,9 +20736,9 @@
         { chave: 'data_emissao', rotulo: 'Emissão',     tipo: 'data',   glos: 'cri-emissao' },
         { chave: 'data_vencimento', rotulo: 'Vencimento', tipo: 'data', glos: 'cri-vencimento' },
         { chave: 'spread',       rotulo: 'Remuneração', tipo: 'numero', glos: 'cri-remuneracao' },
-        { chave: 'taxa_indicativa', rotulo: 'Taxa hoje (ANBIMA)', tipo: 'numero', glos: 'cri-taxa-indicativa' },
+        { chave: 'taxa_indicativa', rotulo: 'Taxa hoje', tipo: 'numero', glos: 'cri-taxa-indicativa' },
         { chave: 'pct_par',      rotulo: '% do par',    tipo: 'numero', glos: 'cri-pct-par' },
-        { chave: 'volume_emissao', rotulo: 'Volume emitido', tipo: 'numero', glos: 'cri-volume' },
+        { chave: 'volume_emissao', rotulo: 'Volume',    tipo: 'numero', glos: 'cri-volume' },
       ];
 
       // A ANBIMA só precifica uma fração pequena dos CRIs cadastrados na
@@ -20890,8 +20890,8 @@
           return `<th class="${classe}" data-coluna="${c.chave}" title="Ordenar por ${c.rotulo}">${c.rotulo}` +
             `<button type="button" class="hg-info-btn" data-glossario="${c.glos}" aria-label="O que é ${c.rotulo}?" title="">?</button></th>`;
         }).join('') +
-          `<th>Seu saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cri-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
-          `<th>Valor de mercado hoje<button type="button" class="hg-info-btn" data-glossario="cri-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
+          `<th>Saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cri-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
+          `<th>Valor hoje<button type="button" class="hg-info-btn" data-glossario="cri-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
 
         const linhas = daPagina.map(c => {
           const emissao = c.data_emissao ? c.data_emissao.split('-').reverse().join('/') : '—';
@@ -20909,7 +20909,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${formatarVolume(c.volume_emissao)}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="Ex: 10.000,00" style="width:110px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
               <td class="deb-num cri-valor-hoje">—</td>
             </tr>`;
         }).join('');
@@ -21866,8 +21866,8 @@
           return `<th class="${classe}" data-coluna="${c.chave}" title="Ordenar por ${c.rotulo}">${c.rotulo}` +
             `<button type="button" class="hg-info-btn" data-glossario="${c.glos}" aria-label="O que é ${c.rotulo}?" title="">?</button></th>`;
         }).join('') +
-          `<th>Seu saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cra-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
-          `<th>Valor de mercado hoje<button type="button" class="hg-info-btn" data-glossario="cra-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
+          `<th>Saldo (R$)<button type="button" class="hg-info-btn" data-glossario="cra-saldo-hoje" aria-label="O que é isso?" title="">?</button></th>` +
+          `<th>Valor hoje<button type="button" class="hg-info-btn" data-glossario="cra-valor-mercado-hoje" aria-label="O que é isso?" title="">?</button></th>`;
 
         const linhas = daPagina.map(c => {
           const venc = c.vencimento ? c.vencimento.split('-').reverse().join('/') : '—';
@@ -21881,7 +21881,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${typeof c.duration === 'number' ? hgFormatNumero(c.duration) + ' dias' : '—'}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="Ex: 10.000,00" style="width:110px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
               <td class="deb-num cra-valor-hoje">—</td>
             </tr>`;
         }).join('');
