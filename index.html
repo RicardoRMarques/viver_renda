@@ -24460,8 +24460,8 @@
     // ============================================================
     // CONVERSOR DE MOEDAS — busca direta no endpoint geral da HG Brasil
     // (mesma chave/API já usada no resto do site), que traz TODAS as
-    // moedas numa única chamada: BRL (base), USD, EUR, GBP, ARS, CAD,
-    // AUD, JPY, CNY e BTC. Cotações ficam em cache por alguns minutos
+    // moedas numa única chamada: BRL (base), USD, EUR, GBP, ARS, PYG,
+    // CAD, AUD, JPY, CNY e BTC. Cotações ficam em cache por alguns minutos
     // pra não repetir a chamada toda vez que o modal abre.
     // ============================================================
     (function () {
@@ -24495,6 +24495,7 @@
         { codigo: 'EUR', nome: 'Euro', iso: 'eu', prefixo: '€ ', casas: 2 },
         { codigo: 'GBP', nome: 'Libra Esterlina', iso: 'gb', prefixo: '£ ', casas: 2 },
         { codigo: 'ARS', nome: 'Peso Argentino', iso: 'ar', prefixo: 'AR$ ', casas: 2 },
+        { codigo: 'PYG', nome: 'Guarani Paraguaio', iso: 'py', prefixo: '₲ ', casas: 2 },
         { codigo: 'CAD', nome: 'Dólar Canadense', iso: 'ca', prefixo: 'C$ ', casas: 2 },
         { codigo: 'AUD', nome: 'Dólar Australiano', iso: 'au', prefixo: 'A$ ', casas: 2 },
         { codigo: 'JPY', nome: 'Iene Japonês', iso: 'jp', prefixo: '¥ ', casas: 2 },
@@ -24521,8 +24522,9 @@
       // casas decimais, o que é inofensivo no dólar (5,1009) e destrutivo
       // no peso argentino: 0,0031 contra 0,003374 reais por peso dá 9% de
       // erro — a tabela mostrava AR$ 322 por real quando o mercado estava
-      // em AR$ 296. Moeda de valor unitário muito baixo (ARS, JPY) não
-      // sobrevive a 4 casas.
+      // em AR$ 296. Moeda de valor unitário muito baixo (ARS, JPY, PYG) não
+      // sobrevive a 4 casas — o Guarani paraguaio é ainda mais extremo que o
+      // peso argentino (1 real valia uns 1.500 Gs nesta mesma época).
       //
       // A AwesomeAPI devolve mais casas e é aberta (sem chave). Se ela
       // falhar por qualquer motivo, cai na HG — que continua boa para as
