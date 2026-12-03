@@ -2,15 +2,15 @@
  "_leia_me": "Cadastro de EMISSÃO de CRIs (Certificados de Recebíveis Imobiliários) negociados na B3, só os que ainda não venceram. 'rotulo_remuneracao' é a remuneração CONTRATADA no lançamento do papel — a B3 não publica uma taxa de mercado secundário atualizada todo dia para CRI (diferente da tela de Debêntures, que usa a ANBIMA). Para papel pós-fixado (DI/IPCA/IGP-M + spread) isso ainda descreve o que o título paga hoje, porque só o indexador-base flutua; para PREFIXADO não há garantia nenhuma de que siga valendo. CRI é isento de Imposto de Renda para pessoa física por lei (diferente de debênture incentivada, que depende de cada papel) — mas não tem FGC, e a maioria exige um investimento mínimo alto (na casa de R$ 10 a 20 mil), que este arquivo não informa.",
  "fonte": "B3 — Consulta Pública de CRIs",
  "fonte_url": "https://sistemaswebb3-balcao.b3.com.br/featuresCRIPage/",
- "atualizado_em": "2026-12-02T11:22:08+00:00",
- "total": 4453,
+ "atualizado_em": "2026-12-03T15:20:40+00:00",
+ "total": 4454,
  "total_no_arquivo_b3": 4714,
  "por_indexador": {
-  "di": 1266,
+  "di": 1268,
   "igp_m": 201,
   "tr": 59,
   "outro": 356,
-  "ipca": 2496,
+  "ipca": 2495,
   "prefixado": 13,
   "incc_di": 41,
   "inpc": 8,
@@ -18,7 +18,7 @@
   "incc_m": 5,
   "ipc_fipe": 2
  },
- "volume_total_emissao": 304637644694.51,
+ "volume_total_emissao": 304710644694.51,
  "cris": [
   {
    "codigo": "27I0000801",
@@ -70,6 +70,23 @@
    "data_emissao": "2026-11-25",
    "data_vencimento": "2030-03-27",
    "data_final_distribuicao": "2027-05-24"
+  },
+  {
+   "codigo": "26K7070809",
+   "isin": "BRPVSCCRICZ9",
+   "emissor": "COMPANHIA PROVINCIA DE SECURITIZACAO",
+   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
+   "numero_emissao": "197",
+   "numero_serie": "1",
+   "quantidade_emitida": 63000.0,
+   "volume_emissao": 63000000.0,
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 5.5,
+   "rotulo_remuneracao": "100% do DI + 5,50%",
+   "data_emissao": "2026-11-24",
+   "data_vencimento": "2032-11-25",
+   "data_final_distribuicao": "2027-05-30"
   },
   {
    "codigo": "JIVF01IV47",
@@ -631,6 +648,23 @@
    "data_emissao": "2026-10-29",
    "data_vencimento": "2032-11-25",
    "data_final_distribuicao": "2027-05-10"
+  },
+  {
+   "codigo": "26J9754836",
+   "isin": "BRASTECRI5X8",
+   "emissor": "BARI SECURITIZADORA S.A.",
+   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
+   "numero_emissao": "95",
+   "numero_serie": "1",
+   "quantidade_emitida": 110000.0,
+   "volume_emissao": 110000000.0,
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 3.4,
+   "rotulo_remuneracao": "100% do DI + 3,40%",
+   "data_emissao": "2026-10-29",
+   "data_vencimento": "2031-10-24",
+   "data_final_distribuicao": "2027-05-30"
   },
   {
    "codigo": "26J9291884",
@@ -10178,10 +10212,10 @@
    "numero_serie": "3",
    "quantidade_emitida": 8000.0,
    "volume_emissao": 8000000.0,
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 10.9,
-   "rotulo_remuneracao": "IPCA + 10,90%",
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 5.0,
+   "rotulo_remuneracao": "100% do DI + 5,00%",
    "data_emissao": "2026-02-05",
    "data_vencimento": "2028-05-24",
    "data_final_distribuicao": "2027-04-05"
@@ -51546,23 +51580,6 @@
    "data_emissao": "2022-11-08",
    "data_vencimento": "2027-11-16",
    "data_final_distribuicao": "2023-11-16"
-  },
-  {
-   "codigo": "22K0640841",
-   "isin": "BRRBRACRIF56",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "agente_fiduciario": "PENTAGONO DTVM SA",
-   "numero_emissao": "82",
-   "numero_serie": "1",
-   "quantidade_emitida": 100000.0,
-   "volume_emissao": 100000000.0,
-   "indexador": "di",
-   "pct_indexador": 100.0,
-   "spread": 4.75,
-   "rotulo_remuneracao": "100% do DI + 4,75%",
-   "data_emissao": "2022-11-07",
-   "data_vencimento": "2029-11-09",
-   "data_final_distribuicao": "2023-04-26"
   },
   {
    "codigo": "22K0700672",
