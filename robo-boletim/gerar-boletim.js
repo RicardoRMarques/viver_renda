@@ -1037,6 +1037,7 @@ const INDICADORES_RASTREADOS = [
   { chave: 'cdi', chaves: ['CDI'] },
   { chave: 'ipca_12m', chaves: ['IPCA (12 MESES)'], exato: true },
   { chave: 'igpm_mensal', chaves: ['IGP-M (MENSAL)', 'IGP-M'] },
+  { chave: 'desemprego_pnad', chaves: ['TAXA DE DESEMPREGO (PNAD)', 'TAXA DE DESEMPREGO'] },
 ];
 
 function extrairSnapshotIndicadores(indices) {
@@ -1209,6 +1210,7 @@ const CONFIG_GRAFICO_TAXAS = [
   { chave: 'cdi', label: 'CDI' },
   { chave: 'ipca_12m', label: 'IPCA (12m)' },
   { chave: 'igpm_mensal', label: 'IGP-M (mensal)' },
+  { chave: 'desemprego_pnad', label: 'Desemprego (PNAD)' },
 ];
 const CONFIG_GRAFICO_COTACOES = [
   { chave: 'ibovespa', label: 'Ibovespa', prefixo: '', sufixo: ' pts', casasDecimais: 0 },
