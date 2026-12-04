@@ -24917,11 +24917,25 @@
       // certo) chega no listener de documento abaixo e fecha o balão que o
       // pointerup acabou de abrir.
       let suprimirProximoCliqueDeToque = false;
+      // Fecha o balão de hover com um pequeno atraso em vez de na hora — dá
+      // margem pra um "mouseleave" seguido de um "mouseenter" quase
+      // imediato (quando o LAYOUT se desloca embaixo do mouse parado, por
+      // exemplo com um reflow de fonte/imagem carregando mais abaixo na
+      // página, e o botão "foge" por um instante) não fechar o balão à toa.
+      // Reproduzido na tabela do Tesouro Direto: o "?" da coluna Simulação
+      // só abria no clique, nunca no hover, porque esse par de eventos
+      // chegava em sequência rápida e o fechamento imediato vencia sempre.
+      let timeoutFecharHover = null;
+      function cancelarFechamentoAgendado() {
+        if (timeoutFecharHover) { clearTimeout(timeoutFecharHover); timeoutFecharHover = null; }
+      }
       function fechar() {
+        cancelarFechamentoAgendado();
         glossarioTooltipEl.classList.remove('cmp-info-aberto');
         glossarioTooltipEl.style.display = 'none';
       }
       function abrir(botao, texto) {
+        cancelarFechamentoAgendado();
         glossarioTooltipEl.innerHTML = texto.replace(/\n/g, '<br>');
         glossarioTooltipEl.style.display = 'block';
         const rect = botao.getBoundingClientRect();
@@ -25002,7 +25016,9 @@
           abrir(botao, texto);
         });
         botao.addEventListener('mouseleave', () => {
-          if (!glossarioTooltipEl.classList.contains('cmp-info-aberto')) fechar();
+          if (glossarioTooltipEl.classList.contains('cmp-info-aberto')) return;
+          cancelarFechamentoAgendado();
+          timeoutFecharHover = setTimeout(fechar, 150);
         });
       }
 
@@ -25012,11 +25028,21 @@
         if (suprimirProximoCliqueDeToque) { suprimirProximoCliqueDeToque = false; return; }
         fechar();
       });
-      window.addEventListener('scroll', fechar, { passive: true });
+      // Com atraso (mesma lógica do mouseleave, acima) em vez de fechar na
+      // hora: um reflow/CLS na página (imagem ou fonte que termina de
+      // carregar, por exemplo) pode deslocar o conteúdo embaixo do mouse e
+      // disparar um "scroll" espúrio por scroll anchoring do navegador —
+      // sem o atraso, isso fechava o balão um instante depois de ele abrir,
+      // mesmo sem o usuário ter rolado nada de verdade.
+      function fecharComAtraso() {
+        cancelarFechamentoAgendado();
+        timeoutFecharHover = setTimeout(fechar, 150);
+      }
+      window.addEventListener('scroll', fecharComAtraso, { passive: true });
       // O evento scroll não sobe na árvore: sem a fase de captura, rolar
       // DENTRO de um modal (que é quem rola, não a janela) deixava o balão
       // parado no ar, longe do "?" que o abriu.
-      document.addEventListener('scroll', fechar, { passive: true, capture: true });
+      document.addEventListener('scroll', fecharComAtraso, { passive: true, capture: true });
     })();
 
     // ============================================================
