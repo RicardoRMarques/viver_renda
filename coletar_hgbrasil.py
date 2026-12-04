@@ -9,8 +9,9 @@ na raiz do repositório:
 - noticias.json : últimas notícias do mercado (feed RSS, sem token)
 - indices.json  : Ibovespa, IFIX (brapi), Dólar/Euro (TwelveData, com
                    fallback na PTAX do Banco Central), Bitcoin/Ethereum
-                   em USD (CoinGecko) + IPCA mensal/acumulado no ano (Banco
-                   Central) + CPI EUA (BLS)
+                   em USD (CoinGecko) + IPCA/IGP-M/IBC-Br mensal e IPCA
+                   acumulado no ano (Banco Central) + Taxa de desemprego —
+                   PNAD Contínua (IBGE) + CPI EUA (BLS)
 - ranking.json  : 6 melhores ações e 6 melhores FIIs do momento (HG Brasil)
 
 Todas as cotações (índices e ranking) agora usam o MESMO token da HG Brasil
@@ -235,6 +236,22 @@ BCB_CDI_URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/
 # IGP-M (série 189, variação % mensal) — usado sobretudo em reajuste de
 # aluguel, público diferente do IPCA mas mesma fonte/formato.
 BCB_IGPM_URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados/ultimos/1?formato=json"
+
+# IBC-Br (série 24363) — "prévia mensal do PIB" do próprio Banco Central.
+# Diferente de IPCA/IGP-M, a série vem como NÍVEL de índice (não uma % já
+# pronta), então pegamos os 3 últimos pontos para calcular a variação do
+# mês mais recente (ver coletar_ibcbr).
+BCB_IBCBR_URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24363/dados/ultimos/3?formato=json"
+
+# Taxa de desocupação (PNAD Contínua, trimestre móvel), via API pública do
+# IBGE (SIDRA) — agregado 6381, variável 4099, nível Brasil (N1). É a
+# tabela/variável padrão usada pela imprensa para citar a "taxa de
+# desemprego" mês a mês. Pede os últimos 3 períodos por segurança: a SIDRA
+# às vezes inclui o mês mais recente ainda sem valor fechado.
+IBGE_SIDRA_DESEMPREGO_URL = (
+    "https://servicodados.ibge.gov.br/api/v3/agregados/6381/periodos/-3"
+    "/variaveis/4099?localidades=N1[all]"
+)
 
 # Pool fixo de ações e FIIs líquidos, usado como universo para os rankings
 # (Dividend Yield, Valor de Mercado, Receita e "mais negociados"). Ajuste
@@ -1189,6 +1206,94 @@ def coletar_igpm():
         return None
 
 
+def coletar_ibcbr():
+    """Variação mensal do IBC-Br (série SGS 24363), via API pública do
+    Banco Central. Diferente de IPCA/IGP-M (que já vêm como % pronta), o
+    IBC-Br é um NÍVEL de índice — por isso a variação é calculada
+    comparando os dois pontos mais recentes, igual já fazemos com o CPI
+    dos EUA em coletar_cpi_eua()."""
+    try:
+        dados = _requisitar_bcb_com_retry(BCB_IBCBR_URL)
+        if not dados:
+            return None
+        registros = _ordenar_bcb_por_data(dados)
+        if len(registros) < 2:
+            print("AVISO: Banco Central devolveu menos de 2 pontos do IBC-Br — não dá pra calcular a variação.", file=sys.stderr)
+            return None
+        atual = float(registros[-1]["valor"].replace(",", "."))
+        anterior = float(registros[-2]["valor"].replace(",", "."))
+        variacao = (atual / anterior - 1) * 100
+        return {"label": "IBC-Br (mensal)", "valor_pct": variacao, "referencia": registros[-1].get("data")}
+    except (requests.RequestException, ValueError, KeyError, IndexError, ZeroDivisionError) as exc:
+        print(f"AVISO: falha ao buscar/calcular o IBC-Br no Banco Central após tentativas: {exc}", file=sys.stderr)
+        return None
+
+
+def _requisitar_ibge_com_retry(url, tentativas=3):
+    """GET genérico com retry pra API do IBGE (SIDRA/Agregados) — mesmo
+    princípio do _requisitar_bcb_com_retry, mas sem a normalização
+    dict-vira-lista específica do formato do Banco Central: o SIDRA tem
+    forma própria (lista de agregados, cada um com "resultados"), tratada
+    por quem chama."""
+    headers_ibge = {
+        "User-Agent": HEADERS_NAVEGADOR["User-Agent"],
+        "Accept": "application/json",
+        "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+    }
+    ultimo_erro = None
+    for tentativa in range(1, tentativas + 1):
+        try:
+            resp = requests.get(url, timeout=TIMEOUT, headers=headers_ibge)
+            resp.raise_for_status()
+            return resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            ultimo_erro = exc
+            if tentativa < tentativas:
+                print(f"AVISO: tentativa {tentativa} de acessar o IBGE falhou ({exc}); tentando de novo em 2s...", file=sys.stderr)
+                time.sleep(2)
+    raise ultimo_erro
+
+
+def coletar_desemprego_pnad():
+    """Taxa de desocupação (PNAD Contínua, trimestre móvel), via API
+    pública do IBGE (SIDRA, agregado 6381, variável 4099, Brasil). Essa já
+    vem pronta em %, diferente do IBC-Br — não precisa de nenhum cálculo,
+    só pegar o período mais recente com valor numérico de verdade."""
+    try:
+        corpo = _requisitar_ibge_com_retry(IBGE_SIDRA_DESEMPREGO_URL)
+        if not isinstance(corpo, list) or not corpo:
+            print("AVISO: IBGE devolveu resposta vazia/inesperada para a taxa de desocupação.", file=sys.stderr)
+            return None
+
+        resultados = corpo[0].get("resultados") or []
+        series = resultados[0].get("series") if resultados else []
+        serie = (series[0].get("serie") if series else None) or {}
+        if not serie:
+            print("AVISO: IBGE devolveu sem série de valores para a taxa de desocupação.", file=sys.stderr)
+            return None
+
+        # As chaves são períodos tipo "202310" (ano+mês do fim do trimestre
+        # móvel). Pega o mais recente com valor numérico de verdade — a
+        # SIDRA às vezes inclui o período mais novo ainda sem dado fechado,
+        # marcado como "..." ou "-".
+        for periodo in sorted(serie.keys(), reverse=True):
+            try:
+                valor = float(str(serie[periodo]).replace(",", "."))
+            except (TypeError, ValueError):
+                continue
+            # Formata como DD/MM/AAAA (dia 01 fixo) pra casar com o mesmo
+            # padrão de "referencia" do BCB — é esse formato que o site
+            # usa pra mostrar o badge de mês/ano ao lado do indicador.
+            referencia = f"01/{periodo[4:6]}/{periodo[:4]}" if len(periodo) == 6 else periodo
+            return {"label": "Taxa de desemprego (PNAD)", "valor_pct": valor, "referencia": referencia}
+
+        print("AVISO: IBGE devolveu a série da taxa de desocupação sem nenhum valor numérico utilizável.", file=sys.stderr)
+        return None
+    except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
+        print(f"AVISO: falha ao buscar a taxa de desemprego (PNAD) no IBGE: {exc}", file=sys.stderr)
+        return None
+
+
 def _carregar_indices_anteriores(caminho=INDICES_OUTPUT_FILE):
     """Lê o indices.json da execução anterior. Arquivo ausente ou corrompido
     não é erro: significa só que não há rede de segurança nesta rodada."""
@@ -1376,6 +1481,14 @@ def coletar_indices(token_brapi):
     igpm = coletar_igpm()
     if igpm:
         indices.append(igpm)
+
+    ibcbr = coletar_ibcbr()
+    if ibcbr:
+        indices.append(ibcbr)
+
+    desemprego = coletar_desemprego_pnad()
+    if desemprego:
+        indices.append(desemprego)
 
     cpi = coletar_cpi_eua()
     if cpi:
