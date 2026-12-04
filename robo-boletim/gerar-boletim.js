@@ -383,6 +383,8 @@ function montarIndicadoresHtml(indices) {
     'CDI': 'Taxa dos empréstimos entre bancos de um dia para o outro. Acompanha de perto a Selic e é a referência mais usada em CDB, LCI, LCA e fundos DI — "render 100% do CDI" é o parâmetro clássico.',
     'IPCA (12 meses)': 'Índice oficial de inflação do Brasil (IBGE), acumulado nos últimos 12 meses. É a inflação que o Banco Central mira ao definir a Selic.',
     'IGP-M (mensal)': 'Índice de preços da FGV, variação do mês. Muito usado para reajustar contratos de aluguel e algumas tarifas — por isso é acompanhado de perto por quem aluga ou tem imóvel alugado.',
+    'IBC-Br (mensal)': 'Índice de Atividade Econômica do Banco Central — uma espécie de "prévia mensal do PIB", usada pelo mercado para acompanhar a atividade econômica entre uma divulgação trimestral e outra do PIB oficial (IBGE).',
+    'Taxa de desemprego (PNAD)': 'Taxa de desocupação do país, medida pela PNAD Contínua (IBGE) num trimestre móvel. É o número que a imprensa chama de "taxa de desemprego" — diferente do CAGED, que mede só o emprego formal (carteira assinada).',
   };
 
   const definicoes = [
@@ -402,6 +404,8 @@ function montarIndicadoresHtml(indices) {
     // mensal e exibia com o rótulo de 12 meses (valor errado).
     { chaves: ['IPCA (12 MESES)'], label: 'IPCA (12 meses)', exato: true },
     { chaves: ['IGP-M (MENSAL)', 'IGP-M'], label: 'IGP-M (mensal)' },
+    { chaves: ['IBC-BR (MENSAL)', 'IBC-BR'], label: 'IBC-Br (mensal)' },
+    { chaves: ['TAXA DE DESEMPREGO (PNAD)', 'TAXA DE DESEMPREGO'], label: 'Taxa de desemprego (PNAD)' },
   ];
 
   // Escapa aspas pro texto caber num atributo HTML sem quebrar a tag.
