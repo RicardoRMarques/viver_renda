@@ -20,6 +20,51 @@
   <meta name="description" content="Simule reinvestimento de dividendos com histórico real, monte sua carteira e receba alertas de preço grátis. Cotações e dividendos de Ações, FIIs, Fiagros e FI-Infra da B3." />
   <link rel="canonical" href="https://viverderenda.dev.br/" />
 
+  <!-- Content-Security-Policy, via meta tag porque o site é hospedado no
+       GitHub Pages (não dá pra configurar cabeçalho HTTP customizado lá —
+       só o Cloudflare na frente, se algum dia o domínio for proxiado por
+       ele, conseguiria acrescentar um). Cada origem abaixo foi conferida
+       contra o uso real no index.html (scripts, fetch, imagens, o widget
+       do TradingView) — ver auditoria de segurança.
+
+       'unsafe-inline' em script-src e style-src é uma concessão real, não
+       descuido: o site inteiro é um HTML estático sem build step, com
+       script/style inline em todo canto (inclusive HTML montado via JS,
+       com style="" solto) — nonce/hash exigiriam um pipeline de build que
+       não existe aqui. Isso enfraquece a proteção contra XSS via script
+       inline, mas a CSP ainda bloqueia a classe mais comum de ataque:
+       carregar um script/imagem/conexão de um domínio de fora da lista
+       (ex: exfiltrar dado pra um servidor do atacante via fetch, ou
+       apontar uma tag de script pra um domínio externo não permitido).
+
+       frame-ancestors (proteção contra clickjacking) é ignorado pelo
+       navegador quando vem de <meta> — só funciona como cabeçalho HTTP de
+       verdade, então não está aqui; se o domínio passar a ser proxiado
+       pelo Cloudflare, dá pra acrescentar por lá (Transform Rules).
+
+       img-src inclui os hosts de imagem das notícias (InfoMoney/Investing)
+       e da HG Brasil (logos do ranking), conferidos contra dados reais de
+       indices.json/noticias.json/ranking.json — mas o robô de notícias
+       pega imagem de qualquer feed RSS que responder (ver
+       _extrair_imagem_do_item em coletar_hgbrasil.py), então um host novo
+       no futuro (ex: a Money Times passando a entrar na rotação) pode
+       aparecer aqui sem estar nesta lista. Isso não quebra a página: toda
+       imagem de notícia/logo já tem um onerror (remove a imagem ou troca
+       por um ícone de espaço reservado), então uma imagem bloqueada pela
+       CSP só degrada o card, sem erro visível pro visitante. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://s3.tradingview.com https://static.cloudflareinsights.com;
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https://flagcdn.com https://assets.hgbrasil.com https://content-media.investing.com https://www.infomoney.com.br;
+    font-src 'self';
+    connect-src 'self' https://api.hgbrasil.com https://api.twelvedata.com https://api.coingecko.com https://economia.awesomeapi.com.br https://mzknjnupizprfatfmxqg.supabase.co https://viverderenda-chat.marquesr.workers.dev https://static.cloudflareinsights.com https://*.tradingview.com;
+    frame-src https://*.tradingview.com;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  " />
+
   <!-- Preconnect: só a HG Brasil, que é chamada logo de cara (índices do
        topo/carrossel) — usar demais atrapalha mais do que ajuda (o
        próprio PageSpeed Insights avisa: "mais de quatro conexões
