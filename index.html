@@ -6324,8 +6324,8 @@
 
               <div class="calc-campo">
                 <label for="rpAnosAposentar">Em quantos anos pretende se aposentar? (a partir de hoje)</label>
-                <input type="number" inputmode="numeric" id="rpAnosAposentar" min="1" step="1" placeholder="Ex: 20" />
-                <p class="calc-ajuda" style="margin-top:4px;">É a contagem de anos a partir de agora — não a idade de aposentadoria. Ex.: se você tem 45 anos e quer se aposentar aos 58, informe <strong>13</strong>.</p>
+                <input type="number" inputmode="numeric" id="rpAnosAposentar" min="0" step="1" placeholder="Ex: 20" />
+                <p class="calc-ajuda" style="margin-top:4px;">É a contagem de anos a partir de agora — não a idade de aposentadoria. Ex.: se você tem 45 anos e quer se aposentar aos 58, informe <strong>13</strong>. Já se aposentou? Informe <strong>0</strong>.</p>
               </div>
 
               <div style="display:flex; gap:10px; margin-top:14px;">
@@ -33427,7 +33427,13 @@
         const PV = hgValorMascarado(inJaGuardado);
         const meta = hgValorMascarado(inMetaRenda);
         const PMT = hgValorMascarado(inPoupancaMensal);
-        const anosInformados = parseNumeroPt(inAnosAposentar.value);
+        // null = campo vazio (usa o horizonte padrão até os 65 anos); um
+        // NÚMERO (inclusive 0) = informado de propósito. "0" significa "já
+        // estou aposentado" — antes disso virava 0 == "vazio" em
+        // `anosInformados > 0`, e o site ignorava o 0 e caía no padrão de
+        // 65 anos sem avisar nada (bug relatado por usuário já aposentado).
+        const anosAposentarTexto = inAnosAposentar.value.trim();
+        const anosInformados = anosAposentarTexto ? Math.max(parseNumeroPt(anosAposentarTexto), 0) : null;
 
         if (!idade || (!PV && !PMT)) {
           resultadoEl.innerHTML = '<p class="calc-ajuda" style="color:#ff5a5a;">Informe pelo menos a idade, o valor já guardado e a poupança mensal.</p>';
@@ -33435,7 +33441,7 @@
           return;
         }
 
-        if (anosInformados > 0 && (idade + anosInformados) > 100) {
+        if (anosInformados !== null && anosInformados > 0 && (idade + anosInformados) > 100) {
           resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a;">
             Com ${hgFormatNumero(idade, 0)} anos + ${hgFormatNumero(anosInformados, 0)} anos informados, você estaria se aposentando aos
             ${hgFormatNumero(idade + anosInformados, 0)} anos — isso não parece certo. Lembre-se: o campo "em quantos anos pretende se
@@ -33447,7 +33453,7 @@
         }
 
         const faixa = FAIXAS[faixaSelecionada];
-        const n = anosInformados > 0 ? Math.round(anosInformados * 12) : Math.max((65 - idade) * 12, 12);
+        const n = anosInformados !== null ? Math.round(anosInformados * 12) : Math.max((65 - idade) * 12, 12);
         const i = Math.pow(1 + faixa.retornoAA, 1 / 12) - 1;
         const FV = PV * Math.pow(1 + i, n) + PMT * ((Math.pow(1 + i, n) - 1) / i);
         const rendaSustentavel = FV * i;
@@ -33456,10 +33462,17 @@
         if (meta > 0) {
           const FValvo = meta / i;
           const atingiuMeta = rendaSustentavel >= meta;
-          const pmtNecessario = Math.max(0, ((FValvo - PV * Math.pow(1 + i, n)) * i) / (Math.pow(1 + i, n) - 1));
+          // Com n=0 (já aposentado — ver comentário acima de anosInformados),
+          // (1+i)^n - 1 = 0: não há mais tempo de aportes mensais, então
+          // "quanto precisaria poupar por mês" não existe (seria divisão por
+          // zero). A alavanca que sobra, nesse caso, é o patrimônio de hoje.
+          const semTempoDeAportes = n === 0;
+          const pmtNecessario = semTempoDeAportes ? null : Math.max(0, ((FValvo - PV * Math.pow(1 + i, n)) * i) / (Math.pow(1 + i, n) - 1));
           verdictHtml = atingiuMeta
             ? `<div class="rp-verdict ok">✅ Sua meta de ${hgFormatMoeda(meta)}/mês é alcançada nesse prazo e perfil, mantendo a poupança mensal informada.</div>`
-            : `<div class="rp-verdict alerta">⚠️ Para alcançar ${hgFormatMoeda(meta)}/mês nesse prazo e perfil, seria necessário poupar cerca de ${hgFormatMoeda(pmtNecessario)}/mês (informado: ${hgFormatMoeda(PMT)}).</div>`;
+            : semTempoDeAportes
+              ? `<div class="rp-verdict alerta">⚠️ Com 0 anos até a aposentadoria não há mais tempo de aportes mensais ajudarem — pra alcançar ${hgFormatMoeda(meta)}/mês nesse perfil, seria necessário ter hoje cerca de ${hgFormatMoeda(FValvo)} de patrimônio (informado: ${hgFormatMoeda(PV)}).</div>`
+              : `<div class="rp-verdict alerta">⚠️ Para alcançar ${hgFormatMoeda(meta)}/mês nesse prazo e perfil, seria necessário poupar cerca de ${hgFormatMoeda(pmtNecessario)}/mês (informado: ${hgFormatMoeda(PMT)}).</div>`;
         }
 
         const legenda = faixa.alocacao.map((item) => `
@@ -33504,7 +33517,8 @@
           idade, faixa, faixaLetra: faixaSelecionada, PV, PMT, meta, anosInformados,
           n, i, FV, rendaSustentavel,
           metaAtingida: meta > 0 ? (rendaSustentavel >= meta) : null,
-          pmtNecessario: meta > 0 ? Math.max(0, ((meta / i - PV * Math.pow(1 + i, n)) * i) / (Math.pow(1 + i, n) - 1)) : null,
+          pmtNecessario: (meta > 0 && n > 0) ? Math.max(0, ((meta / i - PV * Math.pow(1 + i, n)) * i) / (Math.pow(1 + i, n) - 1)) : null,
+          patrimonioNecessario: (meta > 0 && n === 0) ? (meta / i) : null,
         };
 
         montarGraficoRp(PV, PMT, i, n);
@@ -33655,12 +33669,16 @@
           ['Valor já guardado / patrimônio atual', hgFormatMoeda(c.PV)],
           ['Poupança mensal informada', hgFormatMoeda(c.PMT)],
           ...(c.meta > 0 ? [['Meta de renda mensal desejada', hgFormatMoeda(c.meta)]] : []),
-          ...(c.anosInformados > 0 ? [['Prazo informado para se aposentar', `${c.anosInformados} anos`]] : [['Horizonte considerado (padrão: até os 65 anos)', `${Math.round(c.n / 12)} anos`]]),
+          ...(c.anosInformados !== null ? [['Prazo informado para se aposentar', `${c.anosInformados} anos`]] : [['Horizonte considerado (padrão: até os 65 anos)', `${Math.round(c.n / 12)} anos`]]),
           ['Capital projetado ao final do prazo', hgFormatMoeda(c.FV)],
           ['Renda passiva estimada por mês', hgFormatMoeda(c.rendaSustentavel)],
           ...(c.metaAtingida !== null ? [[
             'Meta atingida?',
-            c.metaAtingida ? 'Sim, com a poupança mensal informada' : `Não — seria necessário poupar aprox. ${hgFormatMoeda(c.pmtNecessario)}/mês`,
+            c.metaAtingida
+              ? 'Sim, com a poupança mensal informada'
+              : (c.patrimonioNecessario !== null
+                ? `Não — sem mais tempo de aportes, seria necessário ter hoje aprox. ${hgFormatMoeda(c.patrimonioNecessario)} de patrimônio`
+                : `Não — seria necessário poupar aprox. ${hgFormatMoeda(c.pmtNecessario)}/mês`),
           ]] : []),
         ];
 
