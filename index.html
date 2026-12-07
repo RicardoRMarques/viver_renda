@@ -13980,18 +13980,19 @@
 
         resumoEl.innerHTML =
           '<div class="tdg-resumo">' +
-          '<div class="tdg-card"><div class="tdg-rotulo">Preço de venda hoje</div>' +
+          '<div class="tdg-card"><div class="tdg-rotulo">Preço de venda hoje <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="tdg-preco-venda-hoje" aria-label="O que é isso?" title="">?</button></div>' +
           '<div class="tdg-valor preco">' + hgFormatMoeda(hoje.pu) + '</div>' +
           '<div class="tdg-sub">' + dataBr(hoje.data) + '</div></div>' +
-          '<div class="tdg-card"><div class="tdg-rotulo">Variação em 12 meses</div>' +
+          '<div class="tdg-card"><div class="tdg-rotulo">Variação em 12 meses <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="tdg-variacao-12m" aria-label="O que é isso?" title="">?</button></div>' +
           '<div class="tdg-valor" style="color:' + cor + ';">' +
           (variacao === null ? '—' : sinal + hgFormatNumero(Math.abs(variacao)) + '%') + '</div>' +
           '<div class="tdg-sub">' + (antes ? 'desde ' + dataBr(antes.data) : '') + '</div></div>' +
-          '<div class="tdg-card"><div class="tdg-rotulo">Taxa de venda hoje</div>' +
+          '<div class="tdg-card"><div class="tdg-rotulo">Taxa de venda hoje <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="tdg-taxa-venda-hoje" aria-label="O que é isso?" title="">?</button></div>' +
           '<div class="tdg-valor taxa">' + (hoje.taxa === null ? '—' : hgFormatNumero(hoje.taxa) + '%') + '</div>' +
           '<div class="tdg-sub">' + (antes && antes.taxa !== null ? 'há 12 meses: ' + hgFormatNumero(antes.taxa) + '%' : '') +
           '</div></div>' +
           '</div>';
+        if (typeof window.ligarGlossario === 'function') window.ligarGlossario(resumoEl);
       }
 
       // O melhor exemplo real pra apontar no gráfico é o dia em que a taxa
@@ -24873,6 +24874,11 @@
         'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) mostram, em vez disso, uma estimativa da parcela mensal — veja o "?" ao lado do valor pra entender como é calculada e por que é uma aproximação.',
         'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento (ou até a data de conversão, no caso de Educa+/Renda+) — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
         'tesouro-parcelado-estimativa': 'Educa+ e Renda+ não pagam tudo de uma vez: você acumula até uma "data de conversão" (15/dez do ano anterior ao início dos pagamentos) e, a partir dali, o principal é devolvido em 60 (Educa+) ou 240 (Renda+) parcelas mensais IGUAIS, cada uma corrigida pelo IPCA — por isso o valor da parcela em reais cresce mês a mês (o "poder de compra" dela é que fica constante).\n\nEssa conta segue a metodologia oficial do Tesouro Direto (documento "Cálculo da Rentabilidade — Tesouro Educa+/Renda+ NTN-B1"): o preço do título é o VNI (um índice que só acompanha o IPCA) vezes uma "Cotação %" que embute a taxa contratada — quanto mais barato em relação ao VNI, maior a taxa. A taxa pactuada define quantos títulos seu dinheiro compra hoje, não o tamanho de cada parcela futura.\n\n⚠️ Duas aproximações ainda ficam por conta desta calculadora: (1) usamos dias CORRIDOS em vez de dias ÚTEIS pra descontar as parcelas (não temos calendário de feriados) — no exemplo do próprio documento oficial, isso gera uma diferença de ~0,1 ponto percentual na "Cotação"; (2) o IPCA usado pra projetar as parcelas futuras é o projetado de HOJE, mantido constante — o IPCA real do futuro certamente vai ser diferente. Pra um número 100% preciso, confira o simulador oficial em tesourodireto.com.br antes de decidir qualquer coisa.',
+
+        // --- Cards do modal "Marcação a Mercado" (gráfico de um título público) ---
+        'tdg-preco-venda-hoje': 'O PU (Preço Unitário) que você receberia se vendesse esse título HOJE, pelo preço de mercado — não é o valor contratado na compra, que só vale pra quem leva até o vencimento.\n\nMelhor hora pra vender: quando esse preço está mais ALTO do que o que você pagou. Isso acontece quando a taxa de mercado para esse título caiu desde a sua compra (veja "Taxa de venda hoje" ao lado) — juros mais baixos tornam seu título, com taxa mais alta, mais valioso pra quem compra agora.',
+        'tdg-variacao-12m': 'Quanto o preço (PU) desse título subiu ou caiu nos últimos 12 meses — é o retorno que teria quem comprou há um ano e vendesse hoje, diferente do retorno contratado de quem leva até o vencimento.\n\nReflete o movimento da taxa de mercado no período: taxa caindo empurra o preço pra cima (▲, verde); taxa subindo empurra pra baixo (▼, vermelho). Uma variação bem positiva recente é um sinal de que esse pode ter sido um bom momento pra vender — o oposto de "comprar na alta, vender na baixa".',
+        'tdg-taxa-venda-hoje': 'A taxa que o mercado está pagando HOJE pra um título desse prazo e indexador — o espelho do preço: taxa menor significa preço maior, e vice-versa.\n\nMelhor hora pra vender: compare com a taxa que você contratou na compra. Taxa de hoje ABAIXO da sua → seu título vale mais, é um bom momento pra vender antes do vencimento. Taxa de hoje ACIMA da sua → vale menos, melhor segurar até o vencimento se não precisar do dinheiro (lá na frente você recebe o combinado, não o preço de hoje).',
 
         'dy-acoes': 'Dividend Yield (DY) = quanto a empresa pagou em dividendos/proventos nos últimos 12 meses, em relação à cotação atual da ação.\n\nCálculo: dividendos pagos em 12 meses / cotação atual × 100',
         'valor-mercado': 'Valor de Mercado (Market Cap) = valor total da empresa negociado na bolsa.\n\nCálculo: cotação atual × número total de ações em circulação.',
