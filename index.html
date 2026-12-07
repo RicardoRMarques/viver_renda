@@ -7282,6 +7282,7 @@
               <option value="fundo_di">Fundo DI / Renda Fixa (curto prazo)</option>
               <option value="lci_lca">LCI / LCA / CRI / CRA</option>
               <option value="acoes">Ações (venda em bolsa)</option>
+              <option value="etf">ETFs (venda de cotas)</option>
               <option value="fiis">Fundos Imobiliários (venda de cotas)</option>
               <option value="fi_infra">FI-Infra (rendimentos ou venda de cotas)</option>
             </select>
@@ -7357,6 +7358,7 @@
                   <tr><td>Ações (comum)</td><td>15% sobre o lucro (isento até R$ 20 mil vendidos/mês)</td></tr>
                   <tr><td>Ações (day-trade)</td><td>20% sobre o lucro, sem isenção</td></tr>
                   <tr><td>Units <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="ir-units-sem-isencao" aria-label="O que é isso?" title="">?</button></td><td>15% (day-trade: 20%) — <strong>sem</strong> isenção de R$ 20 mil</td></tr>
+                  <tr><td>ETFs (ações) <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="ir-etf-sem-isencao" aria-label="O que é isso?" title="">?</button></td><td>15% (day-trade: 20%) — <strong>sem</strong> isenção de R$ 20 mil</td></tr>
                   <tr><td>FIIs (rendimentos mensais)</td><td>Isento*</td></tr>
                   <tr><td>FIIs (venda de cotas c/ lucro)</td><td>20%, sem faixa de isenção</td></tr>
                   <tr><td>FI-Infra (rendimentos e venda de cotas)</td><td>Isento**</td></tr>
@@ -23473,6 +23475,7 @@
         { termo: 'Ação Ordinária (ON)', cat: 'acoes', definicao: 'Dá direito a voto nas assembleias da empresa. Na B3, o código termina em 3 (ex: PETR3, VALE3). É o tipo padrão quando a empresa só tem uma classe de ação.' },
         { termo: 'Ação Preferencial (PN)', cat: 'acoes', definicao: 'Em troca de abrir mão (ou limitar) o direito a voto, tem prioridade no recebimento de dividendos e, se a empresa fechar, no reembolso de capital. Na B3, o código termina em 4 (ex: PETR4, ITSA4) — costuma ter mais liquidez que a ON da mesma empresa.' },
         { termo: 'Units', cat: 'acoes', definicao: 'Pacote que reúne mais de um tipo de ativo da mesma empresa (geralmente ON + PN) negociado como um ticker só, terminado em 11 (ex: SAPR11, ENGI11, KLBN11) — não confundir com o 11 dos FIIs, que é outro mercado. Desmontar a Unit nos ativos originais costuma exigir pedir à corretora, não é automático.' },
+        { termo: 'ETF (Exchange Traded Fund)', cat: 'acoes', definicao: 'Fundo que replica um índice (Ibovespa, S&P 500...) e é negociado em bolsa como se fosse uma ação — compra e venda pelo home broker, preço variando o pregão todo. Exemplos: BOVA11 (Ibovespa), IVVB11 (S&P 500), SMAL11 (small caps).\n\nNo Imposto de Renda, NÃO tem a isenção de R$ 20.000/mês que vale para ações — a Receita Federal confirmou isso na Solução de Consulta Cosit nº 145/2021. Todo lucro na venda de cotas é tributado em 15% (20% em day-trade), não importa o valor vendido no mês. Vale para os ETFs de renda variável; os de renda fixa seguem um regime próprio.' },
         { termo: 'Dividendos', cat: 'acoes', definicao: 'Parcela do lucro que a empresa distribui aos acionistas, proporcional à quantidade de ações que cada um tem. Isento de Imposto de Renda para pessoa física.\n\nA decisão de pagar (e quanto) é da empresa — a Lei das S.A. exige um mínimo de 25% do lucro líquido ajustado como "dividendo obrigatório", salvo estatuto que diga outra coisa.' },
         { termo: 'JCP (Juros sobre Capital Próprio)', cat: 'acoes', definicao: 'Parecido com dividendo (dinheiro que a empresa distribui aos acionistas), mas com uma diferença que importa: o JCP é tributado na fonte em 15% de IR, descontado antes de cair na sua conta — diferente do dividendo, que chega líquido, isento.\n\nPara a empresa, pagar JCP é vantajoso contabilmente (reduz a base do Imposto de Renda dela), por isso muitas preferem misturar os dois. No seu extrato, vem identificado separado do dividendo.' },
         { termo: 'Data Com e Data Ex', cat: 'acoes', definicao: 'Data com é a data de corte do provento: quem tem a ação na carteira no FECHAMENTO desse dia tem direito a receber. Data ex é o pregão seguinte — quem compra a partir dela fica de fora daquele provento específico (mas o preço da ação também abre ajustado pra baixo, descontando o valor que saiu).\n\nComprar "na data com" ainda garante o provento; comprar um dia depois (já "ex"), não.' },
@@ -24125,7 +24128,7 @@
         campoResgateParcialWrap.hidden = !temDatas;
         campoValorTotalHojeWrap.hidden = !temDatas || !inResgateParcial.checked;
         campoTotalVendidoWrap.hidden = tipo !== 'acoes';
-        campoDayTradeWrap.hidden = tipo !== 'acoes';
+        campoDayTradeWrap.hidden = tipo !== 'acoes' && tipo !== 'etf';
       }
       selTipo.addEventListener('change', atualizarCamposVisiveis);
       inResgateParcial.addEventListener('change', atualizarCamposVisiveis);
@@ -24278,6 +24281,15 @@
               ? 'Como o total vendido no mês passou de R$ 20.000,00, a isenção não se aplica — o IR incide sobre o lucro de todas as vendas do mês.'
               : 'Alíquota padrão sobre o lucro em operações comuns (não day-trade) de ações.';
           }
+        } else if (tipo === 'etf') {
+          const dayTrade = inDayTrade.checked;
+          if (dayTrade) {
+            aliquota = 20;
+            motivo = 'Day-trade não tem isenção, independente do valor vendido no mês.';
+          } else {
+            aliquota = 15;
+            motivo = 'ETFs não têm a isenção de R$ 20.000/mês que vale para ações — a Receita Federal confirmou isso na Solução de Consulta Cosit nº 145/2021. Todo lucro na venda de cotas de ETF é tributado em 15%, qualquer que seja o valor vendido no mês.';
+          }
         } else if (tipo === 'fiis') {
           aliquota = 20;
           motivo = 'Venda de cotas de FII não tem faixa de isenção por valor (diferente de ações) — o IR de 20% incide sobre qualquer lucro na venda. Já os rendimentos mensais distribuídos pelo fundo costumam ser isentos (regra à parte, não calculada aqui).';
@@ -24296,7 +24308,7 @@
         ultimoCalculoIr = {
           tipoNome: selTipo.options[selTipo.selectedIndex].text,
           valorCompra, valorVenda, lucro, aliquota, diasAplicado, ir, valorLiquido, motivo,
-          dayTrade: tipo === 'acoes' && inDayTrade.checked,
+          dayTrade: (tipo === 'acoes' || tipo === 'etf') && inDayTrade.checked,
           totalVendidoMes: tipo === 'acoes' ? hgValorMascarado(inTotalVendidoMes) : null,
           resgateParcial, valorTotalHoje,
           comeCotasTotal, qtdComeCotas: comeCotasDatas.length,
@@ -24875,7 +24887,8 @@
         'sv-anos-retirada': 'Por quantos anos, depois que os aportes pararem, você pretende sacar uma renda do patrimônio acumulado — é o período mostrado em laranja no gráfico.',
         'ir-isencao-acoes': 'Vendas de ações (fora de day-trade) até R$ 20.000,00 no mês são isentas de Imposto de Renda sobre o lucro — essa regra vale só pra ações "puras", não pra FIIs, ETFs, BDRs nem Units (ver a linha de Units embaixo), e é por mês, somando todas as vendas.\n\nSe o total vendido no mês passar de R$ 20.000, o IR de 15% incide sobre o lucro de TODAS as vendas do mês, não só sobre o excedente.',
         'ir-units-sem-isencao': 'Apesar do ticker parecido e de "andar junto" com a ação na tela, a Unit (TAEE11, SANB11, SAPR11, KLBN11...) juridicamente não é uma ação — é um Certificado de Depósito de Ações (CDA), um papel que empacota 2 ou mais ações (ON+PN) da mesma empresa num único código.\n\nA isenção de R$ 20 mil/mês da Lei 11.033/2004 vale só para ações. A Receita Federal já restringiu essa isenção pra ETFs e bônus de subscrição (Solução de Consulta Cosit nº 145/2021) e pra BDRs (SC Cosit nº 39/2022), por não serem literalmente "ações" — e o Manual do ReVar (a calculadora oficial da Receita/B3) agrupa a Unit na mesma categoria, fora da isenção.\n\nNa prática: todo lucro na venda de Units é tributado (15%, ou 20% em day-trade), não importa quanto foi vendido no mês — não existe faixa isenta. Quem declarou Units como se fossem ações isentas pode ter que corrigir e a Receita pode cobrar retroativo de até 5 anos — vale confirmar com um contador.',
-        'ir-tipos-investimento': 'CDB / Tesouro Direto / Fundo DI: investimentos de renda fixa "tradicionais". CDB é emitido por bancos; Tesouro Direto é título público (Selic, IPCA+ ou Prefixado); Fundo DI busca acompanhar o CDI. Os três seguem a mesma tabela regressiva de IR, por isso ficam juntos aqui.\n\nLCI / LCA: títulos de crédito imobiliário/agronegócio, emitidos por bancos. Isentos de IR para pessoa física.\n\nAções: participação em empresas negociadas na B3 (ex: PETR4, VALE3). Tem faixa de isenção de IR pra vendas de até R$ 20.000/mês (fora day-trade).\n\nFundos Imobiliários (FIIs): fundos que investem em imóveis ou papéis do setor imobiliário (ex: HGLG11, MXRF11). Aqui a calculadora trata do IR na venda de cotas com lucro — os rendimentos mensais distribuídos são tratados à parte (geralmente isentos).\n\nFI-Infra: fundos que investem em debêntures incentivadas de infraestrutura (ex: DIVS11, JURO11). Diferente do FII, aqui tanto os rendimentos quanto o ganho de capital na venda de cotas são isentos de IR para pessoa física (Lei 12.431/2011).',
+        'ir-etf-sem-isencao': 'Um ETF (BOVA11, IVVB11, SMAL11...) é uma cota de fundo de índice negociada em bolsa — juridicamente um fundo, não uma ação, mesmo comprando e vendendo pelo home broker como se fosse uma.\n\nA isenção de R$ 20 mil/mês da Lei 11.033/2004 vale só para ações. A Receita Federal confirmou que ETFs ficam FORA dela na Solução de Consulta Cosit nº 145/2021 — mesma lógica aplicada depois a Units e BDRs.\n\nNa prática: todo lucro na venda de cotas de ETF é tributado em 15% (20% em day-trade), não importa quanto foi vendido no mês — não existe faixa isenta, mesmo vendendo um valor pequeno. Isso vale para os ETFs de renda variável (ações); ETFs de renda fixa seguem um regime próprio, parecido com o de fundos de renda fixa, não coberto aqui.',
+        'ir-tipos-investimento': 'CDB / Tesouro Direto / Fundo DI: investimentos de renda fixa "tradicionais". CDB é emitido por bancos; Tesouro Direto é título público (Selic, IPCA+ ou Prefixado); Fundo DI busca acompanhar o CDI. Os três seguem a mesma tabela regressiva de IR, por isso ficam juntos aqui.\n\nLCI / LCA: títulos de crédito imobiliário/agronegócio, emitidos por bancos. Isentos de IR para pessoa física.\n\nAções: participação em empresas negociadas na B3 (ex: PETR4, VALE3). Tem faixa de isenção de IR pra vendas de até R$ 20.000/mês (fora day-trade).\n\nETFs: cotas de fundos de índice negociadas em bolsa (ex: BOVA11, IVVB11). Mesma alíquota das ações (15%, ou 20% em day-trade), mas SEM a faixa de isenção de R$ 20.000/mês — a Receita Federal já confirmou isso (Cosit nº 145/2021).\n\nFundos Imobiliários (FIIs): fundos que investem em imóveis ou papéis do setor imobiliário (ex: HGLG11, MXRF11). Aqui a calculadora trata do IR na venda de cotas com lucro — os rendimentos mensais distribuídos são tratados à parte (geralmente isentos).\n\nFI-Infra: fundos que investem em debêntures incentivadas de infraestrutura (ex: DIVS11, JURO11). Diferente do FII, aqui tanto os rendimentos quanto o ganho de capital na venda de cotas são isentos de IR para pessoa física (Lei 12.431/2011).',
         'alertas-email': 'Cadastre seu e-mail no topo do site, no botão "Entrar", para receber o e-mail dos Alertas.\n\nNão esqueça de conferir a caixa de Spam/Lixo Eletrônico, caso o e-mail não apareça na caixa de entrada principal.',
         'pl-indicador': 'P/L = Preço sobre o Lucro.\n\nIndica quantos anos de lucro atual seriam necessários para "pagar" o preço da ação, ou quanto o mercado está disposto a pagar por cada R$ 1 de lucro anual.\n\nCálculo: preço atual da ação / lucro por ação (LPA)',
         'pvp-indicador': 'P/VP = Preço sobre o Valor Patrimonial.\n\nIndica quanto o mercado está disposto a pagar pelo patrimônio da empresa ou fundo. Abaixo de 1, indica que está sendo negociado por menos do que vale "no papel".\n\nCálculo: preço/cotação atual ÷ valor patrimonial por ação (ou cota)',
