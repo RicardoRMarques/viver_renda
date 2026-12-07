@@ -10392,7 +10392,7 @@
       const AJUDA_INDICADOR = {
         cotacao: 'Preço atual de negociação do ativo na bolsa, com a variação percentual do dia (comparado ao fechamento anterior).',
         dy: 'Dividend Yield dos últimos 12 meses: quanto o ativo pagou em dividendos/rendimentos nesse período, em relação à cotação atual. Cálculo: dividendos pagos ÷ cotação × 100.',
-        pvp: 'Preço sobre Valor Patrimonial: indica se o ativo está sendo negociado acima (P/VP > 1) ou abaixo (P/VP < 1) do valor "no papel" do seu patrimônio.',
+        pvp: 'Preço sobre Valor Patrimonial: indica se o ativo está sendo negociado acima (P/VP > 1) ou abaixo (P/VP < 1) do valor "no papel" do seu patrimônio. O texto embaixo do número já traduz isso em "quanto % de desconto ou ágio" — ex.: P/VP 0,87 = 13% abaixo do valor patrimonial (desconto).',
         liquidez: 'Volume financeiro médio negociado por dia. Quanto maior, mais fácil comprar/vender o ativo sem afetar muito o preço.',
         valormercado: 'Valor total do ativo negociado em bolsa. Cálculo: cotação atual × número de ações/cotas em circulação.',
       };
@@ -11035,6 +11035,7 @@
               <div class="hg-indicador-card">
                 <div class="hg-indicador-label"><span>P/VP</span><button type="button" class="hg-info-btn hg-info-vermelho" data-indicador="pvp" aria-label="O que é isso?" title="">?</button></div>
                 <strong id="hgIndPvp">…</strong>
+                <small id="hgIndPvpDetalhe" style="color:var(--muted);"></small>
               </div>
               <div class="hg-indicador-card">
                 <div class="hg-indicador-label"><span>Liquidez diária</span><button type="button" class="hg-info-btn hg-info-vermelho" data-indicador="liquidez" aria-label="O que é isso?" title="">?</button></div>
@@ -11251,6 +11252,8 @@
         } else {
           const elIndPvp = document.getElementById('hgIndPvp');
           if (elIndPvp) elIndPvp.textContent = '—';
+          const elIndPvpDetalhe = document.getElementById('hgIndPvpDetalhe');
+          if (elIndPvpDetalhe) elIndPvpDetalhe.textContent = '';
         }
 
         hgCarregarGrafico(a.ticker || a.symbol, '30D');
@@ -11521,6 +11524,19 @@
         });
       }
 
+      // P/VP = 1 é o ativo negociando exatamente pelo valor patrimonial; o
+      // card de indicadores mostra só o número cru, então traduz pra
+      // "X% abaixo/acima do VP" (desconto/ágio), que é o que decide se vale
+      // a pena vender ou comprar olhando só pra esse indicador.
+      function formatarDescontoPvp(pvp) {
+        if (typeof pvp !== 'number' || !isFinite(pvp)) return '';
+        const diferencaPct = (pvp - 1) * 100;
+        if (Math.abs(diferencaPct) < 0.05) return 'Exatamente ao valor patrimonial';
+        return diferencaPct > 0
+          ? `${hgFormatNumero(diferencaPct)}% acima do VP (ágio)`
+          : `${hgFormatNumero(Math.abs(diferencaPct))}% abaixo do VP (desconto)`;
+      }
+
       // Busca o P/VP e VPA (campo "financials") no endpoint /finance/stock_price
       // da própria HG Brasil, que não vem no /v2/finance/quotes usado no resto
       // do card. Atualiza os elementos já injetados no DOM.
@@ -11528,6 +11544,7 @@
         const elPvp = document.getElementById('hgPvpValor');
         const elVpa = document.getElementById('hgVpaValor');
         const elIndPvp = document.getElementById('hgIndPvp');
+        const elIndPvpDetalhe = document.getElementById('hgIndPvpDetalhe');
         if (!elPvp || !elVpa) return;
 
         try {
@@ -11545,10 +11562,12 @@
           elVpa.textContent = typeof vpa === 'number' ? (hgFormatMoeda(vpa, moeda) ?? '—') : 'Indisponível';
           elVpa.title = elVpa.textContent;
           if (elIndPvp) elIndPvp.textContent = typeof pvp === 'number' ? hgFormatNumero(pvp) : '—';
+          if (elIndPvpDetalhe) elIndPvpDetalhe.textContent = formatarDescontoPvp(pvp);
         } catch (e) {
           elPvp.textContent = 'Indisponível';
           elVpa.textContent = 'Indisponível';
           if (elIndPvp) elIndPvp.textContent = '—';
+          if (elIndPvpDetalhe) elIndPvpDetalhe.textContent = '';
           console.error('Erro ao buscar P/VP na HG Brasil (stock_price):', e);
         }
       }
