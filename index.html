@@ -10976,6 +10976,14 @@
         const emAlta = (q.change_percent || 0) >= 0;
         const grupos = hgMontarGrupos(a);
 
+        // Em ação, P/VP compara com valor CONTÁBIL (patrimônio líquido),
+        // não com o valor de mercado dos ativos como no FII — então ágio
+        // ali não significa "caro" do mesmo jeito. Sobrescreve o texto
+        // genérico de AJUDA_INDICADOR.pvp só pra esse tipo de ativo.
+        const ajudaPvpAcao = a.kind === 'stock'
+          ? 'Aqui, P/VP compara a cotação com o valor CONTÁBIL da empresa (patrimônio líquido ÷ número de ações) — bem diferente do valor de mercado dos imóveis que embasa o P/VP de um FII. Por isso, ágio em ação não é sinal de que está cara: empresas lucrativas, com ROE alto, costumam negociar bem acima do valor contábil, só refletindo a qualidade do negócio. Vale comparar o P/VP só dentro do mesmo setor (banco com banco, por exemplo) — entre setores diferentes o número não diz muita coisa sozinho.'
+          : '';
+
         hgUltimoAtivoConsultado = { symbol: (a.symbol || '').replace('B3:', '').toUpperCase() };
         atualizarBotaoFavoritarEstado();
 
@@ -11033,7 +11041,7 @@
                 <strong id="hgIndDy">${typeof a.dividends?.yield_12m_percent === 'number' ? `${hgFormatNumero(a.dividends.yield_12m_percent)}%` : '—'}</strong>
               </div>
               <div class="hg-indicador-card">
-                <div class="hg-indicador-label"><span>P/VP</span><button type="button" class="hg-info-btn hg-info-vermelho" data-indicador="pvp" aria-label="O que é isso?" title="">?</button></div>
+                <div class="hg-indicador-label"><span>P/VP</span><button type="button" class="hg-info-btn hg-info-vermelho" data-indicador="pvp"${ajudaPvpAcao ? ` data-ajuda="${ajudaPvpAcao.replace(/"/g, '&quot;')}"` : ''} aria-label="O que é isso?" title="">?</button></div>
                 <strong id="hgIndPvp">…</strong>
                 <small id="hgIndPvpDetalhe" style="color:var(--muted);"></small>
               </div>
