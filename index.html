@@ -5388,7 +5388,7 @@
       <div class="cj-legenda">
         <span class="cj-legenda-item"><span class="cj-marca cj-marca-circulo" style="background:var(--primary)"></span>Prefixada — hoje <button type="button" class="hg-info-btn" data-glossario="curva-prefixada" aria-label="O que é a curva Prefixada?" title="">?</button></span>
         <span class="cj-legenda-item"><span class="cj-marca cj-marca-tracejada"></span>Prefixada — dia anterior <button type="button" class="hg-info-btn" data-glossario="curva-prefixada-anterior" aria-label="O que é a curva Prefixada do dia anterior?" title="">?</button></span>
-        <span class="cj-legenda-item"><span class="cj-marca cj-marca-triangulo" style="border-bottom-color:var(--accent)"></span>Real (IPCA) — hoje <button type="button" class="hg-info-btn" data-glossario="curva-ipca-real" aria-label="O que é a curva Real (IPCA)?" title="">?</button></span>
+        <span class="cj-legenda-item"><span class="cj-marca cj-marca-triangulo" style="border-bottom-color:var(--accent)"></span>Real (IPCA) — hoje (Ganho Real) <button type="button" class="hg-info-btn" data-glossario="curva-ipca-real" aria-label="O que é a curva Real (IPCA)?" title="">?</button></span>
         <span class="cj-legenda-item"><span class="cj-marca cj-marca-quadrado" style="background:var(--gold)"></span>Inflação implícita — hoje <button type="button" class="hg-info-btn" data-glossario="curva-inflacao-implicita" aria-label="O que é a inflação implícita?" title="">?</button></span>
       </div>
       <div id="curvaJurosStatus" class="hg-status">Carregando curva de juros...</div>
@@ -21433,7 +21433,7 @@
         }
         if (mapaIpca.size > 0) {
           datasets.push({
-            label: 'Real (IPCA) — hoje',
+            label: 'Real (IPCA) — hoje (Ganho Real)',
             data: todosDias.map(d => mapaIpca.has(d) ? mapaIpca.get(d) : null),
             spanGaps: true,
             borderColor: HG_COR_ACCENT(), backgroundColor: 'transparent', borderDash: [2, 3],
