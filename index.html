@@ -6406,108 +6406,110 @@
         </div>
 
         <div class="calc-corpo">
-          <div class="calc-campo">
-            <label for="calcTipo">Tipo de investimento</label>
-            <select id="calcTipo">
-              <option value="cdb">CDB</option>
-              <option value="lci">LCI/LCA (isento de IR)</option>
-              <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
-              <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
-              <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
-              <option value="poupanca">Poupança (isenta de IR)</option>
-            </select>
-          </div>
-
-          <div class="calc-grid-2">
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">💰 Seu investimento</strong>
             <div class="calc-campo">
-              <label for="calcValorInicial">Valor inicial</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="calcValorInicial" placeholder="0,00" />
-              </div>
-            </div>
-            <div class="calc-campo">
-              <label for="calcAporteMensal">Aporte mensal</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="calcAporteMensal" placeholder="0,00" />
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="calcPrazo">Prazo</label>
-              <input type="number" id="calcPrazo" min="1" step="1" value="12" />
-            </div>
-            <div class="calc-campo">
-              <label for="calcPrazoUnidade">&nbsp;</label>
-              <select id="calcPrazoUnidade">
-                <option value="meses">Meses</option>
-                <option value="anos">Anos</option>
+              <label for="calcTipo">Tipo de investimento</label>
+              <select id="calcTipo">
+                <option value="cdb">CDB</option>
+                <option value="lci">LCI/LCA (isento de IR)</option>
+                <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
+                <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
+                <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
+                <option value="poupanca">Poupança (isenta de IR)</option>
               </select>
             </div>
-          </div>
 
-          <div class="calc-campo" id="calcCampoRendaMensalWrap">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
-              <input type="checkbox" id="calcRendaMensal" style="width:16px; height:16px;" />
-              Pagamento mensal dos rendimentos (não reinveste)
-            </label>
-            <p class="calc-ajuda" style="margin:4px 0 0;">
-              Comum em LCI/LCA e CDBs "Renda Mensal": os juros caem na conta todo mês em vez de aumentar o valor
-              aplicado, e o capital só volta no vencimento. Desativa o aporte mensal — não combina com esse tipo de título.
-            </p>
-          </div>
-
-          <div class="calc-campo" id="calcCampoIndexadorWrap" hidden>
-            <label id="calcLabelIndexador" for="calcIndexador">Rentabilidade do CDB</label>
-            <select id="calcIndexador">
-              <option value="cdi">% do CDI</option>
-              <option value="pre">Prefixado (a.a.)</option>
-              <option value="ipca">IPCA+ (a.a.)</option>
-            </select>
-          </div>
-
-          <div class="calc-campo" id="calcCampoTaxaWrap">
-            <label id="calcLabelTaxa" for="calcTaxa">% do CDI</label>
-            <div id="calcModoSelicWrap" hidden style="margin:4px 0 8px;">
-              <label style="margin-right:16px; font-weight:400; cursor:pointer;">
-                <input type="radio" name="calcModoSelic" value="pct" checked style="margin-right:5px;" />% da Selic
-              </label>
-              <label style="font-weight:400; cursor:pointer;">
-                <input type="radio" name="calcModoSelic" value="spread" style="margin-right:5px;" />Selic + p.p. ao ano
-              </label>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="calcValorInicial">Valor inicial</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="calcValorInicial" placeholder="0,00" />
+                </div>
+              </div>
+              <div class="calc-campo">
+                <label for="calcAporteMensal">Aporte mensal</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="calcAporteMensal" placeholder="0,00" />
+                </div>
+              </div>
             </div>
-            <input type="number" id="calcTaxa" min="0" step="0.01" value="100" />
-            <p class="calc-ajuda" id="calcAjudaTaxa"></p>
-          </div>
 
-          <div class="calc-campo-sep">
-            <span>Para a tabela de comparação (abaixo do resultado)</span>
-          </div>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="calcPrazo">Prazo</label>
+                <input type="number" id="calcPrazo" min="1" step="1" value="12" />
+              </div>
+              <div class="calc-campo">
+                <label for="calcPrazoUnidade">&nbsp;</label>
+                <select id="calcPrazoUnidade">
+                  <option value="meses">Meses</option>
+                  <option value="anos">Anos</option>
+                </select>
+              </div>
+            </div>
 
-          <div class="calc-campo calc-campo-combo">
-            <label for="calcCdbTaxaCompara">Rentabilidade do CDB</label>
-            <div class="calc-input-combo">
-              <input type="number" id="calcCdbTaxaCompara" min="0" step="0.01" value="100" />
-              <select id="calcCdbIndexadorCompara">
+            <div class="calc-campo" id="calcCampoRendaMensalWrap">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+                <input type="checkbox" id="calcRendaMensal" style="width:16px; height:16px;" />
+                Pagamento mensal dos rendimentos (não reinveste)
+              </label>
+              <p class="calc-ajuda" style="margin:4px 0 0;">
+                Comum em LCI/LCA e CDBs "Renda Mensal": os juros caem na conta todo mês em vez de aumentar o valor
+                aplicado, e o capital só volta no vencimento. Desativa o aporte mensal — não combina com esse tipo de título.
+              </p>
+            </div>
+
+            <div class="calc-campo" id="calcCampoIndexadorWrap" hidden>
+              <label id="calcLabelIndexador" for="calcIndexador">Rentabilidade do CDB</label>
+              <select id="calcIndexador">
                 <option value="cdi">% do CDI</option>
                 <option value="pre">Prefixado (a.a.)</option>
                 <option value="ipca">IPCA+ (a.a.)</option>
               </select>
             </div>
+
+            <div class="calc-campo" id="calcCampoTaxaWrap">
+              <label id="calcLabelTaxa" for="calcTaxa">% do CDI</label>
+              <div id="calcModoSelicWrap" hidden style="margin:4px 0 8px;">
+                <label style="margin-right:16px; font-weight:400; cursor:pointer;">
+                  <input type="radio" name="calcModoSelic" value="pct" checked style="margin-right:5px;" />% da Selic
+                </label>
+                <label style="font-weight:400; cursor:pointer;">
+                  <input type="radio" name="calcModoSelic" value="spread" style="margin-right:5px;" />Selic + p.p. ao ano
+                </label>
+              </div>
+              <input type="number" id="calcTaxa" min="0" step="0.01" value="100" />
+              <p class="calc-ajuda" id="calcAjudaTaxa"></p>
+            </div>
           </div>
 
-          <div class="calc-campo calc-campo-combo">
-            <label for="calcLciTaxaCompara">Rentabilidade da LCI/LCA</label>
-            <div class="calc-input-combo">
-              <input type="number" id="calcLciTaxaCompara" min="0" step="0.01" value="90" />
-              <select id="calcLciIndexadorCompara">
-                <option value="cdi">% do CDI</option>
-                <option value="pre">Prefixado (a.a.)</option>
-                <option value="ipca">IPCA+ (a.a.)</option>
-              </select>
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">⚖️ Para a tabela de comparação (abaixo do resultado)</strong>
+            <div class="calc-campo calc-campo-combo">
+              <label for="calcCdbTaxaCompara">Rentabilidade do CDB</label>
+              <div class="calc-input-combo">
+                <input type="number" id="calcCdbTaxaCompara" min="0" step="0.01" value="100" />
+                <select id="calcCdbIndexadorCompara">
+                  <option value="cdi">% do CDI</option>
+                  <option value="pre">Prefixado (a.a.)</option>
+                  <option value="ipca">IPCA+ (a.a.)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-campo calc-campo-combo">
+              <label for="calcLciTaxaCompara">Rentabilidade da LCI/LCA</label>
+              <div class="calc-input-combo">
+                <input type="number" id="calcLciTaxaCompara" min="0" step="0.01" value="90" />
+                <select id="calcLciIndexadorCompara">
+                  <option value="cdi">% do CDI</option>
+                  <option value="pre">Prefixado (a.a.)</option>
+                  <option value="ipca">IPCA+ (a.a.)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -29800,6 +29802,7 @@
       const btnPdf = document.getElementById('calcBtnPdf');
       const btnCompartilhar = document.getElementById('calcBtnCompartilhar');
       let ultimoCalculo = null;
+      let calcChartRanking = null;
 
       if (!overlay || !btnAbrir) return; // seção não presente nesta página
 
@@ -30187,6 +30190,39 @@
       // (equivalência LCI x CDB, ganho real) são construídas em cima do
       // modelo de reinvestimento e não fazem sentido aqui, então esse
       // modo mostra só o resultado direto (ver simularRendaMensal).
+      async function montarGraficoCalc(produtos, tipoEscolhido) {
+        const canvas = document.getElementById('calcChartRanking');
+        if (!canvas) return;
+        await hgCarregarChartJs();
+        // resultadoEl.innerHTML já pode ter sido substituído de novo
+        // (outro cálculo) por essa altura — recheca antes de desenhar.
+        if (!document.getElementById('calcChartRanking')) return;
+        if (calcChartRanking) calcChartRanking.destroy();
+        calcChartRanking = new Chart(document.getElementById('calcChartRanking'), {
+          type: 'bar',
+          data: {
+            labels: produtos.map(p => p.nome + (p.id === tipoEscolhido ? ' ✓' : '')),
+            datasets: [{
+              data: produtos.map(p => p.valorLiquido),
+              backgroundColor: produtos.map(p => p.id === tipoEscolhido ? HG_COR_PRIMARIA() : HG_COR_MUTED()),
+              borderRadius: 4,
+            }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => hgFormatMoeda(ctx.parsed.x) } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+              y: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+            },
+          },
+        });
+      }
+
       function calcularRendaMensal() {
         const tipo = selTipo.value;
         const valorInicial = Math.max(0, hgValorMascarado(inValorInicial));
@@ -30441,6 +30477,13 @@
                 <tbody>${linhasTabela}</tbody>
               </table>
             </div>
+
+            <div class="hg-grafico-bloco" id="calcGraficoBloco" style="margin-top:14px;">
+              <div class="hg-grafico-titulo" style="margin-top:0;">Valor líquido final por produto</div>
+              <div class="hg-grafico-wrap" style="height:${60 + produtos.length * 34}px;">
+                <canvas id="calcChartRanking" role="img" aria-label="Gráfico de barras horizontais comparando o valor líquido final de cada produto">Gráfico comparando o valor líquido final de cada produto.</canvas>
+              </div>
+            </div>
             ${blocoEquivalencia}
             ${blocoGanhoReal}
 
@@ -30479,6 +30522,8 @@
             });
           });
         });
+
+        montarGraficoCalc(produtos, tipo);
 
         const prazoTexto = selPrazoUnidade.value === 'anos'
           ? `${prazoInformado} ano${prazoInformado > 1 ? 's' : ''}`
@@ -30767,6 +30812,29 @@
           `Taxas de referência usadas: Selic aprox. ${hgFormatNumero(c.selicUsada)}% a.a. · CDI aprox. ${hgFormatNumero(c.cdiUsado)}% a.a. · IPCA anualizado aprox. ${hgFormatNumero(c.ipcaUsado)}% a.a.`,
           40, yTaxas
         );
+        doc.setTextColor(0);
+
+        // Gráfico por último (mesmo padrão dos demais relatórios): só
+        // autoTable atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasCalc = document.getElementById('calcChartRanking');
+        if (canvasCalc) {
+          const yGrafico = yTaxas + 24;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasCalc.height) / canvasCalc.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          if (yGrafico + alturaImg + 20 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Valor líquido final por produto', 40, 40);
+            doc.addImage(canvasCalc.toDataURL('image/png', 1), 'PNG', 40, 58, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Valor líquido final por produto', 40, yGrafico);
+            doc.addImage(canvasCalc.toDataURL('image/png', 1), 'PNG', 40, yGrafico + 10, larguraImg, alturaImg);
+          }
+        }
 
         return doc;
       }
