@@ -8094,70 +8094,73 @@
           Tesouro Direto de mesmo prazo, que é o piso honesto de qualquer comparação.
         </p>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="vpTipo">Tipo do título</label>
-            <select id="vpTipo">
-              <option value="cdb">CDB / RDB / LC</option>
-              <option value="lci">LCI / LCA / LIG (isento de IR)</option>
-              <option value="deb">Debênture comum</option>
-              <option value="inc">Debênture incentivada / CRI / CRA (isento de IR)</option>
-              <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
-              <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
-              <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
-            </select>
-          </div>
-          <div class="calc-campo">
-            <label for="vpEmissor">Emissor <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
-            <input type="text" id="vpEmissor" list="vpSugestoes" placeholder="Ex: Itaú, ABC, Bradesco..." autocomplete="off" />
-            <datalist id="vpSugestoes"></datalist>
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="vpIndexador">Como rende</label>
-            <select id="vpIndexador">
-              <option value="cdi">% do CDI (pós-fixado)</option>
-              <option value="selic">Selic + spread (pós-fixado)</option>
-              <option value="pre">Prefixado (% ao ano)</option>
-              <option value="ipca">IPCA + (% ao ano)</option>
-            </select>
-          </div>
-          <div class="calc-campo">
-            <label for="vpTaxa" id="vpTaxaLabel">Taxa oferecida (% do CDI)</label>
-            <input type="number" id="vpTaxa" min="0" step="0.01" value="110" />
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="vpPrazo">Prazo até o vencimento</label>
-            <input type="number" id="vpPrazo" min="1" step="1" value="24" />
-          </div>
-          <div class="calc-campo">
-            <label for="vpPrazoUnidade">&nbsp;</label>
-            <select id="vpPrazoUnidade">
-              <option value="meses">Meses</option>
-              <option value="anos">Anos</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="vpValor">Quanto você vai aplicar</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="vpValor" placeholder="0,00" />
+        <div class="hg-card">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">📄 Dados da oferta</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="vpTipo">Tipo do título</label>
+              <select id="vpTipo">
+                <option value="cdb">CDB / RDB / LC</option>
+                <option value="lci">LCI / LCA / LIG (isento de IR)</option>
+                <option value="deb">Debênture comum</option>
+                <option value="inc">Debênture incentivada / CRI / CRA (isento de IR)</option>
+                <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
+                <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
+                <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label for="vpEmissor">Emissor <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <input type="text" id="vpEmissor" list="vpSugestoes" placeholder="Ex: Itaú, ABC, Bradesco..." autocomplete="off" />
+              <datalist id="vpSugestoes"></datalist>
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="vpLiquidez">Resgate</label>
-            <select id="vpLiquidez">
-              <option value="vencimento">Só no vencimento</option>
-              <option value="diaria">Liquidez diária</option>
-            </select>
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="vpIndexador">Como rende</label>
+              <select id="vpIndexador">
+                <option value="cdi">% do CDI (pós-fixado)</option>
+                <option value="selic">Selic + spread (pós-fixado)</option>
+                <option value="pre">Prefixado (% ao ano)</option>
+                <option value="ipca">IPCA + (% ao ano)</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label for="vpTaxa" id="vpTaxaLabel">Taxa oferecida (% do CDI)</label>
+              <input type="number" id="vpTaxa" min="0" step="0.01" value="110" />
+            </div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="vpPrazo">Prazo até o vencimento</label>
+              <input type="number" id="vpPrazo" min="1" step="1" value="24" />
+            </div>
+            <div class="calc-campo">
+              <label for="vpPrazoUnidade">&nbsp;</label>
+              <select id="vpPrazoUnidade">
+                <option value="meses">Meses</option>
+                <option value="anos">Anos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="vpValor">Quanto você vai aplicar</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="vpValor" placeholder="0,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="vpLiquidez">Resgate</label>
+              <select id="vpLiquidez">
+                <option value="vencimento">Só no vencimento</option>
+                <option value="diaria">Liquidez diária</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -8168,6 +8171,13 @@
 
         <div id="vpStatus" class="hg-status"></div>
         <div id="vpResultado"></div>
+
+        <div class="hg-grafico-bloco" id="vpGraficoBloco" hidden>
+          <div class="hg-grafico-titulo" style="margin-top:0;">Rentabilidade líquida ao ano: sua oferta x Tesouro</div>
+          <div class="hg-grafico-wrap">
+            <canvas id="vpChartBarra" role="img" aria-label="Gráfico de barras comparando a rentabilidade líquida anual da oferta com a do título público de referência">Gráfico de barras comparando a rentabilidade líquida anual da oferta com a do título público de referência.</canvas>
+          </div>
+        </div>
 
         <div id="vpAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
@@ -16049,12 +16059,14 @@
       const statusEl = document.getElementById('vpStatus');
       const resultadoEl = document.getElementById('vpResultado');
       const acoesEl = document.getElementById('vpAcoes');
+      const graficoBlocoEl = document.getElementById('vpGraficoBloco');
 
       // Guarda o resultado da última análise. O PDF é montado a partir
       // DAQUI, não recalculando: uma conta só, consumida pela tela e pelo
       // papel. Duas implementações um dia divergiriam, e aí o PDF que a
       // pessoa guardou diria uma coisa e a tela outra.
       let ultimaAnalise = null;
+      let vpChartBarra = null;
 
       // Taxa de custódia da B3, confirmada na tabela oficial de tarifas:
       // 0,20% a.a. sobre o valor em custódia, com o Tesouro Selic isento
@@ -16261,6 +16273,7 @@
         statusEl.textContent = msg;
         resultadoEl.innerHTML = '';
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
         ultimaAnalise = null;
       }
 
@@ -16457,6 +16470,42 @@
 
         ultimaAnalise = Object.assign({}, d, { classificacao, avisos, fgcResumo, emissorResumo });
         acoesEl.hidden = false;
+
+        if (referencia) {
+          montarGraficoVp(oferta, referencia);
+        } else {
+          if (vpChartBarra) { vpChartBarra.destroy(); vpChartBarra = null; }
+          graficoBlocoEl.hidden = true;
+        }
+      }
+
+      async function montarGraficoVp(oferta, referencia) {
+        await hgCarregarChartJs();
+        if (vpChartBarra) vpChartBarra.destroy();
+        vpChartBarra = new Chart(document.getElementById('vpChartBarra'), {
+          type: 'bar',
+          data: {
+            labels: ['Sua oferta', referencia.nome],
+            datasets: [{
+              data: [oferta.rentLiquidaAnual, referencia.rentLiquidaAnual],
+              backgroundColor: [HG_COR_PRIMARIA(), HG_COR_ACCENT()],
+              borderRadius: 4,
+              maxBarThickness: 90,
+            }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.y.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { ticks: { color: HG_COR_MUTED(), callback: (v) => `${v}%` }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       // ---------- PDF ----------
@@ -16610,6 +16659,28 @@
           });
         }
 
+        // Gráfico por último (mesmo padrão do CxF/CxA/Cap Rate): só
+        // autoTable atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasVp = document.getElementById('vpChartBarra');
+        if (canvasVp && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 26;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasVp.height) / canvasVp.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          if (yGrafico + alturaImg + 20 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Rentabilidade líquida ao ano: sua oferta x Tesouro', 40, 40);
+            doc.addImage(canvasVp.toDataURL('image/png', 1), 'PNG', 40, 58, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Rentabilidade líquida ao ano: sua oferta x Tesouro', 40, yGrafico);
+            doc.addImage(canvasVp.toDataURL('image/png', 1), 'PNG', 40, yGrafico + 10, larguraImg, alturaImg);
+          }
+        }
+
         return doc;
       }
 
@@ -16732,6 +16803,7 @@
         statusEl.textContent = '';
         inEmissor.value = '';
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
         ultimaAnalise = null;
       });
 
