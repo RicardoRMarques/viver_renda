@@ -8347,6 +8347,42 @@
           progressiva — tanto no abatimento do IR ao contribuir quanto no imposto ao resgatar.
         </p>
 
+        <div class="hg-card" style="margin-bottom:18px;">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">📐 Quanto ainda posso aportar no PGBL este ano?</strong>
+          <p class="calc-ajuda" style="margin:0 0 10px;">
+            O teto de dedução é <strong>12% da sua renda bruta tributável do ano</strong> (soma de salários,
+            pró-labore e aluguéis recebidos — sem 13º, férias nem PLR).
+            <button type="button" class="hg-info-btn" data-glossario="pgbl-teto-aporte" aria-label="O que entra nessa conta?" title="">?</button>
+            Pra valer na declaração, o aporte precisa cair dentro do ANO-CALENDÁRIO atual, até 31 de dezembro — e só
+            se aplica a quem faz declaração completa e contribui pro INSS ou regime próprio (confira isso nos campos
+            mais abaixo).
+          </p>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblMetaRendaBruta">Renda bruta tributável do ano</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblMetaRendaBruta" placeholder="100.000,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblMetaJaAportado">Já aportado no PGBL este ano</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblMetaJaAportado" placeholder="0,00" />
+              </div>
+            </div>
+          </div>
+          <div class="calc-campo">
+            <label for="pgblMetaVaiAportar">Ainda vai aportar até dezembro <span style="color:var(--muted); font-weight:400;">(opcional — some aqui o que já está programado)</span></label>
+            <div class="calc-input-prefixado">
+              <span class="calc-prefixo">R$</span>
+              <input type="text" inputmode="numeric" id="pgblMetaVaiAportar" placeholder="0,00" />
+            </div>
+          </div>
+          <div id="pgblMetaResultado"></div>
+        </div>
+
         <div class="calc-grid-2">
           <div class="calc-campo">
             <label for="pgblAporteMensal">Aporte mensal</label>
@@ -17028,6 +17064,10 @@
       const resultadoEl = document.getElementById('pgblResultado');
       const acoesEl = document.getElementById('pgblAcoes');
       const btnPdf = document.getElementById('pgblBtnPdf');
+      const inMetaRendaBruta = document.getElementById('pgblMetaRendaBruta');
+      const inMetaJaAportado = document.getElementById('pgblMetaJaAportado');
+      const inMetaVaiAportar = document.getElementById('pgblMetaVaiAportar');
+      const metaResultadoEl = document.getElementById('pgblMetaResultado');
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -17038,6 +17078,40 @@
       hgAplicarMascaraMoeda(inRendaAnual);
       hgAplicarMascaraMoeda(inOutrasRendas);
       hgAplicarMascaraMoeda(inPensaoOficial);
+      hgAplicarMascaraMoeda(inMetaRendaBruta);
+      hgAplicarMascaraMoeda(inMetaJaAportado);
+      hgAplicarMascaraMoeda(inMetaVaiAportar);
+
+      // "Quanto ainda posso aportar no PGBL este ano?" — mini-calculadora
+      // independente do simulador de longo prazo abaixo: aqui o objetivo é
+      // só achar o valor que falta aportar ATÉ DEZEMBRO pra bater o teto de
+      // 12%, dado o que já foi aportado e o que já está programado pro
+      // resto do ano. Atualiza ao digitar, sem precisar de botão (mesmo
+      // padrão das mini-calculadoras de CRA/CRI).
+      function calcularMetaAporte() {
+        const rendaBruta = hgValorMascarado(inMetaRendaBruta);
+        if (!(rendaBruta > 0)) {
+          metaResultadoEl.innerHTML = '';
+          return;
+        }
+        const jaAportado = hgValorMascarado(inMetaJaAportado) || 0;
+        const vaiAportar = hgValorMascarado(inMetaVaiAportar) || 0;
+
+        const teto = rendaBruta * 0.12;
+        const comprometido = jaAportado + vaiAportar;
+        const disponivel = Math.max(0, teto - comprometido);
+        const excedente = Math.max(0, comprometido - teto);
+
+        metaResultadoEl.innerHTML = `
+          <div class="calc-resultado-card" style="margin-top:4px;">
+            <div class="calc-resultado-linha"><span>Teto de dedução (12% da renda bruta)</span><strong>${hgFormatMoeda(teto)}</strong></div>
+            <div class="calc-resultado-linha"><span>Já comprometido (aportado + programado até dezembro)</span><strong>${hgFormatMoeda(comprometido)}</strong></div>
+            <div class="calc-resultado-linha calc-destaque"><span>Ainda pode aportar pra usar 100% do benefício</span><strong>${hgFormatMoeda(disponivel)}</strong></div>
+          </div>
+          ${excedente > 0 ? `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:8px;">⚠️ O que já foi aportado + programado (${hgFormatMoeda(comprometido)}) já passa do teto em ${hgFormatMoeda(excedente)} — esse excedente, se for pro PGBL, não entra na dedução.</p>` : ''}
+        `;
+      }
+      [inMetaRendaBruta, inMetaJaAportado, inMetaVaiAportar].forEach(el => el.addEventListener('input', calcularMetaAporte));
 
       function abrirModal() {
         overlay.hidden = false;
@@ -24993,6 +25067,7 @@
 
         // --- PGBL x VGBL ---
         'pgbl-vgbl-pgbl': 'Plano de previdência privada em que as contribuições podem ser deduzidas da base de cálculo do IR, até 12% da sua renda bruta tributável anual — mas só pra quem faz a declaração COMPLETA e contribui para o INSS ou um regime próprio (RPPS).\n\nEm troca dessa vantagem na contribuição, no resgate o IR incide sobre o valor TOTAL retirado (aportes + rendimento), não só sobre o lucro.',
+        'pgbl-teto-aporte': 'Renda bruta tributável aqui é a soma de salários, pró-labore e aluguéis recebidos no ano — NÃO entram 13º salário, férias nem PLR (que têm tributação exclusiva, separada da declaração anual).\n\nO limite de 12% é sobre essa renda do ANO em que você aporta, não do ano do resgate. E o aporte só conta pra dedução se cair dentro do mesmo ano-calendário — quem deposita em janeiro do ano seguinte está contribuindo pra abater no IR do ano seguinte, não no atual.',
         'pgbl-vgbl-vgbl': 'Plano de previdência privada sem dedução na contribuição — não abate o IR em nenhum tipo de declaração. Em compensação, no resgate o IR incide só sobre o RENDIMENTO (o que a aplicação rendeu), nunca sobre o valor que você aportou.',
         'pgbl-vgbl-regressiva': 'Alíquota de IR que cai conforme o tempo no plano, criada pela Lei 11.053/2004: até 2 anos 35%; 2 a 4 anos 30%; 4 a 6 anos 25%; 6 a 8 anos 20%; 8 a 10 anos 15%; acima de 10 anos 10%.\n\nÉ definitiva (não entra na declaração anual). Incide sobre o valor TOTAL no PGBL, só sobre o RENDIMENTO no VGBL.\n\nNão confundir com a tabela regressiva de CDB/Tesouro Direto (22,5% a 15%, outra escala, outros prazos).',
         'pgbl-vgbl-progressiva': 'No resgate, 15% de IR é retido na fonte como antecipação; na declaração anual, esse valor entra na soma com os outros rendimentos tributáveis do ano e o imposto é recalculado pela tabela progressiva normal (a mesma dos salários, até 27,5%).\n\nCostuma compensar mais pra prazos curtos ou renda baixa/moderada no ano do resgate. Desde a Lei 14.803/2024, dá pra escolher entre progressiva e regressiva no momento do resgate, não só na adesão ao plano.',
