@@ -8440,76 +8440,79 @@
           <div id="pgblMetaResultado"></div>
         </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="pgblAporteMensal">Aporte mensal</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="pgblAporteMensal" placeholder="500,00" />
+        <div class="hg-card">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">📊 Dados da simulação</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblAporteMensal">Aporte mensal</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblAporteMensal" placeholder="500,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblPrazoAnos">Prazo até o resgate (anos)</label>
+              <input type="number" id="pgblPrazoAnos" min="1" max="60" step="1" placeholder="15" />
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="pgblPrazoAnos">Prazo até o resgate (anos)</label>
-            <input type="number" id="pgblPrazoAnos" min="1" max="60" step="1" placeholder="15" />
-          </div>
-        </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="pgblRentabilidade">Rentabilidade anual esperada (%)</label>
-            <input type="number" id="pgblRentabilidade" min="0" step="0.1" placeholder="8" />
-          </div>
-          <div class="calc-campo">
-            <label for="pgblRendaAnual">Sua renda tributável anual hoje</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="pgblRendaAnual" placeholder="90.000,00" />
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblRentabilidade">Rentabilidade anual esperada (%)</label>
+              <input type="number" id="pgblRentabilidade" min="0" step="0.1" placeholder="8" />
+            </div>
+            <div class="calc-campo">
+              <label for="pgblRendaAnual">Sua renda tributável anual hoje</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblRendaAnual" placeholder="90.000,00" />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="pgblDeclaracao">Você faz declaração de IR completa?
-              <button type="button" class="hg-info-btn" data-glossario="pgbl-vgbl-declaracao" aria-label="Qual a diferença?" title="">?</button>
-            </label>
-            <select id="pgblDeclaracao">
-              <option value="sim">Sim, completa</option>
-              <option value="nao">Não, simplificada (ou não declaro)</option>
-            </select>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblDeclaracao">Você faz declaração de IR completa?
+                <button type="button" class="hg-info-btn" data-glossario="pgbl-vgbl-declaracao" aria-label="Qual a diferença?" title="">?</button>
+              </label>
+              <select id="pgblDeclaracao">
+                <option value="sim">Sim, completa</option>
+                <option value="nao">Não, simplificada (ou não declaro)</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblInss">Contribui para o INSS ou regime próprio (RPPS)?</label>
+              <select id="pgblInss">
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+              </select>
+            </div>
           </div>
-          <div class="calc-campo">
-            <label for="pgblInss">Contribui para o INSS ou regime próprio (RPPS)?</label>
-            <select id="pgblInss">
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="calc-campo">
-          <label for="pgblOutrasRendas">Outras rendas tributáveis esperadas no ANO do resgate <span style="color:var(--muted); font-weight:400;">(se não souber, repita a renda de hoje)</span></label>
-          <div class="calc-input-prefixado">
-            <span class="calc-prefixo">R$</span>
-            <input type="text" inputmode="numeric" id="pgblOutrasRendas" placeholder="90.000,00" />
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
           <div class="calc-campo">
-            <label for="pgblIdade65">Você terá 65 anos ou mais no ano do resgate?
-              <button type="button" class="hg-info-btn" data-glossario="pgbl-vgbl-isencao65" aria-label="Por que isso importa?" title="">?</button>
-            </label>
-            <select id="pgblIdade65">
-              <option value="nao" selected>Não</option>
-              <option value="sim">Sim</option>
-            </select>
-          </div>
-          <div class="calc-campo">
-            <label for="pgblPensaoOficial">Dessas "outras rendas", quanto é aposentadoria/pensão do INSS ou RPPS <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+            <label for="pgblOutrasRendas">Outras rendas tributáveis esperadas no ANO do resgate <span style="color:var(--muted); font-weight:400;">(se não souber, repita a renda de hoje)</span></label>
             <div class="calc-input-prefixado">
               <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="pgblPensaoOficial" placeholder="0,00" />
+              <input type="text" inputmode="numeric" id="pgblOutrasRendas" placeholder="90.000,00" />
+            </div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblIdade65">Você terá 65 anos ou mais no ano do resgate?
+                <button type="button" class="hg-info-btn" data-glossario="pgbl-vgbl-isencao65" aria-label="Por que isso importa?" title="">?</button>
+              </label>
+              <select id="pgblIdade65">
+                <option value="nao" selected>Não</option>
+                <option value="sim">Sim</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblPensaoOficial">Dessas "outras rendas", quanto é aposentadoria/pensão do INSS ou RPPS <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblPensaoOficial" placeholder="0,00" />
+              </div>
             </div>
           </div>
         </div>
@@ -8520,6 +8523,13 @@
         </div>
 
         <div id="pgblResultado"></div>
+
+        <div class="hg-grafico-bloco" id="pgblGraficoBloco" hidden>
+          <div class="hg-grafico-titulo" style="margin-top:0;">Valor líquido final por cenário</div>
+          <div class="hg-grafico-wrap">
+            <canvas id="pgblChartRanking" role="img" aria-label="Gráfico de barras horizontais comparando o valor líquido final dos 4 cenários (PGBL/VGBL x regressiva/progressiva)">Gráfico comparando o valor líquido final dos 4 cenários.</canvas>
+          </div>
+        </div>
 
         <div id="pgblAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
@@ -17287,11 +17297,13 @@
       const inMetaJaAportado = document.getElementById('pgblMetaJaAportado');
       const inMetaVaiAportar = document.getElementById('pgblMetaVaiAportar');
       const metaResultadoEl = document.getElementById('pgblMetaResultado');
+      const graficoBlocoEl = document.getElementById('pgblGraficoBloco');
 
       if (!overlay || !btnAbrirMenu) return;
 
       // Guarda o último cálculo válido, pro PDF (mesmo padrão do Cap Rate).
       let ultimoCalculoPgbl = null;
+      let pgblChartRanking = null;
 
       hgAplicarMascaraMoeda(inAporte);
       hgAplicarMascaraMoeda(inRendaAnual);
@@ -17389,6 +17401,7 @@
 
       function erro(msg) {
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
+        graficoBlocoEl.hidden = true;
       }
 
       function calcular() {
@@ -17533,6 +17546,36 @@
           aliqRegressiva, cenarios, melhor,
         };
         acoesEl.hidden = false;
+        montarGraficoPgbl(cenarios, melhor);
+      }
+
+      async function montarGraficoPgbl(cenarios, melhor) {
+        await hgCarregarChartJs();
+        if (pgblChartRanking) pgblChartRanking.destroy();
+        pgblChartRanking = new Chart(document.getElementById('pgblChartRanking'), {
+          type: 'bar',
+          data: {
+            labels: cenarios.map(c => c.titulo),
+            datasets: [{
+              data: cenarios.map(c => c.liquidoAjustado),
+              backgroundColor: cenarios.map(c => c === melhor ? HG_COR_PRIMARIA() : HG_COR_MUTED()),
+              borderRadius: 4,
+            }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => hgFormatMoeda(ctx.parsed.x) } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+              y: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -17552,6 +17595,7 @@
         resultadoEl.innerHTML = '';
         ultimoCalculoPgbl = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       function nomeArquivoPdfPgbl() {
@@ -17672,6 +17716,28 @@
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
           headStyles: { fillColor: [119, 119, 119], textColor: 255 },
         });
+
+        // Gráfico por último (mesmo padrão dos demais relatórios): só
+        // autoTable atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasPgbl = document.getElementById('pgblChartRanking');
+        if (canvasPgbl && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 26;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasPgbl.height) / canvasPgbl.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          if (yGrafico + alturaImg + 20 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Valor líquido final por cenário', 40, 40);
+            doc.addImage(canvasPgbl.toDataURL('image/png', 1), 'PNG', 40, 58, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Valor líquido final por cenário', 40, yGrafico);
+            doc.addImage(canvasPgbl.toDataURL('image/png', 1), 'PNG', 40, yGrafico + 10, larguraImg, alturaImg);
+          }
+        }
 
         return doc;
       }
