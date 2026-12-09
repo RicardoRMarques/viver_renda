@@ -6238,32 +6238,35 @@
             especiais (rural, professor, PCD, insalubridade, servidor público/RPPS).
           </p>
 
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="aposSexo">Sexo</label>
-              <select id="aposSexo">
-                <option value="homem">Homem</option>
-                <option value="mulher">Mulher</option>
-              </select>
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">👤 Seus dados</strong>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="aposSexo">Sexo</label>
+                <select id="aposSexo">
+                  <option value="homem">Homem</option>
+                  <option value="mulher">Mulher</option>
+                </select>
+              </div>
+              <div class="calc-campo">
+                <label for="aposNascimento">Data de nascimento</label>
+                <input type="text" inputmode="numeric" id="aposNascimento" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday" />
+              </div>
             </div>
+
             <div class="calc-campo">
-              <label for="aposNascimento">Data de nascimento</label>
-              <input type="text" inputmode="numeric" id="aposNascimento" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday" />
+              <label for="aposTempoContrib">Tempo de contribuição já cumprido (anos)</label>
+              <input type="number" inputmode="decimal" id="aposTempoContrib" min="0" step="0.1" placeholder="Ex: 18,5" />
+              <p class="calc-ajuda">Pode usar casas decimais (ex: 18 anos e 6 meses = 18,5).</p>
             </div>
-          </div>
 
-          <div class="calc-campo">
-            <label for="aposTempoContrib">Tempo de contribuição já cumprido (anos)</label>
-            <input type="number" inputmode="decimal" id="aposTempoContrib" min="0" step="0.1" placeholder="Ex: 18,5" />
-            <p class="calc-ajuda">Pode usar casas decimais (ex: 18 anos e 6 meses = 18,5).</p>
-          </div>
-
-          <div class="calc-campo">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--text); font-size:0.9rem; font-weight:600;">
-              <input type="checkbox" id="aposContribuiaAntes" style="width:auto;" checked />
-              Já contribuía ao INSS antes de 13/11/2019
-            </label>
-            <p class="calc-ajuda">Define se você também tem direito às regras de transição, além da regra geral.</p>
+            <div class="calc-campo">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--text); font-size:0.9rem; font-weight:600;">
+                <input type="checkbox" id="aposContribuiaAntes" style="width:auto;" checked />
+                Já contribuía ao INSS antes de 13/11/2019
+              </label>
+              <p class="calc-ajuda">Define se você também tem direito às regras de transição, além da regra geral.</p>
+            </div>
           </div>
 
           <div style="display:flex; gap:10px; margin-top:6px;">
@@ -6272,6 +6275,13 @@
           </div>
 
           <div id="aposResultado"></div>
+
+          <div class="hg-grafico-bloco" id="aposGraficoBloco" hidden>
+            <div class="hg-grafico-titulo" style="margin-top:0;">Tempo até se aposentar, por regra (anos)</div>
+            <div class="hg-grafico-wrap">
+              <canvas id="aposChartRanking" role="img" aria-label="Gráfico de barras horizontais comparando quanto tempo falta para se aposentar em cada regra elegível">Gráfico comparando quanto tempo falta para se aposentar em cada regra elegível.</canvas>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -33615,6 +33625,8 @@
       const btnCalcular = document.getElementById('aposBtnCalcular');
       const btnLimpar = document.getElementById('aposBtnLimpar');
       const resultadoEl = document.getElementById('aposResultado');
+      const graficoBlocoEl = document.getElementById('aposGraficoBloco');
+      let aposChartRanking = null;
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -33631,6 +33643,7 @@
 
       function erro(msg) {
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
+        graficoBlocoEl.hidden = true;
       }
 
       // Soma meses a uma data preservando o dia (ajustando pro último
@@ -33836,6 +33849,43 @@
             categorias especiais (rural, professor, PCD, insalubridade, servidor público/RPPS) nem vale como cálculo
             oficial — confirme sempre pelo Meu INSS (app/site gov.br) ou com um especialista em direito previdenciário.
           </p>`;
+
+        montarGraficoApos(resultados, hoje);
+      }
+
+      async function montarGraficoApos(resultados, hoje) {
+        const elegiveis = resultados
+          .filter(r => r.elegivel && r.data)
+          .map(r => ({ nome: r.nome, anos: Math.max(0, diffAnos(hoje, r.data)) }))
+          .sort((a, b) => a.anos - b.anos);
+        if (!elegiveis.length) { graficoBlocoEl.hidden = true; return; }
+
+        await hgCarregarChartJs();
+        if (aposChartRanking) aposChartRanking.destroy();
+        aposChartRanking = new Chart(document.getElementById('aposChartRanking'), {
+          type: 'bar',
+          data: {
+            labels: elegiveis.map(r => r.nome),
+            datasets: [{
+              data: elegiveis.map(r => r.anos),
+              backgroundColor: elegiveis.map((_, i) => (i === 0 ? HG_COR_PRIMARIA() : HG_COR_MUTED())),
+              borderRadius: 4,
+            }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => `${hgFormatNumero(ctx.parsed.x)} ano${ctx.parsed.x >= 2 ? 's' : ''}` } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED() }, grid: { color: HG_COR_GRID() } },
+              y: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -33843,6 +33893,7 @@
         inTempoContrib.value = '';
         chkAntes.checked = true;
         resultadoEl.innerHTML = '';
+        graficoBlocoEl.hidden = true;
       }
 
       btnAbrirMenu.addEventListener('click', () => {
