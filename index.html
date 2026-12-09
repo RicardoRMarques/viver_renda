@@ -6602,100 +6602,101 @@
             Depois de simular, use o botão <strong>🔧 Amortizar</strong> pra comparar se vale mais a pena pagar uma
             parte do financiamento antecipadamente ou deixar esse valor investido numa renda fixa.
           </p>
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="financValor">Valor do financiamento</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="financValor" placeholder="0,00" />
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🏦 Dados do financiamento</strong>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="financValor">Valor do financiamento</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="financValor" placeholder="0,00" />
+                </div>
+              </div>
+              <div class="calc-campo">
+                <label for="financMesInicio">Data de início</label>
+                <div class="calc-grid-2" style="gap:8px;">
+                  <select id="financMesInicio"></select>
+                  <select id="financAnoInicio"></select>
+                </div>
+                <input type="hidden" id="financDataInicio" />
               </div>
             </div>
-            <div class="calc-campo">
-              <label for="financMesInicio">Data de início</label>
-              <div class="calc-grid-2" style="gap:8px;">
-                <select id="financMesInicio"></select>
-                <select id="financAnoInicio"></select>
+
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="financSistema">Sistema de amortização</label>
+                <select id="financSistema">
+                  <option value="sac" selected>SAC — parcelas decrescentes</option>
+                  <option value="price">Price — parcelas fixas</option>
+                </select>
               </div>
-              <input type="hidden" id="financDataInicio" />
+              <div class="calc-campo">
+                <label for="financTaxa">Taxa de juros (%)</label>
+                <input type="text" inputmode="decimal" id="financTaxa" value="11,5" />
+              </div>
             </div>
-          </div>
 
-          <div class="calc-campo">
-            <label for="financSistema">Sistema de amortização</label>
-            <select id="financSistema">
-              <option value="sac" selected>SAC — parcelas decrescentes</option>
-              <option value="price">Price — parcelas fixas</option>
-            </select>
-          </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="financTaxa">Taxa de juros (%)</label>
-              <input type="text" inputmode="decimal" id="financTaxa" value="11,5" />
-            </div>
-            <div class="calc-campo">
-              <label for="financJurosPeriodo">Juros</label>
-              <select id="financJurosPeriodo">
-                <option value="anual">Anual (a.a)</option>
-                <option value="mensal">Mensal (a.m)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="financParcelas">Quantidade de parcelas</label>
-              <input type="number" id="financParcelas" min="1" step="1" value="360" />
-            </div>
-            <div class="calc-campo">
-              <label for="financParcelasUnidade">&nbsp;</label>
-              <select id="financParcelasUnidade">
-                <option value="meses" selected>Meses</option>
-                <option value="anos">Anos</option>
-              </select>
-            </div>
-          </div>
-
-          <details class="calc-educativo" id="financCorrecaoDetalhes">
-            <summary>⚙️ Correção monetária, seguro e TCA (opcional — só para SAC)</summary>
-            <div class="calc-educativo-corpo">
-              <p class="calc-ajuda" style="margin:0 0 10px;">
-                Por padrão a simulação não tem correção monetária, seguro nem taxas — é a estimativa mais simples.
-                Pra chegar mais perto do extrato real de um financiamento bancário (SAC), ative abaixo. Os valores já
-                vêm preenchidos com <strong>médias de mercado</strong>, porque a maioria das pessoas não sabe de cabeça
-                os números exatos do próprio contrato — ajuste se você souber os seus.
-              </p>
-              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; margin-bottom:10px;">
-                <input type="checkbox" id="financUsarCorrecao" style="width:16px; height:16px;" />
-                Usar correção monetária, seguro e TCA nesta simulação
-              </label>
-              <div id="financCorrecaoCampos" hidden>
-                <div class="calc-grid-2">
-                  <div class="calc-campo">
-                    <label for="financTaxaCorrecao">Correção monetária (% a.m., média)</label>
-                    <input type="text" inputmode="decimal" id="financTaxaCorrecao" value="0,05" />
-                  </div>
-                  <div class="calc-campo">
-                    <label for="financTaxaSeguro">Seguro MIP+DFI (% do saldo devedor, média)</label>
-                    <input type="text" inputmode="decimal" id="financTaxaSeguro" value="0,02" />
-                  </div>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="financJurosPeriodo">Juros</label>
+                <select id="financJurosPeriodo">
+                  <option value="anual">Anual (a.a)</option>
+                  <option value="mensal">Mensal (a.m)</option>
+                </select>
+              </div>
+              <div class="calc-campo">
+                <label for="financParcelas">Quantidade de parcelas</label>
+                <div class="calc-grid-2" style="gap:8px;">
+                  <input type="number" id="financParcelas" min="1" step="1" value="360" />
+                  <select id="financParcelasUnidade">
+                    <option value="meses" selected>Meses</option>
+                    <option value="anos">Anos</option>
+                  </select>
                 </div>
-                <div class="calc-campo">
-                  <label for="financTca">TCA — Taxa de Contrato e Avaliação (R$/mês)</label>
-                  <div class="calc-input-prefixado">
-                    <span class="calc-prefixo">R$</span>
-                    <input type="text" inputmode="numeric" id="financTca" value="25,00" />
-                  </div>
-                </div>
-                <p class="calc-ajuda" style="margin:6px 0 0; font-size:0.82rem;">
-                  Com correção ativada, a amortização do SAC deixa de ser constante — é recalculada todo mês sobre o
-                  saldo já corrigido, igual um banco de verdade faz. A amortização extra, nesse modo, sempre reduz o
-                  prazo mantendo a parcela parecida com a de antes (os outros modos do "Amortizar" não fazem diferença
-                  aqui). Esse modelo não está disponível para o sistema Price.
+              </div>
+            </div>
+
+            <details class="calc-educativo" id="financCorrecaoDetalhes">
+              <summary>⚙️ Correção monetária, seguro e TCA (opcional — só para SAC)</summary>
+              <div class="calc-educativo-corpo">
+                <p class="calc-ajuda" style="margin:0 0 10px;">
+                  Por padrão a simulação não tem correção monetária, seguro nem taxas — é a estimativa mais simples.
+                  Pra chegar mais perto do extrato real de um financiamento bancário (SAC), ative abaixo. Os valores já
+                  vêm preenchidos com <strong>médias de mercado</strong>, porque a maioria das pessoas não sabe de cabeça
+                  os números exatos do próprio contrato — ajuste se você souber os seus.
                 </p>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; margin-bottom:10px;">
+                  <input type="checkbox" id="financUsarCorrecao" style="width:16px; height:16px;" />
+                  Usar correção monetária, seguro e TCA nesta simulação
+                </label>
+                <div id="financCorrecaoCampos" hidden>
+                  <div class="calc-grid-2">
+                    <div class="calc-campo">
+                      <label for="financTaxaCorrecao">Correção monetária (% a.m., média)</label>
+                      <input type="text" inputmode="decimal" id="financTaxaCorrecao" value="0,05" />
+                    </div>
+                    <div class="calc-campo">
+                      <label for="financTaxaSeguro">Seguro MIP+DFI (% do saldo devedor, média)</label>
+                      <input type="text" inputmode="decimal" id="financTaxaSeguro" value="0,02" />
+                    </div>
+                  </div>
+                  <div class="calc-campo">
+                    <label for="financTca">TCA — Taxa de Contrato e Avaliação (R$/mês)</label>
+                    <div class="calc-input-prefixado">
+                      <span class="calc-prefixo">R$</span>
+                      <input type="text" inputmode="numeric" id="financTca" value="25,00" />
+                    </div>
+                  </div>
+                  <p class="calc-ajuda" style="margin:6px 0 0; font-size:0.82rem;">
+                    Com correção ativada, a amortização do SAC deixa de ser constante — é recalculada todo mês sobre o
+                    saldo já corrigido, igual um banco de verdade faz. A amortização extra, nesse modo, sempre reduz o
+                    prazo mantendo a parcela parecida com a de antes (os outros modos do "Amortizar" não fazem diferença
+                    aqui). Esse modelo não está disponível para o sistema Price.
+                  </p>
+                </div>
               </div>
-            </div>
-          </details>
+            </details>
+          </div>
 
           <button class="hg-btn" id="financBtnSimular" style="width:100%; margin-top:6px;">Simular</button>
 
