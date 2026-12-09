@@ -8587,89 +8587,95 @@
           <strong>Calculadora Financiamento Imobiliário</strong>.
         </p>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxaValorImovel">Valor do imóvel</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="cxaValorImovel" placeholder="500.000,00" />
+        <div class="hg-card">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🏠 Comprando o imóvel</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxaValorImovel">Valor do imóvel</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="cxaValorImovel" placeholder="500.000,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="cxaEntrada">Valor de entrada</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="cxaEntrada" placeholder="100.000,00" />
+              </div>
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="cxaEntrada">Valor de entrada</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="cxaEntrada" placeholder="100.000,00" />
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxaPrazoAnos">Prazo do financiamento / da comparação (anos)</label>
+              <input type="number" id="cxaPrazoAnos" min="1" max="60" step="1" placeholder="30" />
+            </div>
+            <div class="calc-campo">
+              <label for="cxaTaxaJuros">Taxa de juros do financiamento (% a.a.)</label>
+              <input type="number" id="cxaTaxaJuros" min="0" step="0.1" placeholder="11,5" />
             </div>
           </div>
-        </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxaPrazoAnos">Prazo do financiamento / da comparação (anos)</label>
-            <input type="number" id="cxaPrazoAnos" min="1" max="60" step="1" placeholder="30" />
-          </div>
-          <div class="calc-campo">
-            <label for="cxaTaxaJuros">Taxa de juros do financiamento (% a.a.)</label>
-            <input type="number" id="cxaTaxaJuros" min="0" step="0.1" placeholder="11,5" />
-          </div>
-        </div>
-
-        <div class="calc-campo">
-          <label for="cxaSistema">Sistema de amortização</label>
-          <select id="cxaSistema">
-            <option value="sac" selected>SAC — parcelas decrescentes</option>
-            <option value="price">Price — parcelas fixas</option>
-          </select>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxaAluguel">Aluguel mensal de um imóvel equivalente</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="cxaAluguel" placeholder="2.200,00" />
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxaSistema">Sistema de amortização</label>
+              <select id="cxaSistema">
+                <option value="sac" selected>SAC — parcelas decrescentes</option>
+                <option value="price">Price — parcelas fixas</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label for="cxaValorizacao">Valorização anual esperada do imóvel (%)</label>
+              <input type="number" id="cxaValorizacao" min="0" step="0.1" placeholder="4" />
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="cxaReajusteAluguel">Reajuste anual esperado do aluguel (%)</label>
-            <input type="number" id="cxaReajusteAluguel" min="0" step="0.1" placeholder="4,5" />
-          </div>
+
+          <details class="calc-educativo">
+            <summary>⚙️ Custos extras (opcional, mas mudam bastante o resultado)</summary>
+            <div class="calc-educativo-corpo">
+              <div class="calc-campo">
+                <label for="cxaCustosPosse">Condomínio + IPTU + manutenção (R$/mês, de quem compra)</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="cxaCustosPosse" placeholder="0,00" />
+                </div>
+              </div>
+              <div class="calc-grid-2">
+                <div class="calc-campo">
+                  <label for="cxaCustosAquisicao">Custos de aquisição (ITBI, cartório — % do valor)</label>
+                  <input type="number" id="cxaCustosAquisicao" min="0" step="0.1" placeholder="4" />
+                </div>
+                <div class="calc-campo">
+                  <label for="cxaCustosVenda">Custos de venda ao final (corretagem — % do valor)</label>
+                  <input type="number" id="cxaCustosVenda" min="0" step="0.1" placeholder="6" />
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxaValorizacao">Valorização anual esperada do imóvel (%)</label>
-            <input type="number" id="cxaValorizacao" min="0" step="0.1" placeholder="4" />
+        <div class="hg-card">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🔑 Alugando e investindo a diferença</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxaAluguel">Aluguel mensal de um imóvel equivalente</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="cxaAluguel" placeholder="2.200,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="cxaReajusteAluguel">Reajuste anual esperado do aluguel (%)</label>
+              <input type="number" id="cxaReajusteAluguel" min="0" step="0.1" placeholder="4,5" />
+            </div>
           </div>
+
           <div class="calc-campo">
             <label for="cxaRentabilidade">Rentabilidade anual esperada do que seria investido (%)</label>
             <input type="number" id="cxaRentabilidade" min="0" step="0.1" placeholder="10" />
           </div>
         </div>
-
-        <details class="calc-educativo">
-          <summary>⚙️ Custos extras (opcional, mas mudam bastante o resultado)</summary>
-          <div class="calc-educativo-corpo">
-            <div class="calc-campo">
-              <label for="cxaCustosPosse">Condomínio + IPTU + manutenção (R$/mês, de quem compra)</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="cxaCustosPosse" placeholder="0,00" />
-              </div>
-            </div>
-            <div class="calc-grid-2">
-              <div class="calc-campo">
-                <label for="cxaCustosAquisicao">Custos de aquisição (ITBI, cartório — % do valor)</label>
-                <input type="number" id="cxaCustosAquisicao" min="0" step="0.1" placeholder="4" />
-              </div>
-              <div class="calc-campo">
-                <label for="cxaCustosVenda">Custos de venda ao final (corretagem — % do valor)</label>
-                <input type="number" id="cxaCustosVenda" min="0" step="0.1" placeholder="6" />
-              </div>
-            </div>
-          </div>
-        </details>
 
         <div class="cmp-acoes-linha" style="margin-top:14px;">
           <button type="button" class="hg-btn" id="cxaBtnCalcular">Comparar</button>
@@ -8677,6 +8683,17 @@
         </div>
 
         <div id="cxaResultado"></div>
+
+        <div class="hg-grafico-bloco" id="cxaGraficoBloco" hidden>
+          <div class="hg-grafico-titulo" style="margin-top:0;">Patrimônio líquido acumulado: comprando x alugando</div>
+          <div class="hg-grafico-legenda">
+            <span><span class="hg-grafico-legenda-cor" style="background:#31c3ff;"></span>Comprando</span>
+            <span><span class="hg-grafico-legenda-cor" style="background:#ff6b6b;"></span>Alugando e investindo</span>
+          </div>
+          <div class="hg-grafico-wrap">
+            <canvas id="cxaChartLinha" role="img" aria-label="Gráfico de linha comparando o patrimônio líquido acumulado comprando e alugando ao longo dos anos">Gráfico comparando o patrimônio líquido acumulado em cada opção.</canvas>
+          </div>
+        </div>
 
         <div id="cxaAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
@@ -17570,6 +17587,7 @@
       const resultadoEl = document.getElementById('cxaResultado');
       const acoesEl = document.getElementById('cxaAcoes');
       const btnPdf = document.getElementById('cxaBtnPdf');
+      const graficoBlocoEl = document.getElementById('cxaGraficoBloco');
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -17579,6 +17597,7 @@
       hgAplicarMascaraMoeda(inCustosPosse);
 
       let ultimoCalculoCxa = null;
+      let cxaChartLinha = null;
 
       function abrirModal() {
         overlay.hidden = false;
@@ -17596,6 +17615,7 @@
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
         ultimoCalculoCxa = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       function calcular() {
@@ -17719,6 +17739,77 @@
           financiamento, parcelaInicial, parcelaFinal, desembolsoInicial, cenarios, melhor, diferencaPatrimonio,
         };
         acoesEl.hidden = false;
+        montarGraficoCxa(ultimoCalculoCxa);
+      }
+
+      async function montarGraficoCxa(c) {
+        await hgCarregarChartJs();
+        const n = c.anos * 12;
+        const iMensalFinanc = Math.pow(1 + c.taxaJurosAnual / 100, 1 / 12) - 1;
+        const amortizacaoMensalSac = c.financiamento / n;
+        const parcelaPrice = iMensalFinanc > 0
+          ? c.financiamento * iMensalFinanc / (1 - Math.pow(1 + iMensalFinanc, -n))
+          : c.financiamento / n;
+        const iMensalInvest = Math.pow(1 + c.rentabilidadeAnual / 100, 1 / 12) - 1;
+
+        let saldoDevedor = c.financiamento;
+        let saldoInvestido = c.desembolsoInicial;
+        let aluguelAtual = c.aluguelMensal;
+
+        const agruparPorAno = n > 24;
+        const passo = agruparPorAno ? 12 : 1;
+        const labels = ['Início'];
+        const comprarSerie = [c.entrada];
+        const alugarSerie = [c.desembolsoInicial];
+
+        for (let m = 1; m <= n; m++) {
+          const jurosMes = saldoDevedor * iMensalFinanc;
+          let amortizacaoMes, parcelaMes;
+          if (c.sistema === 'price') {
+            parcelaMes = parcelaPrice;
+            amortizacaoMes = parcelaMes - jurosMes;
+          } else {
+            amortizacaoMes = amortizacaoMensalSac;
+            parcelaMes = amortizacaoMes + jurosMes;
+          }
+          saldoDevedor = Math.max(0, saldoDevedor - amortizacaoMes);
+
+          if (m > 1 && (m - 1) % 12 === 0) aluguelAtual *= (1 + c.reajusteAluguelAnual / 100);
+          const custoComprarMes = parcelaMes + c.custosPosseMensal;
+          saldoInvestido = saldoInvestido * (1 + iMensalInvest) + (custoComprarMes - aluguelAtual);
+
+          if (m % passo === 0 || m === n) {
+            const ehUltimo = m === n;
+            const valorImovelAtual = c.valorImovel * Math.pow(1 + c.valorizacaoAnual / 100, m / 12);
+            labels.push(agruparPorAno ? `Ano ${Math.round(m / 12)}` : `Mês ${m}`);
+            comprarSerie.push(ehUltimo ? c.cenarios[0].patrimonio : (valorImovelAtual - saldoDevedor));
+            alugarSerie.push(ehUltimo ? c.cenarios[1].patrimonio : saldoInvestido);
+          }
+        }
+
+        if (cxaChartLinha) cxaChartLinha.destroy();
+        cxaChartLinha = new Chart(document.getElementById('cxaChartLinha'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Comprando (patrimônio líquido)', data: comprarSerie, borderColor: HG_COR_PRIMARIA(), backgroundColor: hgCorPrimariaFundo(), fill: true, borderWidth: 2, pointRadius: 0, tension: 0.15 },
+              { label: 'Alugando e investindo (patrimônio líquido)', data: alugarSerie, borderColor: HG_COR_DANGER(), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y == null ? '—' : hgFormatMoeda(ctx.parsed.y)}` } },
+            },
+            scales: {
+              x: { ticks: { autoSkip: true, maxTicksLimit: 8, color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -17741,6 +17832,7 @@
         resultadoEl.innerHTML = '';
         ultimoCalculoCxa = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       function nomeArquivoPdfCxa() {
@@ -17852,6 +17944,34 @@
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
           headStyles: { fillColor: [119, 119, 119], textColor: 255 },
         });
+
+        // Gráfico por último (mesmo padrão do CxF/Aposentadoria): só autoTable
+        // atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasCxa = document.getElementById('cxaChartLinha');
+        if (canvasCxa && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 26;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasCxa.height) / canvasCxa.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          const legendaItens = [
+            { cor: [49, 195, 255], texto: 'Comprando' },
+            { cor: [255, 107, 107], texto: 'Alugando e investindo' },
+          ];
+          if (yGrafico + alturaImg + 40 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Patrimônio líquido acumulado: comprando x alugando', 40, 40);
+            const yImg = hgDesenharLegendaPdf(doc, 40, 58, legendaItens);
+            doc.addImage(canvasCxa.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Patrimônio líquido acumulado: comprando x alugando', 40, yGrafico);
+            const yImg = hgDesenharLegendaPdf(doc, 40, yGrafico + 18, legendaItens);
+            doc.addImage(canvasCxa.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          }
+        }
 
         return doc;
       }
