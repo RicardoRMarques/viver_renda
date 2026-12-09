@@ -6312,53 +6312,55 @@
 
           <div class="rp-layout" id="rpLayout">
             <div>
-              <!-- Idade -->
-              <div class="calc-campo">
-                <label for="rpIdade">Qual é a sua idade atual?</label>
-                <input type="number" inputmode="numeric" id="rpIdade" min="0" step="1" placeholder="Ex: 32" />
-              </div>
+              <div class="hg-card">
+                <!-- Idade -->
+                <div class="calc-campo">
+                  <label for="rpIdade">Qual é a sua idade atual?</label>
+                  <input type="number" inputmode="numeric" id="rpIdade" min="0" step="1" placeholder="Ex: 32" />
+                </div>
 
-              <!-- Escala de risco -->
-              <div class="calc-campo">
-                <label>Escala de risco</label>
-                <div class="rp-risco-grid" id="rpRiscoGrid">
-                  <button type="button" class="rp-risco-chip" data-faixa="A"><span class="rp-letra">A</span><span class="rp-grupo">Conservador</span></button>
-                  <button type="button" class="rp-risco-chip" data-faixa="B"><span class="rp-letra">B</span><span class="rp-grupo">Moderado</span></button>
-                  <button type="button" class="rp-risco-chip" data-faixa="C"><span class="rp-letra">C</span><span class="rp-grupo">Balanceado</span></button>
-                  <button type="button" class="rp-risco-chip" data-faixa="D"><span class="rp-letra">D</span><span class="rp-grupo">Arrojado</span></button>
-                  <button type="button" class="rp-risco-chip" data-faixa="E"><span class="rp-letra">E</span><span class="rp-grupo">Agressivo</span></button>
+                <!-- Escala de risco -->
+                <div class="calc-campo">
+                  <label>Escala de risco</label>
+                  <div class="rp-risco-grid" id="rpRiscoGrid">
+                    <button type="button" class="rp-risco-chip" data-faixa="A"><span class="rp-letra">A</span><span class="rp-grupo">Conservador</span></button>
+                    <button type="button" class="rp-risco-chip" data-faixa="B"><span class="rp-letra">B</span><span class="rp-grupo">Moderado</span></button>
+                    <button type="button" class="rp-risco-chip" data-faixa="C"><span class="rp-letra">C</span><span class="rp-grupo">Balanceado</span></button>
+                    <button type="button" class="rp-risco-chip" data-faixa="D"><span class="rp-letra">D</span><span class="rp-grupo">Arrojado</span></button>
+                    <button type="button" class="rp-risco-chip" data-faixa="E"><span class="rp-letra">E</span><span class="rp-grupo">Agressivo</span></button>
+                  </div>
+                  <div class="rp-risco-desc" id="rpRiscoDesc"></div>
                 </div>
-                <div class="rp-risco-desc" id="rpRiscoDesc"></div>
-              </div>
 
-              <!-- Cenário atual -->
-              <p class="calc-ajuda" style="margin:8px 0 -2px; color:var(--text); font-weight:700;">Para estimar seu cenário atual, me informe:</p>
-              <div class="calc-campo">
-                <label for="rpMetaRenda">Qual é a sua meta de renda mensal desejada?</label>
-                <div class="calc-input-prefixado">
-                  <span class="calc-prefixo">R$</span>
-                  <input type="text" inputmode="numeric" id="rpMetaRenda" placeholder="0,00" />
+                <!-- Cenário atual -->
+                <p class="calc-ajuda" style="margin:8px 0 -2px; color:var(--text); font-weight:700;">Para estimar seu cenário atual, me informe:</p>
+                <div class="calc-campo">
+                  <label for="rpMetaRenda">Qual é a sua meta de renda mensal desejada?</label>
+                  <div class="calc-input-prefixado">
+                    <span class="calc-prefixo">R$</span>
+                    <input type="text" inputmode="numeric" id="rpMetaRenda" placeholder="0,00" />
+                  </div>
                 </div>
-              </div>
-              <div class="calc-campo">
-                <label for="rpJaGuardado">Quanto você já tem guardado para investir?</label>
-                <div class="calc-input-prefixado">
-                  <span class="calc-prefixo">R$</span>
-                  <input type="text" inputmode="numeric" id="rpJaGuardado" placeholder="0,00" />
+                <div class="calc-campo">
+                  <label for="rpJaGuardado">Quanto você já tem guardado para investir?</label>
+                  <div class="calc-input-prefixado">
+                    <span class="calc-prefixo">R$</span>
+                    <input type="text" inputmode="numeric" id="rpJaGuardado" placeholder="0,00" />
+                  </div>
                 </div>
-              </div>
-              <div class="calc-campo">
-                <label for="rpPoupancaMensal">Quanto consegue poupar por mês?</label>
-                <div class="calc-input-prefixado">
-                  <span class="calc-prefixo">R$</span>
-                  <input type="text" inputmode="numeric" id="rpPoupancaMensal" placeholder="0,00" />
+                <div class="calc-campo">
+                  <label for="rpPoupancaMensal">Quanto consegue poupar por mês?</label>
+                  <div class="calc-input-prefixado">
+                    <span class="calc-prefixo">R$</span>
+                    <input type="text" inputmode="numeric" id="rpPoupancaMensal" placeholder="0,00" />
+                  </div>
                 </div>
-              </div>
 
-              <div class="calc-campo">
-                <label for="rpAnosAposentar">Em quantos anos pretende se aposentar? (a partir de hoje)</label>
-                <input type="number" inputmode="numeric" id="rpAnosAposentar" min="0" step="1" placeholder="Ex: 20" />
-                <p class="calc-ajuda" style="margin-top:4px;">É a contagem de anos a partir de agora — não a idade de aposentadoria. Ex.: se você tem 45 anos e quer se aposentar aos 58, informe <strong>13</strong>. Já se aposentou? Informe <strong>0</strong>.</p>
+                <div class="calc-campo">
+                  <label for="rpAnosAposentar">Em quantos anos pretende se aposentar? (a partir de hoje)</label>
+                  <input type="number" inputmode="numeric" id="rpAnosAposentar" min="0" step="1" placeholder="Ex: 20" />
+                  <p class="calc-ajuda" style="margin-top:4px;">É a contagem de anos a partir de agora — não a idade de aposentadoria. Ex.: se você tem 45 anos e quer se aposentar aos 58, informe <strong>13</strong>. Já se aposentou? Informe <strong>0</strong>.</p>
+                </div>
               </div>
 
               <div style="display:flex; gap:10px; margin-top:14px;">
