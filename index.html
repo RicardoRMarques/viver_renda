@@ -6891,48 +6891,51 @@
         </div>
 
         <div class="calc-corpo">
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="jcValorInicial">Valor inicial</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="jcValorInicial" placeholder="0,00" />
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">📈 Dados da simulação</strong>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="jcValorInicial">Valor inicial</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="jcValorInicial" placeholder="0,00" />
+                </div>
+              </div>
+              <div class="calc-campo">
+                <label for="jcInvestimentoMensal">Investimento mensal</label>
+                <div class="calc-input-prefixado">
+                  <span class="calc-prefixo">R$</span>
+                  <input type="text" inputmode="numeric" id="jcInvestimentoMensal" placeholder="0,00" />
+                </div>
               </div>
             </div>
-            <div class="calc-campo">
-              <label for="jcInvestimentoMensal">Investimento mensal</label>
-              <div class="calc-input-prefixado">
-                <span class="calc-prefixo">R$</span>
-                <input type="text" inputmode="numeric" id="jcInvestimentoMensal" placeholder="0,00" />
+
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="jcTaxa">Taxa de juros (%)</label>
+                <input type="number" id="jcTaxa" min="0" step="0.01" value="10" />
+              </div>
+              <div class="calc-campo">
+                <label for="jcTaxaPeriodo">&nbsp;</label>
+                <select id="jcTaxaPeriodo">
+                  <option value="anual">Anual</option>
+                  <option value="mensal">Mensal</option>
+                </select>
               </div>
             </div>
-          </div>
 
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="jcTaxa">Taxa de juros (%)</label>
-              <input type="number" id="jcTaxa" min="0" step="0.01" value="10" />
-            </div>
-            <div class="calc-campo">
-              <label for="jcTaxaPeriodo">&nbsp;</label>
-              <select id="jcTaxaPeriodo">
-                <option value="anual">Anual</option>
-                <option value="mensal">Mensal</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="jcPeriodo">Período</label>
-              <input type="number" id="jcPeriodo" min="1" step="1" value="10" />
-            </div>
-            <div class="calc-campo">
-              <label for="jcPeriodoUnidade">&nbsp;</label>
-              <select id="jcPeriodoUnidade">
-                <option value="anos">Anos</option>
-                <option value="meses">Meses</option>
-              </select>
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="jcPeriodo">Período</label>
+                <input type="number" id="jcPeriodo" min="1" step="1" value="10" />
+              </div>
+              <div class="calc-campo">
+                <label for="jcPeriodoUnidade">&nbsp;</label>
+                <select id="jcPeriodoUnidade">
+                  <option value="anos">Anos</option>
+                  <option value="meses">Meses</option>
+                </select>
+              </div>
             </div>
           </div>
 
