@@ -18288,6 +18288,37 @@
           headStyles: { fillColor: [119, 119, 119], textColor: 255 },
         });
 
+        // Gráfico por último, igual ao padrão do simulador de Aposentadoria:
+        // não vem nenhuma tabela depois dele, então não precisa calcular o
+        // Y de retomada — só as tabelas (via autoTable) atualizam
+        // `doc.lastAutoTable.finalY`, uma imagem solta não atualiza.
+        const canvasCxf = document.getElementById('cxfChartLinha');
+        if (canvasCxf && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 26;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasCxf.height) / canvasCxf.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          const legendaItens = [
+            { cor: [49, 195, 255], texto: 'Consórcio' },
+            { cor: [255, 107, 107], texto: 'Financiamento' },
+          ];
+
+          if (yGrafico + alturaImg + 40 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Quanto você já teria pago, acumulado mês a mês', 40, 40);
+            const yImg = hgDesenharLegendaPdf(doc, 40, 58, legendaItens);
+            doc.addImage(canvasCxf.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Quanto você já teria pago, acumulado mês a mês', 40, yGrafico);
+            const yImg = hgDesenharLegendaPdf(doc, 40, yGrafico + 18, legendaItens);
+            doc.addImage(canvasCxf.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          }
+        }
+
         return doc;
       }
 
