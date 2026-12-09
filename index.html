@@ -1624,6 +1624,12 @@
     .lm-btn-favoritos:hover { color: var(--gold); border-color: var(--gold); }
     .lm-btn-favoritos.ativo { color: var(--gold); border-color: var(--gold); background: rgba(224,184,77,0.10); }
     .lm-btn-favoritos.ativo svg { fill: currentColor; stroke: currentColor; }
+    /* "Maiores Altas"/"Maiores Baixas" (Mapa de Calor) reaproveitam o
+       mesmo botão de Favoritos, só com a cor do próprio mapa de calor
+       quando ativos — mantém o verde/vermelho fixo da paleta divergente
+       (ver .mapa-calor acima), não o --accent/--danger genérico do tema. */
+    .mc-btn-altas.ativo { color: var(--mc-alta-forte); border-color: var(--mc-alta-forte); background: rgba(9,81,42,0.10); }
+    .mc-btn-baixas.ativo { color: var(--mc-queda-forte); border-color: var(--mc-queda-forte); background: rgba(143,22,35,0.10); }
     /* O "?" fica alinhado com o botão de favoritos, não colado nele. */
     .lm-ajuda-favoritos { align-self: center; margin-left: 2px; }
     .lm-fav-contador {
@@ -5324,6 +5330,12 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>Meus Favoritos
           </button>
           <button type="button" class="hg-info-btn lm-ajuda-favoritos" data-glossario="favoritos-login" aria-label="Como funcionam os favoritos?" title="">?</button>
+          <button type="button" class="lm-btn-favoritos mc-btn-altas" id="mcBtnAltas" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>Maiores Altas
+          </button>
+          <button type="button" class="lm-btn-favoritos mc-btn-baixas" id="mcBtnBaixas" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>Maiores Baixas
+          </button>
         </div>
         <a href="#lista-acoes" class="mc-ver-tabela" id="mcVerTabela">Ver em tabela ⇅</a>
       </div>
@@ -28118,6 +28130,10 @@
       carregando: { acoes: false, fiis: false },
       inicializado: false,
       soFavoritos: false,
+      // null = sem filtro de variação; 'altas'/'baixas' = só positivos/só
+      // negativos, os dois mutuamente exclusivos (ativar um desativa o
+      // outro) — ver mcAtualizarBotaoVariacao.
+      filtroVariacao: null,
     };
 
     // Botão "Meus Favoritos" do mapa de calor reaproveita a mesma lista
@@ -28133,6 +28149,21 @@
       btn.classList.toggle('ativo', mcEstado.soFavoritos);
       btn.setAttribute('aria-pressed', String(mcEstado.soFavoritos));
       btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>Meus Favoritos${totalFavoritos ? ` <span class="lm-fav-contador">${totalFavoritos}</span>` : ''}`;
+    }
+
+    // "Maiores Altas"/"Maiores Baixas": só reflete o estado atual nos dois
+    // botões (mutuamente exclusivos — ver clique abaixo).
+    function mcAtualizarBotaoVariacao() {
+      const btnAltas = document.getElementById('mcBtnAltas');
+      const btnBaixas = document.getElementById('mcBtnBaixas');
+      if (btnAltas) {
+        btnAltas.classList.toggle('ativo', mcEstado.filtroVariacao === 'altas');
+        btnAltas.setAttribute('aria-pressed', String(mcEstado.filtroVariacao === 'altas'));
+      }
+      if (btnBaixas) {
+        btnBaixas.classList.toggle('ativo', mcEstado.filtroVariacao === 'baixas');
+        btnBaixas.setAttribute('aria-pressed', String(mcEstado.filtroVariacao === 'baixas'));
+      }
     }
 
     // Preço + variação do dia frescos (robô coletar_cotacoes_mercado.py,
@@ -28201,12 +28232,19 @@
         return;
       }
       mcAtualizarBotaoFavoritos();
-      const lista = mcEstado.soFavoritos ? listaCompleta.filter(a => vrEhFavorito(a.ticker)) : listaCompleta;
+      mcAtualizarBotaoVariacao();
+      let lista = mcEstado.soFavoritos ? listaCompleta.filter(a => vrEhFavorito(a.ticker)) : listaCompleta;
+      if (mcEstado.filtroVariacao === 'altas') lista = lista.filter(a => a.variacao_dia_pct > 0);
+      else if (mcEstado.filtroVariacao === 'baixas') lista = lista.filter(a => a.variacao_dia_pct < 0);
       if (lista.length === 0) {
         status.hidden = false;
-        status.textContent = mcEstado.soFavoritos
-          ? 'Nenhum dos seus favoritos está aqui. Favorite ativos (♥) na tabela de Ações/FIIs pra acompanhar no mapa de calor.'
-          : 'Nenhum dado disponível agora.';
+        status.textContent = mcEstado.filtroVariacao === 'altas'
+          ? 'Nenhuma ação em alta hoje (com os outros filtros aplicados).'
+          : mcEstado.filtroVariacao === 'baixas'
+            ? 'Nenhuma ação em baixa hoje (com os outros filtros aplicados).'
+            : mcEstado.soFavoritos
+              ? 'Nenhum dos seus favoritos está aqui. Favorite ativos (♥) na tabela de Ações/FIIs pra acompanhar no mapa de calor.'
+              : 'Nenhum dado disponível agora.';
         grade.innerHTML = '';
         return;
       }
@@ -28214,18 +28252,7 @@
 
       const campoGrupo = tipo === 'acoes' ? 'setor' : 'segmento';
       const campoTamanho = tipo === 'acoes' ? 'valor_mercado' : 'patrimonio_liquido';
-      const grupos = new Map();
-      for (const ativo of lista) {
-        const chave = ativo[campoGrupo] || 'Outros';
-        if (!grupos.has(chave)) grupos.set(chave, []);
-        grupos.get(chave).push(ativo);
-      }
 
-      // Setores maiores (soma do tamanho dos ativos) primeiro, e dentro de
-      // cada setor os ativos maiores primeiro — mesma lógica da coluna
-      // "padrão" das tabelas (Val. Mercado / Patrim. Líq.), só que aqui
-      // organiza o layout em vez de ordenar linhas.
-      //
       // Mediana, não média: alguns ativos ilíquidos (sobretudo FIIs) têm
       // variação do dia claramente fora da curva — provavelmente ruído
       // do pregão anterior/preço de referência, não um movimento real —
@@ -28240,14 +28267,41 @@
         const meio = Math.floor(ordenadas.length / 2);
         return ordenadas.length % 2 ? ordenadas[meio] : (ordenadas[meio - 1] + ordenadas[meio]) / 2;
       };
-      const setores = [...grupos.entries()]
-        .map(([nome, ativos]) => ({
-          nome,
-          ativos: ativos.slice().sort((a, b) => tamanhoDe(b) - tamanhoDe(a)),
-          tamanhoTotal: ativos.reduce((soma, a) => soma + tamanhoDe(a), 0),
-          medianaVariacao: medianaDe(ativos),
-        }))
-        .sort((a, b) => b.tamanhoTotal - a.tamanhoTotal);
+
+      let setores;
+      if (mcEstado.filtroVariacao) {
+        // "Maiores Altas"/"Maiores Baixas": vira um ranking único (sem
+        // agrupar por setor), do maior pro menor movimento — é isso que
+        // "maiores" quer dizer aqui, diferente da grade normal, que ordena
+        // por tamanho do ativo dentro de cada setor.
+        const ordenados = lista.slice().sort((a, b) => mcEstado.filtroVariacao === 'altas'
+          ? b.variacao_dia_pct - a.variacao_dia_pct
+          : a.variacao_dia_pct - b.variacao_dia_pct);
+        setores = [{
+          nome: mcEstado.filtroVariacao === 'altas' ? `📈 Maiores Altas (${ordenados.length})` : `📉 Maiores Baixas (${ordenados.length})`,
+          ativos: ordenados,
+          medianaVariacao: medianaDe(ordenados),
+        }];
+      } else {
+        // Setores maiores (soma do tamanho dos ativos) primeiro, e dentro
+        // de cada setor os ativos maiores primeiro — mesma lógica da
+        // coluna "padrão" das tabelas (Val. Mercado / Patrim. Líq.), só
+        // que aqui organiza o layout em vez de ordenar linhas.
+        const grupos = new Map();
+        for (const ativo of lista) {
+          const chave = ativo[campoGrupo] || 'Outros';
+          if (!grupos.has(chave)) grupos.set(chave, []);
+          grupos.get(chave).push(ativo);
+        }
+        setores = [...grupos.entries()]
+          .map(([nome, ativos]) => ({
+            nome,
+            ativos: ativos.slice().sort((a, b) => tamanhoDe(b) - tamanhoDe(a)),
+            tamanhoTotal: ativos.reduce((soma, a) => soma + tamanhoDe(a), 0),
+            medianaVariacao: medianaDe(ativos),
+          }))
+          .sort((a, b) => b.tamanhoTotal - a.tamanhoTotal);
+      }
 
       grade.innerHTML = setores.map(s => `
         <div class="mc-setor-bloco">
@@ -28303,6 +28357,14 @@
     });
     document.getElementById('mcBtnFavoritos')?.addEventListener('click', () => {
       mcEstado.soFavoritos = !mcEstado.soFavoritos;
+      mcRenderizar();
+    });
+    document.getElementById('mcBtnAltas')?.addEventListener('click', () => {
+      mcEstado.filtroVariacao = mcEstado.filtroVariacao === 'altas' ? null : 'altas';
+      mcRenderizar();
+    });
+    document.getElementById('mcBtnBaixas')?.addEventListener('click', () => {
+      mcEstado.filtroVariacao = mcEstado.filtroVariacao === 'baixas' ? null : 'baixas';
       mcRenderizar();
     });
     // Favoritar/desfavoritar em qualquer lugar do site (tabela de Ações/FIIs,
