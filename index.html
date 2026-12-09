@@ -7004,29 +7004,32 @@
             você quer descobrir em branco (ou zerado) — a calculadora resolve o valor que falta.
           </p>
 
-          <div class="calc-campo">
-            <label for="empMeses">Nº de meses</label>
-            <input type="number" id="empMeses" min="0" step="1" placeholder="Ex: 60" />
-          </div>
-          <div class="calc-campo">
-            <label for="empTaxaMensal">Taxa de juros mensal (%)</label>
-            <input type="text" id="empTaxaMensal" inputmode="decimal" placeholder="Ex: 1,5" />
-          </div>
-          <div class="calc-campo">
-            <label for="empPrestacao">Valor da prestação</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="empPrestacao" placeholder="0,00" />
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">💳 Dados do empréstimo</strong>
+            <div class="calc-campo">
+              <label for="empMeses">Nº de meses</label>
+              <input type="number" id="empMeses" min="0" step="1" placeholder="Ex: 60" />
             </div>
-            <p class="calc-ajuda">Considera-se que a 1ª prestação não seja no ato.</p>
-          </div>
-          <div class="calc-campo">
-            <label for="empValorFinanciado">Valor financiado</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="empValorFinanciado" placeholder="0,00" />
+            <div class="calc-campo">
+              <label for="empTaxaMensal">Taxa de juros mensal (%)</label>
+              <input type="text" id="empTaxaMensal" inputmode="decimal" placeholder="Ex: 1,5" />
             </div>
-            <p class="calc-ajuda">Não inclui o valor da entrada.</p>
+            <div class="calc-campo">
+              <label for="empPrestacao">Valor da prestação</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="empPrestacao" placeholder="0,00" />
+              </div>
+              <p class="calc-ajuda">Considera-se que a 1ª prestação não seja no ato.</p>
+            </div>
+            <div class="calc-campo">
+              <label for="empValorFinanciado">Valor financiado</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="empValorFinanciado" placeholder="0,00" />
+              </div>
+              <p class="calc-ajuda">Não inclui o valor da entrada.</p>
+            </div>
           </div>
 
           <div style="display:flex; gap:10px; margin-top:6px;">
@@ -7045,6 +7048,13 @@
           </div>
 
           <div id="empResultado"></div>
+
+          <div class="hg-grafico-bloco" id="empGraficoBloco" hidden>
+            <div class="hg-grafico-titulo" style="margin-top:0;">Total pago: principal x juros</div>
+            <div class="hg-grafico-wrap">
+              <canvas id="empChartDonut" role="img" aria-label="Gráfico de rosca mostrando a divisão entre valor financiado e total de juros pagos">Gráfico mostrando a divisão entre valor financiado e total de juros pagos.</canvas>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -34380,10 +34390,12 @@
       const btnPdf = document.getElementById('empBtnPdf');
       const btnCompartilhar = document.getElementById('empBtnCompartilhar');
       const resultadoEl = document.getElementById('empResultado');
+      const graficoBlocoEl = document.getElementById('empGraficoBloco');
 
       // Guarda as variáveis do último cálculo bem-sucedido, para o PDF e
       // o compartilhamento (mesmo padrão da Aposentadoria Renda Passiva).
       let ultimoCalculoEmp = null;
+      let empChartDonut = null;
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -34402,6 +34414,7 @@
       function erro(msg) {
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
         ultimoCalculoEmp = null; // resultado inválido não vira PDF
+        graficoBlocoEl.hidden = true;
       }
 
       // PMT = PV * i(1+i)^n / ((1+i)^n - 1)
@@ -34520,6 +34533,32 @@
           <p class="calc-ajuda" style="margin-top:10px;">
             Cálculo pela Tabela Price (prestações fixas), assumindo que a 1ª prestação é paga um mês após a liberação do valor financiado.
           </p>`;
+
+        montarGraficoEmp(valorFinanciado, totalJuros);
+      }
+
+      async function montarGraficoEmp(valorFinanciado, totalJuros) {
+        await hgCarregarChartJs();
+        if (empChartDonut) empChartDonut.destroy();
+        empChartDonut = new Chart(document.getElementById('empChartDonut'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Valor financiado (principal)', 'Total de juros'],
+            datasets: [{
+              data: [valorFinanciado, totalJuros],
+              backgroundColor: [HG_COR_PRIMARIA(), HG_COR_DANGER()],
+              borderWidth: 0,
+            }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { color: HG_COR_MUTED() } },
+              tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${hgFormatMoeda(ctx.parsed)}` } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -34531,6 +34570,7 @@
         inValorFinanciado.dataset.centavos = '0';
         resultadoEl.innerHTML = '';
         ultimoCalculoEmp = null;
+        graficoBlocoEl.hidden = true;
       }
 
       function nomeArquivoPdfEmp() {
@@ -34607,6 +34647,34 @@
           40, doc.lastAutoTable.finalY + 18
         );
         doc.setTextColor(0);
+
+        // Gráfico por último (mesmo padrão dos demais relatórios): só
+        // autoTable atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasEmp = document.getElementById('empChartDonut');
+        if (canvasEmp && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 36;
+          const larguraImg = 220;
+          const alturaImg = (larguraImg * canvasEmp.height) / canvasEmp.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          const legendaItens = [
+            { cor: [49, 195, 255], texto: 'Valor financiado (principal)' },
+            { cor: [255, 107, 107], texto: 'Total de juros' },
+          ];
+          if (yGrafico + alturaImg + 40 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Total pago: principal x juros', 40, 40);
+            const yImg = hgDesenharLegendaPdf(doc, 40, 58, legendaItens);
+            doc.addImage(canvasEmp.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Total pago: principal x juros', 40, yGrafico);
+            const yImg = hgDesenharLegendaPdf(doc, 40, yGrafico + 18, legendaItens);
+            doc.addImage(canvasEmp.toDataURL('image/png', 1), 'PNG', 40, yImg, larguraImg, alturaImg);
+          }
+        }
 
         return doc;
       }
