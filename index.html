@@ -3462,7 +3462,10 @@
       padding: 10px 12px;
       font-size: 0.95rem;
       font-family: inherit;
+      transition: border-color 0.15s ease;
     }
+    .calc-campo input:hover, .calc-campo select:hover { border-color: var(--muted); }
+    .calc-campo input:focus, .calc-campo select:focus { outline: none; border-color: var(--primary); }
     /* minmax(0,1fr), e não 1fr: `1fr` não encolhe abaixo do min-content da
        coluna, e num campo com prefixo esse mínimo é o "R$" mais a largura
        natural do <input>. Quando isso não cabe, a segunda coluna vaza para
@@ -8755,80 +8758,86 @@
           mostramos 3 cenários de contemplação, em vez de um número só.
         </p>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxfValorBem">Valor do bem (carta de crédito)</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="cxfValorBem" placeholder="100.000,00" />
+        <div class="hg-card" style="margin-top:16px;">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🎟️ O consórcio</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxfValorBem">Valor do bem (carta de crédito)</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="cxfValorBem" placeholder="100.000,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="cxfPrazoConsorcio">Prazo do grupo de consórcio</label>
+              <div class="calc-grid-2" style="gap:8px;">
+                <input type="number" id="cxfPrazoConsorcio" min="1" step="1" placeholder="180" />
+                <select id="cxfPrazoConsorcioUnidade">
+                  <option value="meses" selected>Meses</option>
+                  <option value="anos">Anos</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="cxfPrazoConsorcio">Prazo do grupo de consórcio</label>
-            <div class="calc-grid-2" style="gap:8px;">
-              <input type="number" id="cxfPrazoConsorcio" min="1" step="1" placeholder="180" />
-              <select id="cxfPrazoConsorcioUnidade">
-                <option value="meses" selected>Meses</option>
-                <option value="anos">Anos</option>
+
+          <div class="calc-grid-2" style="margin-top:12px;">
+            <div class="calc-campo">
+              <label for="cxfTaxaAdm">Taxa de administração total do consórcio (%)
+                <button type="button" class="hg-info-btn" data-glossario="cxf-taxa-administracao" aria-label="O que é a taxa de administração?" title="">?</button>
+              </label>
+              <input type="number" id="cxfTaxaAdm" min="0" step="0.1" placeholder="18" />
+            </div>
+            <div class="calc-campo">
+              <label for="cxfCorrecaoAnual">Correção anual esperada do saldo (% a.a.)
+                <button type="button" class="hg-info-btn" data-glossario="cxf-correcao-consorcio" aria-label="Como funciona a correção do consórcio?" title="">?</button>
+              </label>
+              <input type="number" id="cxfCorrecaoAnual" min="0" step="0.1" placeholder="4" />
+            </div>
+          </div>
+
+          <details class="calc-educativo" style="margin-top:12px;">
+            <summary>⚙️ Fundo de reserva (opcional)</summary>
+            <div class="calc-educativo-corpo">
+              <div class="calc-campo">
+                <label for="cxfFundoReserva">Fundo de reserva do consórcio (%, cobrado junto com a taxa de administração)
+                  <button type="button" class="hg-info-btn" data-glossario="cxf-fundo-reserva" aria-label="O que é o fundo de reserva?" title="">?</button>
+                </label>
+                <input type="number" id="cxfFundoReserva" min="0" step="0.1" placeholder="2" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="hg-card" style="margin-top:16px;">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🏦 O financiamento equivalente</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="cxfPrazoFinanc">Prazo do financiamento (anos)</label>
+              <input type="number" id="cxfPrazoFinanc" min="1" max="40" step="1" placeholder="15" />
+            </div>
+            <div class="calc-campo">
+              <label for="cxfTaxaJurosFinanc">Taxa de juros do financiamento (% a.a.)</label>
+              <input type="number" id="cxfTaxaJurosFinanc" min="0" step="0.1" placeholder="11,5" />
+            </div>
+          </div>
+
+          <div class="calc-grid-2" style="margin-top:12px;">
+            <div class="calc-campo">
+              <label for="cxfSistemaFinanc">Sistema de amortização do financiamento</label>
+              <select id="cxfSistemaFinanc">
+                <option value="sac" selected>SAC — parcelas decrescentes</option>
+                <option value="price">Price — parcelas fixas</option>
               </select>
             </div>
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxfTaxaAdm">Taxa de administração total do consórcio (%)
-              <button type="button" class="hg-info-btn" data-glossario="cxf-taxa-administracao" aria-label="O que é a taxa de administração?" title="">?</button>
-            </label>
-            <input type="number" id="cxfTaxaAdm" min="0" step="0.1" placeholder="18" />
-          </div>
-          <div class="calc-campo">
-            <label for="cxfCorrecaoAnual">Correção anual esperada do saldo (% a.a.)
-              <button type="button" class="hg-info-btn" data-glossario="cxf-correcao-consorcio" aria-label="Como funciona a correção do consórcio?" title="">?</button>
-            </label>
-            <input type="number" id="cxfCorrecaoAnual" min="0" step="0.1" placeholder="4" />
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxfPrazoFinanc">Prazo do financiamento (anos)</label>
-            <input type="number" id="cxfPrazoFinanc" min="1" max="40" step="1" placeholder="15" />
-          </div>
-          <div class="calc-campo">
-            <label for="cxfTaxaJurosFinanc">Taxa de juros do financiamento (% a.a.)</label>
-            <input type="number" id="cxfTaxaJurosFinanc" min="0" step="0.1" placeholder="11,5" />
-          </div>
-        </div>
-
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="cxfSistemaFinanc">Sistema de amortização do financiamento</label>
-            <select id="cxfSistemaFinanc">
-              <option value="sac" selected>SAC — parcelas decrescentes</option>
-              <option value="price">Price — parcelas fixas</option>
-            </select>
-          </div>
-          <div class="calc-campo">
-            <label for="cxfEntradaFinanc">Entrada do financiamento <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="cxfEntradaFinanc" placeholder="0,00" />
-            </div>
-          </div>
-        </div>
-
-        <details class="calc-educativo">
-          <summary>⚙️ Fundo de reserva (opcional)</summary>
-          <div class="calc-educativo-corpo">
             <div class="calc-campo">
-              <label for="cxfFundoReserva">Fundo de reserva do consórcio (%, cobrado junto com a taxa de administração)
-                <button type="button" class="hg-info-btn" data-glossario="cxf-fundo-reserva" aria-label="O que é o fundo de reserva?" title="">?</button>
-              </label>
-              <input type="number" id="cxfFundoReserva" min="0" step="0.1" placeholder="2" />
+              <label for="cxfEntradaFinanc">Entrada do financiamento <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="cxfEntradaFinanc" placeholder="0,00" />
+              </div>
             </div>
           </div>
-        </details>
+        </div>
 
         <div class="cmp-acoes-linha" style="margin-top:14px;">
           <button type="button" class="hg-btn" id="cxfBtnCalcular">Comparar</button>
@@ -8836,6 +8845,17 @@
         </div>
 
         <div id="cxfResultado"></div>
+
+        <div class="hg-grafico-bloco" id="cxfGraficoBloco" hidden>
+          <div class="hg-grafico-titulo" style="margin-top:0;">Quanto você já teria pago, acumulado mês a mês</div>
+          <div class="hg-grafico-legenda">
+            <span><span class="hg-grafico-legenda-cor" style="background:#31c3ff;"></span>Consórcio</span>
+            <span><span class="hg-grafico-legenda-cor" style="background:#ff6b6b;"></span>Financiamento</span>
+          </div>
+          <div class="hg-grafico-wrap">
+            <canvas id="cxfChartLinha" role="img" aria-label="Gráfico de linha comparando o valor acumulado pago no consórcio e no financiamento ao longo dos meses">Gráfico comparando o acumulado pago em cada opção.</canvas>
+          </div>
+        </div>
 
         <div id="cxfAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
@@ -9869,6 +9889,7 @@
     function HG_COR_PRIMARIA() { return hgCssVar('--primary') || '#31c3ff'; }
     function HG_COR_ACCENT() { return hgCssVar('--accent') || '#7cff92'; }
     function HG_COR_GOLD() { return hgCssVar('--gold') || '#e0b84d'; }
+    function HG_COR_DANGER() { return hgCssVar('--danger') || '#ff6b6b'; }
     function HG_COR_MUTED() { return hgCssVar('--muted') || '#a9b6d3'; }
     function HG_COR_GRID() {
       const tema = document.documentElement.getAttribute('data-theme');
@@ -17912,6 +17933,7 @@
       const resultadoEl = document.getElementById('cxfResultado');
       const acoesEl = document.getElementById('cxfAcoes');
       const btnPdf = document.getElementById('cxfBtnPdf');
+      const graficoBlocoEl = document.getElementById('cxfGraficoBloco');
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -17919,6 +17941,7 @@
       hgAplicarMascaraMoeda(inEntradaFinanc);
 
       let ultimoCalculoCxf = null;
+      let cxfChartLinha = null;
 
       function abrirModal() {
         overlay.hidden = false;
@@ -17944,6 +17967,7 @@
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
         ultimoCalculoCxf = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       // Soma, mês a mês, as parcelas do consórcio (reajustadas uma vez
@@ -18083,6 +18107,62 @@
           consorcioMaisBarato, diferencaCustoTotal, cenarios,
         };
         acoesEl.hidden = false;
+        montarGraficoCxf(parcelaConsorcioInicial, correcaoAnual, prazoConsorcioMeses, entradaFinanc, nFinanc, parcelaFinancMes);
+      }
+
+      // Gráfico de linha: quanto já foi pago, acumulado mês a mês, em cada
+      // opção — é o jeito mais direto de ver visualmente quando uma linha
+      // cruza a outra, sem precisar ler número por número. Cada série para
+      // no PRÓPRIO prazo (vira `null`/undefined depois disso): o consórcio
+      // e o financiamento quase nunca têm a mesma duração, e continuar
+      // "achatada" uma linha que já quitou daria a entender que ainda
+      // haveria pagamento depois do fim do prazo.
+      async function montarGraficoCxf(parcelaConsorcioInicial, correcaoAnual, prazoConsorcioMeses, entradaFinanc, nFinanc, parcelaFinancMesFn) {
+        await hgCarregarChartJs();
+
+        const financAcumuladoPorMes = [entradaFinanc];
+        let acFinanc = entradaFinanc;
+        for (let m = 1; m <= nFinanc; m++) {
+          acFinanc += parcelaFinancMesFn(m);
+          financAcumuladoPorMes.push(acFinanc);
+        }
+
+        const totalMeses = Math.max(prazoConsorcioMeses, nFinanc);
+        const agruparPorAno = totalMeses > 24;
+        const passo = agruparPorAno ? 12 : 1;
+        const labels = ['Início'];
+        const consorcioSerie = [0];
+        const financSerie = [entradaFinanc];
+        for (let m = passo; m <= totalMeses; m += passo) {
+          labels.push(agruparPorAno ? `Ano ${Math.round(m / 12)}` : `Mês ${m}`);
+          consorcioSerie.push(m <= prazoConsorcioMeses ? somaParcelasConsorcio(parcelaConsorcioInicial, correcaoAnual, m) : null);
+          financSerie.push(m <= nFinanc ? financAcumuladoPorMes[m] : null);
+        }
+
+        if (cxfChartLinha) cxfChartLinha.destroy();
+        cxfChartLinha = new Chart(document.getElementById('cxfChartLinha'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Consórcio (acumulado pago)', data: consorcioSerie, borderColor: HG_COR_PRIMARIA(), backgroundColor: hgCorPrimariaFundo(), fill: true, borderWidth: 2, pointRadius: 0, tension: 0.15 },
+              { label: 'Financiamento (acumulado pago)', data: financSerie, borderColor: HG_COR_DANGER(), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.y == null ? '—' : hgFormatMoeda(c.parsed.y)}` } },
+            },
+            scales: {
+              x: { ticks: { autoSkip: true, maxTicksLimit: 8, color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -18101,6 +18181,7 @@
         resultadoEl.innerHTML = '';
         ultimoCalculoCxf = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       function nomeArquivoPdfCxf() {
