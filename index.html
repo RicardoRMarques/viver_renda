@@ -8217,34 +8217,37 @@
           <button type="button" class="hg-info-btn" data-glossario="cap-rate" aria-label="O que é Cap Rate?" title="">?</button>
         </p>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="crValorImovel">Valor de mercado do imóvel</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="crValorImovel" placeholder="700.000,00" />
+        <div class="hg-card">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">🏢 Dados para comparar</strong>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="crValorImovel">Valor de mercado do imóvel</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="crValorImovel" placeholder="700.000,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="crAluguelMensal">Aluguel mensal</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="crAluguelMensal" placeholder="2.500,00" />
+              </div>
             </div>
           </div>
-          <div class="calc-campo">
-            <label for="crAluguelMensal">Aluguel mensal</label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="crAluguelMensal" placeholder="2.500,00" />
-            </div>
-          </div>
-        </div>
 
-        <div class="calc-grid-2">
-          <div class="calc-campo">
-            <label for="crDespesasMensais">Despesas mensais <span style="color:var(--muted); font-weight:400;">(condomínio, IPTU, manutenção — opcional)</span></label>
-            <div class="calc-input-prefixado">
-              <span class="calc-prefixo">R$</span>
-              <input type="text" inputmode="numeric" id="crDespesasMensais" placeholder="0,00" />
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="crDespesasMensais">Despesas mensais <span style="color:var(--muted); font-weight:400;">(condomínio, IPTU, manutenção — opcional)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="crDespesasMensais" placeholder="0,00" />
+              </div>
             </div>
-          </div>
-          <div class="calc-campo">
-            <label for="crDyFii">DY anual do FII pra comparar (%) <span style="color:var(--muted); font-weight:400;">opcional</span></label>
-            <input type="number" id="crDyFii" min="0" step="0.01" placeholder="9,50" />
+            <div class="calc-campo">
+              <label for="crDyFii">DY anual do FII pra comparar (%) <span style="color:var(--muted); font-weight:400;">opcional</span></label>
+              <input type="number" id="crDyFii" min="0" step="0.01" placeholder="9,50" />
+            </div>
           </div>
         </div>
 
@@ -8254,6 +8257,13 @@
         </div>
 
         <div id="crResultado"></div>
+
+        <div class="hg-grafico-bloco" id="crGraficoBloco" hidden>
+          <div class="hg-grafico-titulo" style="margin-top:0;">Cap Rate do imóvel x DY do FII</div>
+          <div class="hg-grafico-wrap">
+            <canvas id="crChartBarra" role="img" aria-label="Gráfico de barras comparando o Cap Rate do imóvel com o DY do FII">Gráfico de barras comparando o Cap Rate do imóvel com o DY do FII.</canvas>
+          </div>
+        </div>
 
         <div id="crAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
@@ -16773,6 +16783,7 @@
       const resultadoEl = document.getElementById('crResultado');
       const acoesEl = document.getElementById('crAcoes');
       const btnPdf = document.getElementById('crBtnPdf');
+      const graficoBlocoEl = document.getElementById('crGraficoBloco');
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -16783,6 +16794,7 @@
       // Guarda o último cálculo válido, pro PDF (mesmo padrão da
       // calculadora "Vale a Pena").
       let ultimoCalculoCr = null;
+      let crChartBarra = null;
 
       function abrirModal() {
         overlay.hidden = false;
@@ -16799,6 +16811,7 @@
 
       function erro(msg) {
         resultadoEl.innerHTML = `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:14px;">${msg}</p>`;
+        graficoBlocoEl.hidden = true;
       }
 
       function calcular() {
@@ -16903,6 +16916,45 @@
           capRateBruto, capRateLiquido, leituraTexto, rendaFiiEquivalente,
         };
         acoesEl.hidden = false;
+
+        if (dyFii > 0) {
+          montarGraficoCr(ultimoCalculoCr);
+        } else {
+          if (crChartBarra) { crChartBarra.destroy(); crChartBarra = null; }
+          graficoBlocoEl.hidden = true;
+        }
+      }
+
+      async function montarGraficoCr(c) {
+        await hgCarregarChartJs();
+        const baseCapRate = c.temDespesas ? c.capRateLiquido : c.capRateBruto;
+        const rotuloCapRate = c.temDespesas ? 'Cap Rate (líquido)' : 'Cap Rate (bruto)';
+
+        if (crChartBarra) crChartBarra.destroy();
+        crChartBarra = new Chart(document.getElementById('crChartBarra'), {
+          type: 'bar',
+          data: {
+            labels: [rotuloCapRate, 'DY do FII'],
+            datasets: [{
+              data: [baseCapRate, c.dyFii],
+              backgroundColor: [HG_COR_PRIMARIA(), HG_COR_ACCENT()],
+              borderRadius: 4,
+              maxBarThickness: 90,
+            }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.y.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { ticks: { color: HG_COR_MUTED(), callback: (v) => `${v}%` }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+        graficoBlocoEl.hidden = false;
       }
 
       function limpar() {
@@ -16916,6 +16968,7 @@
         resultadoEl.innerHTML = '';
         ultimoCalculoCr = null;
         acoesEl.hidden = true;
+        graficoBlocoEl.hidden = true;
       }
 
       function nomeArquivoPdfCr() {
@@ -17029,6 +17082,28 @@
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
           headStyles: { fillColor: [119, 119, 119], textColor: 255 },
         });
+
+        // Gráfico por último (mesmo padrão do CxF/CxA): só autoTable
+        // atualiza doc.lastAutoTable.finalY, uma imagem solta não.
+        const canvasCr = document.getElementById('crChartBarra');
+        if (canvasCr && !graficoBlocoEl.hidden) {
+          const yGrafico = doc.lastAutoTable.finalY + 26;
+          const larguraImg = doc.internal.pageSize.getWidth() - 80;
+          const alturaImg = (larguraImg * canvasCr.height) / canvasCr.width;
+          const alturaPagina = doc.internal.pageSize.getHeight();
+          if (yGrafico + alturaImg + 20 > alturaPagina) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Cap Rate do imóvel x DY do FII', 40, 40);
+            doc.addImage(canvasCr.toDataURL('image/png', 1), 'PNG', 40, 58, larguraImg, alturaImg);
+          } else {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('Cap Rate do imóvel x DY do FII', 40, yGrafico);
+            doc.addImage(canvasCr.toDataURL('image/png', 1), 'PNG', 40, yGrafico + 10, larguraImg, alturaImg);
+          }
+        }
 
         return doc;
       }
