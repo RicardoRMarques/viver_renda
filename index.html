@@ -7148,65 +7148,68 @@
             </div>
           </details>
 
-          <div class="calc-campo">
-            <label for="vcTicker">Ativo (opcional, só pra identificar)</label>
-            <input type="text" id="vcTicker" placeholder="Ex: PETR4" autocomplete="off" list="sugestoesTickersB3" style="text-transform:uppercase;" />
-          </div>
-
-          <div class="calc-grid-2">
+          <div class="hg-card">
+            <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">📉 Dados da operação</strong>
             <div class="calc-campo">
-              <label for="vcPrecoAcao">Preço da ação hoje</label>
-              <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPrecoAcao" placeholder="0,00" /></div>
+              <label for="vcTicker">Ativo (opcional, só pra identificar)</label>
+              <input type="text" id="vcTicker" placeholder="Ex: PETR4" autocomplete="off" list="sugestoesTickersB3" style="text-transform:uppercase;" />
             </div>
+
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="vcPrecoAcao">Preço da ação hoje</label>
+                <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPrecoAcao" placeholder="0,00" /></div>
+              </div>
+              <div class="calc-campo">
+                <label for="vcStrike">
+                  Strike (preço de exercício)
+                  <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-strike" aria-label="O que é strike?" title="">?</button>
+                </label>
+                <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcStrike" placeholder="0,00" /></div>
+              </div>
+            </div>
+
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="vcPremio">
+                  Prêmio recebido (por ação)
+                  <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-premio" aria-label="O que é prêmio?" title="">?</button>
+                </label>
+                <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPremio" placeholder="0,00" /></div>
+              </div>
+              <div class="calc-campo">
+                <label for="vcVencimento">Data de vencimento da opção</label>
+                <input type="date" id="vcVencimento" />
+              </div>
+            </div>
+
+            <div class="calc-grid-2">
+              <div class="calc-campo">
+                <label for="vcQtd">Quantidade de ações (opcional)</label>
+                <input type="number" id="vcQtd" min="1" step="1" placeholder="Ex: 100" />
+              </div>
+              <div class="calc-campo">
+                <label for="vcPrecoMedio">Preço médio da ação (opcional)</label>
+                <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPrecoMedio" placeholder="0,00" /></div>
+              </div>
+            </div>
+            <p class="calc-ajuda" style="margin-top:-6px;">
+              Quantidade e preço médio são opcionais: preencha se quiser ver o resultado também em R$ e o lucro total
+              considerando o que você pagou pela ação (não só a partir de hoje).
+            </p>
+
             <div class="calc-campo">
-              <label for="vcStrike">
-                Strike (preço de exercício)
-                <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-strike" aria-label="O que é strike?" title="">?</button>
+              <label for="vcDelta">
+                Delta da opção (opcional)
+                <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-delta" aria-label="O que é Delta?" title="">?</button>
               </label>
-              <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcStrike" placeholder="0,00" /></div>
+              <input type="text" id="vcDelta" inputmode="decimal" placeholder="Ex: 0,30 (ou 30)" />
             </div>
+            <p class="calc-ajuda" style="margin-top:-6px;">
+              Se você souber o Delta da opção (sua corretora mostra isso na grade de opções), preencha para ver a
+              probabilidade aproximada de exercício e como ele se compara à "regra de bolso" do lançador coberto.
+            </p>
           </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="vcPremio">
-                Prêmio recebido (por ação)
-                <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-premio" aria-label="O que é prêmio?" title="">?</button>
-              </label>
-              <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPremio" placeholder="0,00" /></div>
-            </div>
-            <div class="calc-campo">
-              <label for="vcVencimento">Data de vencimento da opção</label>
-              <input type="date" id="vcVencimento" />
-            </div>
-          </div>
-
-          <div class="calc-grid-2">
-            <div class="calc-campo">
-              <label for="vcQtd">Quantidade de ações (opcional)</label>
-              <input type="number" id="vcQtd" min="1" step="1" placeholder="Ex: 100" />
-            </div>
-            <div class="calc-campo">
-              <label for="vcPrecoMedio">Preço médio da ação (opcional)</label>
-              <div class="calc-input-prefixado"><span class="calc-prefixo">R$</span><input type="text" inputmode="numeric" id="vcPrecoMedio" placeholder="0,00" /></div>
-            </div>
-          </div>
-          <p class="calc-ajuda" style="margin-top:-6px;">
-            Quantidade e preço médio são opcionais: preencha se quiser ver o resultado também em R$ e o lucro total
-            considerando o que você pagou pela ação (não só a partir de hoje).
-          </p>
-
-          <div class="calc-campo">
-            <label for="vcDelta">
-              Delta da opção (opcional)
-              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="opcao-delta" aria-label="O que é Delta?" title="">?</button>
-            </label>
-            <input type="text" id="vcDelta" inputmode="decimal" placeholder="Ex: 0,30 (ou 30)" />
-          </div>
-          <p class="calc-ajuda" style="margin-top:-6px;">
-            Se você souber o Delta da opção (sua corretora mostra isso na grade de opções), preencha para ver a
-            probabilidade aproximada de exercício e como ele se compara à "regra de bolso" do lançador coberto.
-          </p>
 
           <div style="display:flex; gap:10px; margin-top:6px;">
             <button class="hg-btn" id="vcBtnCalcular" style="flex:1;">Calcular</button>
