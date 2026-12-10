@@ -834,6 +834,7 @@
       padding: 8px 9px; font-size: 0.82rem; font-family: inherit; min-width: 0;
     }
     .ap-lanc-form #apLAtivo, .ap-lanc-form #carteiraLAtivo { text-transform: uppercase; }
+    .ap-lanc-form.mcrt-rf-form { grid-template-columns: minmax(110px,1.3fr) 100px 100px minmax(90px,1fr) 130px 130px minmax(100px,1fr) auto; }
     .ap-lanc-barra { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .ap-lanc-barra .cmp-btn-secundario { flex: 0 0 auto; }
     .ap-lanc-wrap { max-height: 420px; overflow: auto; margin-top: 10px; border-radius: 8px; }
@@ -858,6 +859,7 @@
     @media (max-width: 900px) {
       .ap-lanc-form { grid-template-columns: 1fr 1fr; }
       .ap-lanc-form .hg-btn { grid-column: 1 / -1; }
+      .ap-lanc-form.mcrt-rf-form { grid-template-columns: 1fr 1fr; }
     }
     .ap-nuvem:empty { display: none; }
     .ap-nuvem.ok { color: var(--accent); }
@@ -9512,7 +9514,7 @@
       </div>
       <div class="calc-corpo">
         <details class="ap-lanc" id="mcrtLancDetails" open>
-          <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg> Lançamentos (compras e vendas)</span> <small id="mcrtLancResumo"></small></summary>
+          <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg> Ações e FIIs — Lançamentos (compras e vendas)</span> <small id="mcrtLancResumo"></small></summary>
           <p class="calc-ajuda" style="margin:6px 0 10px;">
             Lance cada compra e venda com data e custos (corretagem, emolumentos etc.) — a <strong>quantidade acumulada</strong> e
             o <strong>preço médio</strong> de cada ativo são sempre calculados a partir daqui.
@@ -9528,6 +9530,40 @@
           </div>
           <div class="cmp-tabela-wrap ap-lanc-wrap" id="mcrtLWrap" hidden>
             <table class="cmp-tabela ap-tabela" id="mcrtLTabela"></table>
+          </div>
+        </details>
+
+        <details class="ap-lanc" id="mcrtRfDetails" style="margin-top:10px;">
+          <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="2.6"></circle><line x1="6" y1="10" x2="6" y2="15"></line><line x1="18" y1="10" x2="18" y2="15"></line></svg> Renda Fixa — Lançamentos</span> <small id="mcrtRfResumo"></small></summary>
+          <p class="calc-ajuda" style="margin:6px 0 10px;">
+            Lance cada aplicação (CDB, LCI/LCA, Tesouro Direto, debênture...) com emissor, indexador, taxa contratada,
+            data de aplicação e valor aplicado. O <strong>valor atual</strong> é calculado automaticamente (juros compostos desde a
+            data de aplicação, com CDI/Selic/IPCA de hoje — mesmo motor da Calculadora de Renda Fixa e do "Vale a Pena?").
+            Taxa: use "110" para 110% do CDI, "6" para IPCA + 6% a.a., "12" para 12% a.a. prefixado, ou "0,10" para Selic + 0,10% a.a.
+          </p>
+          <div class="ap-lanc-form mcrt-rf-form">
+            <input type="text" id="mcrtRfEmissor" placeholder="Emissor" aria-label="Emissor" />
+            <select id="mcrtRfTipo" aria-label="Tipo de título">
+              <option value="cdb">CDB</option>
+              <option value="lci">LCI</option>
+              <option value="lca">LCA</option>
+              <option value="tesouro">Tesouro Direto</option>
+              <option value="debenture">Debênture</option>
+            </select>
+            <select id="mcrtRfIndexador" aria-label="Indexador">
+              <option value="cdi">CDI</option>
+              <option value="pre">Prefixado</option>
+              <option value="ipca">IPCA+</option>
+              <option value="selic">Selic</option>
+            </select>
+            <input type="number" id="mcrtRfTaxa" placeholder="Taxa contratada" min="0" step="0.01" aria-label="Taxa contratada" />
+            <input type="date" id="mcrtRfDataAplicacao" aria-label="Data de aplicação" />
+            <input type="date" id="mcrtRfDataVencimento" aria-label="Data de vencimento (opcional)" />
+            <input type="number" id="mcrtRfValor" placeholder="Valor aplicado" min="0" step="0.01" aria-label="Valor aplicado" />
+            <button type="button" class="hg-btn" id="mcrtRfBtn">+ Lançar</button>
+          </div>
+          <div class="cmp-tabela-wrap ap-lanc-wrap" id="mcrtRfWrap" hidden>
+            <table class="cmp-tabela ap-tabela" id="mcrtRfTabela"></table>
           </div>
         </details>
 
@@ -14199,6 +14235,11 @@
       let mcAtivosMeta = {}; // ticker -> { kind, nome, preco, moeda }
       let mcCarteira = []; // posição computada: { ticker, kind, nome, preco, moeda, qtd, pm }
       const MC_LANC_LOCAL_KEY = 'vrMinhaCarteiraLancamentos';
+      // Renda Fixa não é agregada por ticker (cada aplicação é um título
+      // próprio, sem cotação ao vivo) — cada lançamento vira uma linha
+      // própria na tabela, calculada direto (ver mcrtRfCalcularLinha).
+      let mcrtRendaFixaLista = []; // { id, emissor, tipo, indexador, taxa, dataAplicacao, dataVencimento, valor, ordem }
+      const MCRT_RF_LOCAL_KEY = 'vrMinhaCarteiraRendaFixa';
       let mcJaCarregada = false;
 
       function mcNovoId() {
@@ -14319,15 +14360,34 @@
         return tr;
       }
 
-      function mcRenderizar() {
-        vazioEl.hidden = mcCarteira.length > 0;
-
+      // Soma Ações/FIIs/ETFs/Internacional (mcCarteira) com Renda Fixa
+      // (mcrtRendaFixaLista) nos 3 cards de resumo do topo — as duas seções
+      // têm suas próprias tabelas, mas o patrimônio total é um só.
+      function mcrtAtualizarResumoGeral() {
         let totalInvestido = 0, valorAtualTotal = 0;
         mcCarteira.forEach(item => {
           if (item.pm > 0) totalInvestido += item.pm * item.qtd;
           valorAtualTotal += (item.preco || 0) * item.qtd;
         });
+        mcrtRendaFixaLista.forEach(l => {
+          const calc = mcrtRfCalcularLinha(l);
+          totalInvestido += l.valor;
+          valorAtualTotal += calc.liquido;
+        });
 
+        vazioEl.hidden = (mcCarteira.length + mcrtRendaFixaLista.length) > 0;
+
+        elTotalInvestido.textContent = hgFormatMoeda(totalInvestido) ?? 'R$ 0,00';
+        elValorAtual.textContent = hgFormatMoeda(valorAtualTotal) ?? 'R$ 0,00';
+        const variacaoValor = valorAtualTotal - totalInvestido;
+        const variacaoPct = totalInvestido > 0 ? (variacaoValor / totalInvestido) * 100 : null;
+        elVariacao.textContent = (totalInvestido > 0 && variacaoPct !== null)
+          ? `${variacaoPct >= 0 ? '+' : ''}${hgFormatNumero(variacaoPct)}% (${hgFormatMoeda(variacaoValor)})`
+          : '—';
+        elVariacao.className = variacaoValor > 0 ? 'ap-pos' : (variacaoValor < 0 ? 'ap-neg' : '');
+      }
+
+      function mcRenderizar() {
         const grupos = [
           { kinds: ['stock'], titulo: tituloAcoes, wrap: wrapAcoes, tbody: tbodyAcoes },
           { kinds: ['fii', 'fiagro', 'fund'], titulo: tituloFiis, wrap: wrapFiis, tbody: tbodyFiis },
@@ -14341,14 +14401,7 @@
           itens.forEach(item => g.tbody.appendChild(mcConstruirLinha(item)));
         });
 
-        elTotalInvestido.textContent = hgFormatMoeda(totalInvestido) ?? 'R$ 0,00';
-        elValorAtual.textContent = hgFormatMoeda(valorAtualTotal) ?? 'R$ 0,00';
-        const variacaoValor = valorAtualTotal - totalInvestido;
-        const variacaoPct = totalInvestido > 0 ? (variacaoValor / totalInvestido) * 100 : null;
-        elVariacao.textContent = (totalInvestido > 0 && variacaoPct !== null)
-          ? `${variacaoPct >= 0 ? '+' : ''}${hgFormatNumero(variacaoPct)}% (${hgFormatMoeda(variacaoValor)})`
-          : '—';
-        elVariacao.className = variacaoValor > 0 ? 'ap-pos' : (variacaoValor < 0 ? 'ap-neg' : '');
+        mcrtAtualizarResumoGeral();
       }
 
       function mcRenderLanc() {
@@ -14535,11 +14588,213 @@
         }
       }
 
+      // ---------- Renda Fixa ----------
+      // Sem ticker nem cotação ao vivo: cada lançamento é uma aplicação
+      // própria, e o "valor atual" é projetado por juros compostos desde a
+      // data de aplicação — mesmo motor (CDI/Selic/IPCA de hoje, tabela
+      // regressiva de IR) já exposto por window.vrRendaFixa (calculadora
+      // "Vale a Pena?"), pra nunca divergir do resto do site.
+      function mcrtTaxaAnualDe(indexador, taxa) {
+        const rf = window.vrRendaFixa;
+        if (!rf) return taxa;
+        if (indexador === 'cdi') return rf.cdiAnual() * taxa / 100;
+        if (indexador === 'selic') return rf.selicAnual() + taxa;
+        if (indexador === 'pre') return taxa;
+        return ((1 + rf.ipcaAnual() / 100) * (1 + taxa / 100) - 1) * 100; // ipca
+      }
+
+      function mcrtSimularRendaFixa(valorAplicado, taxaAnualPct, dias, tributado) {
+        const bruto = valorAplicado * Math.pow(1 + taxaAnualPct / 100, Math.max(dias, 0) / 365);
+        const rendimento = bruto - valorAplicado;
+        const rf = window.vrRendaFixa;
+        const aliquota = tributado && rf && rendimento > 0 ? rf.aliquotaIrRegressiva(Math.max(dias, 1)) : 0;
+        const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
+        const liquido = bruto - ir;
+        return { bruto, rendimento, aliquota, ir, liquido };
+      }
+
+      const MCRT_RF_TIPO_LABEL = { cdb: 'CDB', lci: 'LCI', lca: 'LCA', tesouro: 'Tesouro Direto', debenture: 'Debênture' };
+      // LCI/LCA são isentas de IR para pessoa física; os demais seguem a
+      // tabela regressiva — mesma regra já usada em simularProduto() na
+      // Calculadora de Renda Fixa.
+      const mcrtRfEhTributado = (tipo) => tipo !== 'lci' && tipo !== 'lca';
+
+      function mcrtRfIndexadorLabel(indexador, taxa) {
+        if (indexador === 'cdi') return `${hgFormatNumero(taxa)}% do CDI`;
+        if (indexador === 'pre') return `${hgFormatNumero(taxa)}% a.a. (prefixado)`;
+        if (indexador === 'ipca') return `IPCA + ${hgFormatNumero(taxa)}% a.a.`;
+        return `Selic + ${hgFormatNumero(taxa)}% a.a.`;
+      }
+
+      function mcrtRfCalcularLinha(l) {
+        const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        const aplicacao = new Date(l.dataAplicacao + 'T00:00:00');
+        const dias = Math.round((hoje - aplicacao) / 86400000);
+        const taxaAnualPct = mcrtTaxaAnualDe(l.indexador, l.taxa);
+        const tributado = mcrtRfEhTributado(l.tipo);
+        const calc = mcrtSimularRendaFixa(l.valor, taxaAnualPct, dias, tributado);
+        return { ...l, dias, taxaAnualPct, tributado, ...calc };
+      }
+
+      function mcrtRfConstruirLinha(l) {
+        const calc = mcrtRfCalcularLinha(l);
+        const rendimentoPct = l.valor > 0 ? ((calc.liquido - l.valor) / l.valor) * 100 : 0;
+
+        const tr = document.createElement('tr');
+
+        const tdTitulo = document.createElement('td');
+        const strEmissor = document.createElement('strong'); strEmissor.textContent = l.emissor || '—';
+        const spanTipo = document.createElement('span');
+        spanTipo.style.cssText = 'font-size:0.7rem; color:var(--muted); font-weight:400;';
+        spanTipo.textContent = MCRT_RF_TIPO_LABEL[l.tipo] || l.tipo;
+        tdTitulo.appendChild(strEmissor); tdTitulo.appendChild(document.createElement('br')); tdTitulo.appendChild(spanTipo);
+        tr.appendChild(tdTitulo);
+
+        const addTd = (texto, classe) => {
+          const td = document.createElement('td');
+          if (classe) td.className = classe;
+          td.textContent = texto;
+          tr.appendChild(td);
+          return td;
+        };
+        addTd(mcrtRfIndexadorLabel(l.indexador, l.taxa));
+        addTd(mcDataBr(l.dataAplicacao));
+        addTd(l.dataVencimento ? mcDataBr(l.dataVencimento) : '—');
+        addTd(hgFormatMoeda(l.valor));
+        addTd(hgFormatMoeda(calc.liquido));
+        const classeRend = rendimentoPct > 0 ? 'ap-pos' : (rendimentoPct < 0 ? 'ap-neg' : '');
+        addTd(`${rendimentoPct >= 0 ? '+' : ''}${hgFormatNumero(rendimentoPct)}%`, classeRend);
+
+        const tdRemover = document.createElement('td');
+        const btnRemover = document.createElement('button');
+        btnRemover.type = 'button';
+        btnRemover.className = 'ap-remover';
+        btnRemover.title = 'Resgatar / apagar este lançamento';
+        btnRemover.setAttribute('aria-label', `Apagar lançamento de ${l.emissor || MCRT_RF_TIPO_LABEL[l.tipo]}`);
+        btnRemover.textContent = '✕';
+        btnRemover.addEventListener('click', () => mcrtRfRemover(l.id));
+        tdRemover.appendChild(btnRemover);
+        tr.appendChild(tdRemover);
+
+        return tr;
+      }
+
+      function mcrtRfRender() {
+        const tabela = document.getElementById('mcrtRfTabela');
+        const wrap = document.getElementById('mcrtRfWrap');
+        const resumoEl = document.getElementById('mcrtRfResumo');
+        if (!tabela) return;
+        wrap.hidden = mcrtRendaFixaLista.length === 0;
+        resumoEl.textContent = mcrtRendaFixaLista.length
+          ? `${mcrtRendaFixaLista.length} lançamento(s)`
+          : 'nenhum lançamento ainda';
+        tabela.innerHTML = '';
+        if (!mcrtRendaFixaLista.length) return;
+
+        const thead = document.createElement('thead');
+        thead.innerHTML = `
+          <tr>
+            <th>Título</th><th>Indexador / Taxa</th><th>Aplicação</th><th>Vencimento</th>
+            <th class="ap-num">Valor aplicado</th><th class="ap-num">Valor atual (líquido)</th>
+            <th class="ap-num">Rendimento</th><th></th>
+          </tr>`;
+        tabela.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        const ord = mcrtRendaFixaLista.slice().sort((a, b) => (a.dataAplicacao < b.dataAplicacao ? -1 : a.dataAplicacao > b.dataAplicacao ? 1 : 0));
+        ord.forEach(l => tbody.appendChild(mcrtRfConstruirLinha(l)));
+        tabela.appendChild(tbody);
+      }
+
+      function mcrtRfSalvarLocal() {
+        try { localStorage.setItem(MCRT_RF_LOCAL_KEY, JSON.stringify(mcrtRendaFixaLista)); } catch (e) { /* localStorage indisponível */ }
+      }
+      function mcrtRfCarregarLocal() {
+        try {
+          const lista = JSON.parse(localStorage.getItem(MCRT_RF_LOCAL_KEY));
+          return Array.isArray(lista) ? lista : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function mcrtRfEspelharNaNuvem() {
+        const cliente = obterSupabaseClient();
+        if (!cliente) return;
+        try {
+          const { data: { session } } = await cliente.auth.getSession();
+          if (!session?.user) return;
+          const userId = session.user.id;
+          if (mcrtRendaFixaLista.length) {
+            const up = await cliente.from('minha_carteira_renda_fixa').upsert(mcrtRendaFixaLista.map((l, i) => ({
+              id: l.id, user_id: userId, emissor: l.emissor, tipo_titulo: l.tipo, indexador: l.indexador, taxa: l.taxa,
+              data_aplicacao: l.dataAplicacao, data_vencimento: l.dataVencimento || null, valor: l.valor, ordem: i,
+              updated_at: new Date().toISOString(),
+            })));
+            if (up.error) throw up.error;
+          }
+          let del = cliente.from('minha_carteira_renda_fixa').delete().eq('user_id', userId);
+          if (mcrtRendaFixaLista.length) del = del.not('id', 'in', '(' + mcrtRendaFixaLista.map(l => l.id).join(',') + ')');
+          const rm = await del;
+          if (rm.error) throw rm.error;
+        } catch (e) {
+          console.warn('Supabase: não sincronizou a Renda Fixa da Minha Carteira na nuvem (tabela existe?).', e);
+        }
+      }
+
+      async function mcrtRfAposMudar() {
+        mcrtRfRender();
+        mcrtAtualizarResumoGeral();
+        mcrtRfSalvarLocal();
+        await mcrtRfEspelharNaNuvem();
+      }
+
+      function mcrtRfRemover(id) {
+        mcrtRendaFixaLista = mcrtRendaFixaLista.filter(l => l.id !== id);
+        mcrtRfAposMudar();
+      }
+
+      async function mcrtRfLancar() {
+        const campoEmissor = document.getElementById('mcrtRfEmissor');
+        const campoTipo = document.getElementById('mcrtRfTipo');
+        const campoIndexador = document.getElementById('mcrtRfIndexador');
+        const campoTaxa = document.getElementById('mcrtRfTaxa');
+        const campoDataAplicacao = document.getElementById('mcrtRfDataAplicacao');
+        const campoDataVencimento = document.getElementById('mcrtRfDataVencimento');
+        const campoValor = document.getElementById('mcrtRfValor');
+
+        const emissor = campoEmissor.value.trim();
+        const tipo = campoTipo.value;
+        const indexador = campoIndexador.value;
+        const taxa = Number(campoTaxa.value);
+        const dataAplicacao = campoDataAplicacao.value;
+        const dataVencimento = campoDataVencimento.value || null;
+        const valor = Number(campoValor.value);
+
+        if (!emissor) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o emissor.'; campoEmissor.focus(); return; }
+        if (!dataAplicacao) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data de aplicação.'; campoDataAplicacao.focus(); return; }
+        if (!(taxa >= 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a taxa contratada.'; campoTaxa.focus(); return; }
+        if (!(valor > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o valor aplicado.'; campoValor.focus(); return; }
+
+        mcrtRendaFixaLista.push({
+          id: mcNovoId(), emissor, tipo, indexador, taxa, dataAplicacao, dataVencimento, valor,
+          ordem: mcrtRendaFixaLista.length,
+        });
+        ['mcrtRfEmissor', 'mcrtRfTaxa', 'mcrtRfDataAplicacao', 'mcrtRfDataVencimento', 'mcrtRfValor'].forEach(id => { document.getElementById(id).value = ''; });
+        campoEmissor.focus();
+        statusEl.textContent = '';
+        await mcrtRfAposMudar();
+      }
+
+      document.getElementById('mcrtRfBtn')?.addEventListener('click', mcrtRfLancar);
+      document.getElementById('mcrtRfValor')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mcrtRfLancar(); } });
+
       async function mcCarregarSalvo() {
         if (mcJaCarregada) return;
         mcJaCarregada = true;
 
         let salvosLanc = mcLancCarregarLocal();
+        let salvosRf = mcrtRfCarregarLocal();
 
         const cliente = obterSupabaseClient();
         if (cliente) {
@@ -14568,6 +14823,30 @@
                   }));
                 }
               }
+
+              const { data: dataRf, error: errorRf } = await cliente
+                .from('minha_carteira_renda_fixa')
+                .select('id, emissor, tipo_titulo, indexador, taxa, data_aplicacao, data_vencimento, valor, ordem')
+                .eq('user_id', session.user.id)
+                .order('data_aplicacao')
+                .order('ordem');
+              if (!errorRf && Array.isArray(dataRf)) {
+                if (dataRf.length === 0 && salvosRf.length > 0) {
+                  try {
+                    await cliente.from('minha_carteira_renda_fixa').upsert(salvosRf.map((l, i) => ({
+                      id: l.id, user_id: session.user.id, emissor: l.emissor, tipo_titulo: l.tipo, indexador: l.indexador,
+                      taxa: l.taxa, data_aplicacao: l.dataAplicacao, data_vencimento: l.dataVencimento || null, valor: l.valor, ordem: i,
+                    })));
+                  } catch (e) { /* segue com o que já tinha localmente */ }
+                } else {
+                  salvosRf = dataRf.map((d, i) => ({
+                    id: d.id, emissor: d.emissor, tipo: d.tipo_titulo, indexador: d.indexador, taxa: Number(d.taxa),
+                    dataAplicacao: String(d.data_aplicacao).slice(0, 10),
+                    dataVencimento: d.data_vencimento ? String(d.data_vencimento).slice(0, 10) : null,
+                    valor: Number(d.valor), ordem: d.ordem ?? i,
+                  }));
+                }
+              }
             }
           } catch (e) {
             console.warn('Supabase: não sincronizou a Minha Carteira.', e);
@@ -14575,20 +14854,24 @@
         }
 
         mcLancamentos = salvosLanc;
-        if (!mcLancamentos.length) { mcRenderLanc(); return; }
+        mcrtRendaFixaLista = salvosRf;
 
-        statusEl.className = 'hg-status atencao';
-        statusEl.innerHTML = '<span><strong>Atenção:</strong> carregando sua carteira salva — os totais abaixo ainda não estão completos. Aguarde um instante.</span>';
-        const tickers = [...new Set(mcLancamentos.map(l => l.ticker))];
-        for (const ticker of tickers) {
-          try { await mcBuscarMetadados(ticker); } catch (e) { /* ignora um ativo que falhar, segue os outros */ }
+        if (mcLancamentos.length) {
+          statusEl.className = 'hg-status atencao';
+          statusEl.innerHTML = '<span><strong>Atenção:</strong> carregando sua carteira salva — os totais abaixo ainda não estão completos. Aguarde um instante.</span>';
+          const tickers = [...new Set(mcLancamentos.map(l => l.ticker))];
+          for (const ticker of tickers) {
+            try { await mcBuscarMetadados(ticker); } catch (e) { /* ignora um ativo que falhar, segue os outros */ }
+          }
+          mcAplicarLancamentos();
+          statusEl.className = 'hg-status';
+          statusEl.textContent = '';
+          mcLancSalvarLocal();
         }
-        mcAplicarLancamentos();
-        statusEl.className = 'hg-status';
-        statusEl.textContent = '';
         mcRenderizar();
         mcRenderLanc();
-        mcLancSalvarLocal();
+        mcrtRfRender();
+        mcrtRfSalvarLocal();
       }
 
       document.getElementById('mcrtLBtn')?.addEventListener('click', mcLancar);
