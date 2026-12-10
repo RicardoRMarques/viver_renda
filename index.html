@@ -9874,6 +9874,33 @@
       return _logoSitePromise;
     }
 
+    // Cabeçalho padrão de TODOS os relatórios em PDF do site: faixa navy
+    // no topo (mesma cor do selo do logo), logo no canto ESQUERDO (dentro
+    // da faixa) e "VIVER DE RENDA.DEV.BR" em dourado ao lado, com uma
+    // régua dourada fina logo abaixo — desenhado uma vez (PR #167,
+    // aprovado pelo usuário na Calculadora de IR) e reaproveitado por
+    // todos os demais. Devolve o deslocamento vertical (pt) que o
+    // restante do cabeçalho de cada relatório (título, subtítulo, aviso,
+    // startY da 1ª tabela) precisa somar às suas posições Y antigas, pra
+    // abrir espaço pra faixa sem precisar redesenhar o resto do relatório.
+    function hgDesenharCabecalhoPdfFaixa(doc, logoBase64) {
+      const larguraPagina = doc.internal.pageSize.getWidth();
+      const ALTURA_FAIXA = 26;
+      doc.setFillColor(18, 51, 84);
+      doc.rect(0, 0, larguraPagina, ALTURA_FAIXA, 'F');
+      doc.setFillColor(246, 192, 4);
+      doc.rect(0, ALTURA_FAIXA, larguraPagina, 3, 'F');
+      if (logoBase64) {
+        doc.addImage(logoBase64, 'PNG', 12, 4, 18, 18);
+      }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(246, 192, 4);
+      doc.text('VIVER DE RENDA.DEV.BR', 38, 17);
+      doc.setTextColor(0);
+      return ALTURA_FAIXA + 3;
+    }
+
     // Formatadores compartilhados por todos os widgets da página (busca
     // rápida, índices, análise fundamentalista). Escopo global —
     // fora das IIFEs — para não repetir/perder acesso entre os blocos.
@@ -10828,23 +10855,20 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Comparação Rápida de Indicadores', 40, 40);
+        doc.text('Comparação Rápida de Indicadores', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Comparação educativa baseada em faixas típicas de mercado (as faixas se ajustam ao setor de cada ativo) — não é recomendação de investimento.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -10875,7 +10899,7 @@
         }
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['Indicador', ...lista.map(l => l.ticker)]],
           body,
           theme: 'grid',
@@ -13541,23 +13565,21 @@
 
         const larguraPagina = doc.internal.pageSize.getWidth();
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Carteira de Rendimentos', 40, 40);
+        doc.text('Carteira de Rendimentos', 40, deslocamento + 40);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
-        doc.text('Aviso: simulação educativa com base em dados históricos (12 meses). Dividendos futuros não são garantidos.', 40, 70);
+        doc.text('Aviso: simulação educativa com base em dados históricos (12 meses). Dividendos futuros não são garantidos.', 40, deslocamento + 70);
         const textoIsencao = 'Os ativos, quantidades e preços médios desta carteira foram cadastrados por você mesmo — o site não valida nem se responsabiliza pela exatidão desses dados, nem pelos valores de mercado exibidos, e não recomenda a compra ou venda de nenhum ativo.';
         const linhasIsencao = doc.splitTextToSize(textoIsencao, larguraPagina - 80);
-        doc.text(linhasIsencao, 40, 81);
-        const yAposAvisos = 81 + linhasIsencao.length * 10 + 7;
+        doc.text(linhasIsencao, 40, deslocamento + 81);
+        const yAposAvisos = deslocamento + 81 + linhasIsencao.length * 10 + 7;
         doc.setTextColor(0);
 
         let totalInvestido = 0, totalProventos = 0;
@@ -14770,23 +14792,20 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text(t.nome, 40, 40);
+        doc.text(t.nome, 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo. Preço e taxa de referência do dia — não é garantia de disponibilidade nem recomendação de compra.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -14799,7 +14818,7 @@
           ['Como paga', descricaoPagamento(t)],
         ];
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Características do título']],
           body: linhasDados,
           theme: 'grid',
@@ -15114,23 +15133,20 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Tesouro Direto — Selic x Prefixado x IPCA+', 40, 40);
+        doc.text('Tesouro Direto — Selic x Prefixado x IPCA+', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo. Preço e taxa de referência do dia — não é garantia de disponibilidade nem recomendação de compra.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -15143,7 +15159,7 @@
           linha('Investimento mínimo', t => typeof t.investimento_minimo === 'number' ? hgFormatMoeda(t.investimento_minimo) : '—'),
         ];
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [cabecalho],
           body: linhasDados,
           theme: 'grid',
@@ -15893,28 +15909,25 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Cobertura do FGC', 40, 40);
+        doc.text('Cobertura do FGC', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Aviso: estimativa educativa a partir dos valores informados por você. Não substitui a consulta ao FGC nem à sua instituição.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resumo']],
           body: [
             ['Total aplicado', fmt(c.total)],
@@ -16578,30 +16591,27 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Vale a Pena? — análise da oferta', 40, 40);
+        doc.text('Vale a Pena? — análise da oferta', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo. Analisa a oferta que você informou; não indica onde investir nem substitui a leitura do contrato.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         // ---- A oferta informada ----
         const prazoTexto = a.meses + (a.meses === 1 ? ' mês' : ' meses');
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'A oferta que você informou']],
           body: [
             ['Tipo do título', a.tipo.rotulo],
@@ -17106,23 +17116,20 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Cap Rate — Imóvel x FII', 40, 40);
+        doc.text('Cap Rate — Imóvel x FII', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo. Compara o retorno de renda que você informou; não indica onde investir nem substitui análise própria.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -17134,7 +17141,7 @@
         if (c.temDespesas) linhasDados.push(['Despesas mensais', hgFormatMoeda(c.despesasMensais)]);
         if (c.dyFii) linhasDados.push(['DY anual do FII pra comparar', pct(c.dyFii)]);
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Dados informados']],
           body: linhasDados,
           theme: 'grid',
@@ -17629,29 +17636,26 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('PGBL x VGBL — Qual Previdência Vale Mais?', 40, 40);
+        doc.text('PGBL x VGBL — Qual Previdência Vale Mais?', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo, não é recomendação de produto. Usa a tabela anual tradicional do IR (sem o redutor de 2026); valores aproximados.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         // ---- Os dados informados ----
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Dados informados']],
           body: [
             ['Aporte mensal', moeda(c.aporteMensal)],
@@ -18101,30 +18105,27 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         const nomeSistema = c.sistema === 'sac' ? 'SAC' : 'Price';
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Comprar x Alugar Imóvel', 40, 40);
+        doc.text('Comprar x Alugar Imóvel', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo, não é recomendação. Não inclui IR sobre ganho de capital na venda nem sobre o investimento.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Dados informados']],
           body: [
             ['Valor do imóvel', moeda(c.valorImovel)],
@@ -18570,30 +18571,27 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Consórcio x Financiamento', 40, 40);
+        doc.text('Consórcio x Financiamento', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Conteúdo educativo, não é recomendação. O momento da contemplação no consórcio é incerto por natureza.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         const nomeSistemaFinanc = c.sistemaFinanc === 'sac' ? 'SAC' : 'Price';
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Dados informados']],
           body: [
             ['Valor do bem', moeda(c.valorBem)],
@@ -19949,19 +19947,19 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logo = await carregarLogoSiteBase64();
-        if (logo) doc.addImage(logo, 'PNG', larg - 70, 15, 30, 30);
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logo);
 
         doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
-        doc.text('Calculadora de Aportes', 40, 40);
+        doc.text('Calculadora de Aportes', 40, deslocamento + 40);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
-        doc.text('Simulação educativa com o preço mais recente coletado pelo site. Confira o preço na corretora antes de enviar a ordem.', 40, 70);
+        doc.text('Simulação educativa com o preço mais recente coletado pelo site. Confira o preço na corretora antes de enviar a ordem.', 40, deslocamento + 70);
         doc.setTextColor(0);
 
         const cinza = [119, 119, 119];
         doc.autoTable({
-          startY: 86,
+          startY: deslocamento + 86,
           head: [['Patrimônio hoje', 'Aporte', 'Vai investir', 'Troco', 'Patrimônio depois']],
           body: [[fmtMoeda(r.patrimonioAtual), fmtMoeda(r.aporte), fmtMoeda(r.investido), fmtMoeda(r.sobra), fmtMoeda(r.patrimonioDepois)]],
           theme: 'grid',
@@ -20014,18 +20012,17 @@
         const { linhas: lv, totais: tv } = window.vrLinhasVisaoAporte();
         if (lv.length) {
           doc.addPage('a4', 'landscape');
-          const largP = doc.internal.pageSize.getWidth();
-          if (logo) doc.addImage(logo, 'PNG', largP - 70, 15, 30, 30);
+          const deslocamentoP2 = hgDesenharCabecalhoPdfFaixa(doc, logo);
           doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
-          doc.text('Visão da carteira', 40, 40);
+          doc.text('Visão da carteira', 40, deslocamentoP2 + 40);
           doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(90);
-          doc.text('Proventos com "~" são estimativa (cotas x preço x DY 12M). Dia %, P/VP e DY 12M: robôs do site.', 40, 56);
+          doc.text('Proventos com "~" são estimativa (cotas x preço x DY 12M). Dia %, P/VP e DY 12M: robôs do site.', 40, deslocamentoP2 + 56);
           doc.setTextColor(0);
           const semSinal = (v, f) => (typeof v === 'number' ? (v < 0 ? '-' : '') + f(Math.abs(v)) : '-');
           const pct = (v) => (typeof v === 'number' ? fmtNum(v) + '%' : '-');
           const din = (v) => (typeof v === 'number' ? fmtMoeda(v) : '-');
           doc.autoTable({
-            startY: 66,
+            startY: deslocamentoP2 + 66,
             head: [
               [{ content: 'EM CARTEIRA', colSpan: 6, styles: { fillColor: [29, 127, 168] } },
                { content: 'OSCIL.', styles: { fillColor: [192, 80, 77] } },
@@ -23473,21 +23470,18 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Reinvestimento de Dividendos', 40, 40);
+        doc.text('Reinvestimento de Dividendos', 40, deslocamento + 40);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
-        doc.text('Cada ativo com sua própria data de compra e valor investido. Dividendos reaplicados na data de pagamento.', 40, 70);
-        doc.text('Simulação educativa; não considera taxas nem impostos. Rentabilidade passada não garante resultados futuros.', 40, 81);
+        doc.text('Cada ativo com sua própria data de compra e valor investido. Dividendos reaplicados na data de pagamento.', 40, deslocamento + 70);
+        doc.text('Simulação educativa; não considera taxas nem impostos. Rentabilidade passada não garante resultados futuros.', 40, deslocamento + 81);
         doc.setTextColor(0);
 
         const totalInvestido = validos.reduce((s, r) => s + r.valorInvestido, 0);
@@ -23496,7 +23490,7 @@
         const rentGeral = ((totalHoje - totalInvestido) / totalInvestido) * 100;
 
         doc.autoTable({
-          startY: 96,
+          startY: deslocamento + 96,
           head: [['', 'Valores']],
           body: [
             [`Total investido (${validos.length} ativo${validos.length === 1 ? '' : 's'})`, reinvFormatMoeda(totalInvestido)],
@@ -24987,31 +24981,8 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
-        // Teste de novo cabeçalho: faixa navy no topo (cor do selo do
-        // logo), com o logo quadrado agora no canto ESQUERDO (antes ficava
-        // solto no canto direito) e o nome do site em dourado ao lado,
-        // mais uma régua dourada embaixo — mesma paleta do banner novo.
-        // Todo o resto do cabeçalho desce ALTURA_FAIXA + 3pt pra abrir
-        // espaço (só este PDF, por enquanto, como teste).
-        const larguraPagina = doc.internal.pageSize.getWidth();
-        const ALTURA_FAIXA = 26;
-        doc.setFillColor(18, 51, 84);
-        doc.rect(0, 0, larguraPagina, ALTURA_FAIXA, 'F');
-        doc.setFillColor(246, 192, 4);
-        doc.rect(0, ALTURA_FAIXA, larguraPagina, 3, 'F');
-
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          doc.addImage(logoBase64, 'PNG', 12, 4, 18, 18);
-        }
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(246, 192, 4);
-        doc.text('VIVER DE RENDA.DEV.BR', 38, 17);
-        doc.setTextColor(0);
-
-        const deslocamento = ALTURA_FAIXA + 3;
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
@@ -27178,34 +27149,31 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
-        // Logo do site no canto superior direito do relatório.
+        // Cabeçalho do relatório (faixa com o logo + nome do site).
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         // Cabeçalho padrão: título + aviso do site + data/hora de geração.
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Comparação dos Indicadores', 40, 40);
+        doc.text('Comparação dos Indicadores', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         doc.text(
           'Aviso: dados informativos e educacionais, sem recomendação de compra ou venda. Confira sempre a fonte oficial antes de investir.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['Indicador', ...ativos.map(a => a.symbol)]],
           body: linhas.map(l => [l.label, ...ativos.map(a => String(l.get(a)))]),
           theme: 'grid',
@@ -27776,17 +27744,14 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text(`Análise Fundamentalista — ${info.symbol}`, 40, 40);
+        doc.text(`Análise Fundamentalista — ${info.symbol}`, 40, deslocamento + 40);
 
         const nomeSetor = [info.name, info.classification?.sector].filter(Boolean).join(' · ');
-        let y = 58;
+        let y = deslocamento + 58;
         if (nomeSetor) {
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(10);
@@ -30708,29 +30673,26 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
-        // Logo do site no canto superior direito do relatório.
+        // Cabeçalho do relatório (faixa com o logo + nome do site).
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         // Aviso do site + data/hora, sempre no topo do documento.
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação — Calculadora de Renda Fixa', 40, 40);
+        doc.text('Simulação — Calculadora de Renda Fixa', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         doc.text(
           'Aviso: simulação aproximada e educacional, sem garantia de rentabilidade futura. Não substitui o cálculo oficial da sua corretora/banco.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -30750,7 +30712,7 @@
             ['Total líquido recebido (cupons + capital no vencimento)', hgFormatMoeda(r.valorTotalRecebido)],
           ];
           doc.autoTable({
-            startY: 88,
+            startY: deslocamento + 88,
             head: [['', 'Resultado da simulação']],
             body: linhasResumoRm,
             theme: 'grid',
@@ -30806,7 +30768,7 @@
         ];
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resultado da simulação']],
           body: linhasResumo,
           theme: 'grid',
@@ -31662,16 +31624,13 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: 'pt', format: 'a4' });
 
-        // Logo do site no canto superior direito do relatório.
+        // Cabeçalho do relatório (faixa com o logo + nome do site).
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação de Financiamento Imobiliário', 40, 40);
+        doc.text('Simulação de Financiamento Imobiliário', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
@@ -31679,12 +31638,12 @@
         const dataHoraFinanc = `${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHoraFinanc}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         doc.text(
           'Aviso: simulação aproximada e educacional, sem garantia de rentabilidade futura. Não substitui o cálculo oficial da sua corretora/banco.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -31710,7 +31669,7 @@
         ];
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Valores estimados']],
           body: linhasResumo,
           theme: 'grid',
@@ -33586,26 +33545,23 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação — Juros Compostos', 40, 40);
+        doc.text('Simulação — Juros Compostos', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         doc.text(
           'Aviso: simulação educativa com capitalização mensal composta, sem considerar inflação, taxas ou impostos. Não constitui recomendação de investimento.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -33621,7 +33577,7 @@
         ];
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resultado da simulação']],
           body: linhasResumo,
           theme: 'grid',
@@ -34420,23 +34376,20 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
-        // Logo do site no canto superior direito do relatório.
+        // Cabeçalho do relatório (faixa com o logo + nome do site).
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação — Aposentadoria Renda Passiva', 40, 40);
+        doc.text('Simulação — Aposentadoria Renda Passiva', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         // "sem considerar inflação" em negrito, igual ao aviso na tela —
@@ -34448,14 +34401,15 @@
         const avisoParteBold = 'sem considerar inflação';
         const avisoParte3 = ', taxas ou impostos. Não constitui recomendação de investimento.';
         let xAviso = 40;
+        const yAviso = deslocamento + 70;
         doc.setFont('helvetica', 'normal');
-        doc.text(avisoParte1, xAviso, 70);
+        doc.text(avisoParte1, xAviso, yAviso);
         xAviso += doc.getTextWidth(avisoParte1);
         doc.setFont('helvetica', 'bold');
-        doc.text(avisoParteBold, xAviso, 70);
+        doc.text(avisoParteBold, xAviso, yAviso);
         xAviso += doc.getTextWidth(avisoParteBold);
         doc.setFont('helvetica', 'normal');
-        doc.text(avisoParte3, xAviso, 70);
+        doc.text(avisoParte3, xAviso, yAviso);
         doc.setTextColor(0);
 
         // Variáveis informadas pelo usuário + resultado calculado.
@@ -34480,7 +34434,7 @@
         ];
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resultado da simulação']],
           body: linhasResumo,
           theme: 'grid',
@@ -34813,26 +34767,23 @@
         const marca = (campo) => (c.campoCalculado === campo ? ' (calculado)' : '');
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação — Calculadora de Empréstimo', 40, 40);
+        doc.text('Simulação — Calculadora de Empréstimo', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
         doc.text(
           `Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`,
-          40, 58
+          40, deslocamento + 58
         );
         doc.setFontSize(8);
         doc.text(
           'Aviso: cálculo educativo pela Tabela Price, sem seguros, tarifas ou correção monetária. Não substitui a simulação oficial da instituição financeira.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -34846,7 +34797,7 @@
         ];
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resultado do cálculo']],
           body: linhasResumo,
           theme: 'grid',
@@ -35307,26 +35258,23 @@
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
         const logoBase64 = await carregarLogoSiteBase64();
-        if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
-        }
+        const deslocamento = hgDesenharCabecalhoPdfFaixa(doc, logoBase64);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text(`Simulação — Venda Coberta${c.ticker ? ` (${c.ticker})` : ''}`, 40, 40);
+        doc.text(`Simulação — Venda Coberta${c.ticker ? ` (${c.ticker})` : ''}`, 40, deslocamento + 40);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
-        doc.text('Aviso: simulação educativa, sem corretagem, emolumentos ou IR. Não é recomendação de investimento.', 40, 70);
+        doc.text('Aviso: simulação educativa, sem corretagem, emolumentos ou IR. Não é recomendação de investimento.', 40, deslocamento + 70);
         doc.setTextColor(0);
 
         const [vAno, vMes, vDia] = c.vencimentoStr.split('-');
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Dados da operação']],
           body: [
             ['Preço da ação hoje', hgFormatMoeda(c.precoAcao)],
