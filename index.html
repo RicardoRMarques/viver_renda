@@ -833,7 +833,7 @@
       background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px;
       padding: 8px 9px; font-size: 0.82rem; font-family: inherit; min-width: 0;
     }
-    .ap-lanc-form #apLAtivo { text-transform: uppercase; }
+    .ap-lanc-form #apLAtivo, .ap-lanc-form #carteiraLAtivo { text-transform: uppercase; }
     .ap-lanc-barra { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .ap-lanc-barra .cmp-btn-secundario { flex: 0 0 auto; }
     .ap-lanc-wrap { max-height: 420px; overflow: auto; margin-top: 10px; border-radius: 8px; }
@@ -9304,6 +9304,27 @@
         </div>
       </div>
       <div class="calc-corpo">
+        <details class="ap-lanc" id="carteiraLancDetails">
+          <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg> Lançamentos (compras e vendas) <span class="ap-lanc-opcional">(opcional)</span></span> <small id="carteiraLancResumo"></small></summary>
+          <p class="calc-ajuda" style="margin:6px 0 10px;">
+            Lance cada compra e venda com data e custos (corretagem, emolumentos etc.) — a <strong>quantidade acumulada</strong> e o
+            <strong>preço médio</strong> do ativo passam a ser calculados a partir daqui, substituindo o que for digitado direto na
+            tabela abaixo.
+          </p>
+          <div class="ap-lanc-form">
+            <input type="date" id="carteiraLData" aria-label="Data" />
+            <select id="carteiraLOp" aria-label="Operação"><option value="compra">Compra</option><option value="venda">Venda</option></select>
+            <input type="text" id="carteiraLAtivo" placeholder="Ativo" autocomplete="off" list="sugestoesTickersB3" aria-label="Ativo" />
+            <input type="number" id="carteiraLQtd" placeholder="Quantidade" min="1" step="1" aria-label="Quantidade" />
+            <input type="number" id="carteiraLPreco" placeholder="Preço unitário" min="0" step="0.01" aria-label="Preço unitário" />
+            <input type="number" id="carteiraLCustos" placeholder="Custos (opcional)" min="0" step="0.01" aria-label="Custos (corretagem, emolumentos...)" />
+            <button type="button" class="hg-btn" id="carteiraLBtn">+ Lançar</button>
+          </div>
+          <div class="cmp-tabela-wrap ap-lanc-wrap" id="carteiraLWrap" hidden>
+            <table class="cmp-tabela ap-tabela" id="carteiraLTabela"></table>
+          </div>
+        </details>
+
         <div class="carteira-secao-titulo" id="carteiraTituloAcoes" hidden>📈 Ações</div>
         <div class="cmp-tabela-wrap" id="carteiraWrapAcoes" hidden>
           <table class="cmp-tabela carteira-tabela">
@@ -12950,9 +12971,23 @@
       const elYieldMedio = document.getElementById('carteiraYieldMedio');
       if (!btnAbrir || !overlay) return;
 
-      let carteira = []; // { ticker, kind, nome, preco, moeda, dyPercent, proventoMes, qtd }
+      let carteira = []; // { ticker, kind, nome, preco, moeda, dyPercent, proventoMes, qtd, pm, viaLanc }
       const CARTEIRA_LOCAL_KEY = 'vrCarteiraDividendos';
       let carteiraJaCarregada = false; // evita recarregar/duplicar toda vez que o modal reabre
+
+      // Lançamentos (compras e vendas) — histórico próprio desta
+      // calculadora, independente do de Compras & Vendas da Calculadora de
+      // Aportes. Quantidade acumulada e preço médio dos ativos com
+      // lançamentos são calculados a partir daqui (ver carteiraAplicarLancamentos).
+      let carteiraLancamentos = []; // { id, data:'AAAA-MM-DD', op:'compra'|'venda', ticker, kind, qtd, preco, custos, ordem }
+      const CARTEIRA_LANC_LOCAL_KEY = 'vrCarteiraLancamentos';
+      function carteiraNovoId() {
+        try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* segue */ }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      }
+      const carteiraDataBr = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : '—'; };
 
       // Lista curada de tickers comuns (Ações, FIIs e Fiagros/FI-Infra) só
       // para dar sugestão de autocomplete ao digitar — não é a fonte de
@@ -13215,6 +13250,7 @@
         carteiraJaCarregada = true;
 
         let salvos = carteiraCarregarLocal();
+        let salvosLanc = carteiraLancCarregarLocal();
 
         const cliente = obterSupabaseClient();
         if (cliente) {
@@ -13252,13 +13288,40 @@
                   salvos = data.map(d => ({ ...d, pm: d.preco_medio }));
                 }
               }
+
+              const { data: dataLanc, error: errorLanc } = await cliente
+                .from('carteira_lancamentos')
+                .select('id, data, operacao, ticker, kind, quantidade, preco, custos, ordem')
+                .eq('user_id', session.user.id)
+                .order('data')
+                .order('ordem');
+              if (!errorLanc && Array.isArray(dataLanc)) {
+                if (dataLanc.length === 0 && salvosLanc.length > 0) {
+                  // Mesma lógica acima, aplicada aos lançamentos: nuvem vazia
+                  // e já existia histórico só local — sobe uma única vez.
+                  try {
+                    await cliente.from('carteira_lancamentos').upsert(salvosLanc.map((l, i) => ({
+                      id: l.id, user_id: session.user.id, data: l.data, operacao: l.op, ticker: l.ticker,
+                      kind: l.kind || 'stock', quantidade: l.qtd, preco: l.preco, custos: l.custos || 0, ordem: i,
+                    })));
+                  } catch (e) { /* segue com o que já tinha localmente */ }
+                } else {
+                  salvosLanc = dataLanc.map((d, i) => ({
+                    id: d.id, data: String(d.data).slice(0, 10), op: d.operacao === 'venda' ? 'venda' : 'compra',
+                    ticker: d.ticker, kind: d.kind, qtd: Number(d.quantidade), preco: Number(d.preco),
+                    custos: Number(d.custos) || 0, ordem: d.ordem ?? i,
+                  }));
+                }
+              }
             }
           } catch (e) {
             console.warn('Supabase: não sincronizou a carteira salva.', e);
           }
         }
 
-        if (salvos.length === 0) return;
+        carteiraLancamentos = salvosLanc;
+
+        if (salvos.length === 0 && carteiraLancamentos.length === 0) return;
 
         statusEl.className = 'hg-status atencao';
         statusEl.innerHTML = '<span><strong>Atenção:</strong> carregando sua carteira salva — os totais abaixo ainda não estão completos. Aguarde um instante.</span>';
@@ -13271,11 +13334,276 @@
             if (reg && Number(item.pm) > 0) reg.pm = Number(item.pm);
           } catch (e) { /* ignora um ativo que falhar, segue os outros */ }
         }
+        // Hidrata (cotação, nome, DY...) os tickers que só existem via
+        // Lançamentos e ainda não vieram do loop acima.
+        const tickersSoLanc = [...new Set(carteiraLancamentos.map(l => l.ticker))].filter(t => !carteira.find(x => x.ticker === t));
+        for (const ticker of tickersSoLanc) {
+          try { await buscarEEmpilhar(ticker, 0); } catch (e) { /* segue sem esse ativo */ }
+        }
+        carteiraAplicarLancamentos();
         statusEl.className = 'hg-status';
         statusEl.textContent = '';
         renderizar();
+        carteiraRenderLanc();
         carteiraSalvarLocal(); // já garante que o localStorage também reflete o que veio da nuvem
+        carteiraLancSalvarLocal();
       }
+
+      // ---------- Lançamentos (compras e vendas) ----------
+      // Mesmo algoritmo de custo médio ponderado da Calculadora de Aportes
+      // (ver calcularLancamentos lá), mas com histórico próprio: custos são
+      // informados por lançamento (sem rateio entre operações do mesmo dia)
+      // e não há campo de IRRF — só o que foi pedido aqui (data e custos).
+      function carteiraCalcularLancamentos(lista) {
+        const ord = lista.slice().sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : (a.ordem || 0) - (b.ordem || 0)));
+        const pos = new Map(); // ticker -> { qtd, custo }
+        const linhas = ord.map(l => {
+          const subtotal = l.qtd * l.preco;
+          const p0 = pos.get(l.ticker) || { qtd: 0, custo: 0 };
+          const p = { ...p0 };
+          let totalOp, resultado = null, erro = null;
+          if (l.op === 'compra') {
+            totalOp = subtotal + (l.custos || 0);
+            p.custo += totalOp; p.qtd += l.qtd;
+          } else {
+            totalOp = subtotal - (l.custos || 0);
+            const pm = p.qtd > 0 ? p.custo / p.qtd : 0;
+            if (l.qtd > p.qtd + 1e-9) erro = `Venda de ${l.qtd} cotas com só ${Math.round(p.qtd)} em carteira nessa data.`;
+            const vendida = Math.min(l.qtd, p.qtd);
+            resultado = totalOp - pm * l.qtd;
+            p.custo -= pm * vendida; p.qtd -= vendida;
+            if (p.qtd <= 1e-9) { p.qtd = 0; p.custo = 0; }
+          }
+          pos.set(l.ticker, p);
+          return { ...l, subtotal, totalOp, custoAcum: p.custo, qtdAcum: p.qtd, pm: p.qtd > 0 ? p.custo / p.qtd : null, resultado, erro };
+        });
+        return { linhas, posicoes: pos };
+      }
+
+      // Leva a posição (qtd acumulada) e o preço médio dos lançamentos para
+      // os itens correspondentes da carteira — eles ficam travados na
+      // tabela principal (ver linhaHtml) enquanto tiverem lançamentos.
+      function carteiraAplicarLancamentos() {
+        const { posicoes } = carteiraCalcularLancamentos(carteiraLancamentos);
+        carteira.forEach(item => { if (!posicoes.has(item.ticker)) item.viaLanc = false; });
+        posicoes.forEach((p, ticker) => {
+          const item = carteira.find(x => x.ticker === ticker);
+          if (!item) return; // hidratado via buscarEEmpilhar antes de chegar aqui
+          item.qtd = Math.round(p.qtd);
+          item.pm = p.qtd > 0 ? p.custo / p.qtd : null;
+          item.viaLanc = true;
+        });
+      }
+
+      function carteiraRenderLanc() {
+        const tabela = document.getElementById('carteiraLTabela');
+        const wrap = document.getElementById('carteiraLWrap');
+        const resumoEl = document.getElementById('carteiraLancResumo');
+        if (!tabela) return;
+        const { linhas } = carteiraCalcularLancamentos(carteiraLancamentos);
+        wrap.hidden = carteiraLancamentos.length === 0;
+        const nCompras = carteiraLancamentos.filter(l => l.op === 'compra').length;
+        resumoEl.textContent = carteiraLancamentos.length
+          ? `${carteiraLancamentos.length} lançamento(s) · ${nCompras} compra(s), ${carteiraLancamentos.length - nCompras} venda(s)`
+          : 'nenhum lançamento ainda';
+        tabela.innerHTML = '';
+        if (!carteiraLancamentos.length) return;
+        const dm = (v) => (typeof v === 'number' ? hgFormatMoeda(v) : '—');
+        const zeroTraco = (v) => (v > 0.004 ? hgFormatMoeda(v) : '—');
+
+        // Cabeçalho: texto fixo, sem dado do usuário — innerHTML aqui é seguro.
+        const thead = document.createElement('thead');
+        thead.innerHTML = `
+          <tr>
+            <th>Data</th><th>Operação</th><th>Ativo</th>
+            <th class="ap-num">Quantidade</th><th class="ap-num">Preço unitário</th><th class="ap-num">Custos</th>
+            <th class="ap-num">Valor da operação</th><th class="ap-num">Valor acumulado</th>
+            <th class="ap-num">Qtd acumulada</th><th class="ap-num">Preço médio</th>
+            <th class="ap-num">Resultado</th><th></th>
+          </tr>`;
+        tabela.appendChild(thead);
+
+        // Corpo: ticker/erro vêm do usuário, então cada célula é montada via
+        // textContent/atributo (nunca interpolados numa string de innerHTML).
+        const tbody = document.createElement('tbody');
+        linhas.forEach(l => {
+          const tr = document.createElement('tr');
+          if (l.erro) { tr.className = 'ap-lanc-erro'; tr.title = l.erro; }
+
+          const tdData = document.createElement('td');
+          tdData.textContent = carteiraDataBr(l.data);
+          tr.appendChild(tdData);
+
+          const tdOp = document.createElement('td');
+          const spanOp = document.createElement('span');
+          spanOp.className = `ap-op ap-op-${l.op}`;
+          spanOp.textContent = l.op === 'compra' ? 'COMPRA' : 'VENDA';
+          tdOp.appendChild(spanOp);
+          tr.appendChild(tdOp);
+
+          const tdTicker = document.createElement('td');
+          const strTicker = document.createElement('strong');
+          strTicker.textContent = l.ticker;
+          tdTicker.appendChild(strTicker);
+          tr.appendChild(tdTicker);
+
+          const tdQtd = document.createElement('td');
+          tdQtd.className = 'ap-num'; tdQtd.textContent = String(l.qtd);
+          tr.appendChild(tdQtd);
+
+          const tdPreco = document.createElement('td');
+          tdPreco.className = 'ap-num'; tdPreco.textContent = dm(l.preco);
+          tr.appendChild(tdPreco);
+
+          const tdCustos = document.createElement('td');
+          tdCustos.className = 'ap-num'; tdCustos.textContent = zeroTraco(l.custos);
+          tr.appendChild(tdCustos);
+
+          const tdTotalOp = document.createElement('td');
+          tdTotalOp.className = 'ap-num ap-calc'; tdTotalOp.textContent = dm(l.totalOp);
+          tr.appendChild(tdTotalOp);
+
+          const tdCustoAcum = document.createElement('td');
+          tdCustoAcum.className = 'ap-num ap-calc'; tdCustoAcum.textContent = dm(l.custoAcum);
+          tr.appendChild(tdCustoAcum);
+
+          const tdQtdAcum = document.createElement('td');
+          tdQtdAcum.className = 'ap-num';
+          const strQtdAcum = document.createElement('strong');
+          strQtdAcum.textContent = String(Math.round(l.qtdAcum));
+          tdQtdAcum.appendChild(strQtdAcum);
+          tr.appendChild(tdQtdAcum);
+
+          const tdPm = document.createElement('td');
+          tdPm.className = 'ap-num';
+          const strPm = document.createElement('strong');
+          strPm.textContent = l.pm !== null ? hgFormatMoeda(Math.round(l.pm * 100) / 100) : '—';
+          tdPm.appendChild(strPm);
+          tr.appendChild(tdPm);
+
+          const tdResultado = document.createElement('td');
+          tdResultado.className = 'ap-num';
+          tdResultado.textContent = (l.resultado !== null ? `${l.resultado >= 0 ? '+' : ''}${hgFormatMoeda(l.resultado)}` : '') + (l.erro ? ' ⚠️' : '');
+          tr.appendChild(tdResultado);
+
+          const tdRemover = document.createElement('td');
+          const btnRemover = document.createElement('button');
+          btnRemover.type = 'button';
+          btnRemover.className = 'ap-remover';
+          btnRemover.title = 'Apagar este lançamento';
+          btnRemover.setAttribute('aria-label', `Apagar lançamento de ${l.ticker} em ${carteiraDataBr(l.data)}`);
+          btnRemover.textContent = '✕';
+          btnRemover.addEventListener('click', () => carteiraLancRemover(l.id));
+          tdRemover.appendChild(btnRemover);
+          tr.appendChild(tdRemover);
+
+          tbody.appendChild(tr);
+        });
+        tabela.appendChild(tbody);
+      }
+
+      async function carteiraAposMudarLanc() {
+        carteiraAplicarLancamentos();
+        renderizar();
+        carteiraRenderLanc();
+        carteiraSalvarLocal();
+        carteiraLancSalvarLocal();
+        await carteiraLancEspelharNaNuvem();
+      }
+
+      function carteiraLancRemover(id) {
+        carteiraLancamentos = carteiraLancamentos.filter(l => l.id !== id);
+        carteiraAposMudarLanc();
+      }
+
+      async function carteiraLancar() {
+        const campoAtivo = document.getElementById('carteiraLAtivo');
+        const campoData = document.getElementById('carteiraLData');
+        const campoOp = document.getElementById('carteiraLOp');
+        const campoQtd = document.getElementById('carteiraLQtd');
+        const campoPreco = document.getElementById('carteiraLPreco');
+        const campoCustos = document.getElementById('carteiraLCustos');
+        const btn = document.getElementById('carteiraLBtn');
+
+        const ticker = campoAtivo.value.trim().toUpperCase().replace(/^B3:/, '');
+        const op = campoOp.value === 'venda' ? 'venda' : 'compra';
+        const data = campoData.value;
+        const qtd = Math.floor(Number(campoQtd.value));
+        const preco = Number(campoPreco.value);
+        const custos = Math.max(0, Number(campoCustos.value) || 0);
+
+        if (!ticker) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o ativo.'; campoAtivo.focus(); return; }
+        if (!data) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data da operação.'; campoData.focus(); return; }
+        if (!(qtd > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a quantidade.'; campoQtd.focus(); return; }
+        if (!(preco > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o preço unitário.'; campoPreco.focus(); return; }
+
+        btn.disabled = true;
+        statusEl.className = 'hg-status';
+        statusEl.textContent = `Lançando ${ticker}...`;
+        try {
+          let item = carteira.find(x => x.ticker === ticker);
+          if (!item) {
+            const ok = await buscarEEmpilhar(ticker, 0);
+            if (!ok) {
+              statusEl.className = 'hg-status erro';
+              statusEl.textContent = `Não encontrei "${ticker}" como ação, FII, Fiagro, FI-Infra, ETF ou Stock/ETF americano. Confira o ticker digitado.`;
+              return;
+            }
+            item = carteira.find(x => x.ticker === ticker);
+          }
+          carteiraLancamentos.push({
+            id: carteiraNovoId(), data, op, ticker, kind: item ? item.kind : 'stock', qtd, preco, custos,
+            ordem: carteiraLancamentos.length,
+          });
+          ['carteiraLAtivo', 'carteiraLQtd', 'carteiraLPreco', 'carteiraLCustos'].forEach(id => { document.getElementById(id).value = ''; });
+          campoAtivo.focus();
+          statusEl.textContent = '';
+          await carteiraAposMudarLanc();
+        } catch (e) {
+          statusEl.className = 'hg-status erro';
+          statusEl.textContent = 'Não foi possível lançar essa operação agora. Tente novamente.';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function carteiraLancCarregarLocal() {
+        try {
+          const lista = JSON.parse(localStorage.getItem(CARTEIRA_LANC_LOCAL_KEY));
+          return Array.isArray(lista) ? lista : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function carteiraLancSalvarLocal() {
+        try { localStorage.setItem(CARTEIRA_LANC_LOCAL_KEY, JSON.stringify(carteiraLancamentos)); } catch (e) { /* localStorage indisponível */ }
+      }
+
+      async function carteiraLancEspelharNaNuvem() {
+        const cliente = obterSupabaseClient();
+        if (!cliente) return;
+        try {
+          const { data: { session } } = await cliente.auth.getSession();
+          if (!session?.user) return;
+          const userId = session.user.id;
+          if (carteiraLancamentos.length) {
+            const up = await cliente.from('carteira_lancamentos').upsert(carteiraLancamentos.map((l, i) => ({
+              id: l.id, user_id: userId, data: l.data, operacao: l.op, ticker: l.ticker, kind: l.kind || 'stock',
+              quantidade: l.qtd, preco: l.preco, custos: l.custos || 0, ordem: i, updated_at: new Date().toISOString(),
+            })));
+            if (up.error) throw up.error;
+          }
+          let del = cliente.from('carteira_lancamentos').delete().eq('user_id', userId);
+          if (carteiraLancamentos.length) del = del.not('id', 'in', '(' + carteiraLancamentos.map(l => l.id).join(',') + ')');
+          const rm = await del;
+          if (rm.error) throw rm.error;
+        } catch (e) {
+          console.warn('Supabase: não sincronizou os lançamentos da carteira na nuvem (tabela existe?).', e);
+        }
+      }
+
+      document.getElementById('carteiraLBtn')?.addEventListener('click', carteiraLancar);
+      document.getElementById('carteiraLPreco')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); carteiraLancar(); } });
 
       // Mover (arrastar pela barra de título) e redimensionar (puxando o
       // canto) o modal — só faz sentido em telas ≥640px (ver CSS
@@ -13430,18 +13758,24 @@
         const investimento = (item.preco || 0) * item.qtd;
         const proventoTotal = (item.proventoMes || 0) * item.qtd;
         const pctCarteira = totalInvestidoCarteira > 0 ? (investimento / totalInvestidoCarteira) * 100 : 0;
+        const pmCelula = item.viaLanc
+          ? `<strong>${item.pm > 0 ? hgFormatMoeda(item.pm) : '—'}</strong><br><small style="color:var(--muted);">via Lançamentos</small>`
+          : `<input type="number" class="pm-input-carteira" min="0" step="0.01" value="${item.pm > 0 ? item.pm : ''}" data-idx="${idx}" placeholder="opcional" aria-label="Preço médio de ${item.ticker}" style="width:88px; background:var(--deep); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 6px; text-align:right; font-family:inherit;" />`;
+        const qtdCelula = item.viaLanc
+          ? `<strong>${item.qtd}</strong>`
+          : `<input type="number" class="qtd-input-carteira" min="1" value="${item.qtd}" data-idx="${idx}" style="width:70px; background:var(--deep); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 6px; text-align:center; font-family:inherit;" />`;
         return `
           <tr>
             <td class="cmp-label" data-label="Ativo"><strong>${item.ticker}</strong><span style="font-size:0.7rem; color:var(--muted); font-weight:400;">${item.nome}</span></td>
             <td data-label="Preço">${item.preco !== null ? hgFormatMoeda(item.preco, item.moeda) : '—'}</td>
-            <td data-label="Preço médio"><input type="number" class="pm-input-carteira" min="0" step="0.01" value="${item.pm > 0 ? item.pm : ''}" data-idx="${idx}" placeholder="opcional" aria-label="Preço médio de ${item.ticker}" style="width:88px; background:var(--deep); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 6px; text-align:right; font-family:inherit;" /></td>
+            <td data-label="Preço médio">${pmCelula}</td>
             <td data-label="DY (12m)">${item.dyPercent !== null ? `${hgFormatNumero(item.dyPercent)}%` : '—'}</td>
             <td data-label="Provento méd./mês">${item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—'}</td>
-            <td data-label="Qtd."><input type="number" class="qtd-input-carteira" min="1" value="${item.qtd}" data-idx="${idx}" style="width:70px; background:var(--deep); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 6px; text-align:center; font-family:inherit;" /></td>
+            <td data-label="Qtd.">${qtdCelula}</td>
             <td data-label="Valor investido">${hgFormatMoeda(investimento, item.moeda)}</td>
             <td data-label="% da carteira">${hgFormatNumero(pctCarteira)}%</td>
             <td data-label="Proventos/mês"><strong>${hgFormatMoeda(proventoTotal, item.moeda)}</strong></td>
-            <td data-label=""><button type="button" class="carteira-remover" data-idx="${idx}" title="Remover">✕</button></td>
+            <td data-label="">${item.viaLanc ? '' : `<button type="button" class="carteira-remover" data-idx="${idx}" title="Remover">✕</button>`}</td>
           </tr>`;
       }
 
