@@ -29874,6 +29874,7 @@
       const btnCompartilhar = document.getElementById('calcBtnCompartilhar');
       let ultimoCalculo = null;
       let calcChartRanking = null;
+      let calcChartEvolucao = null;
 
       if (!overlay || !btnAbrir) return; // seção não presente nesta página
 
@@ -30261,6 +30262,53 @@
       // (equivalência LCI x CDB, ganho real) são construídas em cima do
       // modelo de reinvestimento e não fazem sentido aqui, então esse
       // modo mostra só o resultado direto (ver simularRendaMensal).
+      // Evolução mês a mês do produto escolhido (Tipo de investimento) —
+      // reaproveita simularProdutoMesAMes() com os MESMOS parâmetros de
+      // resultadoPrincipal, garantindo que o último ponto da série bata
+      // exatamente com "Valor líquido final" mostrado no card acima.
+      async function montarGraficoEvolucaoCalc(linhasMes, valorInicial, prazoMeses) {
+        const canvas = document.getElementById('calcChartEvolucao');
+        if (!canvas) return;
+        await hgCarregarChartJs();
+        if (!document.getElementById('calcChartEvolucao')) return;
+
+        const agruparPorAno = prazoMeses > 24;
+        const passo = agruparPorAno ? 12 : 1;
+        const labels = ['Início'];
+        const liquidoSerie = [valorInicial];
+        const investidoSerie = [valorInicial];
+        for (const l of linhasMes) {
+          if (l.mes % passo === 0 || l.mes === prazoMeses) {
+            labels.push(agruparPorAno ? `Ano ${Math.round(l.mes / 12)}` : `Mês ${l.mes}`);
+            liquidoSerie.push(l.valorLiquido);
+            investidoSerie.push(l.totalInvestido);
+          }
+        }
+
+        if (calcChartEvolucao) calcChartEvolucao.destroy();
+        calcChartEvolucao = new Chart(document.getElementById('calcChartEvolucao'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Valor líquido', data: liquidoSerie, borderColor: HG_COR_PRIMARIA(), backgroundColor: hgCorPrimariaFundo(), fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 },
+              { label: 'Total investido', data: investidoSerie, borderColor: HG_COR_ACCENT(), borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.1, fill: false },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${hgFormatMoeda(c.parsed.y)}` } },
+            },
+            scales: {
+              x: { ticks: { autoSkip: true, maxTicksLimit: 8, color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+      }
+
       async function montarGraficoCalc(produtos, tipoEscolhido) {
         const canvas = document.getElementById('calcChartRanking');
         if (!canvas) return;
@@ -30549,6 +30597,17 @@
               </table>
             </div>
 
+            <div class="hg-grafico-bloco" id="calcGraficoEvolucaoBloco" style="margin-top:14px;">
+              <div class="hg-grafico-titulo" style="margin-top:0;">Evolução patrimonial — ${tipoInfo.nome}</div>
+              <div class="hg-grafico-legenda">
+                <span><span class="hg-grafico-legenda-cor" style="background:#31c3ff;"></span>Valor líquido</span>
+                <span><span class="hg-grafico-legenda-cor" style="background:#7cff92;"></span>Total investido</span>
+              </div>
+              <div class="hg-grafico-wrap">
+                <canvas id="calcChartEvolucao" role="img" aria-label="Gráfico de linha mostrando a evolução do valor líquido e do total investido ao longo do prazo">Gráfico de evolução do investimento.</canvas>
+              </div>
+            </div>
+
             <div class="hg-grafico-bloco" id="calcGraficoBloco" style="margin-top:14px;">
               <div class="hg-grafico-titulo" style="margin-top:0;">Valor líquido final por produto</div>
               <div class="hg-grafico-wrap" style="height:${60 + produtos.length * 34}px;">
@@ -30595,6 +30654,11 @@
         });
 
         montarGraficoCalc(produtos, tipo);
+        const linhasPrincipalMes = simularProdutoMesAMes(
+          { taxaAnualPct: taxaAnual, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ehSelic: tipoInfo.ehSelic },
+          valorInicial, aporteMensal, prazoMeses
+        );
+        montarGraficoEvolucaoCalc(linhasPrincipalMes, valorInicial, prazoMeses);
 
         const prazoTexto = selPrazoUnidade.value === 'anos'
           ? `${prazoInformado} ano${prazoInformado > 1 ? 's' : ''}`
