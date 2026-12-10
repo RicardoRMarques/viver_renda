@@ -834,7 +834,7 @@
       padding: 8px 9px; font-size: 0.82rem; font-family: inherit; min-width: 0;
     }
     .ap-lanc-form #apLAtivo, .ap-lanc-form #carteiraLAtivo { text-transform: uppercase; }
-    .ap-lanc-form.mcrt-rf-form { grid-template-columns: minmax(110px,1.3fr) 100px 100px minmax(90px,1fr) 130px 130px minmax(100px,1fr) auto; }
+    .ap-lanc-form.mcrt-popup-grid { grid-template-columns: 1fr 1fr; }
     .ap-lanc-barra { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .ap-lanc-barra .cmp-btn-secundario { flex: 0 0 auto; }
     .ap-lanc-wrap { max-height: 420px; overflow: auto; margin-top: 10px; border-radius: 8px; }
@@ -859,7 +859,6 @@
     @media (max-width: 900px) {
       .ap-lanc-form { grid-template-columns: 1fr 1fr; }
       .ap-lanc-form .hg-btn { grid-column: 1 / -1; }
-      .ap-lanc-form.mcrt-rf-form { grid-template-columns: 1fr 1fr; }
     }
     .ap-nuvem:empty { display: none; }
     .ap-nuvem.ok { color: var(--accent); }
@@ -9510,24 +9509,12 @@
               <strong id="mcrtVariacao">—</strong>
             </div>
           </div>
+          <button type="button" class="hg-btn" id="mcrtAddAbrirBtn" style="width:100%; margin-top:10px;">+ Adicionar Lançamento</button>
         </div>
       </div>
       <div class="calc-corpo">
         <details class="ap-lanc" id="mcrtLancDetails" open>
           <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg> Ações e FIIs — Lançamentos (compras e vendas)</span> <small id="mcrtLancResumo"></small></summary>
-          <p class="calc-ajuda" style="margin:6px 0 10px;">
-            Lance cada compra e venda com data e custos (corretagem, emolumentos etc.) — a <strong>quantidade acumulada</strong> e
-            o <strong>preço médio</strong> de cada ativo são sempre calculados a partir daqui.
-          </p>
-          <div class="ap-lanc-form">
-            <input type="date" id="mcrtLData" aria-label="Data" />
-            <select id="mcrtLOp" aria-label="Operação"><option value="compra">Compra</option><option value="venda">Venda</option></select>
-            <input type="text" id="mcrtLAtivo" placeholder="Ativo" autocomplete="off" list="sugestoesTickersB3" aria-label="Ativo" />
-            <input type="number" id="mcrtLQtd" placeholder="Quantidade" min="1" step="1" aria-label="Quantidade" />
-            <input type="number" id="mcrtLPreco" placeholder="Preço unitário" min="0" step="0.01" aria-label="Preço unitário" />
-            <input type="number" id="mcrtLCustos" placeholder="Custos (opcional)" min="0" step="0.01" aria-label="Custos (corretagem, emolumentos...)" />
-            <button type="button" class="hg-btn" id="mcrtLBtn">+ Lançar</button>
-          </div>
           <div class="cmp-tabela-wrap ap-lanc-wrap" id="mcrtLWrap" hidden>
             <table class="cmp-tabela ap-tabela" id="mcrtLTabela"></table>
           </div>
@@ -9535,33 +9522,6 @@
 
         <details class="ap-lanc" id="mcrtRfDetails" style="margin-top:10px;">
           <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="2.6"></circle><line x1="6" y1="10" x2="6" y2="15"></line><line x1="18" y1="10" x2="18" y2="15"></line></svg> Renda Fixa — Lançamentos</span> <small id="mcrtRfResumo"></small></summary>
-          <p class="calc-ajuda" style="margin:6px 0 10px;">
-            Lance cada aplicação (CDB, LCI/LCA, Tesouro Direto, debênture...) com emissor, indexador, taxa contratada,
-            data de aplicação e valor aplicado. O <strong>valor atual</strong> é calculado automaticamente (juros compostos desde a
-            data de aplicação, com CDI/Selic/IPCA de hoje — mesmo motor da Calculadora de Renda Fixa e do "Vale a Pena?").
-            Taxa: use "110" para 110% do CDI, "6" para IPCA + 6% a.a., "12" para 12% a.a. prefixado, ou "0,10" para Selic + 0,10% a.a.
-          </p>
-          <div class="ap-lanc-form mcrt-rf-form">
-            <input type="text" id="mcrtRfEmissor" placeholder="Emissor" aria-label="Emissor" />
-            <select id="mcrtRfTipo" aria-label="Tipo de título">
-              <option value="cdb">CDB</option>
-              <option value="lci">LCI</option>
-              <option value="lca">LCA</option>
-              <option value="tesouro">Tesouro Direto</option>
-              <option value="debenture">Debênture</option>
-            </select>
-            <select id="mcrtRfIndexador" aria-label="Indexador">
-              <option value="cdi">CDI</option>
-              <option value="pre">Prefixado</option>
-              <option value="ipca">IPCA+</option>
-              <option value="selic">Selic</option>
-            </select>
-            <input type="number" id="mcrtRfTaxa" placeholder="Taxa contratada" min="0" step="0.01" aria-label="Taxa contratada" />
-            <input type="date" id="mcrtRfDataAplicacao" aria-label="Data de aplicação" />
-            <input type="date" id="mcrtRfDataVencimento" aria-label="Data de vencimento (opcional)" />
-            <input type="number" id="mcrtRfValor" placeholder="Valor aplicado" min="0" step="0.01" aria-label="Valor aplicado" />
-            <button type="button" class="hg-btn" id="mcrtRfBtn">+ Lançar</button>
-          </div>
           <div class="cmp-tabela-wrap ap-lanc-wrap" id="mcrtRfWrap" hidden>
             <table class="cmp-tabela ap-tabela" id="mcrtRfTabela"></table>
           </div>
@@ -9610,13 +9570,91 @@
         </div>
 
         <div id="mcrtVazio" class="calc-ajuda" style="text-align:center; padding:20px 0;">
-          Sua carteira está vazia — lance uma compra em "Lançamentos" acima pra começar.
+          Sua carteira está vazia — clique em "+ Adicionar Lançamento" acima pra começar.
         </div>
 
         <p class="calc-ajuda" style="margin-top:14px;">
           Preço médio vem do seu histórico de lançamentos (custo médio ponderado); preço atual é a cotação ao vivo.
           Simulação educativa; não é recomendação de compra ou venda de nenhum ativo.
         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup: Adicionar Lançamento (Minha Carteira) — reaproveita os mesmos
+       campos/ids de Ações e FIIs / Renda Fixa, só reposicionados aqui;
+       toda a lógica de validação e cálculo continua em mcLancar()/
+       mcrtRfLancar(), sem duplicação. Mesmo padrão do #authOverlay
+       (z-index maior, pra abrir por cima de #mcrtOverlay já aberto). -->
+  <div id="mcrtAddOverlay" class="calc-overlay" style="z-index:2100;" role="dialog" aria-modal="true" aria-labelledby="mcrtAddTitulo" hidden>
+    <div class="calc-modal" style="max-width:560px;">
+      <div class="calc-modal-topo">
+        <h3 id="mcrtAddTitulo">Adicionar Lançamento</h3>
+        <button id="mcrtAddFechar" class="calc-fechar" aria-label="Fechar" title="Fechar">✕</button>
+      </div>
+      <div class="calc-corpo">
+        <label for="mcrtAddTipoAtivo" style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Tipo de ativo</label>
+        <select id="mcrtAddTipoAtivo" style="width:100%; margin-bottom:12px; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px; font-family:inherit;">
+          <option value="acoes-fiis">Ações e FIIs</option>
+          <option value="renda-fixa">Renda Fixa</option>
+        </select>
+
+        <div id="mcrtCamposAcoesFiis">
+          <p class="calc-ajuda" style="margin:0 0 10px;">
+            Lance cada compra e venda com data e custos (corretagem, emolumentos etc.) — a <strong>quantidade acumulada</strong> e
+            o <strong>preço médio</strong> de cada ativo são sempre calculados a partir daqui.
+          </p>
+          <div class="ap-lanc-form mcrt-popup-grid">
+            <input type="date" id="mcrtLData" aria-label="Data" />
+            <select id="mcrtLOp" aria-label="Operação"><option value="compra">Compra</option><option value="venda">Venda</option></select>
+            <input type="text" id="mcrtLAtivo" placeholder="Ativo (ex: HGLG11, PETR4)" autocomplete="off" list="sugestoesTickersB3" aria-label="Ativo" style="grid-column:1 / -1;" />
+            <input type="number" id="mcrtLQtd" placeholder="Quantidade" min="1" step="1" aria-label="Quantidade" />
+            <input type="number" id="mcrtLPreco" placeholder="Preço unitário" min="0" step="0.01" aria-label="Preço unitário" />
+            <input type="number" id="mcrtLCustos" placeholder="Custos (opcional)" min="0" step="0.01" aria-label="Custos (corretagem, emolumentos...)" style="grid-column:1 / -1;" />
+          </div>
+        </div>
+
+        <div id="mcrtCamposRf" hidden>
+          <p class="calc-ajuda" style="margin:0 0 10px;">
+            Sem cotação ao vivo — o <strong>valor atual</strong> é projetado por juros compostos desde a data de aplicação, com
+            CDI/Selic/IPCA de hoje. Taxa: "110" para 110% do CDI, "6" para IPCA + 6% a.a., "12" para 12% a.a. prefixado, ou
+            "0,10" para Selic + 0,10% a.a.
+          </p>
+          <div class="ap-lanc-form mcrt-popup-grid">
+            <input type="text" id="mcrtRfEmissor" placeholder="Emissor" aria-label="Emissor" style="grid-column:1 / -1;" />
+            <select id="mcrtRfTipo" aria-label="Tipo de título">
+              <option value="cdb">CDB</option>
+              <option value="lci">LCI</option>
+              <option value="lca">LCA</option>
+              <option value="tesouro">Tesouro Direto</option>
+              <option value="debenture">Debênture</option>
+            </select>
+            <select id="mcrtRfIndexador" aria-label="Indexador">
+              <option value="cdi">CDI</option>
+              <option value="pre">Prefixado</option>
+              <option value="ipca">IPCA+</option>
+              <option value="selic">Selic</option>
+            </select>
+            <input type="number" id="mcrtRfTaxa" placeholder="Taxa contratada" min="0" step="0.01" aria-label="Taxa contratada" />
+            <input type="number" id="mcrtRfValor" placeholder="Valor aplicado" min="0" step="0.01" aria-label="Valor aplicado" />
+            <label style="font-size:0.78rem; color:var(--muted); align-self:center;">Data de aplicação
+              <input type="date" id="mcrtRfDataAplicacao" aria-label="Data de aplicação" style="width:100%; margin-top:2px;" />
+            </label>
+            <label style="font-size:0.78rem; color:var(--muted); align-self:center;">Data de vencimento (opcional)
+              <input type="date" id="mcrtRfDataVencimento" aria-label="Data de vencimento (opcional)" style="width:100%; margin-top:2px;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="carteira-resumo-card carteira-resumo-destaque" style="margin-top:14px;">
+          <span>Valor total</span>
+          <strong id="mcrtAddValorTotal">R$ 0,00</strong>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <button type="button" class="cmp-btn-secundario" id="mcrtAddCancelar" style="flex:1;">Cancelar</button>
+          <button type="button" class="hg-btn" id="mcrtAddConfirmar" style="flex:1;">+ Adicionar Lançamento</button>
+        </div>
       </div>
     </div>
   </div>
@@ -14546,7 +14584,6 @@
         const campoQtd = document.getElementById('mcrtLQtd');
         const campoPreco = document.getElementById('mcrtLPreco');
         const campoCustos = document.getElementById('mcrtLCustos');
-        const btn = document.getElementById('mcrtLBtn');
 
         const ticker = campoAtivo.value.trim().toUpperCase().replace(/^B3:/, '');
         const op = campoOp.value === 'venda' ? 'venda' : 'compra';
@@ -14555,12 +14592,11 @@
         const preco = Number(campoPreco.value);
         const custos = Math.max(0, Number(campoCustos.value) || 0);
 
-        if (!ticker) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o ativo.'; campoAtivo.focus(); return; }
-        if (!data) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data da operação.'; campoData.focus(); return; }
-        if (!(qtd > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a quantidade.'; campoQtd.focus(); return; }
-        if (!(preco > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o preço unitário.'; campoPreco.focus(); return; }
+        if (!ticker) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o ativo.'; campoAtivo.focus(); return false; }
+        if (!data) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data da operação.'; campoData.focus(); return false; }
+        if (!(qtd > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a quantidade.'; campoQtd.focus(); return false; }
+        if (!(preco > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o preço unitário.'; campoPreco.focus(); return false; }
 
-        btn.disabled = true;
         statusEl.className = 'hg-status';
         statusEl.textContent = `Lançando ${ticker}...`;
         try {
@@ -14569,7 +14605,7 @@
             if (!ok) {
               statusEl.className = 'hg-status erro';
               statusEl.textContent = `Não encontrei "${ticker}" como ação, FII, Fiagro, FI-Infra, ETF ou Stock/ETF americano. Confira o ticker digitado.`;
-              return;
+              return false;
             }
           }
           mcLancamentos.push({
@@ -14577,14 +14613,13 @@
             ordem: mcLancamentos.length,
           });
           ['mcrtLAtivo', 'mcrtLQtd', 'mcrtLPreco', 'mcrtLCustos'].forEach(id => { document.getElementById(id).value = ''; });
-          campoAtivo.focus();
           statusEl.textContent = '';
           await mcAposMudarLanc();
+          return true;
         } catch (e) {
           statusEl.className = 'hg-status erro';
           statusEl.textContent = 'Não foi possível lançar essa operação agora. Tente novamente.';
-        } finally {
-          btn.disabled = false;
+          return false;
         }
       }
 
@@ -14771,23 +14806,20 @@
         const dataVencimento = campoDataVencimento.value || null;
         const valor = Number(campoValor.value);
 
-        if (!emissor) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o emissor.'; campoEmissor.focus(); return; }
-        if (!dataAplicacao) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data de aplicação.'; campoDataAplicacao.focus(); return; }
-        if (!(taxa >= 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a taxa contratada.'; campoTaxa.focus(); return; }
-        if (!(valor > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o valor aplicado.'; campoValor.focus(); return; }
+        if (!emissor) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o emissor.'; campoEmissor.focus(); return false; }
+        if (!dataAplicacao) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data de aplicação.'; campoDataAplicacao.focus(); return false; }
+        if (!(taxa >= 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a taxa contratada.'; campoTaxa.focus(); return false; }
+        if (!(valor > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o valor aplicado.'; campoValor.focus(); return false; }
 
         mcrtRendaFixaLista.push({
           id: mcNovoId(), emissor, tipo, indexador, taxa, dataAplicacao, dataVencimento, valor,
           ordem: mcrtRendaFixaLista.length,
         });
         ['mcrtRfEmissor', 'mcrtRfTaxa', 'mcrtRfDataAplicacao', 'mcrtRfDataVencimento', 'mcrtRfValor'].forEach(id => { document.getElementById(id).value = ''; });
-        campoEmissor.focus();
         statusEl.textContent = '';
         await mcrtRfAposMudar();
+        return true;
       }
-
-      document.getElementById('mcrtRfBtn')?.addEventListener('click', mcrtRfLancar);
-      document.getElementById('mcrtRfValor')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mcrtRfLancar(); } });
 
       async function mcCarregarSalvo() {
         if (mcJaCarregada) return;
@@ -14874,8 +14906,62 @@
         mcrtRfSalvarLocal();
       }
 
-      document.getElementById('mcrtLBtn')?.addEventListener('click', mcLancar);
-      document.getElementById('mcrtLPreco')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mcLancar(); } });
+      // ---------- Popup "Adicionar Lançamento" ----------
+      // Um só popup para os dois tipos de lançamento — o seletor "Tipo de
+      // ativo" troca qual bloco de campos aparece, mas os ids dos campos
+      // continuam os mesmos de sempre (mcrtL*/mcrtRf*): mcLancar() e
+      // mcrtRfLancar() não precisaram mudar nada além de retornar
+      // true/false, pra saber se fecha o popup ou deixa aberto no erro.
+      const addOverlay = document.getElementById('mcrtAddOverlay');
+      const addTipoAtivo = document.getElementById('mcrtAddTipoAtivo');
+      const addCamposAcoesFiis = document.getElementById('mcrtCamposAcoesFiis');
+      const addCamposRf = document.getElementById('mcrtCamposRf');
+      const addValorTotalEl = document.getElementById('mcrtAddValorTotal');
+
+      function mcrtAddAtualizarValorTotal() {
+        let total;
+        if (addTipoAtivo.value === 'renda-fixa') {
+          total = Number(document.getElementById('mcrtRfValor').value) || 0;
+        } else {
+          const qtd = Number(document.getElementById('mcrtLQtd').value) || 0;
+          const preco = Number(document.getElementById('mcrtLPreco').value) || 0;
+          const custos = Number(document.getElementById('mcrtLCustos').value) || 0;
+          total = qtd * preco + custos;
+        }
+        addValorTotalEl.textContent = hgFormatMoeda(total) ?? 'R$ 0,00';
+      }
+
+      function mcrtAddAlternarTipo() {
+        const ehRf = addTipoAtivo.value === 'renda-fixa';
+        addCamposAcoesFiis.hidden = ehRf;
+        addCamposRf.hidden = !ehRf;
+        mcrtAddAtualizarValorTotal();
+      }
+
+      function mcrtAddAbrir() {
+        addOverlay.hidden = false;
+        mcrtAddAlternarTipo();
+      }
+      function mcrtAddFechar() {
+        addOverlay.hidden = true;
+        statusEl.className = 'hg-status';
+        statusEl.textContent = '';
+      }
+
+      document.getElementById('mcrtAddAbrirBtn')?.addEventListener('click', mcrtAddAbrir);
+      document.getElementById('mcrtAddFechar')?.addEventListener('click', mcrtAddFechar);
+      document.getElementById('mcrtAddCancelar')?.addEventListener('click', mcrtAddFechar);
+      addTipoAtivo?.addEventListener('change', mcrtAddAlternarTipo);
+      ['mcrtLQtd', 'mcrtLPreco', 'mcrtLCustos', 'mcrtRfValor'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', mcrtAddAtualizarValorTotal);
+      });
+      document.getElementById('mcrtAddConfirmar')?.addEventListener('click', async () => {
+        const ok = addTipoAtivo.value === 'renda-fixa' ? await mcrtRfLancar() : await mcLancar();
+        if (ok) mcrtAddFechar();
+      });
+      document.getElementById('mcrtLPreco')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('mcrtAddConfirmar').click(); });
+      document.getElementById('mcrtRfValor')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('mcrtAddConfirmar').click(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !addOverlay.hidden) mcrtAddFechar(); });
 
       function abrirModal() {
         overlay.hidden = false;
