@@ -12981,7 +12981,6 @@
       // lançamentos são calculados a partir daqui (ver carteiraAplicarLancamentos).
       let carteiraLancamentos = []; // { id, data:'AAAA-MM-DD', op:'compra'|'venda', ticker, kind, qtd, preco, custos, ordem }
       const CARTEIRA_LANC_LOCAL_KEY = 'vrCarteiraLancamentos';
-      const carteiraEscapar = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       function carteiraNovoId() {
         try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* segue */ }
         return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -13407,38 +13406,100 @@
         resumoEl.textContent = carteiraLancamentos.length
           ? `${carteiraLancamentos.length} lançamento(s) · ${nCompras} compra(s), ${carteiraLancamentos.length - nCompras} venda(s)`
           : 'nenhum lançamento ainda';
-        if (!carteiraLancamentos.length) { tabela.innerHTML = ''; return; }
+        tabela.innerHTML = '';
+        if (!carteiraLancamentos.length) return;
         const dm = (v) => (typeof v === 'number' ? hgFormatMoeda(v) : '—');
         const zeroTraco = (v) => (v > 0.004 ? hgFormatMoeda(v) : '—');
-        tabela.innerHTML = `
-          <thead>
-            <tr>
-              <th>Data</th><th>Operação</th><th>Ativo</th>
-              <th class="ap-num">Quantidade</th><th class="ap-num">Preço unitário</th><th class="ap-num">Custos</th>
-              <th class="ap-num">Valor da operação</th><th class="ap-num">Valor acumulado</th>
-              <th class="ap-num">Qtd acumulada</th><th class="ap-num">Preço médio</th>
-              <th class="ap-num">Resultado</th><th></th>
-            </tr>
-          </thead>
-          <tbody>${linhas.map(l => `
-            <tr class="${l.erro ? 'ap-lanc-erro' : ''}"${l.erro ? ` title="${carteiraEscapar(l.erro)}"` : ''}>
-              <td>${carteiraDataBr(l.data)}</td>
-              <td><span class="ap-op ap-op-${l.op}">${l.op === 'compra' ? 'COMPRA' : 'VENDA'}</span></td>
-              <td><strong>${carteiraEscapar(l.ticker)}</strong></td>
-              <td class="ap-num">${l.qtd}</td>
-              <td class="ap-num">${dm(l.preco)}</td>
-              <td class="ap-num">${zeroTraco(l.custos)}</td>
-              <td class="ap-num ap-calc">${dm(l.totalOp)}</td>
-              <td class="ap-num ap-calc">${dm(l.custoAcum)}</td>
-              <td class="ap-num"><strong>${Math.round(l.qtdAcum)}</strong></td>
-              <td class="ap-num"><strong>${l.pm !== null ? hgFormatMoeda(Math.round(l.pm * 100) / 100) : '—'}</strong></td>
-              <td class="ap-num">${l.resultado !== null ? `${l.resultado >= 0 ? '+' : ''}${hgFormatMoeda(l.resultado)}` : ''}${l.erro ? ' ⚠️' : ''}</td>
-              <td><button type="button" class="ap-remover" data-lanc-id="${carteiraEscapar(l.id)}" title="Apagar este lançamento" aria-label="Apagar lançamento de ${carteiraEscapar(l.ticker)} em ${carteiraDataBr(l.data)}">✕</button></td>
-            </tr>`).join('')}
-          </tbody>`;
-        tabela.querySelectorAll('.ap-remover').forEach(botao => {
-          botao.addEventListener('click', () => carteiraLancRemover(botao.getAttribute('data-lanc-id')));
+
+        // Cabeçalho: texto fixo, sem dado do usuário — innerHTML aqui é seguro.
+        const thead = document.createElement('thead');
+        thead.innerHTML = `
+          <tr>
+            <th>Data</th><th>Operação</th><th>Ativo</th>
+            <th class="ap-num">Quantidade</th><th class="ap-num">Preço unitário</th><th class="ap-num">Custos</th>
+            <th class="ap-num">Valor da operação</th><th class="ap-num">Valor acumulado</th>
+            <th class="ap-num">Qtd acumulada</th><th class="ap-num">Preço médio</th>
+            <th class="ap-num">Resultado</th><th></th>
+          </tr>`;
+        tabela.appendChild(thead);
+
+        // Corpo: ticker/erro vêm do usuário, então cada célula é montada via
+        // textContent/atributo (nunca interpolados numa string de innerHTML).
+        const tbody = document.createElement('tbody');
+        linhas.forEach(l => {
+          const tr = document.createElement('tr');
+          if (l.erro) { tr.className = 'ap-lanc-erro'; tr.title = l.erro; }
+
+          const tdData = document.createElement('td');
+          tdData.textContent = carteiraDataBr(l.data);
+          tr.appendChild(tdData);
+
+          const tdOp = document.createElement('td');
+          const spanOp = document.createElement('span');
+          spanOp.className = `ap-op ap-op-${l.op}`;
+          spanOp.textContent = l.op === 'compra' ? 'COMPRA' : 'VENDA';
+          tdOp.appendChild(spanOp);
+          tr.appendChild(tdOp);
+
+          const tdTicker = document.createElement('td');
+          const strTicker = document.createElement('strong');
+          strTicker.textContent = l.ticker;
+          tdTicker.appendChild(strTicker);
+          tr.appendChild(tdTicker);
+
+          const tdQtd = document.createElement('td');
+          tdQtd.className = 'ap-num'; tdQtd.textContent = String(l.qtd);
+          tr.appendChild(tdQtd);
+
+          const tdPreco = document.createElement('td');
+          tdPreco.className = 'ap-num'; tdPreco.textContent = dm(l.preco);
+          tr.appendChild(tdPreco);
+
+          const tdCustos = document.createElement('td');
+          tdCustos.className = 'ap-num'; tdCustos.textContent = zeroTraco(l.custos);
+          tr.appendChild(tdCustos);
+
+          const tdTotalOp = document.createElement('td');
+          tdTotalOp.className = 'ap-num ap-calc'; tdTotalOp.textContent = dm(l.totalOp);
+          tr.appendChild(tdTotalOp);
+
+          const tdCustoAcum = document.createElement('td');
+          tdCustoAcum.className = 'ap-num ap-calc'; tdCustoAcum.textContent = dm(l.custoAcum);
+          tr.appendChild(tdCustoAcum);
+
+          const tdQtdAcum = document.createElement('td');
+          tdQtdAcum.className = 'ap-num';
+          const strQtdAcum = document.createElement('strong');
+          strQtdAcum.textContent = String(Math.round(l.qtdAcum));
+          tdQtdAcum.appendChild(strQtdAcum);
+          tr.appendChild(tdQtdAcum);
+
+          const tdPm = document.createElement('td');
+          tdPm.className = 'ap-num';
+          const strPm = document.createElement('strong');
+          strPm.textContent = l.pm !== null ? hgFormatMoeda(Math.round(l.pm * 100) / 100) : '—';
+          tdPm.appendChild(strPm);
+          tr.appendChild(tdPm);
+
+          const tdResultado = document.createElement('td');
+          tdResultado.className = 'ap-num';
+          tdResultado.textContent = (l.resultado !== null ? `${l.resultado >= 0 ? '+' : ''}${hgFormatMoeda(l.resultado)}` : '') + (l.erro ? ' ⚠️' : '');
+          tr.appendChild(tdResultado);
+
+          const tdRemover = document.createElement('td');
+          const btnRemover = document.createElement('button');
+          btnRemover.type = 'button';
+          btnRemover.className = 'ap-remover';
+          btnRemover.title = 'Apagar este lançamento';
+          btnRemover.setAttribute('aria-label', `Apagar lançamento de ${l.ticker} em ${carteiraDataBr(l.data)}`);
+          btnRemover.textContent = '✕';
+          btnRemover.addEventListener('click', () => carteiraLancRemover(l.id));
+          tdRemover.appendChild(btnRemover);
+          tr.appendChild(tdRemover);
+
+          tbody.appendChild(tr);
         });
+        tabela.appendChild(tbody);
       }
 
       async function carteiraAposMudarLanc() {
