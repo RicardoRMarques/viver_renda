@@ -24994,7 +24994,7 @@
         // Todo o resto do cabeçalho desce ALTURA_FAIXA + 3pt pra abrir
         // espaço (só este PDF, por enquanto, como teste).
         const larguraPagina = doc.internal.pageSize.getWidth();
-        const ALTURA_FAIXA = 50;
+        const ALTURA_FAIXA = 36;
         doc.setFillColor(18, 51, 84);
         doc.rect(0, 0, larguraPagina, ALTURA_FAIXA, 'F');
         doc.setFillColor(246, 192, 4);
@@ -25002,13 +25002,13 @@
 
         const logoBase64 = await carregarLogoSiteBase64();
         if (logoBase64) {
-          doc.addImage(logoBase64, 'PNG', 15, 10, 30, 30);
+          doc.addImage(logoBase64, 'PNG', 12, 6, 24, 24);
         }
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(17);
+        doc.setFontSize(14);
         doc.setTextColor(246, 192, 4);
-        doc.text('VIVER DE RENDA.DEV.BR', 55, 30);
+        doc.text('VIVER DE RENDA.DEV.BR', 44, 23);
         doc.setTextColor(0);
 
         const deslocamento = ALTURA_FAIXA + 3;
