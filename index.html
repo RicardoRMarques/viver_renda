@@ -24987,24 +24987,44 @@
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
+        // Teste de novo cabeçalho: faixa navy no topo (cor do selo do
+        // logo), com o logo quadrado agora no canto ESQUERDO (antes ficava
+        // solto no canto direito) e o nome do site em dourado ao lado,
+        // mais uma régua dourada embaixo — mesma paleta do banner novo.
+        // Todo o resto do cabeçalho desce ALTURA_FAIXA + 3pt pra abrir
+        // espaço (só este PDF, por enquanto, como teste).
+        const larguraPagina = doc.internal.pageSize.getWidth();
+        const ALTURA_FAIXA = 50;
+        doc.setFillColor(18, 51, 84);
+        doc.rect(0, 0, larguraPagina, ALTURA_FAIXA, 'F');
+        doc.setFillColor(246, 192, 4);
+        doc.rect(0, ALTURA_FAIXA, larguraPagina, 3, 'F');
+
         const logoBase64 = await carregarLogoSiteBase64();
         if (logoBase64) {
-          const larguraPagina = doc.internal.pageSize.getWidth();
-          doc.addImage(logoBase64, 'PNG', larguraPagina - 70, 15, 30, 30);
+          doc.addImage(logoBase64, 'PNG', 15, 10, 30, 30);
         }
 
         doc.setFont('helvetica', 'bold');
+        doc.setFontSize(17);
+        doc.setTextColor(246, 192, 4);
+        doc.text('VIVER DE RENDA.DEV.BR', 55, 30);
+        doc.setTextColor(0);
+
+        const deslocamento = ALTURA_FAIXA + 3;
+
+        doc.setFont('helvetica', 'bold');
         doc.setFontSize(15);
-        doc.text('Simulação — Imposto de Renda sobre Investimentos', 40, 40);
+        doc.text('Simulação — Imposto de Renda sobre Investimentos', 40, deslocamento + 40);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(90);
-        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, 58);
+        doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
           'Aviso: estimativa educativa pelas regras gerais de IR para pessoa física. Não considera prejuízos a compensar nem a sua situação fiscal.',
-          40, 70
+          40, deslocamento + 70
         );
         doc.setTextColor(0);
 
@@ -25034,7 +25054,7 @@
         linhas.push(['Valor líquido recebido', hgFormatMoeda(c.valorLiquido)]);
 
         doc.autoTable({
-          startY: 88,
+          startY: deslocamento + 88,
           head: [['', 'Resultado do cálculo']],
           body: linhas,
           theme: 'grid',
