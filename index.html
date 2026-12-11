@@ -1121,6 +1121,15 @@
       font-size: 1rem; line-height: 1; padding: 2px 6px;
     }
     .carteira-remover:hover { color: #e05555; }
+    /* Nome do ativo clicável (Minha Carteira) — leva pra Consulta Rápida
+       com a cotação daquele ticker. Um <button> por baixo (teclado/leitor
+       de tela), mas sem parecer botão: herda peso/tamanho do texto ao
+       redor e só ganha sublinhado pontilhado, igual um link discreto. */
+    .mcrt-ticker-link {
+      background: none; border: none; padding: 0; margin: 0; font: inherit; font-weight: 700;
+      color: var(--primary); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px;
+    }
+    .mcrt-ticker-link:hover, .mcrt-ticker-link:focus-visible { text-decoration-style: solid; }
     /* Cabeçalho + formulário de adicionar ativo + cards de resumo fixos
        no topo do modal: com muitos ativos na carteira, o .calc-modal
        inteiro rola verticalmente (ver comentário acima sobre
@@ -14379,6 +14388,32 @@
         });
       }
 
+      // Nome do ativo clicável, levando pra Consulta Rápida (fora do
+      // modal) com a cotação daquele ticker — window.hgConsultarAtivo já
+      // existe pra isso (usada hoje pelos rankings de "Explore o
+      // mercado" e pelo Mapa de Calor). Fecha o modal antes: ele cobre a
+      // tela inteira, então rolar a página por trás dele não apareceria.
+      // "Internacional" fica de fora — a Consulta Rápida busca sempre
+      // prefixando "B3:", não tem fallback pra ticker americano.
+      function mcCriarLinkTicker(ticker, kind) {
+        if (kind === 'internacional' || typeof window.hgConsultarAtivo !== 'function') {
+          const strTicker = document.createElement('strong');
+          strTicker.textContent = ticker;
+          return strTicker;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mcrt-ticker-link';
+        btn.textContent = ticker;
+        btn.title = `Ver cotação de ${ticker}`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          fecharModal();
+          window.hgConsultarAtivo(ticker);
+        });
+        return btn;
+      }
+
       function mcConstruirLinha(item) {
         const valorInvestido = item.pm > 0 ? item.pm * item.qtd : null;
         const valorAtual = (item.preco || 0) * item.qtd;
@@ -14388,11 +14423,11 @@
         const tr = document.createElement('tr');
         const tdAtivo = document.createElement('td');
         tdAtivo.className = 'cmp-label'; tdAtivo.setAttribute('data-label', 'Ativo');
-        const strTicker = document.createElement('strong'); strTicker.textContent = item.ticker;
+        tdAtivo.appendChild(mcCriarLinkTicker(item.ticker, item.kind));
         const spanNome = document.createElement('span');
         spanNome.style.cssText = 'font-size:0.7rem; color:var(--muted); font-weight:400;';
         spanNome.textContent = item.nome;
-        tdAtivo.appendChild(strTicker); tdAtivo.appendChild(spanNome);
+        tdAtivo.appendChild(spanNome);
         tr.appendChild(tdAtivo);
 
         const addTd = (label, texto, classe) => {
@@ -14572,8 +14607,7 @@
           if (l.erro) { tr.className = 'ap-lanc-erro'; tr.title = l.erro; }
 
           const tdTicker = document.createElement('td');
-          const strTicker = document.createElement('strong'); strTicker.textContent = l.ticker;
-          tdTicker.appendChild(strTicker);
+          tdTicker.appendChild(mcCriarLinkTicker(l.ticker, l.kind));
           tr.appendChild(tdTicker);
 
           const tdOp = document.createElement('td');
