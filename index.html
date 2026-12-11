@@ -1128,6 +1128,11 @@
     .mcrt-ticker-link {
       background: none; border: none; padding: 0; margin: 0; font: inherit; font-weight: 700;
       color: var(--primary); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px;
+      /* <button> tem text-align:center por padrão do navegador — como a
+         célula (.cmp-label) é flex-column e estica o botão pra largura
+         total da coluna, sem isso o ticker aparece deslocado pra direita,
+         desalinhado do cabeçalho "Ativo" e do nome do ativo logo abaixo. */
+      text-align: left; display: block; width: 100%;
     }
     .mcrt-ticker-link:hover, .mcrt-ticker-link:focus-visible { text-decoration-style: solid; }
     /* Cabeçalho + formulário de adicionar ativo + cards de resumo fixos
