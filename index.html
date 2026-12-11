@@ -14739,7 +14739,9 @@
       }
 
       function mcLancRemover(id) {
-        mcLancamentos = mcLancamentos.filter(l => l.id !== id);
+        const l = mcLancamentos.find(x => x.id === id);
+        if (!l || !confirm(`Apagar a ${l.op} de ${l.qtd} ${l.ticker} em ${mcDataBr(l.data)}?`)) return;
+        mcLancamentos = mcLancamentos.filter(x => x.id !== id);
         mcAposMudarLanc();
       }
 
@@ -14951,7 +14953,9 @@
       }
 
       function mcrtRfRemover(id) {
-        mcrtRendaFixaLista = mcrtRendaFixaLista.filter(l => l.id !== id);
+        const l = mcrtRendaFixaLista.find(x => x.id === id);
+        if (!l || !confirm(`Apagar o lançamento de ${l.emissor || MCRT_RF_TIPO_LABEL[l.tipo]} (Renda Fixa)?`)) return;
+        mcrtRendaFixaLista = mcrtRendaFixaLista.filter(x => x.id !== id);
         mcrtRfAposMudar();
       }
 
