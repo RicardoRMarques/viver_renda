@@ -14558,7 +14558,7 @@
         const thead = document.createElement('thead');
         thead.innerHTML = `
           <tr>
-            <th>Data</th><th>Operação</th><th>Ativo</th>
+            <th>Ativo</th><th>Operação</th><th>Data</th>
             <th class="ap-num">Quantidade</th><th class="ap-num">Preço unitário</th><th class="ap-num">Custos</th>
             <th class="ap-num">Valor da operação</th><th class="ap-num">Valor acumulado</th>
             <th class="ap-num">Qtd acumulada</th><th class="ap-num">Preço médio</th>
@@ -14571,7 +14571,10 @@
           const tr = document.createElement('tr');
           if (l.erro) { tr.className = 'ap-lanc-erro'; tr.title = l.erro; }
 
-          const tdData = document.createElement('td'); tdData.textContent = mcDataBr(l.data); tr.appendChild(tdData);
+          const tdTicker = document.createElement('td');
+          const strTicker = document.createElement('strong'); strTicker.textContent = l.ticker;
+          tdTicker.appendChild(strTicker);
+          tr.appendChild(tdTicker);
 
           const tdOp = document.createElement('td');
           const spanOp = document.createElement('span');
@@ -14580,10 +14583,7 @@
           tdOp.appendChild(spanOp);
           tr.appendChild(tdOp);
 
-          const tdTicker = document.createElement('td');
-          const strTicker = document.createElement('strong'); strTicker.textContent = l.ticker;
-          tdTicker.appendChild(strTicker);
-          tr.appendChild(tdTicker);
+          const tdData = document.createElement('td'); tdData.textContent = mcDataBr(l.data); tr.appendChild(tdData);
 
           const addTd = (texto, classe) => {
             const td = document.createElement('td');
