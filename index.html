@@ -3448,6 +3448,30 @@
       z-index: 1;
     }
     .calc-modal-topo h3 { margin: 0; font-size: 1.05rem; }
+    /* Minha Carteira: logo do site na barra de título do modal, pra reforçar
+       a marca (igual ao cabeçalho do site), com o nome "Dividendos | Viver
+       de Renda" acima do título da ferramenta em letra pequena — só aqui
+       (#mcrtOverlay), sem mexer no .calc-modal-topo genérico usado por
+       todos os outros modais/calculadoras do site. */
+    #mcrtOverlay .mcrt-topo { gap: 10px; }
+    #mcrtOverlay .mcrt-topo-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    #mcrtOverlay .mcrt-topo-logo { width: 32px; height: 32px; }
+    #mcrtOverlay .mcrt-topo-textos { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    #mcrtOverlay .mcrt-topo-site {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #mcrtOverlay .mcrt-topo-textos h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 480px) {
+      #mcrtOverlay .mcrt-topo-site { display: none; }
+      #mcrtOverlay .mcrt-topo-logo { width: 26px; height: 26px; }
+    }
     .calc-fechar {
       background: transparent;
       border: 1px solid var(--border);
@@ -9487,8 +9511,14 @@
   <div id="mcrtOverlay" class="calc-overlay" role="dialog" aria-modal="true" aria-labelledby="mcrtTitulo" hidden>
     <div class="calc-modal carteira-modal">
       <div class="carteira-fixo">
-        <div class="calc-modal-topo">
-          <h3 id="mcrtTitulo">🗂️ Minha Carteira</h3>
+        <div class="calc-modal-topo mcrt-topo">
+          <div class="mcrt-topo-marca">
+            <img src="logo-header-96.png" srcset="logo-header-48.png 48w, logo-header-96.png 96w" sizes="32px" alt="" class="brand-logo mcrt-topo-logo" width="32" height="32" />
+            <div class="mcrt-topo-textos">
+              <span class="mcrt-topo-site">Dividendos | Viver de Renda</span>
+              <h3 id="mcrtTitulo">🗂️ Minha Carteira</h3>
+            </div>
+          </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button type="button" id="mcrtCompartilharLink" class="modal-link-btn"
                     aria-label="Compartilhar o link desta ferramenta"
