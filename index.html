@@ -9495,24 +9495,34 @@
             Lance suas compras e vendas de Ações e FIIs e acompanhe posição, preço médio e valor atual — separado da
             <strong>Carteira de Rendimentos</strong> (que foca em estimar proventos mensais).
           </p>
-          <div class="carteira-resumo-cards">
-            <div class="carteira-resumo-card">
-              <span>Total investido</span>
-              <strong id="mcrtTotalInvestido">R$ 0,00</strong>
-            </div>
+          <div class="carteira-resumo-cards" style="grid-template-columns:1fr;">
             <div class="carteira-resumo-card carteira-resumo-destaque">
-              <span>Valor atual</span>
+              <span>Patrimônio total</span>
               <strong id="mcrtValorAtual">R$ 0,00</strong>
-            </div>
-            <div class="carteira-resumo-card">
-              <span>Variação</span>
-              <strong id="mcrtVariacao">—</strong>
+              <span id="mcrtVariacao" style="text-transform:none; letter-spacing:normal; font-weight:700; font-size:0.82rem;">—</span>
+              <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border); text-transform:none;">
+                <span>Valor investido</span>
+                <strong id="mcrtTotalInvestido" style="display:block; font-size:0.9rem; margin-top:2px;">R$ 0,00</strong>
+              </div>
             </div>
           </div>
           <button type="button" class="hg-btn" id="mcrtAddAbrirBtn" style="width:100%; margin-top:10px;">+ Adicionar Lançamento</button>
         </div>
       </div>
       <div class="calc-corpo">
+        <div class="gc-grid" id="mcrtGraficoGrid" hidden style="margin-bottom:14px;">
+          <div class="gc-card">
+            <h4 class="gc-card-titulo">Ativos na Carteira</h4>
+            <div class="gc-card-corpo">
+              <div class="gc-donut-box">
+                <canvas id="mcrtDonutCanvas"></canvas>
+                <div class="gc-donut-total"><strong id="mcrtDonutTotal">—</strong><span>Total</span></div>
+              </div>
+              <div class="gc-legenda" id="mcrtDonutLegenda"></div>
+            </div>
+          </div>
+        </div>
+
         <details class="ap-lanc" id="mcrtLancDetails" open>
           <summary><span class="ap-lanc-titulo"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg> Ações e FIIs — Lançamentos (compras e vendas)</span> <small id="mcrtLancResumo"></small></summary>
           <div class="cmp-tabela-wrap ap-lanc-wrap" id="mcrtLWrap" hidden>
@@ -14423,6 +14433,87 @@
           ? `${variacaoPct >= 0 ? '+' : ''}${hgFormatNumero(variacaoPct)}% (${hgFormatMoeda(variacaoValor)})`
           : '—';
         elVariacao.className = variacaoValor > 0 ? 'ap-pos' : (variacaoValor < 0 ? 'ap-neg' : '');
+
+        mcrtDesenharDonutAtivos();
+      }
+
+      // ---------- Gráfico "Ativos na Carteira" (donut por tipo) ----------
+      // Mesma ideia da rosca "Por Tipo" dos Gráficos da Carteira de
+      // Rendimentos (gcDesenharDonut), mas própria desta ferramenta —
+      // soma Ações/FIIs/ETFs/Internacional (mcCarteira, valor atual) com
+      // Renda Fixa (mcrtRendaFixaLista, valor líquido projetado).
+      let mcrtGraficoDonut = null;
+      function mcrtPaletaDonut(qtd) {
+        const base = ['#31c3ff', '#7cff92', '#e0b84d', '#ff6b6b', '#a78bfa'];
+        const cores = [];
+        for (let i = 0; i < qtd; i++) cores.push(i < base.length ? base[i] : `hsl(${(i * 47) % 360}, 65%, 60%)`);
+        return cores;
+      }
+
+      async function mcrtDesenharDonutAtivos() {
+        const grid = document.getElementById('mcrtGraficoGrid');
+        const canvasAtual = document.getElementById('mcrtDonutCanvas');
+        if (!grid || !canvasAtual) return;
+
+        const gruposBase = [
+          ['Ações', mcCarteira.filter(x => x.kind === 'stock')],
+          ['FIIs', mcCarteira.filter(x => ['fii', 'fiagro', 'fund'].includes(x.kind))],
+          ['ETFs', mcCarteira.filter(x => x.kind === 'etf')],
+          ['Internacional', mcCarteira.filter(x => x.kind === 'internacional')],
+        ].map(([label, itens]) => [label, itens.reduce((s, i) => s + (i.preco || 0) * i.qtd, 0)]);
+
+        let valorRf = 0;
+        mcrtRendaFixaLista.forEach(l => { valorRf += mcrtRfCalcularLinha(l).liquido; });
+        if (valorRf > 0) gruposBase.push(['Renda Fixa', valorRf]);
+
+        const entradas = gruposBase.filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        grid.hidden = entradas.length === 0;
+        if (!entradas.length) return;
+
+        await hgCarregarChartJs();
+        const canvas = document.getElementById('mcrtDonutCanvas');
+        if (!canvas) return;
+
+        const total = entradas.reduce((s, [, v]) => s + v, 0);
+        const elTotal = document.getElementById('mcrtDonutTotal');
+        elTotal.textContent = hgFormatMoeda(total) ?? '—';
+
+        const labels = entradas.map(([l]) => l);
+        const valores = entradas.map(([, v]) => v);
+        const cores = mcrtPaletaDonut(entradas.length);
+
+        const elLegenda = document.getElementById('mcrtDonutLegenda');
+        elLegenda.innerHTML = '';
+        entradas.forEach(([label, valor], i) => {
+          const pct = total > 0 ? (valor / total) * 100 : 0;
+          const item = document.createElement('div');
+          item.className = 'gc-legenda-item';
+          const cor = document.createElement('span'); cor.className = 'gc-legenda-cor'; cor.style.background = cores[i];
+          const lbl = document.createElement('span'); lbl.className = 'gc-legenda-label'; lbl.title = label; lbl.textContent = label;
+          const val = document.createElement('span'); val.className = 'gc-legenda-valor'; val.textContent = `${hgFormatNumero(pct)}%`;
+          item.appendChild(cor); item.appendChild(lbl); item.appendChild(val);
+          elLegenda.appendChild(item);
+        });
+
+        if (mcrtGraficoDonut) { mcrtGraficoDonut.destroy(); mcrtGraficoDonut = null; }
+        mcrtGraficoDonut = new Chart(canvas, {
+          type: 'doughnut',
+          data: { labels, datasets: [{ data: valores, backgroundColor: cores, borderColor: hgCssVar('--card') || '#111b2e', borderWidth: 2 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false, cutout: '68%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => {
+                    const pct = total > 0 ? (c.parsed / total) * 100 : 0;
+                    return ` ${c.label}: ${hgFormatMoeda(c.parsed)} (${hgFormatNumero(pct)}%)`;
+                  },
+                },
+              },
+            },
+          },
+        });
       }
 
       function mcRenderizar() {
