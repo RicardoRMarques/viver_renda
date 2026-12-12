@@ -16533,8 +16533,17 @@
         } else if (valor > 0) {
           r = simularTitulo(t, valor, aporteMensalCard);
           if (r) {
+            // Juros Semestrais (IPCA+/Prefixado/IGPM+ "com Juros Semestrais"):
+            // ao contrário de um título sem cupom, que capitaliza sozinho até
+            // o vencimento, aqui o cupom sai da aplicação a cada 6 meses — o
+            // valor abaixo só se confirma se cada cupom for reaplicado na
+            // mesma taxa, premissa que vale a pena deixar explícita (ver
+            // GLOSSARIO['tesouro-juros-semestrais-comparar']).
+            const avisoSemestral = t.pagamento === 'semestral'
+              ? '<button type="button" class="hg-info-btn" data-glossario="tesouro-juros-semestrais-comparar" aria-label="Por que esse valor pode estar otimista?" title="">?</button>'
+              : '';
             destaqueHtml =
-              '<span>Valor líquido estimado</span>' +
+              '<span>Valor líquido estimado' + avisoSemestral + '</span>' +
               '<strong>' + hgFormatMoeda(r.liquido) + '</strong>' +
               '<small>bruto ' + hgFormatMoeda(r.bruto) + ' · IR ' + hgFormatNumero(r.aliquota) + '%</small>';
           }
@@ -16561,6 +16570,7 @@
         if (!cardsEl) return;
         const titulos = FAMILIAS_COMPARAR.map(f => tituloSelecionadoComparar(f.familia));
         cardsEl.innerHTML = titulos.map(montarCardComparar).join('');
+        if (typeof window.ligarGlossario === 'function') window.ligarGlossario(cardsEl);
         if (acoesEl) acoesEl.hidden = !titulos.some(t => t);
       }
 
@@ -26903,6 +26913,7 @@
         'tesouro-minimo-col': 'O menor valor que dá pra investir nesse título — geralmente 1% do Preço Unitário (PU).\n\nCálculo: PU ÷ 100. É por isso que títulos de PU mais alto (como os IPCA+ de vencimento distante) ainda têm investimento mínimo baixo.',
         'tesouro-simulacao-col': 'Quanto o valor digitado em "Primeiro investimento" (mais o aporte mensal, se preenchido) renderia LÍQUIDO (já descontado IR e a custódia da B3) se ficasse parado até o vencimento, pela taxa de HOJE.\n\nÉ uma estimativa, não uma promessa: a Selic pode mudar, o IPCA acumulado até lá é só uma projeção, e quem vende o título antes do vencimento pode receber mais ou menos por causa da marcação a mercado.\n\nTítulos que pagam renda mensal (Educa+, Renda+) mostram, em vez disso, uma estimativa da parcela mensal — veja o "?" ao lado do valor pra entender como é calculada e por que é uma aproximação.',
         'tesouro-aporte-mensal': 'Opcional: simula comprar um pouco mais desse título TODO MÊS, além do "Primeiro investimento", até a data de vencimento (ou até a data de conversão, no caso de Educa+/Renda+) — a mesma ideia da simulação de aportes do site oficial do Tesouro Direto.\n\nA conta compõe o saldo mês a mês à taxa de HOJE (a mesma simplificação de sempre: supõe que a taxa não muda no caminho) e aplica o IR regressivo sobre o PRAZO TOTAL, não aporte por aporte — pra um título de vários anos isso já bate nos 15% pra quase todo o período mesmo no cálculo exato, então o erro fica restrito aos ~2 últimos anos antes do vencimento.\n\nNa prática, cada aporte mensal seria uma nova compra (nova taxa do dia), então isso é só uma estimativa de longo prazo supondo a taxa atual constante — não uma simulação de compras futuras reais.',
+        'tesouro-juros-semestrais-comparar': 'Esse valor supõe que você REAPLICA cada cupom semestral assim que ele cai na sua conta, na mesma taxa contratada (ex.: IPCA + 7,48% a.a.) — é a mesma convenção que o Tesouro usa pra divulgar a "taxa até o vencimento" desse título.\n\nDiferente do Tesouro Selic, Prefixado ou IPCA+ SEM Juros Semestrais (que não pagam nada até o vencimento e capitalizam sozinhos, sem você precisar fazer nada), aqui o dinheiro do cupom sai da aplicação a cada 6 meses — só volta a compor se você reinvestir, e não necessariamente na mesma taxa. O Imposto de Renda de cada cupom também é retido na hora (não só no vencimento), o que reduz um pouco a eficiência da composição ao longo do caminho — essa conta não desconta isso, só a alíquota final sobre o total.\n\nPor isso, pra um mesmo número de "IPCA + X% a.a.", um título SEM cupom tende a entregar mais do que este na prática, se você não reinvestir os cupons.',
         'tesouro-parcelado-estimativa': 'Educa+ e Renda+ não pagam tudo de uma vez: você acumula até uma "data de conversão" (15/dez do ano anterior ao início dos pagamentos) e, a partir dali, o principal é devolvido em 60 (Educa+) ou 240 (Renda+) parcelas mensais IGUAIS, cada uma corrigida pelo IPCA — por isso o valor da parcela em reais cresce mês a mês (o "poder de compra" dela é que fica constante).\n\nEssa conta segue a metodologia oficial do Tesouro Direto (documento "Cálculo da Rentabilidade — Tesouro Educa+/Renda+ NTN-B1"): o preço do título é o VNI (um índice que só acompanha o IPCA) vezes uma "Cotação %" que embute a taxa contratada — quanto mais barato em relação ao VNI, maior a taxa. A taxa pactuada define quantos títulos seu dinheiro compra hoje, não o tamanho de cada parcela futura.\n\n⚠️ Duas aproximações ainda ficam por conta desta calculadora: (1) usamos dias CORRIDOS em vez de dias ÚTEIS pra descontar as parcelas (não temos calendário de feriados) — no exemplo do próprio documento oficial, isso gera uma diferença de ~0,1 ponto percentual na "Cotação"; (2) o IPCA usado pra projetar as parcelas futuras é o projetado de HOJE, mantido constante — o IPCA real do futuro certamente vai ser diferente. Pra um número 100% preciso, confira o simulador oficial em tesourodireto.com.br antes de decidir qualquer coisa.',
 
         // --- Cards do modal "Marcação a Mercado" (gráfico de um título público) ---
