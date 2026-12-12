@@ -16684,6 +16684,7 @@
         });
 
         const valorSimulado = hgValorMascarado(inSimular);
+        let yDepoisSimulacao = doc.lastAutoTable.finalY;
         if (valorSimulado > 0) {
           const aporteMensalComparar = hgValorMascarado(inAporteMensal);
           const simDe = (t) => pagaEmParcelas(t) ? null : simularTitulo(t, valorSimulado, aporteMensalComparar);
@@ -16695,6 +16696,17 @@
             if (campo === 'ir') return `${hgFormatNumero(r.aliquota)}%`;
             if (campo === 'investido') return hgFormatMoeda(r.totalInvestido);
             return hgFormatMoeda(r.liquido);
+          };
+          // Mesmos 2 cenários do card na tela (ver simularTituloSemReinvestir
+          // e GLOSSARIO['tesouro-juros-semestrais-comparar']) — só faz
+          // sentido sem aporte mensal (esse cenário não rastreia aportes
+          // futuros).
+          const temSemestralSemAporte = !(aporteMensalComparar > 0) &&
+            titulos.some(t => t && t.pagamento === 'semestral');
+          const celulaSemReinv = (t) => {
+            if (!t || pagaEmParcelas(t) || t.pagamento !== 'semestral') return '—';
+            const r2 = simularTituloSemReinvestir(t, valorSimulado);
+            return r2 ? hgFormatMoeda(r2.liquido) : '—';
           };
           const ySimulacao = doc.lastAutoTable.finalY + 24;
           doc.setFont('helvetica', 'bold');
@@ -16714,7 +16726,11 @@
                 ...titulos.map(t => t ? (aporteMensalComparar > 0 ? celulaSim(t, 'investido') : hgFormatMoeda(valorSimulado)) : '—')],
               ['Valor bruto estimado', ...titulos.map(t => t ? celulaSim(t, 'bruto') : '—')],
               ['IR estimado', ...titulos.map(t => t ? celulaSim(t, 'ir') : '—')],
-              ['Valor líquido estimado', ...titulos.map(t => t ? celulaSim(t, 'liquido') : '—')],
+              [temSemestralSemAporte ? 'Valor líquido (reinvestindo os cupons)' : 'Valor líquido estimado',
+                ...titulos.map(t => t ? celulaSim(t, 'liquido') : '—')],
+              ...(temSemestralSemAporte
+                ? [['Valor líquido (sem reinvestir os cupons)', ...titulos.map(celulaSemReinv)]]
+                : []),
             ],
             theme: 'grid',
             styles: { fontSize: 8.5, cellPadding: 6, halign: 'center' },
@@ -16726,10 +16742,24 @@
             },
             columnStyles: { 0: { fontStyle: 'bold', halign: 'left' } },
           });
+          yDepoisSimulacao = doc.lastAutoTable.finalY;
+
+          if (temSemestralSemAporte) {
+            const yAvisoSemestral = yDepoisSimulacao + 14;
+            const larguraAvisoSemestral = doc.internal.pageSize.getWidth() - 80;
+            const textoAvisoSemestral = 'Título(s) "com Juros Semestrais" pagam cupom a cada 6 meses — por isso aparecem com 2 valores: "reinvestindo os cupons" supõe que cada cupom é reaplicado na mesma taxa contratada (juros compostos, mesma convenção que o Tesouro usa pra divulgar a taxa); "sem reinvestir" supõe que cada cupom é guardado parado, sem reaplicar (juros simples). A realidade fica entre os dois.';
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(8);
+            doc.setTextColor(90);
+            const linhasAvisoSemestral = doc.splitTextToSize(textoAvisoSemestral, larguraAvisoSemestral);
+            doc.text(linhasAvisoSemestral, 40, yAvisoSemestral);
+            doc.setTextColor(0);
+            yDepoisSimulacao = yAvisoSemestral + linhasAvisoSemestral.length * 11;
+          }
         }
 
         const larguraUtil = doc.internal.pageSize.getWidth() - 80;
-        const yRodape = doc.lastAutoTable.finalY + 20;
+        const yRodape = yDepoisSimulacao + 20;
         doc.setFont('helvetica', 'italic');
         doc.setFontSize(8);
         doc.setTextColor(90);
