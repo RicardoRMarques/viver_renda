@@ -9034,11 +9034,18 @@
             <div class="calc-educativo-item">
               <strong>O que esta simulação não cobre</strong>
               <p>
-                O valor do lance (recursos próprios ou FGTS) que muitos usam pra antecipar a contemplação, Imposto
-                de Renda e seguros, o custo de oportunidade específico de cada mês de espera (quanto você deixaria
-                de ganhar, ou de economizar em aluguel, por ainda não ter o bem) e a possibilidade de desistir do
-                consórcio e receber de volta o que pagou, com deduções. É uma comparação do custo nominal das duas
-                formas de pagamento, não uma recomendação de qual escolher.
+                O valor do lance (recursos próprios ou FGTS) que muitos usam pra antecipar a contemplação, seguros e
+                o custo de oportunidade específico de cada mês de espera (quanto você deixaria de ganhar, ou de
+                economizar em aluguel, por ainda não ter o bem) e a possibilidade de desistir do consórcio e receber
+                de volta o que pagou, com deduções. É uma comparação do custo nominal das duas formas de pagamento,
+                não uma recomendação de qual escolher.
+              </p>
+              <p>
+                No cenário "guardar na Renda Fixa", o valor do bem usado como meta fica FIXO no preço de hoje (não
+                considera que pode subir enquanto você junta o dinheiro), o aporte mensal usa sempre a parcela
+                INICIAL (mesmo que a parcela real do consórcio cresça com a correção anual, ou a do financiamento SAC
+                diminua com o tempo), e a taxa do CDI usada é a de hoje, mantida constante — na prática ela muda ao
+                longo dos anos.
               </p>
             </div>
           </div>
@@ -19943,6 +19950,44 @@
         const consorcioMaisBarato = custoTotalConsorcio < custoTotalFinanc;
         const diferencaCustoTotal = Math.abs(custoTotalConsorcio - custoTotalFinanc);
 
+        // ---- Alternativa: guardar a parcela numa Renda Fixa (CDB 100% CDI)
+        // em vez de pagar consórcio/financiamento — em quantos meses esse
+        // dinheiro, já líquido de IR regressivo, junta o bastante pra
+        // comprar o bem à vista. Reaproveita window.vrRendaFixa (mesma fonte
+        // de CDI/IR já usada em "Vale a Pena?", Tesouro e Minha Carteira) —
+        // "ser literalmente a mesma conta", sem duplicar a taxa aqui.
+        function simularAcumuloRendaFixa(aporteMensal, valorAlvo) {
+          if (!(aporteMensal > 0) || !(valorAlvo > 0) || !window.vrRendaFixa) return null;
+          const taxaAnualPct = window.vrRendaFixa.cdiAnual();
+          const taxaMensal = Math.pow(1 + taxaAnualPct / 100, 1 / 12) - 1;
+          let saldoBruto = 0;
+          for (let m = 1; m <= 600; m++) { // teto de 50 anos
+            saldoBruto = saldoBruto * (1 + taxaMensal) + aporteMensal;
+            const totalInvestido = aporteMensal * m;
+            const rendimentoBruto = saldoBruto - totalInvestido;
+            const dias = Math.round(m * 30.44);
+            const aliquota = window.vrRendaFixa.aliquotaIrRegressiva(dias);
+            const ir = rendimentoBruto > 0 ? rendimentoBruto * aliquota / 100 : 0;
+            const liquido = saldoBruto - ir;
+            if (liquido >= valorAlvo) return { meses: m, totalInvestido, liquido, rendimentoLiquido: liquido - totalInvestido, aliquota };
+          }
+          return null;
+        }
+        const acumuloConsorcio = simularAcumuloRendaFixa(parcelaConsorcioInicial, valorBem);
+        const acumuloFinanc = simularAcumuloRendaFixa(parcelaFinancInicial, valorBem);
+        const cardAcumuloHtml = (titulo, aporte, r) => r ? `
+          <div class="cxf-cenario-card">
+            <div class="cxf-cenario-titulo">💰 ${titulo}</div>
+            <div class="cxf-cenario-linha"><span>Aporte mensal (igual à parcela)</span><strong>${moeda(aporte)}</strong></div>
+            <div class="cxf-cenario-linha"><span>Rende a</span><strong>100% do CDI</strong></div>
+            <div class="cxf-cenario-liquido">Junta ${moeda(valorBem)} em ${mesesParaTexto(r.meses)}</div>
+            <p class="calc-ajuda" style="margin:6px 0 0; font-size:0.74rem;">Total investido ${moeda(r.totalInvestido)} · rendeu ${moeda(r.rendimentoLiquido)} líquido (IR ${pct(r.aliquota)})</p>
+          </div>` : `
+          <div class="cxf-cenario-card" style="opacity:0.7;">
+            <div class="cxf-cenario-titulo">💰 ${titulo}</div>
+            <p class="calc-ajuda" style="margin:0;">Não deu pra calcular agora (taxa do CDI indisponível, ou o aporte é baixo demais pra juntar o valor do bem em até 50 anos).</p>
+          </div>`;
+
         // ---- 3 cenários de contemplação ----
         const mesCedo = 1;
         const mesMedio = Math.max(1, Math.round(prazoConsorcioMeses / 2));
@@ -20007,15 +20052,26 @@
           </p>
 
           <p class="calc-ajuda" style="margin-top:14px; margin-bottom:0;">
+            <strong>Ou guarde a parcela numa Renda Fixa</strong>, em vez de pagar consórcio ou financiamento
+            <button type="button" class="hg-info-btn" data-glossario="cxf-guardar-renda-fixa" aria-label="Como essa conta funciona?" title="">?</button>:
+          </p>
+          <div class="cxf-cenarios-grid">
+            ${cardAcumuloHtml('Guardando a parcela do consórcio', parcelaConsorcioInicial, acumuloConsorcio)}
+            ${cardAcumuloHtml('Guardando a parcela do financiamento', parcelaFinancInicial, acumuloFinanc)}
+          </div>
+
+          <p class="calc-ajuda" style="margin-top:14px; margin-bottom:0;">
             <strong>Quando a contemplação pode acontecer</strong> (o grande "mas" do consórcio):
           </p>
           <div class="cxf-cenarios-grid-3">${cardsHtml}</div>`;
+
+        if (typeof window.ligarGlossario === 'function') window.ligarGlossario(resultadoEl);
 
         ultimoCalculoCxf = {
           valorBem, prazoConsorcioMeses, taxaAdmPct, correcaoAnual, fundoReservaPct,
           prazoFinancAnos, taxaJurosFinancAnual, sistemaFinanc, entradaFinanc,
           parcelaConsorcioInicial, custoTotalConsorcio, parcelaFinancInicial, parcelaFinancFinal, custoTotalFinanc,
-          consorcioMaisBarato, diferencaCustoTotal, cenarios,
+          consorcioMaisBarato, diferencaCustoTotal, cenarios, acumuloConsorcio, acumuloFinanc,
         };
         acoesEl.hidden = false;
         montarGraficoCxf(parcelaConsorcioInicial, correcaoAnual, prazoConsorcioMeses, entradaFinanc, nFinanc, parcelaFinancMes);
@@ -20173,6 +20229,27 @@
           columnStyles: { 0: { halign: 'left', fontStyle: 'bold' } },
         });
 
+        const celulaAcumulo = (r, campo) => {
+          if (!r) return '—';
+          if (campo === 'meses') return mesesParaTexto(r.meses);
+          if (campo === 'totalInvestido') return moeda(r.totalInvestido);
+          return moeda(r.liquido);
+        };
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 18,
+          head: [['Guardar a parcela numa Renda Fixa (100% do CDI)', 'Aportando como o consórcio', 'Aportando como o financiamento']],
+          body: [
+            ['Aporte mensal', moeda(c.parcelaConsorcioInicial), moeda(c.parcelaFinancInicial)],
+            ['Tempo até juntar o valor do bem à vista', celulaAcumulo(c.acumuloConsorcio, 'meses'), celulaAcumulo(c.acumuloFinanc, 'meses')],
+            ['Total investido nesse tempo', celulaAcumulo(c.acumuloConsorcio, 'totalInvestido'), celulaAcumulo(c.acumuloFinanc, 'totalInvestido')],
+            ['Valor líquido acumulado (já com IR)', celulaAcumulo(c.acumuloConsorcio, 'liquido'), celulaAcumulo(c.acumuloFinanc, 'liquido')],
+          ],
+          theme: 'grid',
+          styles: { fontSize: 9, cellPadding: 6, halign: 'center' },
+          headStyles: { fillColor: [119, 119, 119], textColor: 255, halign: 'center' },
+          columnStyles: { 0: { halign: 'left', fontStyle: 'bold' } },
+        });
+
         doc.autoTable({
           startY: doc.lastAutoTable.finalY + 18,
           head: [['Cenário de contemplação', 'Mês', 'Pago sem ainda ter o bem']],
@@ -20188,8 +20265,9 @@
           head: [['O que esta simulação NÃO cobre']],
           body: [
             ['O valor de um lance (recursos próprios ou FGTS) pra antecipar a contemplação.'],
-            ['Imposto de Renda, seguros e o custo de oportunidade específico de cada mês de espera.'],
+            ['Seguros e o custo de oportunidade específico de cada mês de espera.'],
             ['A possibilidade de desistir do consórcio e receber de volta o que pagou, com deduções.'],
+            ['No cenário "guardar na Renda Fixa": o valor do bem usado como meta fica fixo no preço de hoje (não considera que pode subir), o aporte mensal usa sempre a parcela inicial e a taxa do CDI é a de hoje, mantida constante.'],
           ],
           theme: 'grid',
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
@@ -27104,6 +27182,7 @@
         'cxf-taxa-administracao': 'O que a administradora do consórcio cobra pra organizar o grupo — é o "lucro" dela, já que o consórcio em si não cobra juros. Normalmente expressa como um percentual TOTAL sobre o valor do bem (ex: 18%), diluído em todas as parcelas do grupo.\n\nDiferente de juros: não cresce com o tempo que falta pagar, é sempre a mesma fatia do valor do bem.',
         'cxf-correcao-consorcio': 'Tanto o valor do bem (carta de crédito) quanto o saldo devedor e as parcelas do consórcio são corrigidos periodicamente por um índice — geralmente o INCC para imóveis, ou uma tabela de preços do fabricante para veículos.\n\nIsso existe pra manter o poder de compra da carta: se o preço do bem sobe, o crédito sobe junto, e as parcelas futuras também.',
         'cxf-fundo-reserva': 'Um percentual a mais, cobrado junto com a taxa de administração, que forma uma reserva pra cobrir calotes de outros participantes do grupo (quem para de pagar). Normalmente pequeno (1% a 3%) e pode ser devolvido ao fim do grupo, se sobrar saldo — depende do regulamento de cada administradora.',
+        'cxf-guardar-renda-fixa': 'Simula guardar, todo mês, o mesmo valor da parcela INICIAL (do consórcio ou do financiamento) numa aplicação de Renda Fixa rendendo 100% do CDI de hoje (mesma fonte usada no resto do site), com Imposto de Renda regressivo real na hora do resgate — mostra em quantos meses esse dinheiro, já líquido de IR, junta o suficiente pra comprar o bem à vista, sem pagar consórcio nem financiamento.\n\nDuas simplificações: (1) o valor do bem usado como meta fica FIXO no preço de hoje, sem levar em conta que ele pode subir enquanto você junta o dinheiro; (2) o aporte mensal é sempre o valor da parcela INICIAL, mesmo que a parcela real do consórcio cresça com a correção anual, ou a do financiamento SAC diminua com o tempo. A taxa do CDI também é a de hoje, mantida constante — na prática ela muda ao longo dos anos.',
       };
 
       let glossarioTooltipEl = document.getElementById('glossarioTooltipGlobal');
