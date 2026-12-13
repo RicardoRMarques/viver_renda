@@ -367,6 +367,9 @@
     }
     .mobile-menu-item:last-child { border-bottom: none; }
     .mobile-menu-item:hover { color: var(--primary); background: rgba(127,127,127,0.08); }
+    /* Mesmo motivo do .nav-dropdown-item[hidden] acima — display:block já
+       definido pra esta classe vence o [hidden] padrão do navegador. */
+    .mobile-menu-item[hidden] { display: none; }
     .mobile-menu-subitem { padding-left: 34px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
     /* Grupo recolhível (Lista de Ações / Lista de FIIs): seta à direita que
        gira quando abre; aberto, o título fica na cor do site. */
@@ -1533,6 +1536,13 @@
       cursor: pointer;
       display: block;
     }
+    /* [hidden] sozinho não bastava aqui: display:block acima (specificity
+       0,1,0) empata com o [hidden]{display:none} do navegador e, por serem
+       da mesma origem (author), quem ganha é o deste <style> — por isso
+       precisa de uma regra própria, mais específica, pra esconder de vez
+       um item de menu (ex: Consórcio x Financiamento, tirado do menu em
+       12/2026). */
+    .nav-dropdown-item[hidden] { display: none; }
     .nav-dropdown-item:hover { background: var(--deep); color: var(--primary); }
     .nav-dropdown-fechar {
       position: absolute; top: 6px; right: 6px; width: 26px; height: 26px;
@@ -5003,7 +5013,9 @@
               <button type="button" class="nav-dropdown-item" id="cxaBtnAbrir">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg> Comprar x Alugar Imóvel
               </button>
-              <button type="button" class="nav-dropdown-item" id="cxfBtnAbrir">
+              <!-- Tirado do menu a pedido do usuário (12/2026) — a calculadora
+                   em si continua no ar, só não aparece mais na navegação. -->
+              <button type="button" class="nav-dropdown-item" id="cxfBtnAbrir" hidden>
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Consórcio x Financiamento
               </button>
               <button type="button" class="nav-dropdown-item" id="rpnBtnAbrir">
@@ -5082,7 +5094,8 @@
     <a class="mobile-menu-item" href="https://yubb.com.br/" target="_blank" rel="noopener noreferrer">🔎 Busca Investimento</a>
     <div class="mobile-menu-separador">Ferramentas</div>
     <button type="button" class="mobile-menu-item" data-mobile-alvo="cxaBtnAbrir"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg> Comprar x Alugar Imóvel</button>
-    <button type="button" class="mobile-menu-item" data-mobile-alvo="cxfBtnAbrir"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Consórcio x Financiamento</button>
+    <!-- Tirado do menu a pedido do usuário (12/2026), igual ao item do menu desktop. -->
+    <button type="button" class="mobile-menu-item" data-mobile-alvo="cxfBtnAbrir" hidden><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Consórcio x Financiamento</button>
     <button type="button" class="mobile-menu-item" data-mobile-alvo="crBtnAbrir"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg> Cap Rate — Imóvel x FII</button>
     <button type="button" class="mobile-menu-item" data-mobile-alvo="pgblBtnAbrir"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9c-4.5-.5-8-4-8-9V7z"></path><path d="M9 12l2 2l4-4"></path></svg> PGBL x VGBL — Qual Previdência Vale Mais?</button>
     <button type="button" class="mobile-menu-item" data-mobile-alvo="navAbrirConversor">💱 Conversor de Moedas</button>
