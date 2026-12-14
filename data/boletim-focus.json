@@ -2,34 +2,30 @@
  "_leia_me": "Mediana das expectativas de mercado (Boletim Focus) do Banco Central — pesquisa semanal com centenas de bancos, gestoras e corretoras sobre pra onde PIB, inflação, juros e câmbio devem ir. Mesmos números do PDF publicado em bcb.gov.br/publicacoes/focus, obtidos pela API aberta 'Expectativas de Mercado' (Olinda/Dados Abertos), não por leitura de PDF. Em 'indicadores', cada chave é um indicador (PIB Total, IPCA, Selic, Câmbio); 'anos' traz a mediana mais recente por ano de referência (ano atual + 3 seguintes); 'historico' traz a série diária da mediana dos últimos ~365 dias, só pros 2 anos de referência mais próximos (os mais acompanhados). Ver seção 'O que o mercado espera' em viverderenda.dev.br.",
  "fonte": "Banco Central do Brasil — Boletim Focus (Expectativas de Mercado)",
  "fonte_url": "https://www.bcb.gov.br/publicacoes/focus",
- "data_pesquisa": "2026-12-04",
- "atualizado_em": "2026-12-12T12:22:13+00:00",
+ "data_pesquisa": "2026-12-11",
+ "atualizado_em": "2026-12-14T18:50:03+00:00",
  "indicadores": {
   "PIB Total": {
    "anos": {
     "2026": {
-     "mediana": 1.7,
-     "numeroRespondentes": 114
+     "mediana": 1.6974,
+     "numeroRespondentes": 116
     },
     "2027": {
-     "mediana": 0.7061,
-     "numeroRespondentes": 113
+     "mediana": 0.7,
+     "numeroRespondentes": 115
     },
     "2028": {
-     "mediana": 1.6,
-     "numeroRespondentes": 89
+     "mediana": 1.585,
+     "numeroRespondentes": 88
     },
     "2029": {
      "mediana": 2.0,
-     "numeroRespondentes": 77
+     "numeroRespondentes": 76
     }
    },
    "historico": {
     "2026": [
-     {
-      "data": "2025-12-12",
-      "mediana": 1.8
-     },
      {
       "data": "2025-12-15",
       "mediana": 1.8
@@ -1001,13 +997,29 @@
      {
       "data": "2026-12-04",
       "mediana": 1.7
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 1.6987
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 1.6987
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 1.6974
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 1.6974
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 1.6974
      }
     ],
     "2027": [
-     {
-      "data": "2025-12-12",
-      "mediana": 1.83
-     },
      {
       "data": "2025-12-15",
       "mediana": 1.83
@@ -1979,6 +1991,26 @@
      {
       "data": "2026-12-04",
       "mediana": 0.7061
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 0.7
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 0.7
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 0.7
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 0.7
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 0.7
      }
     ]
    }
@@ -1986,28 +2018,24 @@
   "IPCA": {
    "anos": {
     "2026": {
-     "mediana": 5.1822,
-     "numeroRespondentes": 143
+     "mediana": 5.2,
+     "numeroRespondentes": 145
     },
     "2027": {
-     "mediana": 5.316,
-     "numeroRespondentes": 142
+     "mediana": 5.3188,
+     "numeroRespondentes": 145
     },
     "2028": {
-     "mediana": 4.0216,
-     "numeroRespondentes": 128
+     "mediana": 4.02,
+     "numeroRespondentes": 129
     },
     "2029": {
      "mediana": 4.0,
-     "numeroRespondentes": 120
+     "numeroRespondentes": 121
     }
    },
    "historico": {
     "2026": [
-     {
-      "data": "2025-12-12",
-      "mediana": 4.1
-     },
      {
       "data": "2025-12-15",
       "mediana": 4.0889
@@ -2979,13 +3007,29 @@
      {
       "data": "2026-12-04",
       "mediana": 5.1822
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 5.182
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 5.182
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 5.1924
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 5.1925
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 5.2
      }
     ],
     "2027": [
-     {
-      "data": "2025-12-12",
-      "mediana": 3.8
-     },
      {
       "data": "2025-12-15",
       "mediana": 3.8
@@ -3957,6 +4001,26 @@
      {
       "data": "2026-12-04",
       "mediana": 5.316
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 5.316
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 5.316
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 5.316
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 5.3188
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 5.3188
      }
     ]
    }
@@ -3965,27 +4029,23 @@
    "anos": {
     "2026": {
      "mediana": 13.75,
-     "numeroRespondentes": 142
+     "numeroRespondentes": 143
     },
     "2027": {
      "mediana": 13.0,
-     "numeroRespondentes": 140
+     "numeroRespondentes": 143
     },
     "2028": {
      "mediana": 11.0,
-     "numeroRespondentes": 124
+     "numeroRespondentes": 125
     },
     "2029": {
      "mediana": 10.5,
-     "numeroRespondentes": 110
+     "numeroRespondentes": 111
     }
    },
    "historico": {
     "2026": [
-     {
-      "data": "2025-12-12",
-      "mediana": 12.125
-     },
      {
       "data": "2025-12-15",
       "mediana": 12.0
@@ -4957,13 +5017,21 @@
      {
       "data": "2026-12-04",
       "mediana": 13.75
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 13.75
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 13.75
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 13.75
      }
     ],
     "2027": [
-     {
-      "data": "2025-12-12",
-      "mediana": 10.5
-     },
      {
       "data": "2025-12-15",
       "mediana": 10.5
@@ -5935,6 +6003,26 @@
      {
       "data": "2026-12-04",
       "mediana": 13.0
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 13.0
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 13.0
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 13.0
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 13.0
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 13.0
      }
     ]
    }
@@ -5943,27 +6031,23 @@
    "anos": {
     "2026": {
      "mediana": 5.6,
-     "numeroRespondentes": 117
+     "numeroRespondentes": 116
     },
     "2027": {
-     "mediana": 5.5,
-     "numeroRespondentes": 117
+     "mediana": 5.5022,
+     "numeroRespondentes": 116
     },
     "2028": {
-     "mediana": 5.59,
+     "mediana": 5.6,
      "numeroRespondentes": 93
     },
     "2029": {
      "mediana": 5.6,
-     "numeroRespondentes": 89
+     "numeroRespondentes": 88
     }
    },
    "historico": {
     "2026": [
-     {
-      "data": "2025-12-12",
-      "mediana": 5.5
-     },
      {
       "data": "2025-12-15",
       "mediana": 5.5
@@ -6935,13 +7019,29 @@
      {
       "data": "2026-12-04",
       "mediana": 5.6
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 5.6
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 5.6
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 5.6
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 5.6
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 5.6
      }
     ],
     "2027": [
-     {
-      "data": "2025-12-12",
-      "mediana": 5.5
-     },
      {
       "data": "2025-12-15",
       "mediana": 5.5
@@ -7913,6 +8013,26 @@
      {
       "data": "2026-12-04",
       "mediana": 5.5
+     },
+     {
+      "data": "2026-12-07",
+      "mediana": 5.5022
+     },
+     {
+      "data": "2026-12-08",
+      "mediana": 5.5022
+     },
+     {
+      "data": "2026-12-09",
+      "mediana": 5.5022
+     },
+     {
+      "data": "2026-12-10",
+      "mediana": 5.5022
+     },
+     {
+      "data": "2026-12-11",
+      "mediana": 5.5022
      }
     ]
    }
