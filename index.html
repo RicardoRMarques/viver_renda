@@ -777,23 +777,33 @@
        os rótulos dos campos idem. */
     .calc-modal.vp-modal { max-width: 860px; }
     /* ---------- Gráficos da Carteira de Rendimentos ---------- */
-    .calc-modal.gc-modal { max-width: 900px; }
-    .gc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-    .gc-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .gc-card-titulo { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin: 0 0 12px; }
-    .gc-card-corpo { display: flex; align-items: center; gap: 16px; }
-    .gc-donut-box { position: relative; width: 128px; height: 128px; flex: 0 0 auto; }
+    .calc-modal.gc-modal { max-width: 1100px; }
+    .gc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .gc-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .gc-card-titulo { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin: 0 0 14px; }
+    .gc-card-corpo { display: flex; align-items: center; gap: 18px; }
+    .gc-donut-box { position: relative; width: 156px; height: 156px; flex: 0 0 auto; }
     /* Total centralizado por cima do "buraco" do donut (mesmo truque do
        dashboard do FortiGate que inspirou esse layout) — div absoluta,
-       não dá pra fazer isso só com o Chart.js sem plugin extra. */
-    .gc-donut-total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
-    .gc-donut-total strong { font-size: 0.9rem; line-height: 1.15; color: var(--text); }
-    .gc-donut-total span { font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
-    .gc-legenda { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; max-height: 170px; overflow-y: auto; }
-    .gc-legenda-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; }
+       não dá pra fazer isso só com o Chart.js sem plugin extra.
+       16%/68% em vez de inset:0: o "buraco" do Chart.js (cutout:'68%' nos
+       desenhos deste arquivo) é só 68% do tamanho da caixa — com inset:0
+       esse texto ocupava a caixa INTEIRA, e um total mais comprido (ex:
+       "R$ 849.667,38") esticava pra fora do buraco e ficava por cima do
+       anel colorido. Travando o texto nesses mesmos 68%, ele só quebra
+       linha dentro do buraco — nunca mais sobrepõe o anel. */
+    .gc-donut-total {
+      position: absolute; top: 16%; left: 16%; width: 68%; height: 68%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; pointer-events: none;
+    }
+    .gc-donut-total strong { font-size: 0.86rem; line-height: 1.2; color: var(--text); word-break: break-word; }
+    .gc-donut-total span { font-size: 0.64rem; color: var(--muted); margin-top: 3px; }
+    .gc-legenda { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; padding-right: 4px; }
+    .gc-legenda-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
     .gc-legenda-cor { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto; }
     .gc-legenda-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
-    .gc-legenda-valor { flex: 0 0 auto; font-weight: 700; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+    .gc-legenda-valor { flex: 0 0 auto; font-weight: 700; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); }
     @media (max-width: 700px) {
       .gc-card-corpo { flex-direction: column; }
       .gc-legenda { max-height: none; width: 100%; }
