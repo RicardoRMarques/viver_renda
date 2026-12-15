@@ -1,6 +1,6 @@
 {
   "_leia_me": "Índice de Basileia dos bancos, usado na tabela do site. Os bancos vêm em dois grupos: 'listado' (tem ação na B3 — o site busca também valor de mercado, P/L, P/VP, ROE e DY) e 'emissor' (não tem ação, mas emite CDB/LCI/LCA — só a coluna de Basileia é preenchida). Enquanto não houver coleta automática, este arquivo é atualizado à mão a cada divulgação trimestral. O site monta o seletor a partir de 'periodos': basta acrescentar um período novo no TOPO da lista que ele aparece sozinho, sem mexer no index.html.",
-  "atualizado_em": "2026-12-01",
+  "atualizado_em": "2026-12-15",
   "fonte": "IF.data — Banco Central do Brasil",
   "bancos": [
     {
@@ -185,6 +185,51 @@
     }
   ],
   "periodos": [
+    {
+      "id": "2026T3",
+      "rotulo": "3T26",
+      "referencia": "Base 30/09/2026 — IF.data/Banco Central (conglomerado prudencial)",
+      "valores": {
+        "BAZA3": 12.88,
+        "ITUB4": 15.45,
+        "BV": 15.62,
+        "ORIGINAL": 15.82,
+        "BBDC4": 15.97,
+        "SAFRA": 20.05,
+        "BMEB4": 18.45,
+        "BEES3": 15.24,
+        "BRSR6": 15.66,
+        "BMGB4": 13.47,
+        "SANB11": 15.09,
+        "PRBC": 14.09,
+        "SFSA4": 15.31,
+        "ABCB4": 16.23,
+        "BBAS3": 13.45,
+        "BPAC11": 16.35,
+        "PINE4": 12.79,
+        "CAIXA": 15.53,
+        "BARI": 21.32,
+        "BRBI11": 23.94,
+        "INTER": 15.64,
+        "OURIBANK": 16.59,
+        "FIBRA": 12.19,
+        "TOPAZIO": 23.47,
+        "DAYCOVAL": 14.33,
+        "XP": 14.32,
+        "AGIBANK": 12.75,
+        "BBCDIGITAL": 11.25,
+        "BOCOM": 16.76,
+        "NUBANK": 15.7,
+        "PAGBANK": 16.61,
+        "C6": 12.91,
+        "NEON": 13.97,
+        "PICPAY": 13.4
+      },
+      "notas": {
+        "BPAN4": "Sem conglomerado prudencial próprio",
+        "BSLI4": "Sem Basileia divulgada neste trimestre"
+      }
+    },
     {
       "id": "2026T2",
       "rotulo": "2T26",
