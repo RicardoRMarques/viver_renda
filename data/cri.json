@@ -2,12 +2,12 @@
  "_leia_me": "Cadastro de EMISSÃO de CRIs (Certificados de Recebíveis Imobiliários) negociados na B3, só os que ainda não venceram. 'rotulo_remuneracao' é a remuneração CONTRATADA no lançamento do papel — a B3 não publica uma taxa de mercado secundário atualizada todo dia para CRI (diferente da tela de Debêntures, que usa a ANBIMA). Para papel pós-fixado (DI/IPCA/IGP-M + spread) isso ainda descreve o que o título paga hoje, porque só o indexador-base flutua; para PREFIXADO não há garantia nenhuma de que siga valendo. CRI é isento de Imposto de Renda para pessoa física por lei (diferente de debênture incentivada, que depende de cada papel) — mas não tem FGC, e a maioria exige um investimento mínimo alto (na casa de R$ 10 a 20 mil), que este arquivo não informa.",
  "fonte": "B3 — Consulta Pública de CRIs",
  "fonte_url": "https://sistemaswebb3-balcao.b3.com.br/featuresCRIPage/",
- "atualizado_em": "2026-12-12T06:11:53+00:00",
- "total": 4463,
- "total_no_arquivo_b3": 4721,
+ "atualizado_em": "2026-12-15T10:21:34+00:00",
+ "total": 4461,
+ "total_no_arquivo_b3": 4723,
  "por_indexador": {
-  "di": 1271,
-  "igp_m": 201,
+  "di": 1270,
+  "igp_m": 200,
   "tr": 59,
   "outro": 359,
   "ipca": 2498,
@@ -18,7 +18,7 @@
   "incc_m": 5,
   "ipc_fipe": 2
  },
- "volume_total_emissao": 305471654540.81,
+ "volume_total_emissao": 305155783285.81,
  "cris": [
   {
    "codigo": "27I0000801",
@@ -106,6 +106,23 @@
    "data_final_distribuicao": "2027-06-06"
   },
   {
+   "codigo": "RDLS01DX41",
+   "isin": "BRVERTCRIEO9",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
+   "agente_fiduciario": "VORTX DTVM S.A.",
+   "numero_emissao": "182",
+   "numero_serie": "1",
+   "quantidade_emitida": 162500.0,
+   "volume_emissao": 162500000.0,
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 3.15,
+   "rotulo_remuneracao": "100% do DI + 3,15%",
+   "data_emissao": "2026-12-02",
+   "data_vencimento": "2041-11-25",
+   "data_final_distribuicao": "2027-06-07"
+  },
+  {
    "codigo": "MJEI01DQ28",
    "isin": "BRLSECCRI7S0",
    "emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
@@ -172,6 +189,23 @@
    "data_emissao": "2026-11-27",
    "data_vencimento": "2032-05-19",
    "data_final_distribuicao": "2027-06-02"
+  },
+  {
+   "codigo": "26K1010869",
+   "isin": "BRRBRACIR5L9",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
+   "numero_emissao": "633",
+   "numero_serie": "1",
+   "quantidade_emitida": 100000.0,
+   "volume_emissao": 100000000.0,
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 3.5,
+   "rotulo_remuneracao": "100% do DI + 3,50%",
+   "data_emissao": "2026-11-27",
+   "data_vencimento": "2031-09-25",
+   "data_final_distribuicao": "2027-06-09"
   },
   {
    "codigo": "HEII01IQ39",
@@ -665,6 +699,23 @@
    "data_emissao": "2026-11-11",
    "data_vencimento": "2031-10-27",
    "data_final_distribuicao": "2027-05-08"
+  },
+  {
+   "codigo": "PIIO01DX29",
+   "isin": "BRBSCSCRIA81",
+   "emissor": "B SEC COMPANHIA DE SECURITIZACAO",
+   "agente_fiduciario": "GDC PARTNERS DTVM LTDA",
+   "numero_emissao": "5",
+   "numero_serie": "1",
+   "quantidade_emitida": 7000.0,
+   "volume_emissao": 7000000.0,
+   "indexador": "di",
+   "pct_indexador": 100.0,
+   "spread": 4.5,
+   "rotulo_remuneracao": "100% do DI + 4,50%",
+   "data_emissao": "2026-11-10",
+   "data_vencimento": "2029-11-23",
+   "data_final_distribuicao": "2027-06-05"
   },
   {
    "codigo": "26K5574067",
@@ -2960,6 +3011,23 @@
    "data_emissao": "2026-08-31",
    "data_vencimento": "2029-02-22",
    "data_final_distribuicao": "2027-03-09"
+  },
+  {
+   "codigo": "26H3508955",
+   "isin": "BRIMWLCRIQY9",
+   "emissor": "RIZA SECURITIZADORA S.A.",
+   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
+   "numero_emissao": "330",
+   "numero_serie": "1",
+   "quantidade_emitida": 98068.0,
+   "volume_emissao": 98068000.0,
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 7.6,
+   "rotulo_remuneracao": "IPCA + 7,60%",
+   "data_emissao": "2026-08-31",
+   "data_vencimento": "2031-08-20",
+   "data_final_distribuicao": "2027-06-09"
   },
   {
    "codigo": "26H5308599",
@@ -18976,23 +19044,6 @@
    "data_final_distribuicao": "2026-02-04"
   },
   {
-   "codigo": "25G2306493",
-   "isin": "BRRBRACR00T9",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "agente_fiduciario": "VORTX DTVM S.A.",
-   "numero_emissao": "22",
-   "numero_serie": "1",
-   "quantidade_emitida": 560000.0,
-   "volume_emissao": 560000000.0,
-   "indexador": "di",
-   "pct_indexador": 100.0,
-   "spread": 1.5,
-   "rotulo_remuneracao": "100% do DI + 1,50%",
-   "data_emissao": "2025-07-14",
-   "data_vencimento": "2026-12-15",
-   "data_final_distribuicao": "2026-01-07"
-  },
-  {
    "codigo": "25G2900015",
    "isin": "BRHBSCCRICR5",
    "emissor": "HABITASEC SECURITIZADORA S/A",
@@ -31063,23 +31114,6 @@
    "data_final_distribuicao": "2025-03-19"
   },
   {
-   "codigo": "24E3560201",
-   "isin": "BRAPCSCRIQ95",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
-   "numero_emissao": "341",
-   "numero_serie": "1",
-   "quantidade_emitida": 38300.0,
-   "volume_emissao": 38300000.0,
-   "indexador": "di",
-   "pct_indexador": 100.0,
-   "spread": 4.2,
-   "rotulo_remuneracao": "100% do DI + 4,20%",
-   "data_emissao": "2024-09-19",
-   "data_vencimento": "2026-12-15",
-   "data_final_distribuicao": "2025-03-23"
-  },
-  {
    "codigo": "24I1521991",
    "isin": "BRAPCSCRIQ87",
    "emissor": "OPEA SECURITIZADORA S/A",
@@ -31843,23 +31877,6 @@
    "data_emissao": "2024-09-03",
    "data_vencimento": "2029-09-11",
    "data_final_distribuicao": "2025-03-11"
-  },
-  {
-   "codigo": "24I1148077",
-   "isin": "BRPVSCCRI4Y0",
-   "emissor": "COMPANHIA PROVINCIA DE SECURITIZACAO",
-   "agente_fiduciario": "OLIVEIRA TRUST DTVM S/A",
-   "numero_emissao": "3",
-   "numero_serie": "59",
-   "quantidade_emitida": 20000.0,
-   "volume_emissao": 20000000.0,
-   "indexador": "di",
-   "pct_indexador": 100.0,
-   "spread": 4.1,
-   "rotulo_remuneracao": "100% do DI + 4,10%",
-   "data_emissao": "2024-09-03",
-   "data_vencimento": "2026-12-30",
-   "data_final_distribuicao": "2025-03-08"
   },
   {
    "codigo": "24I1189880",
@@ -50069,23 +50086,6 @@
    "data_final_distribuicao": "2023-06-03"
   },
   {
-   "codigo": "22L1603918",
-   "isin": "BRAPCSCRIGD1",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "agente_fiduciario": "VORTX DTVM S.A.",
-   "numero_emissao": "99",
-   "numero_serie": "1",
-   "quantidade_emitida": 30000.0,
-   "volume_emissao": 30000000.0,
-   "indexador": "di",
-   "pct_indexador": 100.0,
-   "spread": 5.75,
-   "rotulo_remuneracao": "100% do DI + 5,75%",
-   "data_emissao": "2022-12-29",
-   "data_vencimento": "2026-12-15",
-   "data_final_distribuicao": "2023-06-29"
-  },
-  {
    "codigo": "22L1668224",
    "isin": "BRAPCSCRIGE9",
    "emissor": "OPEA SECURITIZADORA S/A",
@@ -51216,23 +51216,6 @@
    "numero_serie": "3",
    "quantidade_emitida": 14194261.0,
    "volume_emissao": 14194261.0,
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 10.5,
-   "rotulo_remuneracao": "IPCA + 10,50%",
-   "data_emissao": "2022-11-25",
-   "data_vencimento": "2028-12-20",
-   "data_final_distribuicao": "2023-05-28"
-  },
-  {
-   "codigo": "22K1451342",
-   "isin": "BRVERTCRI586",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "agente_fiduciario": "OLIVEIRA TRUST DTVM SA",
-   "numero_emissao": "97",
-   "numero_serie": "6",
-   "quantidade_emitida": 2809255.0,
-   "volume_emissao": 2809255.0,
    "indexador": "ipca",
    "pct_indexador": null,
    "spread": 10.5,
@@ -72252,23 +72235,6 @@
    "data_emissao": "2018-03-20",
    "data_vencimento": "2033-03-16",
    "data_final_distribuicao": "2018-09-06"
-  },
-  {
-   "codigo": "18B0899873",
-   "isin": "BRRBRACRI4K4",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "agente_fiduciario": "PENTAGONO DTVM SA",
-   "numero_emissao": "1",
-   "numero_serie": "170",
-   "quantidade_emitida": 32330.0,
-   "volume_emissao": 32330000.0,
-   "indexador": "igp_m",
-   "pct_indexador": null,
-   "spread": 5.3033,
-   "rotulo_remuneracao": "IGP-M + 5,30%",
-   "data_emissao": "2018-03-15",
-   "data_vencimento": "2026-12-15",
-   "data_final_distribuicao": "2018-09-15"
   },
   {
    "codigo": "18C0804986",
