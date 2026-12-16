@@ -14146,34 +14146,48 @@
         }
       }
 
-      // Quando o provento do mês vem ZERADO (real, não erro: ver
+      // O provento do mês vem ZERADO (real, não erro: ver
       // buscarProventosAtualEAnterior) mas tudo indica que o ativo É
       // pagador — tem DY (12m) positivo e já pagou algo no mês anterior
       // —, o mais provável é que a gestora ainda não anunciou o provento
       // deste mês (ex.: BTLG11 costuma anunciar por volta do dia 13-15,
-      // então no dia 16 ainda pode não ter saído). Mostra um aviso com o
-      // valor do mês anterior de referência, em vez de só "R$ 0,00" seco
-      // — que parecia um ativo quebrado/sem rendimento nenhum.
+      // então no dia 16 ainda pode não ter saído), não que ele parou de
+      // pagar.
+      function aindaNaoAnunciado(item) {
+        return item.proventoMes === 0 && (item.dyPercent || 0) > 0 && (item.proventoMesAnterior || 0) > 0;
+      }
+
+      // Valor usado nos TOTAIS (linha, card "Proventos do mês atual",
+      // PDF, donut "por ativo"): quando parece ainda não anunciado, usa
+      // o provento do mês anterior como estimativa, em vez de somar
+      // R$ 0,00 — que subestimaria a renda esperada da carteira só
+      // porque uma gestora demorou a publicar. O "?" que mostra esse
+      // valor (celulaProventoMes) deixa claro que é uma estimativa.
+      function proventoEfetivo(item) {
+        return aindaNaoAnunciado(item) ? item.proventoMesAnterior : (item.proventoMes || 0);
+      }
+
+      // Mostra o valor REAL do mês (R$ 0,00 quando ainda não anunciado)
+      // com um aviso ao lado, em vez de só "R$ 0,00" seco — que parecia
+      // um ativo quebrado/sem rendimento nenhum.
       function celulaProventoMes(item) {
         const valor = item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—';
-        const pareceAindaNaoAnunciado = item.proventoMes === 0 && (item.dyPercent || 0) > 0 && (item.proventoMesAnterior || 0) > 0;
-        if (!pareceAindaNaoAnunciado) return valor;
+        if (!aindaNaoAnunciado(item)) return valor;
         const anterior = hgFormatMoeda(item.proventoMesAnterior, item.moeda);
-        return `${valor}<br><small style="color:var(--muted);" title="O DY (12m) deste ativo é positivo e ele pagou ${anterior} no mês passado — o mais provável é que a gestora ainda não anunciou o provento deste mês, não que ele parou de pagar.">⏳ ainda não anunciado<br>anterior: ${anterior}</small>`;
+        return `${valor}<br><small style="color:var(--muted);" title="O DY (12m) deste ativo é positivo e ele pagou ${anterior} no mês passado — o mais provável é que a gestora ainda não anunciou o provento deste mês. Os totais da carteira já usam ${anterior} como estimativa pra este ativo.">⏳ ainda não anunciado<br>anterior: ${anterior}</small>`;
       }
 
       // Mesma lógica de celulaProventoMes, em texto puro — usada no PDF
       // (jsPDF autoTable não tem HTML/tooltip).
       function celulaProventoMesTexto(item) {
         const valor = item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—';
-        const pareceAindaNaoAnunciado = item.proventoMes === 0 && (item.dyPercent || 0) > 0 && (item.proventoMesAnterior || 0) > 0;
-        if (!pareceAindaNaoAnunciado) return valor;
-        return `${valor} (ainda não anunciado; anterior: ${hgFormatMoeda(item.proventoMesAnterior, item.moeda)})`;
+        if (!aindaNaoAnunciado(item)) return valor;
+        return `${valor} (ainda não anunciado; anterior: ${hgFormatMoeda(item.proventoMesAnterior, item.moeda)}, usado na soma)`;
       }
 
       function linhaHtml(item, idx, totalInvestidoCarteira) {
         const investimento = (item.preco || 0) * item.qtd;
-        const proventoTotal = (item.proventoMes || 0) * item.qtd;
+        const proventoTotal = proventoEfetivo(item) * item.qtd;
         const pctCarteira = totalInvestidoCarteira > 0 ? (investimento / totalInvestidoCarteira) * 100 : 0;
         const pmCelula = item.viaLanc
           ? `<strong>${item.pm > 0 ? hgFormatMoeda(item.pm) : '—'}</strong><br><small style="color:var(--muted);">via Lançamentos</small>`
@@ -14241,7 +14255,7 @@
         carteira.forEach(item => {
           const investimentoItem = (item.preco || 0) * item.qtd;
           totalInvestido += investimentoItem;
-          totalProventos += (item.proventoMes || 0) * item.qtd;
+          totalProventos += proventoEfetivo(item) * item.qtd;
           if (typeof item.dyPercent === 'number') {
             somaPesoDy += item.dyPercent * investimentoItem;
             investidoComDy += investimentoItem;
@@ -14421,7 +14435,7 @@
         carteira.forEach(item => {
           const investimentoItem = (item.preco || 0) * item.qtd;
           totalInvestido += investimentoItem;
-          totalProventos += (item.proventoMes || 0) * item.qtd;
+          totalProventos += proventoEfetivo(item) * item.qtd;
           if (typeof item.dyPercent === 'number') {
             somaPesoDy += item.dyPercent * investimentoItem;
             investidoComDy += investimentoItem;
@@ -14461,7 +14475,7 @@
               String(item.qtd),
               hgFormatMoeda(investimento, item.moeda),
               `${hgFormatNumero(pctCarteira)}%`,
-              hgFormatMoeda((item.proventoMes || 0) * item.qtd, item.moeda),
+              hgFormatMoeda(proventoEfetivo(item) * item.qtd, item.moeda),
             ];
           }),
           theme: 'striped',
@@ -15674,7 +15688,14 @@
 
         const porTipo = gcAgrupar(carteira, i => gcTipoLabel(i.kind), i => (i.preco || 0) * i.qtd);
         const porSetor = gcAgrupar(carteira, i => i.setor || 'Outros', i => (i.preco || 0) * i.qtd);
-        const porProvento = gcAgrupar(carteira, i => i.ticker, i => (i.proventoMes || 0) * i.qtd);
+        // Mesmo "valor efetivo" da Carteira de Rendimentos: quando o mês
+        // ainda não foi anunciado (DY positivo e pagou algo no mês
+        // anterior), usa o provento do mês anterior como estimativa, em
+        // vez de deixar o ativo sumir do donut com R$ 0,00.
+        const porProvento = gcAgrupar(carteira, i => i.ticker, i => {
+          const aindaNaoAnunciado = i.proventoMes === 0 && (i.dyPercent || 0) > 0 && (i.proventoMesAnterior || 0) > 0;
+          return (aindaNaoAnunciado ? i.proventoMesAnterior : (i.proventoMes || 0)) * i.qtd;
+        });
 
         gcDesenharDonut('Ativo', porAtivo, hgFormatMoeda);
         gcDesenharDonut('Tipo', porTipo, hgFormatMoeda);
