@@ -9407,11 +9407,11 @@
               <strong id="carteiraTotalInvestido">R$ 0,00</strong>
             </div>
             <div class="carteira-resumo-card carteira-resumo-destaque">
-              <span>Proventos / mês (estimado)</span>
+              <span title="Soma do provento real anunciado/pago no mês corrente, conforme a Agenda de Proventos de cada ativo — varia mês a mês, diferente de uma média.">Proventos do mês atual</span>
               <strong id="carteiraTotalProventos">R$ 0,00</strong>
             </div>
             <div class="carteira-resumo-card">
-              <span>Yield médio da carteira</span>
+              <span title="Média ponderada do DY (12m) de cada ativo pelo valor investido — estável mês a mês, ao contrário dos Proventos do mês atual.">Yield médio da carteira</span>
               <strong id="carteiraYieldMedio">—</strong>
             </div>
           </div>
@@ -9443,7 +9443,7 @@
         <div class="cmp-tabela-wrap" id="carteiraWrapAcoes" hidden>
           <table class="cmp-tabela carteira-tabela">
             <thead>
-              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th>Provento méd./mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
+              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th title="Provento real do mês corrente, por cota/ação, conforme a Agenda de Proventos (não é mais uma média) — pode aparecer R$ 0,00 em meses sem anúncio ainda ou sem pagamento programado.">Provento do mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
             </thead>
             <tbody id="carteiraTbodyAcoes"></tbody>
           </table>
@@ -9453,7 +9453,7 @@
         <div class="cmp-tabela-wrap" id="carteiraWrapFiis" hidden>
           <table class="cmp-tabela carteira-tabela">
             <thead>
-              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th>Provento méd./mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
+              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th title="Provento real do mês corrente, por cota/ação, conforme a Agenda de Proventos (não é mais uma média) — pode aparecer R$ 0,00 em meses sem anúncio ainda ou sem pagamento programado.">Provento do mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
             </thead>
             <tbody id="carteiraTbodyFiis"></tbody>
           </table>
@@ -9466,7 +9466,7 @@
         <div class="cmp-tabela-wrap" id="carteiraWrapEtfs" hidden>
           <table class="cmp-tabela carteira-tabela">
             <thead>
-              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th>Provento méd./mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
+              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th title="Provento real do mês corrente, por cota/ação, conforme a Agenda de Proventos (não é mais uma média) — pode aparecer R$ 0,00 em meses sem anúncio ainda ou sem pagamento programado.">Provento do mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
             </thead>
             <tbody id="carteiraTbodyEtfs"></tbody>
           </table>
@@ -9476,7 +9476,7 @@
         <div class="cmp-tabela-wrap" id="carteiraWrapIntl" hidden>
           <table class="cmp-tabela carteira-tabela">
             <thead>
-              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th>Provento méd./mês</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
+              <tr><th>Ativo</th><th>Preço</th><th title="Quanto você pagou, em média, por cota/ação. Opcional: preencha para ver o custo, o lucro e o DY on cost — aqui e na Calculadora de Aportes.">Preço médio</th><th>DY (12m)</th><th title="Estimativa (yield anual ÷ 12) — ativos internacionais não têm uma Agenda de Proventos por evento igual à da B3 nessa fonte de dados.">Provento méd./mês (estimado)</th><th>Qtd.</th><th>Valor investido</th><th>% da carteira</th><th>Proventos/mês</th><th></th></tr>
             </thead>
             <tbody id="carteiraTbodyIntl"></tbody>
           </table>
@@ -13258,10 +13258,14 @@
     // ============================================================
     // ============================================================
     // SIMULADOR DE RENDA MENSAL (Carteira de Proventos) — busca cada
-    // ativo ao vivo na HG Brasil (mesma API do resto do site) e estima
-    // o provento mensal médio a partir do total pago nos últimos 12
-    // meses, dividido por 12 (funciona tanto pra quem paga mensal quanto
-    // trimestral/semestral, sem precisar adivinhar a frequência).
+    // ativo ao vivo na HG Brasil (mesma API do resto do site). O
+    // provento/mês de cada ativo da B3 é o valor REAL do mês corrente,
+    // somado a partir dos eventos anunciados/pagos na Agenda de
+    // Proventos (/v2/finance/dividends) — não mais uma média dos
+    // últimos 12 meses — pra servir de base pra um futuro gráfico de
+    // renda mensal real (ver buscarProventoMesAtual). Só os ativos
+    // internacionais (TwelveData) continuam numa estimativa por yield,
+    // por falta de um endpoint de agenda equivalente nessa fonte.
     // ============================================================
     (function () {
       const btnAbrir = document.getElementById('carteiraBtnAbrir');
@@ -13424,6 +13428,42 @@
         return null;
       }
 
+      // Provento REAL do mês corrente (não é mais uma média de 12 meses)
+      // — soma os eventos "cash" da Agenda de Proventos
+      // (/v2/finance/dividends) cuja payment_date cai dentro do mês
+      // atual. Mesmo cuidado já usado na Agenda de Proventos: a API
+      // parece filtrar pela data de ANÚNCIO, não pela de pagamento, por
+      // isso a busca começa ~90 dias antes do início do mês, e o filtro
+      // por mês é feito aqui, olhando o payment_date de cada evento.
+      // Retorna 0 quando não há nenhum provento anunciado/pago pro mês
+      // corrente (resultado real — ainda não decretaram, ou o ativo não
+      // paga todo mês) — só retorna null se a própria chamada falhar.
+      async function buscarProventoMesAtual(ticker) {
+        const hoje = new Date();
+        const inicioMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+        const fimMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
+        const inicioBusca = new Date(inicioMes);
+        inicioBusca.setDate(inicioBusca.getDate() - 90);
+        const iso = d => d.toISOString().slice(0, 10);
+        const url = `https://api.hgbrasil.com/v2/finance/dividends?format=json-cors&key=${encodeURIComponent(CHAVE_HG)}&tickers=${encodeURIComponent('B3:' + ticker)}&start_date=${iso(inicioBusca)}&end_date=${iso(fimMes)}`;
+        try {
+          const resp = await fetch(url);
+          const data = await resp.json();
+          const ativo = Array.isArray(data?.results) ? data.results[0] : data?.results;
+          const serie = Array.isArray(ativo?.series) ? ativo.series : [];
+          return serie
+            .filter(ev => ev && ev.category === 'cash' && typeof ev.amount === 'number' && ev.payment_date)
+            .filter(ev => {
+              const d = new Date(ev.payment_date + 'T00:00:00');
+              return d >= inicioMes && d <= fimMes;
+            })
+            .reduce((soma, ev) => soma + ev.amount, 0);
+        } catch (e) {
+          console.warn(`Carteira de Rendimentos: falha ao buscar o provento do mês de ${ticker}.`, e);
+          return null;
+        }
+      }
+
       // Busca um ticker na API e empilha (ou soma quantidade, se já
       // existir) no array `carteira` em memória — SEM mexer no status/UI
       // de digitação, pra poder ser reaproveitado tanto pelo botão
@@ -13437,8 +13477,7 @@
 
         if (a && (a.kind === 'stock' || a.kind === 'fii' || a.kind === 'fiagro' || a.kind === 'fund' || a.kind === 'etf')) {
           const preco = a.quote?.value ?? null;
-          const yield12mCash = a.dividends?.yield_12m_cash;
-          const proventoMes = typeof yield12mCash === 'number' ? yield12mCash / 12 : null;
+          const proventoMes = await buscarProventoMesAtual(ticker);
 
           const existente = carteira.find(l => l.ticker === ticker);
           if (existente) {
@@ -13487,9 +13526,12 @@
 
           const precoNum = parseFloat(q.close);
           const preco = Number.isFinite(precoNum) ? precoNum : null;
-          // Yield da TwelveData é anual em % — converte pra provento médio
-          // mensal em dinheiro, no mesmo formato que a HG Brasil já usa
-          // (valor_atual × yield% ÷ 12), pra caber na mesma tabela/soma.
+          // TwelveData (plano free) não tem um endpoint de agenda de
+          // dividendos por evento como a HG Brasil — por isso, só pros
+          // ativos internacionais, esse campo continua sendo uma
+          // ESTIMATIVA (yield anual em % × preço ÷ 12), diferente do
+          // valor real do mês corrente usado pros ativos da B3 (ver
+          // buscarProventoMesAtual).
           const proventoMes = (typeof dividendYieldPct === 'number' && preco !== null)
             ? (dividendYieldPct / 100 * preco) / 12
             : null;
@@ -14095,7 +14137,7 @@
             <td data-label="Preço">${item.preco !== null ? hgFormatMoeda(item.preco, item.moeda) : '—'}</td>
             <td data-label="Preço médio">${pmCelula}</td>
             <td data-label="DY (12m)">${item.dyPercent !== null ? `${hgFormatNumero(item.dyPercent)}%` : '—'}</td>
-            <td data-label="Provento méd./mês">${item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—'}</td>
+            <td data-label="${item.kind === 'internacional' ? 'Provento méd./mês (estimado)' : 'Provento do mês'}">${item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—'}</td>
             <td data-label="Qtd.">${qtdCelula}</td>
             <td data-label="Valor investido">${hgFormatMoeda(investimento, item.moeda)}</td>
             <td data-label="% da carteira">${hgFormatNumero(pctCarteira)}%</td>
@@ -14137,10 +14179,25 @@
 
         let totalInvestido = 0;
         let totalProventos = 0;
+        // "Yield médio da carteira" usa o DY (12m) de cada ativo — ponderado
+        // pelo valor investido —, não mais totalProventos×12÷totalInvestido:
+        // agora que totalProventos é o provento REAL do mês corrente (não
+        // uma média), multiplicar por 12 distorceria o yield em meses com
+        // poucos (ou muitos) ativos pagando, mesmo sem nada ter mudado na
+        // carteira. O DY (12m) de cada ativo já é uma média de 12 meses por
+        // natureza, então continua dando um yield estável mês a mês.
+        let somaPesoDy = 0;
+        let investidoComDy = 0;
         carteira.forEach(item => {
-          totalInvestido += (item.preco || 0) * item.qtd;
+          const investimentoItem = (item.preco || 0) * item.qtd;
+          totalInvestido += investimentoItem;
           totalProventos += (item.proventoMes || 0) * item.qtd;
+          if (typeof item.dyPercent === 'number') {
+            somaPesoDy += item.dyPercent * investimentoItem;
+            investidoComDy += investimentoItem;
+          }
         });
+        const yieldMedioPct = investidoComDy > 0 ? somaPesoDy / investidoComDy : null;
 
         tituloAcoes.hidden = wrapAcoes.hidden = acoes.length === 0;
         if (acoes.length > 0) tbodyAcoes.innerHTML = acoes.map(x => linhaHtml(x.item, x.idx, totalInvestido)).join('');
@@ -14157,9 +14214,7 @@
         elTotalInvestido.textContent = hgFormatMoeda(totalInvestido) ?? 'R$ 0,00';
         atualizarResumoCusto();
         elTotalProventos.textContent = hgFormatMoeda(totalProventos) ?? 'R$ 0,00';
-        elYieldMedio.textContent = totalInvestido > 0
-          ? `${hgFormatNumero((totalProventos * 12 / totalInvestido) * 100)}%`
-          : '—';
+        elYieldMedio.textContent = yieldMedioPct !== null ? `${hgFormatNumero(yieldMedioPct)}%` : '—';
 
         // Reconecta os inputs de quantidade e os botões de remover (o HTML
         // foi recriado do zero a cada render).
@@ -14302,26 +14357,38 @@
         doc.setTextColor(90);
         doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
-        doc.text('Aviso: simulação educativa com base em dados históricos (12 meses). Dividendos futuros não são garantidos.', 40, deslocamento + 70);
+        const textoAviso = 'Aviso: simulação educativa. Provento do mês = valor real anunciado/pago no mês corrente (Agenda de Proventos), não uma média — dividendos futuros não são garantidos.';
+        const linhasAviso = doc.splitTextToSize(textoAviso, larguraPagina - 80);
+        doc.text(linhasAviso, 40, deslocamento + 70);
+        const yIsencao = deslocamento + 70 + linhasAviso.length * 10 + 1;
         const textoIsencao = 'Os ativos, quantidades e preços médios desta carteira foram cadastrados por você mesmo — o site não valida nem se responsabiliza pela exatidão desses dados, nem pelos valores de mercado exibidos, e não recomenda a compra ou venda de nenhum ativo.';
         const linhasIsencao = doc.splitTextToSize(textoIsencao, larguraPagina - 80);
-        doc.text(linhasIsencao, 40, deslocamento + 81);
-        const yAposAvisos = deslocamento + 81 + linhasIsencao.length * 10 + 7;
+        doc.text(linhasIsencao, 40, yIsencao);
+        const yAposAvisos = yIsencao + linhasIsencao.length * 10 + 7;
         doc.setTextColor(0);
 
-        let totalInvestido = 0, totalProventos = 0;
+        let totalInvestido = 0, totalProventos = 0, somaPesoDy = 0, investidoComDy = 0;
         carteira.forEach(item => {
-          totalInvestido += (item.preco || 0) * item.qtd;
+          const investimentoItem = (item.preco || 0) * item.qtd;
+          totalInvestido += investimentoItem;
           totalProventos += (item.proventoMes || 0) * item.qtd;
+          if (typeof item.dyPercent === 'number') {
+            somaPesoDy += item.dyPercent * investimentoItem;
+            investidoComDy += investimentoItem;
+          }
         });
+        // Mesma lógica da tela: yield médio vem do DY (12m) ponderado pelo
+        // valor investido, não de totalProventos×12 (que agora é o
+        // provento real só do mês atual, não uma média).
+        const yieldMedioPct = investidoComDy > 0 ? somaPesoDy / investidoComDy : null;
 
         doc.autoTable({
           startY: yAposAvisos,
           head: [['', 'Valores']],
           body: [
             ['Total investido', hgFormatMoeda(totalInvestido)],
-            ['Proventos/mês (estimado)', hgFormatMoeda(totalProventos)],
-            ['Yield médio da carteira', totalInvestido > 0 ? `${hgFormatNumero((totalProventos * 12 / totalInvestido) * 100)}%` : '—'],
+            ['Proventos do mês atual', hgFormatMoeda(totalProventos)],
+            ['Yield médio da carteira', yieldMedioPct !== null ? `${hgFormatNumero(yieldMedioPct)}%` : '—'],
           ],
           theme: 'grid',
           styles: { fontSize: 9, cellPadding: 6 },
@@ -14331,7 +14398,7 @@
 
         doc.autoTable({
           startY: doc.lastAutoTable.finalY + 20,
-          head: [['Ativo', 'Tipo', 'Preço', 'DY 12m', 'Provento/cota/mês', 'Qtd.', 'Valor investido', '% carteira', 'Proventos/mês']],
+          head: [['Ativo', 'Tipo', 'Preço', 'DY 12m', 'Provento/cota (mês atual)', 'Qtd.', 'Valor investido', '% carteira', 'Proventos/mês']],
           body: carteira.map(item => {
             const investimento = (item.preco || 0) * item.qtd;
             const pctCarteira = totalInvestido > 0 ? (investimento / totalInvestido) * 100 : 0;
@@ -27271,7 +27338,7 @@
 
         'ap-carteira-proventos': 'O retorno total da carteira: a valorização mais os proventos, tudo sobre o custo.\n\nConta: (valor de mercado − custo + proventos 12 meses) ÷ custo.\n\nÉ a visão mais completa das seis, porque junta o que o preço rendeu com o que caiu na sua conta em dividendos e rendimentos. Por isso ela pode ficar positiva mesmo com a Valorização negativa: os proventos compensam a queda do preço.\n\nDuas ressalvas: os proventos são só dos últimos 12 meses, enquanto a valorização é desde a compra (que pode ser de muitos anos) — então este número não é uma rentabilidade anual. E entram só os ativos que têm preço médio.',
 
-        'etf-dy-indisponivel': 'A fonte de dados do site (HG Brasil) ainda não tem o histórico de dividendos completo para todos os ETFs da B3 — por isso o DY e o Provento méd./mês de alguns deles pode aparecer zerado mesmo quando o ETF paga rendimentos normalmente.\n\nIsso não significa que o ETF não paga nada: confira o histórico de dividendos direto no site da gestora ou da B3 antes de decidir com base só nesse número.',
+        'etf-dy-indisponivel': 'A fonte de dados do site (HG Brasil) ainda não tem o histórico de dividendos completo para todos os ETFs da B3 — por isso o DY e o Provento do mês de alguns deles pode aparecer zerado mesmo quando o ETF paga rendimentos normalmente.\n\nIsso não significa que o ETF não paga nada: confira o histórico de dividendos direto no site da gestora ou da B3 antes de decidir com base só nesse número.',
 
         'venda-coberta': 'Venda Coberta (covered call) = você já tem a ação e vende uma opção de compra (call) contra ela, recebendo um prêmio na hora.\n\nSe a ação ficar abaixo do strike no vencimento, a opção vira pó: você fica com a ação e com o prêmio, como uma renda extra. Se a ação passar do strike, você é obrigado a vender pelo preço combinado — ainda lucra, mas perde o que a ação subiu além disso.\n\nÉ uma forma de gerar caixa mensal sobre uma carteira parada, ao custo de limitar o ganho se a ação disparar. Não protege contra queda além do valor do prêmio recebido.',
         'opcao-strike': 'Strike (preço de exercício) = o preço pelo qual a ação será vendida, caso a opção seja exercida.\n\nQuanto mais distante o strike estiver do preço atual da ação, menor o prêmio recebido (menor chance de ser exercido), mas mais espaço a ação tem pra subir antes de você "perder" ela pelo strike.',
