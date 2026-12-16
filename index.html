@@ -13278,7 +13278,7 @@
     // somado a partir dos eventos anunciados/pagos na Agenda de
     // Proventos (/v2/finance/dividends) — não mais uma média dos
     // últimos 12 meses — pra servir de base pra um futuro gráfico de
-    // renda mensal real (ver buscarProventoMesAtual). Só os ativos
+    // renda mensal real (ver buscarProventosAtualEAnterior). Só os ativos
     // internacionais (TwelveData) continuam numa estimativa por yield,
     // por falta de um endpoint de agenda equivalente nessa fonte.
     // ============================================================
@@ -13443,39 +13443,47 @@
         return null;
       }
 
-      // Provento REAL do mês corrente (não é mais uma média de 12 meses)
-      // — soma os eventos "cash" da Agenda de Proventos
-      // (/v2/finance/dividends) cuja payment_date cai dentro do mês
-      // atual. Mesmo cuidado já usado na Agenda de Proventos: a API
-      // parece filtrar pela data de ANÚNCIO, não pela de pagamento, por
-      // isso a busca começa ~90 dias antes do início do mês, e o filtro
-      // por mês é feito aqui, olhando o payment_date de cada evento.
-      // Retorna 0 quando não há nenhum provento anunciado/pago pro mês
-      // corrente (resultado real — ainda não decretaram, ou o ativo não
-      // paga todo mês) — só retorna null se a própria chamada falhar.
-      async function buscarProventoMesAtual(ticker) {
+      // Provento REAL do mês corrente E do mês anterior (não é mais uma
+      // média de 12 meses) — uma chamada só à Agenda de Proventos
+      // (/v2/finance/dividends), cobrindo os dois meses, repartida em
+      // memória por payment_date. Mesmo cuidado já usado na Agenda de
+      // Proventos: a API parece filtrar pela data de ANÚNCIO, não pela
+      // de pagamento, por isso a busca começa ~90 dias antes do início
+      // da janela.
+      // Cada campo retorna 0 quando não há nenhum provento anunciado/
+      // pago pro mês em questão (resultado real — ainda não decretaram,
+      // ou o ativo não paga todo mês); os dois só voltam null se a
+      // própria chamada falhar. O mês anterior serve de referência pra
+      // avisar quando o atual ainda não foi anunciado (ver linhaHtml).
+      async function buscarProventosAtualEAnterior(ticker) {
         const hoje = new Date();
-        const inicioMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-        const fimMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
-        const inicioBusca = new Date(inicioMes);
+        const inicioMesAnterior = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+        const fimMesAtual = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
+        const inicioBusca = new Date(inicioMesAnterior);
         inicioBusca.setDate(inicioBusca.getDate() - 90);
         const iso = d => d.toISOString().slice(0, 10);
-        const url = `https://api.hgbrasil.com/v2/finance/dividends?format=json-cors&key=${encodeURIComponent(CHAVE_HG)}&tickers=${encodeURIComponent('B3:' + ticker)}&start_date=${iso(inicioBusca)}&end_date=${iso(fimMes)}`;
+        const url = `https://api.hgbrasil.com/v2/finance/dividends?format=json-cors&key=${encodeURIComponent(CHAVE_HG)}&tickers=${encodeURIComponent('B3:' + ticker)}&start_date=${iso(inicioBusca)}&end_date=${iso(fimMesAtual)}`;
+        const chaveMes = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const chaveAtual = chaveMes(hoje);
+        const chaveAnterior = chaveMes(inicioMesAnterior);
         try {
           const resp = await fetch(url);
           const data = await resp.json();
           const ativo = Array.isArray(data?.results) ? data.results[0] : data?.results;
           const serie = Array.isArray(ativo?.series) ? ativo.series : [];
-          return serie
+          const porMes = new Map();
+          serie
             .filter(ev => ev && ev.category === 'cash' && typeof ev.amount === 'number' && ev.payment_date)
-            .filter(ev => {
+            .forEach(ev => {
               const d = new Date(ev.payment_date + 'T00:00:00');
-              return d >= inicioMes && d <= fimMes;
-            })
-            .reduce((soma, ev) => soma + ev.amount, 0);
+              if (d < inicioMesAnterior || d > fimMesAtual) return;
+              const chave = chaveMes(d);
+              porMes.set(chave, (porMes.get(chave) || 0) + ev.amount);
+            });
+          return { atual: porMes.get(chaveAtual) || 0, anterior: porMes.get(chaveAnterior) || 0 };
         } catch (e) {
           console.warn(`Carteira de Rendimentos: falha ao buscar o provento do mês de ${ticker}.`, e);
-          return null;
+          return { atual: null, anterior: null };
         }
       }
 
@@ -13492,7 +13500,7 @@
 
         if (a && (a.kind === 'stock' || a.kind === 'fii' || a.kind === 'fiagro' || a.kind === 'fund' || a.kind === 'etf')) {
           const preco = a.quote?.value ?? null;
-          const proventoMes = await buscarProventoMesAtual(ticker);
+          const { atual: proventoMes, anterior: proventoMesAnterior } = await buscarProventosAtualEAnterior(ticker);
 
           const existente = carteira.find(l => l.ticker === ticker);
           if (existente) {
@@ -13507,6 +13515,7 @@
               moeda: a.currency || 'BRL',
               dyPercent: typeof a.dividends?.yield_12m_percent === 'number' ? a.dividends.yield_12m_percent : null,
               proventoMes,
+              proventoMesAnterior,
               qtd,
               setor: (setorHg && setorHg !== 'Indefinido') ? setorHg : (carteiraSetorPeloNome(a.name) || 'Outros'),
             });
@@ -13546,7 +13555,7 @@
           // ativos internacionais, esse campo continua sendo uma
           // ESTIMATIVA (yield anual em % × preço ÷ 12), diferente do
           // valor real do mês corrente usado pros ativos da B3 (ver
-          // buscarProventoMesAtual).
+          // buscarProventosAtualEAnterior).
           const proventoMes = (typeof dividendYieldPct === 'number' && preco !== null)
             ? (dividendYieldPct / 100 * preco) / 12
             : null;
@@ -13563,6 +13572,7 @@
               moeda: q.currency || 'USD',
               dyPercent: typeof dividendYieldPct === 'number' ? dividendYieldPct : null,
               proventoMes,
+              proventoMesAnterior: null, // sem agenda por evento nessa fonte (ver comentário acima)
               qtd,
               setor: 'Internacional',
             });
@@ -14136,6 +14146,31 @@
         }
       }
 
+      // Quando o provento do mês vem ZERADO (real, não erro: ver
+      // buscarProventosAtualEAnterior) mas tudo indica que o ativo É
+      // pagador — tem DY (12m) positivo e já pagou algo no mês anterior
+      // —, o mais provável é que a gestora ainda não anunciou o provento
+      // deste mês (ex.: BTLG11 costuma anunciar por volta do dia 13-15,
+      // então no dia 16 ainda pode não ter saído). Mostra um aviso com o
+      // valor do mês anterior de referência, em vez de só "R$ 0,00" seco
+      // — que parecia um ativo quebrado/sem rendimento nenhum.
+      function celulaProventoMes(item) {
+        const valor = item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—';
+        const pareceAindaNaoAnunciado = item.proventoMes === 0 && (item.dyPercent || 0) > 0 && (item.proventoMesAnterior || 0) > 0;
+        if (!pareceAindaNaoAnunciado) return valor;
+        const anterior = hgFormatMoeda(item.proventoMesAnterior, item.moeda);
+        return `${valor}<br><small style="color:var(--muted);" title="O DY (12m) deste ativo é positivo e ele pagou ${anterior} no mês passado — o mais provável é que a gestora ainda não anunciou o provento deste mês, não que ele parou de pagar.">⏳ ainda não anunciado<br>anterior: ${anterior}</small>`;
+      }
+
+      // Mesma lógica de celulaProventoMes, em texto puro — usada no PDF
+      // (jsPDF autoTable não tem HTML/tooltip).
+      function celulaProventoMesTexto(item) {
+        const valor = item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—';
+        const pareceAindaNaoAnunciado = item.proventoMes === 0 && (item.dyPercent || 0) > 0 && (item.proventoMesAnterior || 0) > 0;
+        if (!pareceAindaNaoAnunciado) return valor;
+        return `${valor} (ainda não anunciado; anterior: ${hgFormatMoeda(item.proventoMesAnterior, item.moeda)})`;
+      }
+
       function linhaHtml(item, idx, totalInvestidoCarteira) {
         const investimento = (item.preco || 0) * item.qtd;
         const proventoTotal = (item.proventoMes || 0) * item.qtd;
@@ -14152,7 +14187,7 @@
             <td data-label="Preço">${item.preco !== null ? hgFormatMoeda(item.preco, item.moeda) : '—'}</td>
             <td data-label="Preço médio">${pmCelula}</td>
             <td data-label="DY (12m)">${item.dyPercent !== null ? `${hgFormatNumero(item.dyPercent)}%` : '—'}</td>
-            <td data-label="${item.kind === 'internacional' ? 'Provento méd./mês (estimado)' : 'Provento do mês'}">${item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—'}</td>
+            <td data-label="${item.kind === 'internacional' ? 'Provento méd./mês (estimado)' : 'Provento do mês'}">${celulaProventoMes(item)}</td>
             <td data-label="Qtd.">${qtdCelula}</td>
             <td data-label="Valor investido">${hgFormatMoeda(investimento, item.moeda)}</td>
             <td data-label="% da carteira">${hgFormatNumero(pctCarteira)}%</td>
@@ -14422,7 +14457,7 @@
               item.kind === 'fii' ? 'FII' : (item.kind === 'fiagro' ? 'Fiagro' : (item.kind === 'fund' ? 'FI-Infra' : (item.kind === 'etf' ? 'ETF' : (item.kind === 'internacional' ? 'Stock/ETF' : 'Ação')))),
               hgFormatMoeda(item.preco, item.moeda) ?? '—',
               item.dyPercent !== null ? `${hgFormatNumero(item.dyPercent)}%` : '—',
-              item.proventoMes !== null ? hgFormatMoeda(item.proventoMes, item.moeda) : '—',
+              celulaProventoMesTexto(item),
               String(item.qtd),
               hgFormatMoeda(investimento, item.moeda),
               `${hgFormatNumero(pctCarteira)}%`,
@@ -15494,7 +15529,7 @@
 
       // Busca os proventos REAIS (anunciados/pagos) de um ticker, agrupados
       // por mês (chave 'YYYY-MM'), dentro da janela pedida — mesma fonte e
-      // mesmo cuidado já usados em buscarProventoMesAtual (Carteira de
+      // mesmo cuidado já usados em buscarProventosAtualEAnterior (Carteira de
       // Rendimentos) e na Agenda de Proventos: a API parece filtrar pela
       // data de ANÚNCIO, não a de pagamento, por isso a busca começa ~90
       // dias antes do início da janela, e o filtro por mês é feito aqui,
