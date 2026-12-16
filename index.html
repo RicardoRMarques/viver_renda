@@ -808,6 +808,12 @@
       .gc-card-corpo { flex-direction: column; }
       .gc-legenda { max-height: none; width: 100%; }
     }
+    /* Card de barras "Evolução dos Proventos" — ocupa a largura toda do
+       grid (grid-column: 1/-1), diferente dos 4 cards de rosca ao lado,
+       porque uma série temporal de 12 meses precisa de espaço horizontal
+       que uma caixa de rosca de 360px não dá. */
+    .gc-card-full { grid-column: 1 / -1; }
+    .gc-evolucao-corpo { position: relative; height: 220px; }
     /* ---------- Calculadora de Aportes ---------- */
     .calc-modal.ap-modal { max-width: min(1440px, 96vw); }
     /* Visão da carteira (mesmas colunas da planilha "Minha Carteira") */
@@ -9525,7 +9531,7 @@
       <div class="calc-corpo">
         <p class="calc-ajuda" style="margin-top:0;">
           Como o dinheiro guardado na sua <strong>Carteira de Rendimentos</strong> está distribuído hoje — por ativo, por
-          tipo, por setor e de onde vêm os proventos mensais estimados.
+          tipo, por setor, de onde vêm os proventos do mês atual, e como os proventos recebidos evoluíram nos últimos 12 meses.
         </p>
         <div id="gcStatus" class="hg-status"></div>
         <div id="gcVazio" class="calc-ajuda" style="text-align:center; padding:20px 0;" hidden>
@@ -9534,6 +9540,15 @@
         </div>
         <div id="gcAvisoSemPreco" class="hg-status atencao-fixa" hidden></div>
         <div id="gcGrid" class="gc-grid" hidden>
+          <div class="gc-card gc-card-full" id="gcCardEvolucao" hidden>
+            <h4 class="gc-card-titulo">
+              Evolução dos Proventos (últimos 12 meses)
+              <button type="button" class="hg-info-btn" data-glossario="gc-evolucao-proventos" aria-label="Como esse gráfico é calculado?" title="Como esse gráfico é calculado?">?</button>
+            </h4>
+            <div class="gc-evolucao-corpo">
+              <canvas id="gcCanvasEvolucao"></canvas>
+            </div>
+          </div>
           <div class="gc-card">
             <h4 class="gc-card-titulo">Por Ativo (valor investido)</h4>
             <div class="gc-card-corpo">
@@ -9565,7 +9580,7 @@
             </div>
           </div>
           <div class="gc-card">
-            <h4 class="gc-card-titulo">Proventos/mês estimados, por ativo</h4>
+            <h4 class="gc-card-titulo">Provento do mês atual, por ativo</h4>
             <div class="gc-card-corpo">
               <div class="gc-donut-box">
                 <canvas id="gcCanvasProvento"></canvas>
@@ -15380,6 +15395,7 @@
       if (!overlay || !btnAbrirMenu) return;
 
       const graficos = {}; // chave ('Ativo'/'Tipo'/'Setor'/'Provento') -> instância Chart.js
+      let graficoEvolucao = null; // instância Chart.js do card "Evolução dos Proventos"
 
       // Mesmos 4 grupos já usados nas tabelas da Carteira de Rendimentos
       // (ver renderizar() logo abaixo: fii/fiagro/fund viram uma seção só,
@@ -15474,6 +15490,102 @@
         });
       }
 
+      const MESES_ABREV_GC = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+      // Busca os proventos REAIS (anunciados/pagos) de um ticker, agrupados
+      // por mês (chave 'YYYY-MM'), dentro da janela pedida — mesma fonte e
+      // mesmo cuidado já usados em buscarProventoMesAtual (Carteira de
+      // Rendimentos) e na Agenda de Proventos: a API parece filtrar pela
+      // data de ANÚNCIO, não a de pagamento, por isso a busca começa ~90
+      // dias antes do início da janela, e o filtro por mês é feito aqui,
+      // olhando o payment_date de cada evento.
+      async function gcBuscarProventosPorMes(ticker, inicioJanela, fimJanela) {
+        const inicioBusca = new Date(inicioJanela);
+        inicioBusca.setDate(inicioBusca.getDate() - 90);
+        const iso = d => d.toISOString().slice(0, 10);
+        const url = `https://api.hgbrasil.com/v2/finance/dividends?format=json-cors&key=${encodeURIComponent(CHAVE_HG)}&tickers=${encodeURIComponent('B3:' + ticker)}&start_date=${iso(inicioBusca)}&end_date=${iso(fimJanela)}`;
+        const porMes = new Map();
+        try {
+          const resp = await fetch(url);
+          const data = await resp.json();
+          const ativo = Array.isArray(data?.results) ? data.results[0] : data?.results;
+          const serie = Array.isArray(ativo?.series) ? ativo.series : [];
+          serie
+            .filter(ev => ev && ev.category === 'cash' && typeof ev.amount === 'number' && ev.payment_date)
+            .forEach(ev => {
+              const d = new Date(ev.payment_date + 'T00:00:00');
+              if (d < inicioJanela || d > fimJanela) return;
+              const chave = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+              porMes.set(chave, (porMes.get(chave) || 0) + ev.amount);
+            });
+        } catch (e) {
+          console.warn(`Gráficos da Carteira: falha ao buscar o histórico de proventos de ${ticker}.`, e);
+        }
+        return porMes;
+      }
+
+      // Evolução dos Proventos (últimos 12 meses) — busca à parte dos 4
+      // donuts acima (que não precisam de nenhuma chamada nova: já usam o
+      // que a Carteira de Rendimentos tinha em memória). Como aqui é 1
+      // chamada extra por ativo da B3, essa função roda e desenha seu
+      // card por fora de montar(), sem atrasar a exibição dos donuts.
+      // Ativos Stocks/ETFs internacionais ficam de fora: a TwelveData não
+      // tem um endpoint de agenda por evento equivalente ao da B3.
+      async function gcMontarEvolucao(carteira) {
+        const cardEl = document.getElementById('gcCardEvolucao');
+        if (!cardEl) return;
+
+        const tickersB3 = carteira.filter(i => i.kind !== 'internacional' && i.qtd > 0);
+        if (tickersB3.length === 0) { cardEl.hidden = true; return; }
+
+        const hoje = new Date();
+        const chaves = [];
+        const rotulos = [];
+        for (let i = 11; i >= 0; i--) {
+          const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1);
+          chaves.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+          rotulos.push(`${MESES_ABREV_GC[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`);
+        }
+        const inicioJanela = new Date(hoje.getFullYear(), hoje.getMonth() - 11, 1);
+        const fimJanela = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
+
+        const totalPorMes = new Map(chaves.map(c => [c, 0]));
+        const resultados = await Promise.all(
+          tickersB3.map(item => gcBuscarProventosPorMes(item.ticker, inicioJanela, fimJanela).then(porMes => ({ item, porMes })))
+        );
+        resultados.forEach(({ item, porMes }) => {
+          porMes.forEach((valor, chave) => {
+            if (totalPorMes.has(chave)) totalPorMes.set(chave, totalPorMes.get(chave) + valor * item.qtd);
+          });
+        });
+
+        const valores = chaves.map(c => totalPorMes.get(c));
+        await hgCarregarChartJs();
+        const canvas = document.getElementById('gcCanvasEvolucao');
+        if (!canvas) return;
+        cardEl.hidden = false;
+
+        if (graficoEvolucao) { graficoEvolucao.destroy(); graficoEvolucao = null; }
+        graficoEvolucao = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: rotulos,
+            datasets: [{ data: valores, backgroundColor: HG_COR_PRIMARIA(), borderRadius: 4, maxBarThickness: 36 }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => ` ${hgFormatMoeda(c.parsed.y)}` } },
+            },
+            scales: {
+              x: { ticks: { color: HG_COR_MUTED() }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: HG_COR_MUTED(), callback: hgFormatCompactoEixo }, grid: { color: HG_COR_GRID() } },
+            },
+          },
+        });
+      }
+
       async function montar() {
         if (typeof window.hgObterCarteiraAtual !== 'function') {
           statusEl.textContent = 'Não foi possível carregar sua Carteira de Rendimentos agora.';
@@ -15533,6 +15645,8 @@
         gcDesenharDonut('Tipo', porTipo, hgFormatMoeda);
         gcDesenharDonut('Setor', porSetor, hgFormatMoeda);
         gcDesenharDonut('Provento', porProvento, hgFormatMoeda);
+
+        gcMontarEvolucao(carteira).catch(e => console.error('Gráficos da Carteira: erro ao montar a evolução dos proventos.', e));
       }
 
       btnAbrirMenu.addEventListener('click', () => {
@@ -27339,6 +27453,8 @@
         'ap-carteira-proventos': 'O retorno total da carteira: a valorização mais os proventos, tudo sobre o custo.\n\nConta: (valor de mercado − custo + proventos 12 meses) ÷ custo.\n\nÉ a visão mais completa das seis, porque junta o que o preço rendeu com o que caiu na sua conta em dividendos e rendimentos. Por isso ela pode ficar positiva mesmo com a Valorização negativa: os proventos compensam a queda do preço.\n\nDuas ressalvas: os proventos são só dos últimos 12 meses, enquanto a valorização é desde a compra (que pode ser de muitos anos) — então este número não é uma rentabilidade anual. E entram só os ativos que têm preço médio.',
 
         'etf-dy-indisponivel': 'A fonte de dados do site (HG Brasil) ainda não tem o histórico de dividendos completo para todos os ETFs da B3 — por isso o DY e o Provento do mês de alguns deles pode aparecer zerado mesmo quando o ETF paga rendimentos normalmente.\n\nIsso não significa que o ETF não paga nada: confira o histórico de dividendos direto no site da gestora ou da B3 antes de decidir com base só nesse número.',
+
+        'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses, multiplicado pela quantidade que você tem HOJE daquele ativo — não é uma média nem uma projeção.\n\nDuas simplificações: (1) a quantidade usada é a de hoje, mesmo pros meses passados — se você comprou/vendeu cotas ao longo do caminho, os meses mais antigos não refletem a posição que você tinha de verdade naquela época; (2) ativos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
 
         'venda-coberta': 'Venda Coberta (covered call) = você já tem a ação e vende uma opção de compra (call) contra ela, recebendo um prêmio na hora.\n\nSe a ação ficar abaixo do strike no vencimento, a opção vira pó: você fica com a ação e com o prêmio, como uma renda extra. Se a ação passar do strike, você é obrigado a vender pelo preço combinado — ainda lucra, mas perde o que a ação subiu além disso.\n\nÉ uma forma de gerar caixa mensal sobre uma carteira parada, ao custo de limitar o ganho se a ação disparar. Não protege contra queda além do valor do prêmio recebido.',
         'opcao-strike': 'Strike (preço de exercício) = o preço pelo qual a ação será vendida, caso a opção seja exercida.\n\nQuanto mais distante o strike estiver do preço atual da ação, menor o prêmio recebido (menor chance de ser exercido), mas mais espaço a ação tem pra subir antes de você "perder" ela pelo strike.',
