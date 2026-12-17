@@ -5980,6 +5980,9 @@
               <option value="360">360 dias corridos</option>
             </select>
           </label>
+          <label><span class="cra-cupom-label-texto">Data de vencimento <span style="font-weight:400;">(opcional, pra estimar a próxima data de pagamento)</span></span>
+            <input type="date" id="craCupomVencimento" />
+          </label>
         </div>
         <div class="cmp-acoes-linha">
           <button type="button" class="hg-btn" id="craCupomCalcular">Calcular</button>
@@ -23412,6 +23415,32 @@
       return { vnaTotal, jurosPct, pagamentoJuros, dp };
     }
 
+    // Estimativa da próxima data de pagamento: CRI/CRA costumam pagar
+    // cupom no mesmo dia do mês do vencimento, espaçados pela
+    // periodicidade (ex.: vencimento 15/10, semestral -> eventos em
+    // 15/04 e 15/10 todo ano). Não é garantido pelo Termo de
+    // Securitização de todo papel, mas bate com os casos reais
+    // conferidos na Agenda de Eventos da ANBIMA. Caminha a partir do
+    // vencimento, voltando de `step` em `step` meses, até achar a
+    // menor data ainda maior que hoje.
+    function hgProximoEventoEstimado(vencimentoStr, periodicidade) {
+      const step = { mensal: 1, trimestral: 3, semestral: 6, anual: 12 }[periodicidade];
+      if (!step || !vencimentoStr) return null;
+      const vencimento = new Date(vencimentoStr + 'T00:00:00');
+      if (isNaN(vencimento.getTime())) return null;
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      if (vencimento <= hoje) return null;
+      let candidato = new Date(vencimento);
+      for (let i = 0; i < 1200; i++) {
+        const anterior = new Date(candidato);
+        anterior.setMonth(anterior.getMonth() - step);
+        if (anterior <= hoje) break;
+        candidato = anterior;
+      }
+      return candidato;
+    }
+
     // ============================================================
     // CRI — CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS
     // Cadastro de emissão da Consulta Pública da B3 (coletar_cri.py ->
@@ -24785,6 +24814,7 @@
         const taxaContratada = cupomParseNumero('craCupomTaxa');
         const periodicidade = document.getElementById('craCupomPeriodicidade').value;
         const base = Number(document.getElementById('craCupomConvencao').value);
+        const vencimento = document.getElementById('craCupomVencimento')?.value || '';
 
         if (!(taxaContratada > 0) || !(vnaTotal > 0)) {
           cupomResultadoEl.className = 'hg-status erro';
@@ -24800,14 +24830,21 @@
         }
 
         const rotuloPeriodicidade = { mensal: 'mensal', trimestral: 'trimestral', semestral: 'semestral', anual: 'anual' }[periodicidade];
+        const proximoEvento = hgProximoEventoEstimado(vencimento, periodicidade);
+        const linhaProximoEvento = proximoEvento
+          ? `<div><span>Próxima data estimada</span><strong>${proximoEvento.toLocaleDateString('pt-BR')}</strong></div>`
+          : vencimento
+            ? `<div><span>Próxima data estimada</span><strong>—</strong></div>`
+            : '';
         cupomResultadoEl.className = 'hg-status';
         cupomResultadoEl.innerHTML = `
           <div class="cra-cupom-resultado">
             <div><span>Saldo usado na conta</span><strong>${hgFormatMoeda(r.vnaTotal)}</strong></div>
             <div><span>Juros do período (${rotuloPeriodicidade}, ~${r.dp} dias)</span><strong>${hgFormatNumero(r.jurosPct)}%</strong></div>
+            ${linhaProximoEvento}
             <div class="cra-cupom-resultado-destaque"><span>Cupom estimado a receber</span><strong>${hgFormatMoeda(r.pagamentoJuros)}</strong></div>
           </div>
-          <p class="calc-ajuda" style="margin:8px 0 0;">Estimativa — o valor exato depende dos dias de calendário reais entre os pagamentos (definidos no Termo de Securitização) e pode mudar um pouco se o saldo do seu extrato já incluir juros acumulados de dias correntes.</p>`;
+          <p class="calc-ajuda" style="margin:8px 0 0;">Estimativa — o valor exato depende dos dias de calendário reais entre os pagamentos (definidos no Termo de Securitização) e pode mudar um pouco se o saldo do seu extrato já incluir juros acumulados de dias correntes.${proximoEvento ? ' A data também é uma estimativa — supõe que o papel paga sempre no mesmo dia do mês do vencimento.' : ''}</p>`;
       });
     })();
 
@@ -27655,7 +27692,7 @@
 
         'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses, multiplicado pela quantidade que você tem HOJE daquele ativo — não é uma média nem uma projeção.\n\nDuas simplificações: (1) a quantidade usada é a de hoje, mesmo pros meses passados — se você comprou/vendeu cotas ao longo do caminho, os meses mais antigos não refletem a posição que você tinha de verdade naquela época; (2) ativos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
 
-        'cra-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado.\n\nPor isso o saldo e a taxa de juros vêm do SEU extrato (banco/corretora) — são os dois números que todo app de investimento mostra. Só a periodicidade normalmente não aparece ali; confirme na aba "Agenda de Eventos" da página do papel em data.anbima.com.br, ou com seu assessor.\n\nImportante: a taxa do seu extrato pode ser um pouco MENOR que a "taxa contratada" que aparece na tabela desta tela — é comum o distribuidor (banco/corretora) revender uma fração do papel pro cliente final com uma taxa reduzida, ficando com a diferença. Use sempre a taxa que está no SEU extrato, não a desta tabela.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = saldo bruto × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.',
+        'cra-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado.\n\nPor isso o saldo e a taxa de juros vêm do SEU extrato (banco/corretora) — são os dois números que todo app de investimento mostra. Só a periodicidade normalmente não aparece ali; confirme na aba "Agenda de Eventos" da página do papel em data.anbima.com.br, ou com seu assessor.\n\nImportante: a taxa do seu extrato pode ser um pouco MENOR que a "taxa contratada" que aparece na tabela desta tela — é comum o distribuidor (banco/corretora) revender uma fração do papel pro cliente final com uma taxa reduzida, ficando com a diferença. Use sempre a taxa que está no SEU extrato, não a desta tabela.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = saldo bruto × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.\n\nSe você preencher a data de vencimento (também vem do seu extrato), a tela estima a próxima data de pagamento supondo que os cupons caem sempre no mesmo dia do mês do vencimento, contando pra trás na periodicidade escolhida (ex.: vencimento 15/10, semestral → eventos em 15/04 e 15/10 todo ano). Também é uma estimativa — alguns papéis têm calendários diferentes.',
 
         'venda-coberta': 'Venda Coberta (covered call) = você já tem a ação e vende uma opção de compra (call) contra ela, recebendo um prêmio na hora.\n\nSe a ação ficar abaixo do strike no vencimento, a opção vira pó: você fica com a ação e com o prêmio, como uma renda extra. Se a ação passar do strike, você é obrigado a vender pelo preço combinado — ainda lucra, mas perde o que a ação subiu além disso.\n\nÉ uma forma de gerar caixa mensal sobre uma carteira parada, ao custo de limitar o ganho se a ação disparar. Não protege contra queda além do valor do prêmio recebido.',
         'opcao-strike': 'Strike (preço de exercício) = o preço pelo qual a ação será vendida, caso a opção seja exercida.\n\nQuanto mais distante o strike estiver do preço atual da ação, menor o prêmio recebido (menor chance de ser exercido), mas mais espaço a ação tem pra subir antes de você "perder" ela pelo strike.',
