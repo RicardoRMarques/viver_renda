@@ -3487,17 +3487,28 @@
        referência de qualquer sticky lá dentro (ex.: o cabeçalho fixo da
        Carteira de Rendimentos/Minha Carteira) — por isso a proteção
        contra vazamento horizontal (overflow-x:hidden) foi pro
-       .calc-corpo, não pro .calc-modal. */
+       .calc-corpo, não pro .calc-modal.
+       `top: var(--header-h)` (não `inset:0` + padding-top) — reportado
+       pelo usuário com print: a barra de rolagem do .calc-overlay, por ser
+       uma barra "overlay" do navegador, pintava por CIMA do <header> (não
+       respeita z-index — é uma camada do próprio navegador, não do DOM)
+       sempre que o retângulo do .calc-overlay incluía a faixa do header
+       (mesmo só com padding ali). Encolhendo o PRÓPRIO retângulo do
+       overlay pra começar só abaixo do header, os dois nunca disputam o
+       mesmo pedaço de tela — a barra de rolagem passa a nascer embaixo do
+       header, nunca por cima. */
     .calc-overlay {
       position: fixed;
-      inset: 0;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
       background: var(--bg);
       z-index: 2000;
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding: 0;
-      padding-top: var(--header-h);
       overflow-y: auto;
     }
     .calc-overlay[hidden] { display: none; }
