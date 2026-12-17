@@ -435,8 +435,8 @@
        wrapper (.cmp-tabela-wrap) só ativa rolagem horizontal se
        realmente precisar, sem caixa/borda própria "aninhada" — o modal
        inteiro cresce naturalmente e quem rola verticalmente é o
-       .calc-modal como um todo (max-height:90vh + overflow-y:auto), igual
-       ao de Juros Compostos e todos os outros do site. */
+       .calc-overlay (overflow-y:auto, tela cheia), igual ao de Juros
+       Compostos e todos os outros do site. */
     @media (min-width: 900px) and (max-width: 1500px) {
       .calc-modal.carteira-modal { max-width: 96vw; }
       .carteira-tabela { font-size: 0.72rem; }
@@ -1163,9 +1163,8 @@
     }
     .mcrt-ticker-link:hover, .mcrt-ticker-link:focus-visible { text-decoration-style: solid; }
     /* Cabeçalho + formulário de adicionar ativo + cards de resumo fixos
-       no topo do modal: com muitos ativos na carteira, o .calc-modal
-       inteiro rola verticalmente (ver comentário acima sobre
-       max-height:90vh + overflow-y:auto) — sem isso, pra ver o total
+       no topo do modal: com muitos ativos na carteira, o .calc-overlay
+       inteiro rola verticalmente (tela cheia, overflow-y:auto) — sem isso, pra ver o total
        investido/proventos ou adicionar outro ativo era preciso rolar de
        volta ao topo. .calc-modal-topo já é sticky (top:0) sozinho; aqui
        ele entra DENTRO de .carteira-fixo, que também é sticky no mesmo
@@ -1230,6 +1229,14 @@
         min-height: 540px;
         max-width: 96vw;
         max-height: 92vh;
+        /* Única exceção ao visual "página cheia" do .calc-modal: aqui o
+           modal vira mesmo uma janela flutuante que dá pra arrastar/
+           redimensionar, então precisa de borda + sombra própria pra dar
+           pra ver os limites da janela contra o fundo (que agora é da
+           mesma cor da página, sem o véu escurecido de antes). */
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
       }
       .carteira-modal.carteira-arrastavel .carteira-fixo .calc-modal-topo {
         cursor: move;
@@ -3447,15 +3454,22 @@
     .ir-tabela-regras td { padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--text); }
     .ir-tabela-regras tr:last-child td { border-bottom: none; }
     .ir-tabela-regras td:last-child { font-family: "Courier New", monospace; font-weight: 700; color: var(--primary); }
+    /* Antes era um cartão flutuante centralizado sobre um fundo escurecido
+       (lembrava um popup cobrindo a página). Agora o overlay usa a MESMA
+       cor de fundo do site e ocupa a tela inteira, sem sombra/borda
+       arredondada no .calc-modal — dá a sensação de ter navegado pra uma
+       página própria da ferramenta, não de um popup por cima da página
+       (como o site faz, ex.: Minha Carteira). */
     .calc-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: var(--bg);
       z-index: 2000;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 0;
+      overflow-y: auto;
     }
     .calc-overlay[hidden] { display: none; }
     /* O modal de login pode ser aberto de DENTRO de qualquer outro modal
@@ -3466,14 +3480,13 @@
     #authOverlay { z-index: 2100; }
     .calc-modal {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: none;
+      border-radius: 0;
       width: 100%;
       max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
+      min-height: 100%;
       overflow-x: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      box-shadow: none;
     }
     .calc-modal-topo {
       display: flex;
