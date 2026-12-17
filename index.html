@@ -4538,6 +4538,12 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0;
     }
     .cra-cupom-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    /* Reserva a mesma altura pro texto do rótulo em todos os campos —
+       sem isso, o rótulo mais curto ("Periodicidade do cupom", 1 linha)
+       deixava o select bem mais alto que os inputs dos rótulos de 2
+       linhas ("Saldo bruto atual...", "Taxa de juros..."), desalinhando
+       a linha inteira. */
+    .cra-cupom-label-texto { display: block; min-height: 2.6em; }
     .cra-cupom-grid input, .cra-cupom-grid select {
       font-family: inherit; font-size: 0.95rem; padding: 8px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--deep); color: var(--text);
@@ -5954,13 +5960,13 @@
           com seu assessor, ou simplesmente testando as opções abaixo.
         </p>
         <div class="cra-cupom-grid">
-          <label>Saldo bruto atual (R$, do seu extrato)
+          <label><span class="cra-cupom-label-texto">Saldo bruto atual (R$, do seu extrato)</span>
             <input type="text" inputmode="numeric" id="craCupomSaldo" placeholder="0,00" />
           </label>
-          <label>Taxa de juros (ex: 7,70 para IPCA + 7,70%)
+          <label><span class="cra-cupom-label-texto">Taxa de juros (ex: 7,70 para IPCA + 7,70%)</span>
             <input type="text" inputmode="decimal" id="craCupomTaxa" placeholder="7,70" />
           </label>
-          <label>Periodicidade do cupom
+          <label><span class="cra-cupom-label-texto">Periodicidade do cupom</span>
             <select id="craCupomPeriodicidade">
               <option value="mensal">Mensal</option>
               <option value="trimestral">Trimestral</option>
@@ -5968,7 +5974,7 @@
               <option value="anual">Anual</option>
             </select>
           </label>
-          <label>Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span>
+          <label><span class="cra-cupom-label-texto">Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span></span>
             <select id="craCupomConvencao">
               <option value="252" selected>252 dias úteis</option>
               <option value="360">360 dias corridos</option>
