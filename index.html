@@ -555,15 +555,25 @@
        Ricardo (06/09/2026). Aqui a tabela é curta e rola dentro da própria
        caixa, sem cabeçalho grudado. */
     .tesouro-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    /* UMA caixa de rolagem só, cuidando dos dois eixos. Duas (uma pro
-       lado, outra pra baixo) foi o que quebrou o cabeçalho grudado na
-       tabela de Basileia: o overflow-x do wrap interno vira o bloco de
-       referência do position:sticky, e o `top:0` passa a valer em relação
-       a um elemento que não rola verticalmente — ou seja, não gruda nada. */
     .tesouro-simular-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
     .tesouro-simular-wrap .calc-campo { margin: 0; min-width: 180px; }
     .tesouro-simular-wrap .calc-ajuda { flex: 1; min-width: 200px; font-size: 0.78rem; }
-    .tesouro-tabela-wrap { max-height: 60vh; overflow: auto; margin-top: 10px; }
+    /* Antes era `max-height:60vh; overflow:auto` em QUALQUER largura de
+       tela — uma caixa de rolagem própria, menor que a tela, com sua
+       PRÓPRIA barra de rolagem "presa no meio da tela" (reportado pelo
+       usuário com print, mesma causa já corrigida nos modais em
+       PR #201/#202). Acima de 700px (onde a tabela cabe sem precisar
+       rolar de lado) a tabela cresce naturalmente e quem rola é a PÁGINA
+       (barra nativa do navegador, rente à borda) — sem NENHUM overflow
+       aqui, nem overflow-x: pela especificação do CSS, um eixo não-
+       "visible" força o outro a virar "auto" mesmo sem pedir, e isso
+       quebraria o sticky do thead (ver mais abaixo) contra a página.
+       Abaixo de 700px volta ao comportamento de antes (ver o bloco
+       @media logo adiante): ali a tabela PRECISA de rolagem horizontal
+       própria (pra coluna do título ficar congelada à esquerda), então
+       aceita o mesmo preço de sempre (cabeçalho gruda na caixa, não na
+       página). */
+    .tesouro-tabela-wrap { margin-top: 10px; }
     .tesouro-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     .tesouro-tabela th, .tesouro-tabela td { padding: 9px 10px; text-align: left; white-space: nowrap; }
     /* Os subtítulos (ex: "bruto R$ 86.645,70 · IR 15,00%" na coluna
@@ -630,7 +640,11 @@
     .tesouro-tabela thead th {
       font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em;
       color: var(--primary); font-weight: 700;
-      position: sticky; top: 0; z-index: 2; background: var(--card);
+      /* top:var(--header-h), não 0 — a tabela agora rola junto com a
+         página (ver .tesouro-tabela-wrap), então esse sticky passou a
+         competir pelo mesmo y:0 que o <header> do site (também sticky).
+         Grudando logo abaixo do header, em vez de embaixo dele. */
+      position: sticky; top: var(--header-h); z-index: 2; background: var(--card);
       /* borda por dentro: um border-bottom comum rola junto e some quando
          o cabeçalho está grudado */
       box-shadow: inset 0 -1px 0 var(--border);
@@ -737,6 +751,14 @@
     .tesouro-rodape a { color: var(--primary); font-weight: 700; text-decoration: none; }
     .tesouro-rodape a:hover { text-decoration: underline; }
     @media (max-width: 700px) {
+      /* Volta ao comportamento de antes só aqui: caixa com altura e
+         rolagem própria (os dois eixos JUNTOS — são o mesmo elemento que
+         também carrega a coluna congelada à esquerda, log abaixo). O
+         thead volta a grudar no topo DESSA caixa (top:0), não mais da
+         página — nesta largura o sticky sempre dependeu do mesmo wrap
+         que rola de lado. */
+      .tesouro-tabela-wrap { max-height: 60vh; overflow: auto; }
+      .tesouro-tabela thead th { top: 0; }
       .tesouro-tabela { font-size: 0.8rem; }
       .tesouro-tabela th, .tesouro-tabela td { padding: 8px 7px; }
       /* Primeira coluna congelada: sem isso o nome do título sai da tela
