@@ -4526,8 +4526,14 @@
       color: var(--primary); text-decoration: underline;
     }
 
-    /* Simulador de cupom (CRI/CRA) — toggle + caixa com os campos manuais */
+    /* Simulador de cupom (CRI/CRA) — toggle (linha com o "?") + caixa com
+       os campos manuais, como irmãos (não um dentro do outro): a caixa
+       precisa de max-width + margin:auto pra não esticar os pares
+       rótulo/valor do resultado de ponta a ponta da tela toda (section
+       de página cheia, não um modal estreito) — isso não funcionava
+       como item de um flex container junto com o link do toggle. */
     .deb-cupom { margin-top: 16px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    #craCupomBox.ap-colar { max-width: 640px; margin: 12px auto 0; }
     .cra-cupom-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0;
     }
@@ -5937,42 +5943,42 @@
       <div class="deb-cupom">
         <button type="button" class="deb-link-acao" id="craCupomToggle" aria-expanded="false">🧮 Simular o próximo cupom de um papel que você tem</button>
         <button type="button" class="hg-info-btn" data-glossario="cra-simulador-cupom" aria-label="Como esse cálculo funciona?" title="Como esse cálculo funciona?">?</button>
-        <div id="craCupomBox" class="ap-colar" hidden>
-          <p class="calc-ajuda" style="margin:0;">
-            Os dois primeiros campos você já tem no extrato do seu banco/corretora (saldo e taxa de juros — repare que a
-            taxa ali pode ser um pouco diferente da "taxa contratada" desta tela: é comum o distribuidor revender o
-            papel pro cliente final com uma taxa um pouco menor, use a do SEU extrato). Só a periodicidade do cupom
-            normalmente não aparece no extrato — essa parte você confirma na aba "Agenda de Eventos" da página do
-            papel em <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis" target="_blank" rel="noopener noreferrer">data.anbima.com.br</a>,
-            com seu assessor, ou simplesmente testando as opções abaixo.
-          </p>
-          <div class="cra-cupom-grid">
-            <label>Saldo bruto atual (R$, do seu extrato)
-              <input type="text" inputmode="decimal" id="craCupomSaldo" placeholder="200.887,87" />
-            </label>
-            <label>Taxa de juros (ex: 7,70 para IPCA + 7,70%)
-              <input type="text" inputmode="decimal" id="craCupomTaxa" placeholder="7,70" />
-            </label>
-            <label>Periodicidade do cupom
-              <select id="craCupomPeriodicidade">
-                <option value="mensal">Mensal</option>
-                <option value="trimestral">Trimestral</option>
-                <option value="semestral" selected>Semestral</option>
-                <option value="anual">Anual</option>
-              </select>
-            </label>
-            <label>Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span>
-              <select id="craCupomConvencao">
-                <option value="252" selected>252 dias úteis</option>
-                <option value="360">360 dias corridos</option>
-              </select>
-            </label>
-          </div>
-          <div class="cmp-acoes-linha">
-            <button type="button" class="hg-btn" id="craCupomCalcular">Calcular</button>
-          </div>
-          <div id="craCupomResultado"></div>
+      </div>
+      <div id="craCupomBox" class="ap-colar" hidden>
+        <p class="calc-ajuda" style="margin:0;">
+          Os dois primeiros campos você já tem no extrato do seu banco/corretora (saldo e taxa de juros — repare que a
+          taxa ali pode ser um pouco diferente da "taxa contratada" desta tela: é comum o distribuidor revender o
+          papel pro cliente final com uma taxa um pouco menor, use a do SEU extrato). Só a periodicidade do cupom
+          normalmente não aparece no extrato — essa parte você confirma na aba "Agenda de Eventos" da página do
+          papel em <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis" target="_blank" rel="noopener noreferrer">data.anbima.com.br</a>,
+          com seu assessor, ou simplesmente testando as opções abaixo.
+        </p>
+        <div class="cra-cupom-grid">
+          <label>Saldo bruto atual (R$, do seu extrato)
+            <input type="text" inputmode="numeric" id="craCupomSaldo" placeholder="0,00" />
+          </label>
+          <label>Taxa de juros (ex: 7,70 para IPCA + 7,70%)
+            <input type="text" inputmode="decimal" id="craCupomTaxa" placeholder="7,70" />
+          </label>
+          <label>Periodicidade do cupom
+            <select id="craCupomPeriodicidade">
+              <option value="mensal">Mensal</option>
+              <option value="trimestral">Trimestral</option>
+              <option value="semestral" selected>Semestral</option>
+              <option value="anual">Anual</option>
+            </select>
+          </label>
+          <label>Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span>
+            <select id="craCupomConvencao">
+              <option value="252" selected>252 dias úteis</option>
+              <option value="360">360 dias corridos</option>
+            </select>
+          </label>
         </div>
+        <div class="cmp-acoes-linha">
+          <button type="button" class="hg-btn" id="craCupomCalcular">Calcular</button>
+        </div>
+        <div id="craCupomResultado"></div>
       </div>
     </section>
 
@@ -24753,6 +24759,7 @@
       const cupomBox = document.getElementById('craCupomBox');
       const cupomBtnCalcular = document.getElementById('craCupomCalcular');
       const cupomResultadoEl = document.getElementById('craCupomResultado');
+      hgAplicarMascaraMoeda(document.getElementById('craCupomSaldo'));
 
       cupomToggle?.addEventListener('click', () => {
         cupomBox.hidden = !cupomBox.hidden;
@@ -24768,7 +24775,7 @@
       }
 
       cupomBtnCalcular?.addEventListener('click', () => {
-        const vnaTotal = cupomParseNumero('craCupomSaldo');
+        const vnaTotal = hgValorMascarado(document.getElementById('craCupomSaldo'));
         const taxaContratada = cupomParseNumero('craCupomTaxa');
         const periodicidade = document.getElementById('craCupomPeriodicidade').value;
         const base = Number(document.getElementById('craCupomConvencao').value);
