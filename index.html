@@ -146,6 +146,12 @@
       --btn-text: #04101a;
       --painel-bg: rgba(17,27,46,0.7);
       --zebra: rgba(255,255,255,0.035);
+      /* Altura real do <header>, medida por JS (ver hgMedirAlturaHeader)
+         assim que a página carrega/redimensiona — usada pelo .calc-overlay
+         pra deixar a barra do site (logo + menu) visível acima das
+         ferramentas em tela cheia. O valor aqui é só um fallback caso o
+         JS ainda não tenha rodado. */
+      --header-h: 92px;
     }
 
     /* Preto puro: mesma paleta de texto/destaque do modo escuro padrão
@@ -271,7 +277,11 @@
       padding: 12px 0 0;
       position: sticky;
       top: 0;
-      z-index: 1000;
+      /* Acima de QUALQUER .calc-overlay (até o mais aninhado, 2100) — assim
+         a barra do site (logo + Mercado/Renda Fixa/.../Ferramentas) continua
+         visível mesmo com uma ferramenta em tela cheia aberta por cima (ver
+         padding-top: var(--header-h) no .calc-overlay). */
+      z-index: 3000;
       background: var(--bg);
       box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
@@ -1229,6 +1239,11 @@
         min-height: 540px;
         max-width: 96vw;
         max-height: 92vh;
+        /* Cancela o height:100%-do-.calc-modal (página cheia) — aqui quem
+           manda é o max-height acima; a janela cresce com o conteúdo (até
+           o teto) ou com o redimensionar manual, nunca nasce travada no
+           tamanho da tela inteira. */
+        height: auto;
         /* Única exceção ao visual "página cheia" do .calc-modal: aqui o
            modal vira mesmo uma janela flutuante que dá pra arrastar/
            redimensionar, então precisa de borda + sombra própria pra dar
@@ -3469,7 +3484,7 @@
       align-items: flex-start;
       justify-content: center;
       padding: 0;
-      overflow-y: auto;
+      padding-top: var(--header-h);
     }
     .calc-overlay[hidden] { display: none; }
     /* O modal de login pode ser aberto de DENTRO de qualquer outro modal
@@ -3484,7 +3499,12 @@
       border-radius: 0;
       width: 100%;
       max-width: 480px;
-      min-height: 100%;
+      /* Preenche exatamente o espaço abaixo do header (não 90vh com
+         sobras) — é quem rola o conteúdo (overflow-y:auto), como sempre
+         foi; só a altura mudou, de um cartão centralizado pra ocupar a
+         tela inteira (ver .calc-overlay). */
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
       overflow-x: hidden;
       box-shadow: none;
     }
@@ -10341,6 +10361,19 @@
       doc.setTextColor(0);
       return ALTURA_FAIXA + 3;
     }
+
+    // Mede a altura real do <header> (logo + menu) e guarda em --header-h,
+    // usada pelo .calc-overlay (padding-top) pra manter essa barra visível
+    // acima de qualquer ferramenta aberta em tela cheia. Roda no load e no
+    // resize (a altura muda pouco, mas varia por largura de tela/zoom).
+    function hgMedirAlturaHeader() {
+      const header = document.querySelector('header');
+      if (!header) return;
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    hgMedirAlturaHeader();
+    window.addEventListener('resize', hgMedirAlturaHeader);
+    window.addEventListener('load', hgMedirAlturaHeader);
 
     // Formatadores compartilhados por todos os widgets da página (busca
     // rápida, índices, análise fundamentalista). Escopo global —
