@@ -4526,6 +4526,23 @@
       color: var(--primary); text-decoration: underline;
     }
 
+    /* Simulador de cupom (CRI/CRA) — toggle + caixa com os campos manuais */
+    .deb-cupom { margin-top: 16px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .cra-cupom-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0;
+    }
+    .cra-cupom-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .cra-cupom-grid input, .cra-cupom-grid select {
+      font-family: inherit; font-size: 0.95rem; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--deep); color: var(--text);
+    }
+    .cra-cupom-resultado { display: flex; flex-direction: column; gap: 8px; }
+    .cra-cupom-resultado > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+    .cra-cupom-resultado > div strong { color: var(--text); font-family: 'IBM Plex Mono', monospace; }
+    .cra-cupom-resultado-destaque { padding-top: 6px; border-top: 1px dashed var(--border); }
+    .cra-cupom-resultado-destaque span { color: var(--text); font-weight: 700; }
+    .cra-cupom-resultado-destaque strong { color: var(--primary); font-size: 1.05rem; }
+
 
     /* "Qual é uma taxa justa hoje?" — o piso vindo do Tesouro */
     .tj-intro { max-width: 900px; }
@@ -5916,6 +5933,48 @@
       <div id="craResumo"></div>
       <div id="craConteudo"></div>
       <div id="craRodape"></div>
+
+      <div class="deb-cupom">
+        <button type="button" class="deb-link-acao" id="craCupomToggle" aria-expanded="false">🧮 Simular o próximo cupom de um papel que você tem</button>
+        <button type="button" class="hg-info-btn" data-glossario="cra-simulador-cupom" aria-label="Como esse cálculo funciona?" title="Como esse cálculo funciona?">?</button>
+        <div id="craCupomBox" class="ap-colar" hidden>
+          <p class="calc-ajuda" style="margin:0;">
+            Essa tela só tem a taxa de mercado secundário — não o cronograma de pagamentos de cada papel (isso está no
+            Termo de Securitização). Pegue os dados abaixo na própria página do papel em
+            <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis" target="_blank" rel="noopener noreferrer">data.anbima.com.br</a>
+            (abas "Características" e "Agenda de Eventos").
+          </p>
+          <div class="cra-cupom-grid">
+            <label>Taxa contratada (ex: 8,0313 para IPCA + 8,0313%)
+              <input type="text" inputmode="decimal" id="craCupomTaxa" placeholder="8,0313" />
+            </label>
+            <label>Quantidade de cotas
+              <input type="text" inputmode="decimal" id="craCupomCotas" placeholder="200" />
+            </label>
+            <label>VNA por cota hoje (R$)
+              <input type="text" inputmode="decimal" id="craCupomVna" placeholder="1.050,76677" />
+            </label>
+            <label>Periodicidade do cupom
+              <select id="craCupomPeriodicidade">
+                <option value="mensal">Mensal</option>
+                <option value="trimestral">Trimestral</option>
+                <option value="semestral" selected>Semestral</option>
+                <option value="anual">Anual</option>
+              </select>
+            </label>
+            <label>Convenção de dias ("Expressão do papel" na ANBIMA)
+              <select id="craCupomConvencao">
+                <option value="252" selected>252 dias úteis</option>
+                <option value="360">360 dias corridos</option>
+              </select>
+            </label>
+          </div>
+          <div class="cmp-acoes-linha">
+            <button type="button" class="hg-btn" id="craCupomCalcular">Calcular</button>
+          </div>
+          <div id="craCupomResultado"></div>
+        </div>
+      </div>
     </section>
 
     <section class="section-noticias-mercado" id="noticias-mercado">
@@ -23319,6 +23378,30 @@
         }));
     })();
 
+    // Estimativa do valor de juros do próximo cupom de um CRI/CRA — MESMA
+    // fórmula que a ANBIMA usa pra calcular o "PU PAR" na metodologia de
+    // precificação (seção "Cálculo PU PAR"):
+    //   Juros% = [(1 + taxaContratada/100)^(dp/base) - 1] × 100
+    //   PagamentoJuros = VNA_total × Juros% / 100
+    // "dp" (dias do período) é uma APROXIMAÇÃO pela periodicidade
+    // informada (mensal/trimestral/semestral/anual) — o site não tem
+    // acesso ao Termo de Securitização de cada papel pra saber os dias
+    // exatos entre um pagamento e outro, só quem compra o papel tem isso
+    // (ou a página de "Agenda de Eventos" do papel na ANBIMA). Por isso é
+    // uma estimativa, não o valor oficial que cai na conta.
+    function hgEstimarCupomCriCra({ taxaContratada, cotas, vnaPorCota, periodicidade, base }) {
+      const diasPorPeriodo = {
+        252: { mensal: 21, trimestral: 63, semestral: 126, anual: 252 },
+        360: { mensal: 30, trimestral: 90, semestral: 180, anual: 360 },
+      };
+      const dp = diasPorPeriodo[base]?.[periodicidade];
+      if (!dp || !(taxaContratada > 0) || !(cotas > 0) || !(vnaPorCota > 0)) return null;
+      const vnaTotal = cotas * vnaPorCota;
+      const jurosPct = (Math.pow(1 + taxaContratada / 100, dp / base) - 1) * 100;
+      const pagamentoJuros = vnaTotal * jurosPct / 100;
+      return { vnaTotal, jurosPct, pagamentoJuros, dp };
+    }
+
     // ============================================================
     // CRI — CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS
     // Cadastro de emissão da Consulta Pública da B3 (coletar_cri.py ->
@@ -24666,6 +24749,56 @@
           titulo: 'CRA — Certificados de Recebíveis do Agronegócio | Viver de Renda',
           texto: 'As taxas de CRA que a ANBIMA precifica no mercado secundário, direto do arquivo diário.',
         }));
+
+      // ---------- Simulador de cupom ----------
+      const cupomToggle = document.getElementById('craCupomToggle');
+      const cupomBox = document.getElementById('craCupomBox');
+      const cupomBtnCalcular = document.getElementById('craCupomCalcular');
+      const cupomResultadoEl = document.getElementById('craCupomResultado');
+
+      cupomToggle?.addEventListener('click', () => {
+        cupomBox.hidden = !cupomBox.hidden;
+        cupomToggle.setAttribute('aria-expanded', String(!cupomBox.hidden));
+        if (!cupomBox.hidden) document.getElementById('craCupomTaxa')?.focus();
+      });
+
+      function cupomParseNumero(id) {
+        const texto = document.getElementById(id)?.value.trim() || '';
+        if (!texto) return null;
+        const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
+        return isFinite(valor) ? valor : null;
+      }
+
+      cupomBtnCalcular?.addEventListener('click', () => {
+        const taxaContratada = cupomParseNumero('craCupomTaxa');
+        const cotas = cupomParseNumero('craCupomCotas');
+        const vnaPorCota = cupomParseNumero('craCupomVna');
+        const periodicidade = document.getElementById('craCupomPeriodicidade').value;
+        const base = Number(document.getElementById('craCupomConvencao').value);
+
+        if (!(taxaContratada > 0) || !(cotas > 0) || !(vnaPorCota > 0)) {
+          cupomResultadoEl.className = 'hg-status erro';
+          cupomResultadoEl.textContent = 'Preencha a taxa contratada, a quantidade de cotas e o VNA por cota (todos maiores que zero).';
+          return;
+        }
+
+        const r = hgEstimarCupomCriCra({ taxaContratada, cotas, vnaPorCota, periodicidade, base });
+        if (!r) {
+          cupomResultadoEl.className = 'hg-status erro';
+          cupomResultadoEl.textContent = 'Não consegui calcular — confira os valores preenchidos.';
+          return;
+        }
+
+        const rotuloPeriodicidade = { mensal: 'mensal', trimestral: 'trimestral', semestral: 'semestral', anual: 'anual' }[periodicidade];
+        cupomResultadoEl.className = 'hg-status';
+        cupomResultadoEl.innerHTML = `
+          <div class="cra-cupom-resultado">
+            <div><span>VNA total da posição</span><strong>${hgFormatMoeda(r.vnaTotal)}</strong></div>
+            <div><span>Juros do período (${rotuloPeriodicidade}, ~${r.dp} dias)</span><strong>${hgFormatNumero(r.jurosPct)}%</strong></div>
+            <div class="cra-cupom-resultado-destaque"><span>Cupom estimado a receber</span><strong>${hgFormatMoeda(r.pagamentoJuros)}</strong></div>
+          </div>
+          <p class="calc-ajuda" style="margin:8px 0 0;">Estimativa — o valor exato depende dos dias de calendário reais entre os pagamentos, definidos no Termo de Securitização do papel.</p>`;
+      });
     })();
 
     // ============================================================
@@ -27511,6 +27644,8 @@
         'etf-dy-indisponivel': 'A fonte de dados do site (HG Brasil) ainda não tem o histórico de dividendos completo para todos os ETFs da B3 — por isso o DY e o Provento do mês de alguns deles pode aparecer zerado mesmo quando o ETF paga rendimentos normalmente.\n\nIsso não significa que o ETF não paga nada: confira o histórico de dividendos direto no site da gestora ou da B3 antes de decidir com base só nesse número.',
 
         'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses, multiplicado pela quantidade que você tem HOJE daquele ativo — não é uma média nem uma projeção.\n\nDuas simplificações: (1) a quantidade usada é a de hoje, mesmo pros meses passados — se você comprou/vendeu cotas ao longo do caminho, os meses mais antigos não refletem a posição que você tinha de verdade naquela época; (2) ativos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
+
+        'cra-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado. Por isso os campos abaixo são preenchidos à mão, com o que você encontrar na página do papel em data.anbima.com.br (abas "Características" e "Agenda de Eventos") ou no extrato da sua corretora.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = VNA total (cotas × VNA por cota) × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.',
 
         'venda-coberta': 'Venda Coberta (covered call) = você já tem a ação e vende uma opção de compra (call) contra ela, recebendo um prêmio na hora.\n\nSe a ação ficar abaixo do strike no vencimento, a opção vira pó: você fica com a ação e com o prêmio, como uma renda extra. Se a ação passar do strike, você é obrigado a vender pelo preço combinado — ainda lucra, mas perde o que a ação subiu além disso.\n\nÉ uma forma de gerar caixa mensal sobre uma carteira parada, ao custo de limitar o ganho se a ação disparar. Não protege contra queda além do valor do prêmio recebido.',
         'opcao-strike': 'Strike (preço de exercício) = o preço pelo qual a ação será vendida, caso a opção seja exercida.\n\nQuanto mais distante o strike estiver do preço atual da ação, menor o prêmio recebido (menor chance de ser exercido), mas mais espaço a ação tem pra subir antes de você "perder" ela pelo strike.',
