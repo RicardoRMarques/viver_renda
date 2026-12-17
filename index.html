@@ -3475,6 +3475,19 @@
        arredondada no .calc-modal — dá a sensação de ter navegado pra uma
        página própria da ferramenta, não de um popup por cima da página
        (como o site faz, ex.: Minha Carteira). */
+    /* Quem rola é o .calc-overlay (tela cheia, borda a borda) — a barra de
+       rolagem nasce rente à borda real da janela, como numa página comum
+       (ex.: investidor10.com.br). Antes a rolagem ficava no .calc-modal
+       (uma caixa de max-width menor, centralizada), e a barra aparecia
+       "no meio da tela" em vez de na borda, reportado pelo usuário num
+       print. IMPORTANTE: .calc-modal não pode ter overflow-x/y PRÓPRIO —
+       pela própria especificação do CSS, um eixo não-"visible" força o
+       outro a virar "auto" mesmo sem pedir, e isso faria o .calc-modal
+       virar um scroll container "fantasma" que rouba a posição de
+       referência de qualquer sticky lá dentro (ex.: o cabeçalho fixo da
+       Carteira de Rendimentos/Minha Carteira) — por isso a proteção
+       contra vazamento horizontal (overflow-x:hidden) foi pro
+       .calc-corpo, não pro .calc-modal. */
     .calc-overlay {
       position: fixed;
       inset: 0;
@@ -3485,6 +3498,7 @@
       justify-content: center;
       padding: 0;
       padding-top: var(--header-h);
+      overflow-y: auto;
     }
     .calc-overlay[hidden] { display: none; }
     /* O modal de login pode ser aberto de DENTRO de qualquer outro modal
@@ -3499,13 +3513,6 @@
       border-radius: 0;
       width: 100%;
       max-width: 480px;
-      /* Preenche exatamente o espaço abaixo do header (não 90vh com
-         sobras) — é quem rola o conteúdo (overflow-y:auto), como sempre
-         foi; só a altura mudou, de um cartão centralizado pra ocupar a
-         tela inteira (ver .calc-overlay). */
-      height: calc(100vh - var(--header-h));
-      overflow-y: auto;
-      overflow-x: hidden;
       box-shadow: none;
     }
     .calc-modal-topo {
@@ -3556,7 +3563,9 @@
       line-height: 1;
     }
     .calc-fechar:hover { border-color: var(--primary); color: var(--primary); }
-    .calc-corpo { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    /* overflow-x:hidden mora aqui (não no .calc-modal) — ver comentário
+       grande no .calc-overlay sobre por quê. */
+    .calc-corpo { padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-x: hidden; }
     .calc-campo { display: flex; flex-direction: column; gap: 6px; }
     .calc-campo[hidden] { display: none; }
     .calc-campo label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
@@ -3575,7 +3584,7 @@
     /* minmax(0,1fr), e não 1fr: `1fr` não encolhe abaixo do min-content da
        coluna, e num campo com prefixo esse mínimo é o "R$" mais a largura
        natural do <input>. Quando isso não cabe, a segunda coluna vaza para
-       fora e o overflow-x:hidden do .calc-modal a CORTA, em vez de mostrar
+       fora e o overflow-x:hidden do .calc-corpo a CORTA, em vez de mostrar
        barra. Isso acontecia no celular (corrigido antes) e também no
        desktop, sempre que o modal era estreito — que era o caso deste. */
     .calc-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
@@ -4370,7 +4379,7 @@
        disponível desde o início — sem isso, "nowrap" nas 2 primeiras
        colunas inflava a largura mínima da tabela além do modal, e a
        3ª coluna (com o texto mais longo) saía cortada pelo
-       overflow-x:hidden do .calc-modal (invisível, sem rolagem — só a
+       overflow-x:hidden do .calc-corpo (invisível, sem rolagem — só a
        altura da linha, inflada pelo texto que não cabia, sobrava). */
     .vc-tabela-parametros { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 10px 0 0; font-size: 0.78rem; }
     .vc-tabela-parametros th, .vc-tabela-parametros td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
