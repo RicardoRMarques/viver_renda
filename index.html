@@ -4541,27 +4541,29 @@
        de página cheia, não um modal estreito) — isso não funcionava
        como item de um flex container junto com o link do toggle. */
     .deb-cupom { margin-top: 16px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    #craCupomBox.ap-colar { max-width: 640px; margin: 12px auto 0; }
-    .cra-cupom-grid {
+    /* Compartilhado pelo simulador de cupom do CRI e do CRA — mesma
+       fórmula (hgEstimarCupomCriCra), mesma UI, só muda o prefixo dos ids. */
+    .cupom-box.ap-colar { max-width: 640px; margin: 12px auto 0; }
+    .cupom-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0;
     }
-    .cra-cupom-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .cupom-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
     /* Reserva a mesma altura pro texto do rótulo em todos os campos —
        sem isso, o rótulo mais curto ("Periodicidade do cupom", 1 linha)
        deixava o select bem mais alto que os inputs dos rótulos de 2
        linhas ("Saldo bruto atual...", "Taxa de juros..."), desalinhando
        a linha inteira. */
-    .cra-cupom-label-texto { display: block; min-height: 2.6em; }
-    .cra-cupom-grid input, .cra-cupom-grid select {
+    .cupom-label-texto { display: block; min-height: 2.6em; }
+    .cupom-grid input, .cupom-grid select {
       font-family: inherit; font-size: 0.95rem; padding: 8px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--deep); color: var(--text);
     }
-    .cra-cupom-resultado { display: flex; flex-direction: column; gap: 8px; }
-    .cra-cupom-resultado > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; color: var(--muted); }
-    .cra-cupom-resultado > div strong { color: var(--text); font-family: 'IBM Plex Mono', monospace; }
-    .cra-cupom-resultado-destaque { padding-top: 6px; border-top: 1px dashed var(--border); }
-    .cra-cupom-resultado-destaque span { color: var(--text); font-weight: 700; }
-    .cra-cupom-resultado-destaque strong { color: var(--primary); font-size: 1.05rem; }
+    .cupom-resultado { display: flex; flex-direction: column; gap: 8px; }
+    .cupom-resultado > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+    .cupom-resultado > div strong { color: var(--text); font-family: 'IBM Plex Mono', monospace; }
+    .cupom-resultado-destaque { padding-top: 6px; border-top: 1px dashed var(--border); }
+    .cupom-resultado-destaque span { color: var(--text); font-weight: 700; }
+    .cupom-resultado-destaque strong { color: var(--primary); font-size: 1.05rem; }
 
 
     /* "Qual é uma taxa justa hoje?" — o piso vindo do Tesouro */
@@ -5904,6 +5906,50 @@
       <div id="criResumo"></div>
       <div id="criConteudo"></div>
       <div id="criRodape"></div>
+
+      <div class="deb-cupom">
+        <button type="button" class="deb-link-acao" id="criCupomToggle" aria-expanded="false">🧮 Simular o próximo cupom de um papel que você tem</button>
+        <button type="button" class="hg-info-btn" data-glossario="cri-simulador-cupom" aria-label="Como esse cálculo funciona?" title="Como esse cálculo funciona?">?</button>
+      </div>
+      <div id="criCupomBox" class="ap-colar cupom-box" hidden>
+        <p class="calc-ajuda" style="margin:0;">
+          Os dois primeiros campos você já tem no extrato do seu banco/corretora (saldo e taxa de juros — repare que a
+          taxa ali pode ser um pouco diferente da "taxa contratada" desta tela: é comum o distribuidor revender o
+          papel pro cliente final com uma taxa um pouco menor, use a do SEU extrato). Só a periodicidade do cupom
+          normalmente não aparece no extrato — essa parte você confirma na aba "Agenda de Eventos" da página do
+          papel em <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis" target="_blank" rel="noopener noreferrer">data.anbima.com.br</a>,
+          com seu assessor, ou simplesmente testando as opções abaixo.
+        </p>
+        <div class="cupom-grid">
+          <label><span class="cupom-label-texto">Saldo bruto atual (R$, do seu extrato)</span>
+            <input type="text" inputmode="numeric" id="criCupomSaldo" placeholder="0,00" />
+          </label>
+          <label><span class="cupom-label-texto">Taxa de juros (ex: 7,70 para IPCA + 7,70%)</span>
+            <input type="text" inputmode="decimal" id="criCupomTaxa" placeholder="7,70" />
+          </label>
+          <label><span class="cupom-label-texto">Periodicidade do cupom</span>
+            <select id="criCupomPeriodicidade">
+              <option value="mensal">Mensal</option>
+              <option value="trimestral">Trimestral</option>
+              <option value="semestral" selected>Semestral</option>
+              <option value="anual">Anual</option>
+            </select>
+          </label>
+          <label><span class="cupom-label-texto">Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span></span>
+            <select id="criCupomConvencao">
+              <option value="252" selected>252 dias úteis</option>
+              <option value="360">360 dias corridos</option>
+            </select>
+          </label>
+          <label><span class="cupom-label-texto">Data de vencimento <span style="font-weight:400;">(opcional, pra estimar a próxima data de pagamento)</span></span>
+            <input type="date" id="criCupomVencimento" />
+          </label>
+        </div>
+        <div class="cmp-acoes-linha">
+          <button type="button" class="hg-btn" id="criCupomCalcular">Calcular</button>
+        </div>
+        <div id="criCupomResultado"></div>
+      </div>
     </section>
 
     <section class="hg-busca" id="cra" hidden>
@@ -5958,7 +6004,7 @@
         <button type="button" class="deb-link-acao" id="craCupomToggle" aria-expanded="false">🧮 Simular o próximo cupom de um papel que você tem</button>
         <button type="button" class="hg-info-btn" data-glossario="cra-simulador-cupom" aria-label="Como esse cálculo funciona?" title="Como esse cálculo funciona?">?</button>
       </div>
-      <div id="craCupomBox" class="ap-colar" hidden>
+      <div id="craCupomBox" class="ap-colar cupom-box" hidden>
         <p class="calc-ajuda" style="margin:0;">
           Os dois primeiros campos você já tem no extrato do seu banco/corretora (saldo e taxa de juros — repare que a
           taxa ali pode ser um pouco diferente da "taxa contratada" desta tela: é comum o distribuidor revender o
@@ -5967,14 +6013,14 @@
           papel em <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis" target="_blank" rel="noopener noreferrer">data.anbima.com.br</a>,
           com seu assessor, ou simplesmente testando as opções abaixo.
         </p>
-        <div class="cra-cupom-grid">
-          <label><span class="cra-cupom-label-texto">Saldo bruto atual (R$, do seu extrato)</span>
+        <div class="cupom-grid">
+          <label><span class="cupom-label-texto">Saldo bruto atual (R$, do seu extrato)</span>
             <input type="text" inputmode="numeric" id="craCupomSaldo" placeholder="0,00" />
           </label>
-          <label><span class="cra-cupom-label-texto">Taxa de juros (ex: 7,70 para IPCA + 7,70%)</span>
+          <label><span class="cupom-label-texto">Taxa de juros (ex: 7,70 para IPCA + 7,70%)</span>
             <input type="text" inputmode="decimal" id="craCupomTaxa" placeholder="7,70" />
           </label>
-          <label><span class="cra-cupom-label-texto">Periodicidade do cupom</span>
+          <label><span class="cupom-label-texto">Periodicidade do cupom</span>
             <select id="craCupomPeriodicidade">
               <option value="mensal">Mensal</option>
               <option value="trimestral">Trimestral</option>
@@ -5982,13 +6028,13 @@
               <option value="anual">Anual</option>
             </select>
           </label>
-          <label><span class="cra-cupom-label-texto">Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span></span>
+          <label><span class="cupom-label-texto">Convenção de dias <span style="font-weight:400;">(se não souber, deixe 252 — é a mais comum)</span></span>
             <select id="craCupomConvencao">
               <option value="252" selected>252 dias úteis</option>
               <option value="360">360 dias corridos</option>
             </select>
           </label>
-          <label><span class="cra-cupom-label-texto">Data de vencimento <span style="font-weight:400;">(opcional, pra estimar a próxima data de pagamento)</span></span>
+          <label><span class="cupom-label-texto">Data de vencimento <span style="font-weight:400;">(opcional, pra estimar a próxima data de pagamento)</span></span>
             <input type="date" id="craCupomVencimento" />
           </label>
         </div>
@@ -24031,6 +24077,64 @@
           titulo: 'CRI — Certificados de Recebíveis Imobiliários | Viver de Renda',
           texto: 'Cadastro de emissão dos CRIs ainda não vencidos, direto da Consulta Pública da B3.',
         }));
+
+      // ---------- Simulador de cupom (mesma conta do CRA — hgEstimarCupomCriCra) ----------
+      const cupomToggle = document.getElementById('criCupomToggle');
+      const cupomBox = document.getElementById('criCupomBox');
+      const cupomBtnCalcular = document.getElementById('criCupomCalcular');
+      const cupomResultadoEl = document.getElementById('criCupomResultado');
+      hgAplicarMascaraMoeda(document.getElementById('criCupomSaldo'));
+
+      cupomToggle?.addEventListener('click', () => {
+        cupomBox.hidden = !cupomBox.hidden;
+        cupomToggle.setAttribute('aria-expanded', String(!cupomBox.hidden));
+        if (!cupomBox.hidden) document.getElementById('criCupomSaldo')?.focus();
+      });
+
+      function cupomParseNumero(id) {
+        const texto = document.getElementById(id)?.value.trim() || '';
+        if (!texto) return null;
+        const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
+        return isFinite(valor) ? valor : null;
+      }
+
+      cupomBtnCalcular?.addEventListener('click', () => {
+        const vnaTotal = hgValorMascarado(document.getElementById('criCupomSaldo'));
+        const taxaContratada = cupomParseNumero('criCupomTaxa');
+        const periodicidade = document.getElementById('criCupomPeriodicidade').value;
+        const base = Number(document.getElementById('criCupomConvencao').value);
+        const vencimento = document.getElementById('criCupomVencimento')?.value || '';
+
+        if (!(taxaContratada > 0) || !(vnaTotal > 0)) {
+          cupomResultadoEl.className = 'hg-status erro';
+          cupomResultadoEl.textContent = 'Preencha o saldo bruto e a taxa de juros (os dois maiores que zero).';
+          return;
+        }
+
+        const r = hgEstimarCupomCriCra({ taxaContratada, vnaTotal, periodicidade, base });
+        if (!r) {
+          cupomResultadoEl.className = 'hg-status erro';
+          cupomResultadoEl.textContent = 'Não consegui calcular — confira os valores preenchidos.';
+          return;
+        }
+
+        const rotuloPeriodicidade = { mensal: 'mensal', trimestral: 'trimestral', semestral: 'semestral', anual: 'anual' }[periodicidade];
+        const proximoEvento = hgProximoEventoEstimado(vencimento, periodicidade);
+        const linhaProximoEvento = proximoEvento
+          ? `<div><span>Próxima data estimada</span><strong>${proximoEvento.toLocaleDateString('pt-BR')}</strong></div>`
+          : vencimento
+            ? `<div><span>Próxima data estimada</span><strong>—</strong></div>`
+            : '';
+        cupomResultadoEl.className = 'hg-status';
+        cupomResultadoEl.innerHTML = `
+          <div class="cupom-resultado">
+            <div><span>Saldo usado na conta</span><strong>${hgFormatMoeda(r.vnaTotal)}</strong></div>
+            <div><span>Juros do período (${rotuloPeriodicidade}, ~${r.dp} dias)</span><strong>${hgFormatNumero(r.jurosPct)}%</strong></div>
+            ${linhaProximoEvento}
+            <div class="cupom-resultado-destaque"><span>Cupom estimado a receber</span><strong>${hgFormatMoeda(r.pagamentoJuros)}</strong></div>
+          </div>
+          <p class="calc-ajuda" style="margin:8px 0 0;">Estimativa — o valor exato depende dos dias de calendário reais entre os pagamentos (definidos no Termo de Securitização) e pode mudar um pouco se o saldo do seu extrato já incluir juros acumulados de dias correntes.${proximoEvento ? ' A data também é uma estimativa — supõe que o papel paga sempre no mesmo dia do mês do vencimento.' : ''}</p>`;
+      });
     })();
 
     document.getElementById('jurosFiisCompartilharLink')?.addEventListener('click', (e) =>
@@ -25033,11 +25137,11 @@
             : '';
         cupomResultadoEl.className = 'hg-status';
         cupomResultadoEl.innerHTML = `
-          <div class="cra-cupom-resultado">
+          <div class="cupom-resultado">
             <div><span>Saldo usado na conta</span><strong>${hgFormatMoeda(r.vnaTotal)}</strong></div>
             <div><span>Juros do período (${rotuloPeriodicidade}, ~${r.dp} dias)</span><strong>${hgFormatNumero(r.jurosPct)}%</strong></div>
             ${linhaProximoEvento}
-            <div class="cra-cupom-resultado-destaque"><span>Cupom estimado a receber</span><strong>${hgFormatMoeda(r.pagamentoJuros)}</strong></div>
+            <div class="cupom-resultado-destaque"><span>Cupom estimado a receber</span><strong>${hgFormatMoeda(r.pagamentoJuros)}</strong></div>
           </div>
           <p class="calc-ajuda" style="margin:8px 0 0;">Estimativa — o valor exato depende dos dias de calendário reais entre os pagamentos (definidos no Termo de Securitização) e pode mudar um pouco se o saldo do seu extrato já incluir juros acumulados de dias correntes.${proximoEvento ? ' A data também é uma estimativa — supõe que o papel paga sempre no mesmo dia do mês do vencimento.' : ''}</p>`;
       });
@@ -27900,6 +28004,7 @@
 
         'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses — não é uma média nem uma projeção.\n\nA quantidade usada em cada evento é a que você tinha DE VERDADE na data daquele pagamento, reconstruída a partir dos seus Lançamentos (compras e vendas) na Carteira de Rendimentos. Só cai pra quantidade de HOJE quando o ativo não tem nenhum lançamento cadastrado (sem isso não tem como saber a posição no passado) — nesse caso aparece um aviso no card listando quais ativos estão nessa situação.\n\nAtivos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
 
+        'cri-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado.\n\nPor isso o saldo e a taxa de juros vêm do SEU extrato (banco/corretora) — são os dois números que todo app de investimento mostra. Só a periodicidade normalmente não aparece ali; confirme na aba "Agenda de Eventos" da página do papel em data.anbima.com.br, ou com seu assessor.\n\nImportante: a taxa do seu extrato pode ser um pouco MENOR que a "taxa contratada" que aparece na tabela desta tela — é comum o distribuidor (banco/corretora) revender uma fração do papel pro cliente final com uma taxa reduzida, ficando com a diferença. Use sempre a taxa que está no SEU extrato, não a desta tabela.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = saldo bruto × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.\n\nSe você preencher a data de vencimento (também vem do seu extrato), a tela estima a próxima data de pagamento supondo que os cupons caem sempre no mesmo dia do mês do vencimento, contando pra trás na periodicidade escolhida (ex.: vencimento 15/10, semestral → eventos em 15/04 e 15/10 todo ano). Também é uma estimativa — alguns papéis têm calendários diferentes.',
         'cra-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado.\n\nPor isso o saldo e a taxa de juros vêm do SEU extrato (banco/corretora) — são os dois números que todo app de investimento mostra. Só a periodicidade normalmente não aparece ali; confirme na aba "Agenda de Eventos" da página do papel em data.anbima.com.br, ou com seu assessor.\n\nImportante: a taxa do seu extrato pode ser um pouco MENOR que a "taxa contratada" que aparece na tabela desta tela — é comum o distribuidor (banco/corretora) revender uma fração do papel pro cliente final com uma taxa reduzida, ficando com a diferença. Use sempre a taxa que está no SEU extrato, não a desta tabela.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = saldo bruto × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.\n\nSe você preencher a data de vencimento (também vem do seu extrato), a tela estima a próxima data de pagamento supondo que os cupons caem sempre no mesmo dia do mês do vencimento, contando pra trás na periodicidade escolhida (ex.: vencimento 15/10, semestral → eventos em 15/04 e 15/10 todo ano). Também é uma estimativa — alguns papéis têm calendários diferentes.',
 
         'venda-coberta': 'Venda Coberta (covered call) = você já tem a ação e vende uma opção de compra (call) contra ela, recebendo um prêmio na hora.\n\nSe a ação ficar abaixo do strike no vencimento, a opção vira pó: você fica com a ação e com o prêmio, como uma renda extra. Se a ação passar do strike, você é obrigado a vender pelo preço combinado — ainda lucra, mas perde o que a ação subiu além disso.\n\nÉ uma forma de gerar caixa mensal sobre uma carteira parada, ao custo de limitar o ganho se a ação disparar. Não protege contra queda além do valor do prêmio recebido.',
