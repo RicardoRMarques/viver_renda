@@ -1238,52 +1238,6 @@
     .carteira-fixo-corpo #carteiraStatus:empty { margin: 0; min-height: 0; }
     .carteira-fixo-corpo .carteira-resumo-cards { margin-top: 0; }
 
-    /* Carteira de Rendimentos — mover e redimensionar (só desktop/tablet).
-       Diferente dos outros modais (fixos e centralizados via flex do
-       .calc-overlay), este pode ter dezenas de ativos e ficar bem grande,
-       então dá pra arrastar pra um canto e redimensionar puxando o
-       cantinho. No celular (<640px) fica tudo exatamente como antes —
-       nada de arrastar/redimensionar lá, até porque a tela é pequena
-       demais pra isso valer a pena e o gesto de arrastar colide com o
-       gesto de rolar a página. min-height:540px abaixo é de propósito
-       generoso: tem que sobrar mais altura que o próprio cabeçalho fixo
-       (.carteira-fixo, ~430-460px), senão volta o mesmo bug do scroll
-       "travado" no celular (ver comentário grande logo acima), só que
-       agora causado por redimensionar demais em vez de por causa da tela
-       ser pequena. */
-    @media (min-width: 640px) {
-      .carteira-modal.carteira-arrastavel {
-        position: fixed;
-        margin: 0;
-        resize: both;
-        overflow: auto;
-        min-width: 420px;
-        min-height: 540px;
-        max-width: 96vw;
-        max-height: 92vh;
-        /* Cancela o height:100%-do-.calc-modal (página cheia) — aqui quem
-           manda é o max-height acima; a janela cresce com o conteúdo (até
-           o teto) ou com o redimensionar manual, nunca nasce travada no
-           tamanho da tela inteira. */
-        height: auto;
-        /* Única exceção ao visual "página cheia" do .calc-modal: aqui o
-           modal vira mesmo uma janela flutuante que dá pra arrastar/
-           redimensionar, então precisa de borda + sombra própria pra dar
-           pra ver os limites da janela contra o fundo (que agora é da
-           mesma cor da página, sem o véu escurecido de antes). */
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      }
-      .carteira-modal.carteira-arrastavel .carteira-fixo .calc-modal-topo {
-        cursor: move;
-      }
-      .carteira-modal.carteira-arrastavel .carteira-fixo .calc-modal-topo #carteiraFechar,
-      .carteira-modal.carteira-arrastavel .carteira-fixo .calc-modal-topo .modal-link-btn {
-        cursor: pointer;
-      }
-    }
-
     /* Agenda de Proventos */
     .agenda-vazio {
       text-align: center; padding: 30px 16px; color: var(--muted); font-size: 0.9rem;
@@ -14270,112 +14224,9 @@
       document.getElementById('carteiraLBtn')?.addEventListener('click', carteiraLancar);
       document.getElementById('carteiraLPreco')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); carteiraLancar(); } });
 
-      // Mover (arrastar pela barra de título) e redimensionar (puxando o
-      // canto) o modal — só faz sentido em telas ≥640px (ver CSS
-      // .carteira-arrastavel); no celular o modal continua se comportando
-      // exatamente como antes, sem nada disso.
-      const modalTopo = modal.querySelector('.calc-modal-topo');
-      let posicaoInicializada = false;
-
-      function podeArrastarRedimensionar() {
-        return window.innerWidth >= 640;
-      }
-
-      // Na primeira vez que abre em tela grande, fixa largura/posição do
-      // modal em valores absolutos e troca pra position:fixed, pra que ele
-      // possa ser arrastado livremente a partir dali.
-      //
-      // Antes isso era feito medindo o próprio modal (getBoundingClientRect)
-      // logo depois de mostrá-lo, e saía errado por dois motivos:
-      //
-      // 1) LARGURA — a medição acontece DEPOIS de entrar a classe
-      //    .carteira-arrastavel, e ela traz `max-width: 96vw`, que vence a
-      //    regra de leitura (.calc-modal.carteira-modal, 1260px) por vir
-      //    declarada depois com a mesma especificidade. Num monitor de
-      //    2560px o modal nascia com ~2460px de largura — os 96vw são o
-      //    teto ao REDIMENSIONAR, não a largura de abertura.
-      // 2) ALTURA/TOPO — o modal abre VAZIO; a carteira salva (local +
-      //    Supabase) só chega depois, de forma assíncrona. O `top`
-      //    centralizado era calculado para a altura do modal vazio e ficava
-      //    congelado; quando as linhas chegavam, o modal crescia para baixo
-      //    a partir daquele ponto e passava da borda inferior da tela.
-      //
-      // Agora a geometria é calculada a partir da janela, sem medir o
-      // conteúdo: largura de leitura centralizada e topo posicionado
-      // considerando a ALTURA MÁXIMA que o modal pode alcançar (92vh do
-      // CSS), então ele cresce dentro da tela por mais ativos que entrem. A
-      // altura fica sem valor inline de propósito — quem manda é o
-      // max-height do CSS, e o redimensionar continua funcionando.
-      function centralizarModalSeNecessario() {
-        if (!podeArrastarRedimensionar()) return;
-        modal.classList.add('carteira-arrastavel');
-        if (posicaoInicializada) return;
-
-        const larguraJanela = window.innerWidth;
-        const alturaJanela = window.innerHeight;
-        // Mesmo teto de leitura do CSS: 1260px, ou 96vw na faixa
-        // intermediária (900-1500px), onde a tabela precisa de mais espaço.
-        const tetoLeitura = (larguraJanela >= 900 && larguraJanela <= 1500)
-          ? larguraJanela * 0.96
-          : 1260;
-        const largura = Math.min(tetoLeitura, larguraJanela * 0.96);
-        const alturaMaxima = alturaJanela * 0.92; // igual ao max-height do CSS
-
-        modal.style.width = largura + 'px';
-        modal.style.height = '';
-        modal.style.left = Math.max(0, (larguraJanela - largura) / 2) + 'px';
-        modal.style.top = Math.max(0, (alturaJanela - alturaMaxima) / 2) + 'px';
-        posicaoInicializada = true;
-      }
-
-      function iniciarArraste(e) {
-        if (!podeArrastarRedimensionar()) return;
-        // Não arrasta ao clicar nos botões da barra (X e compartilhar):
-        // a barra inteira é a alça de arrastar, então sem esse desvio o
-        // clique vira um micro-arraste e o botão não responde direito.
-        if (e.target.closest('#carteiraFechar, #carteiraCompartilharLink')) return;
-        const pontoInicial = e.touches ? e.touches[0] : e;
-        const xInicial = pontoInicial.clientX;
-        const yInicial = pontoInicial.clientY;
-        const rectInicial = modal.getBoundingClientRect();
-        const margemMinima = 40; // sempre deixa um pedacinho visível/alcançável
-
-        function mover(ev) {
-          const ponto = ev.touches ? ev.touches[0] : ev;
-          const deltaX = ponto.clientX - xInicial;
-          const deltaY = ponto.clientY - yInicial;
-          let novoTop = rectInicial.top + deltaY;
-          let novoLeft = rectInicial.left + deltaX;
-          // Verticalmente NÃO deixa passar do topo da tela (top < 0): é
-          // justamente a barra de título — a "alça" de arrastar — que
-          // ficaria inacessível se sumisse pra cima, e a pessoa perderia
-          // o jeito de arrastar o modal de volta. Só limita o mínimo (0);
-          // o máximo (quase toda a altura da tela) deixa arrastar pra
-          // baixo à vontade, sempre sobrando a barrinha pra pegar de novo.
-          novoTop = Math.min(Math.max(novoTop, 0), window.innerHeight - margemMinima);
-          novoLeft = Math.min(Math.max(novoLeft, -rectInicial.width + margemMinima), window.innerWidth - margemMinima);
-          modal.style.top = novoTop + 'px';
-          modal.style.left = novoLeft + 'px';
-          if (ev.cancelable) ev.preventDefault();
-        }
-        function soltar() {
-          document.removeEventListener('mousemove', mover);
-          document.removeEventListener('mouseup', soltar);
-          document.removeEventListener('touchmove', mover);
-          document.removeEventListener('touchend', soltar);
-        }
-        document.addEventListener('mousemove', mover);
-        document.addEventListener('mouseup', soltar);
-        document.addEventListener('touchmove', mover, { passive: false });
-        document.addEventListener('touchend', soltar);
-      }
-      modalTopo?.addEventListener('mousedown', iniciarArraste);
-      modalTopo?.addEventListener('touchstart', iniciarArraste, { passive: true });
-
       function abrirModal() {
         overlay.hidden = false;
         document.body.style.overflow = 'hidden';
-        centralizarModalSeNecessario();
       }
       function fecharModal() {
         overlay.hidden = true;
