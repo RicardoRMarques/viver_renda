@@ -1,719 +1,4403 @@
 {
- "_leia_me": "Cadastro de ETFs listados na B3 — fonte: fundsListedProxy/Search/GetListFunds (typeFund=ETF), a mesma API pública que a própria B3 usa na página https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil (ou, quando ela não tiver o ativo, não há cotação ao vivo disponível no site hoje).",
- "fonte": "B3 — Fundos Listados (ETF)",
- "fonte_url": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",
- "atualizado_em": "2026-12-18T12:29:22+00:00",
- "total": 142,
+ "_leia_me": "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API oficial de fundos listados da B3 (typeFund=ETF) e a página pública de cotações do borainvestir.b3.com.br (o portal de educação do investidor da própria B3). Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil (ou, quando ela não tiver o ativo, não há cotação ao vivo disponível no site hoje).",
+ "fontes": {
+  "api_oficial": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",
+  "borainvestir": "https://borainvestir.b3.com.br/cotacoes/etfs/"
+ },
+ "atualizado_em": "2026-12-18T12:41:52+00:00",
+ "total": 549,
  "etfs": [
   {
+   "ticker": "3PRE11",
+   "nome_curto": null,
+   "nome": "GALAPAGOS TEVA ITBR TESOURO PRÉ FIXADO 3 ANOS FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "GALAPAGOS CAPITAL INVESTIMENTOS E PARTICIPAÇÕES LTDA.",
+   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 3 anos"
+  },
+  {
+   "ticker": "5PRE11",
+   "nome_curto": null,
+   "nome": "IT NOW TEVA ITBR PRÉ 5 ANOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Itaú",
+   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 5 Anos"
+  },
+  {
+   "ticker": "AADA39",
+   "nome_curto": null,
+   "nome": "21SHARES CARDANO ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares Cardano ETP"
+  },
+  {
+   "ticker": "ABGD39",
+   "nome_curto": null,
+   "nome": "Abrdn Physical Gold Shares ETF",
+   "classe_ativo": "Commodities",
+   "gestor": "Aberdeen",
+   "indice_referencia": "LBMA Gold Price"
+  },
+  {
+   "ticker": "ABTC11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA BITCOIN FEAR",
+   "classe_ativo": "Cripto",
+   "gestor": "BTG",
+   "indice_referencia": "Teva Bitcoin Fear Arbitrage"
+  },
+  {
    "ticker": "ACWI11",
-   "nome": "TREND ETF BLOOMBERG ALL COUNTRIES CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "XPETFACWI"
+   "nome": "TREND ETF MSCI ACWI FDO. INV. ÍNDICE - INVEST. EXT",
+   "nome_curto": "XPETFACWI",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI ACWI"
+  },
+  {
+   "ticker": "ACWX39",
+   "nome_curto": null,
+   "nome": "iShares MSCI ACWI ex U.S. ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI ex U.S."
+  },
+  {
+   "ticker": "AETH39",
+   "nome_curto": null,
+   "nome": "21SHARES ETHEREUM STAKING ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares Ethereum Staking ETP"
   },
   {
    "ticker": "AGRI11",
-   "nome": "BB ETF IAGRO-FFS B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF IAGRO"
+   "nome": "BB ETF IAGRO-FFS B3 FUNDO DE ÍNDICE",
+   "nome_curto": "BB ETF IAGRO",
+   "classe_ativo": "Ações",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "IAGRO B3"
   },
   {
    "ticker": "ALUG11",
-   "nome": "INVESTO MSCI US REAL ESTATE ETF CLASSE DE ÍNDICE - IE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO ALUG"
+   "nome": "Investo MSCI US Real Estate",
+   "nome_curto": "INVESTO ALUG",
+   "classe_ativo": "Imobiliário",
+   "gestor": "Investo",
+   "indice_referencia": "MSCI US IMI Real Estate 25/50 Index"
+  },
+  {
+   "ticker": "ANGV39",
+   "nome_curto": null,
+   "nome": "VanEck Fallen Angel High Yield Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "VanEck",
+   "indice_referencia": "ICE US Fallen Angel High Yield 10% Constrained Index"
+  },
+  {
+   "ticker": "AREA11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA AUVP RENDA AUTOMÁTICA ITBR IPCA RENDIMENTO FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Teva ITBR IPCA Rendimento"
   },
   {
    "ticker": "ARGE11",
    "nome": "INVESTO ARGENTINA FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOARGE"
+   "nome_curto": "INVESTOARGE",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "MarketVector US Listed Argentina Index Global Exposure"
+  },
+  {
+   "ticker": "ARGT39",
+   "nome_curto": null,
+   "nome": "Global X MSCI Argentina ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "MSCI All Argentina 25/50"
+  },
+  {
+   "ticker": "ASIA11",
+   "nome_curto": null,
+   "nome": "TREND ETF MSCI Asia ex-Japão Fundo Investimento no Exterior",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI AC Asia ex Japan"
+  },
+  {
+   "ticker": "AUPO11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA AUVP ITBR LIQUIDEZ FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG",
+   "indice_referencia": "Índice Teva ITBR Liquidez"
   },
   {
    "ticker": "AURO11",
-   "nome": "BUENA VISTA NEOS GOLD HIGH INCOME INDEX FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV AURO"
+   "nome": "Buena Vista Neos Gold High Income ETF",
+   "nome_curto": "ETF BV AURO",
+   "classe_ativo": "Commodities",
+   "gestor": "Buena Vista Gestora de Recursos LTDA",
+   "indice_referencia": "NEOS Gold High Income BR"
   },
   {
    "ticker": "AUVP11",
    "nome": "BTG PACTUAL TEVA AUVP AÇÕES FUNDAMENTOS FUNDO DE ÍNDICE",
-   "nome_curto": "BTGTEVA AUVP"
+   "nome_curto": "BTGTEVA AUVP",
+   "classe_ativo": "Ações e Units",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "Índice Teva Ações Fundamentos IAFD"
+  },
+  {
+   "ticker": "AXRP39",
+   "nome_curto": null,
+   "nome": "21SHARES XRP ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares XRP ETP"
   },
   {
    "ticker": "B3BR11",
-   "nome": "IT NOW IBOVESPA B3 BR+ FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW B3BR+"
+   "nome": "IT NOW IBOVESPA B3 BR+ FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW B3BR+",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Ibovespa B3 BR+"
+  },
+  {
+   "ticker": "B5MB11",
+   "nome_curto": null,
+   "nome": "ETF BRADESCO IMA-B5",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "IMA-B5+"
+  },
+  {
+   "ticker": "B5P211",
+   "nome_curto": null,
+   "nome": "IT NOW IMA-B5 P2 FUNDO DE INDICE RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "IMA-B5 P2"
+  },
+  {
+   "ticker": "BAAX39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI ALL COUNTRY ASIA EX JAPAN ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI AC Asia ex Japan"
+  },
+  {
+   "ticker": "BACW39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI ACWI ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI"
+  },
+  {
+   "ticker": "BAER39",
+   "nome_curto": null,
+   "nome": "iShares US Aerospace & Defense ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Aerospace & Defense"
+  },
+  {
+   "ticker": "BAGG39",
+   "nome_curto": null,
+   "nome": "iShares Core U.S. Aggregate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg US Aggregate Bond Index"
+  },
+  {
+   "ticker": "BAGY39",
+   "nome_curto": null,
+   "nome": "WisdomTree Yield Enhanced US Aggregate Bond Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "WisdomTree Asset Management Inc",
+   "indice_referencia": "Bloomberg U.S. Aggregate Enhanced Yield Index"
+  },
+  {
+   "ticker": "BAIQ39",
+   "nome_curto": null,
+   "nome": "Global X Artificial Intelligence & Technology ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Artificial Intelligence & Big Data Index"
+  },
+  {
+   "ticker": "BAIR39",
+   "nome_curto": null,
+   "nome": "First Trust RBA American Industrial Renaissance ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Richard Bernstein Advisors American Industrial Renaissance"
+  },
+  {
+   "ticker": "BAOA39",
+   "nome_curto": null,
+   "nome": "iShares Core Aggressive Allocation ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Target Risk Aggressive Index"
+  },
+  {
+   "ticker": "BAOK39",
+   "nome_curto": null,
+   "nome": "iShares Core Conservative Allocation ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Target Risk Conservative Index"
+  },
+  {
+   "ticker": "BAOM39",
+   "nome_curto": null,
+   "nome": "iShares Core Moderate Allocation ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Target Risk Moderate Index"
+  },
+  {
+   "ticker": "BAOR39",
+   "nome_curto": null,
+   "nome": "iShares Core Growth Allocation ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Target Risk Growth Index"
+  },
+  {
+   "ticker": "BARY39",
+   "nome_curto": null,
+   "nome": "iShares Future AI & Tech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Morningstar Global Artificial Intelligence Select Index"
+  },
+  {
+   "ticker": "BASK39",
+   "nome_curto": null,
+   "nome": "21Shares Crypto Basket Index ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares Crypto Basket Index ETP"
+  },
+  {
+   "ticker": "BBAJ39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders Dev Asia Pacific-ex JPN ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar Developed Asia Pacific ex-Japan Target Market Exposure Index"
+  },
+  {
+   "ticker": "BBCN39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders Canada ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar Canada Target Market Exposure Index"
+  },
+  {
+   "ticker": "BBER39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders Europe ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar Developed Europe Target Market Exposure Index"
+  },
+  {
+   "ticker": "BBGR39",
+   "nome_curto": null,
+   "nome": "iShares USD Green Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg MSCI USD Green Bond Select Index"
+  },
+  {
+   "ticker": "BBIL39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders International Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar Developed Markets ex-North America Target Market Exposure Index"
+  },
+  {
+   "ticker": "BBJP39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders Japan ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar Japan Target Market Exposure Index"
+  },
+  {
+   "ticker": "BBMR39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders MSCI US REIT ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MSCI US REIT Custom Capped Index"
   },
   {
    "ticker": "BBOI11",
-   "nome": "BB ETF ÍNDICE FUTURO DE BOI GORDO B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF BOI G"
+   "nome": "BB ETF Índice Futuro de Boi Gordo B3 - Fundo de Índice",
+   "nome_curto": "BB ETF BOI G",
+   "classe_ativo": "Commodities",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "Índice Futuro de Boi Gordo B3"
   },
   {
    "ticker": "BBOV11",
-   "nome": "BB ETF IBOVESPA FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF IBOV"
+   "nome": "BB ETF IBOVESPA FUNDO DE ÍNDICE",
+   "nome_curto": "BB ETF IBOV",
+   "classe_ativo": "Ações",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "BBSD11",
-   "nome": "BB ETF S&P DIVIDENDOS BRASIL FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF SP DV"
+   "nome": "BB ETF S&P DIVIDENDOS BRASIL FUNDO DE ÍNDICE",
+   "nome_curto": "BB ETF SP DV",
+   "classe_ativo": "Ações",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "S&P Dividendos Brasil"
+  },
+  {
+   "ticker": "BBUG39",
+   "nome_curto": null,
+   "nome": "Global X Cybersecurity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Cybersecurity Index"
+  },
+  {
+   "ticker": "BBUS39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders US Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar US Target Market Exposure Index"
+  },
+  {
+   "ticker": "BCAT39",
+   "nome_curto": null,
+   "nome": "Global X S&P 500 Catholic Values ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "S&P Catholic Values Index"
+  },
+  {
+   "ticker": "BCHA39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI China UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI China Net Total Return USD Index"
+  },
+  {
+   "ticker": "BCHI39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI CHINA ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI China"
+  },
+  {
+   "ticker": "BCHQ39",
+   "nome_curto": null,
+   "nome": "Global X MSCI China Consumer Discretionary ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "MSCI China Consumer Discretionary 10/50 Index"
   },
   {
    "ticker": "BCIC11",
-   "nome": "B-INDEX MORNINGSTAR SETORES CICLICOS BRASIL FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX CICL"
+   "nome": "B-Index Morningstar Setores Cíclicos Brasil Fundo de Índice",
+   "nome_curto": "B INDEX CICL",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "Morningstar Brazil Cyclical Sectors Equal Weighted Select Index"
+  },
+  {
+   "ticker": "BCIR39",
+   "nome_curto": null,
+   "nome": "First Trust Nasdaq Cybersecurity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq CTA Cybersecurity Index"
+  },
+  {
+   "ticker": "BCLO39",
+   "nome_curto": null,
+   "nome": "Global X Cloud Computing ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Global Cloud Computing Index"
+  },
+  {
+   "ticker": "BCNY39",
+   "nome_curto": null,
+   "nome": "iShares MSCI China A ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI China A Inclusion Index"
+  },
+  {
+   "ticker": "BCOM39",
+   "nome_curto": null,
+   "nome": "iShares GSCI Commodity Dynamic Roll Strategy ETF",
+   "classe_ativo": "Commodities",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P GSCI Dynamic Roll (USD) Total Return Index"
+  },
+  {
+   "ticker": "BCPX39",
+   "nome_curto": null,
+   "nome": "Global X Copper Miners ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global Copper Miners Total Return Index"
+  },
+  {
+   "ticker": "BCRB39",
+   "nome_curto": null,
+   "nome": "iShares MSCI ACWI Low Carbon Target ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI Low Carbon Target Index"
+  },
+  {
+   "ticker": "BCRP39",
+   "nome_curto": null,
+   "nome": "PIMCO Investment Grade Corp Bond Index Exchange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA US Corporate Index"
+  },
+  {
+   "ticker": "BCTE39",
+   "nome_curto": null,
+   "nome": "Global X CleanTech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Global CleanTech Index"
+  },
+  {
+   "ticker": "BCWV39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Global Min Vol Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI All Country World Minimum Volatility"
+  },
+  {
+   "ticker": "BDAP11",
+   "nome_curto": null,
+   "nome": "BB ETF Índice DAP5 B3 Fundo de Índice",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "Índice DAP5 B3"
   },
   {
    "ticker": "BDEF11",
-   "nome": "B-INDEX MORNINGSTAR SETORES DEFENSIVOS BRASIL FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX DEFE"
+   "nome": "B-Index Morningstar Setores Defensivos Brasil Fundo de Índice",
+   "nome_curto": "B INDEX DEFE",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "Morningstar Brazil Defensive Sectors Equal Weighted Select Index"
   },
   {
    "ticker": "BDEV11",
    "nome": "B-INDEX ETF B3 BRASIL SETORES ESTRATÉGICOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX BDEV"
+   "nome_curto": "B INDEX BDEV",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "BDOM11",
-   "nome": "INVESTO MARKETVECTOR BRAZIL DOMESTIC EXPOSURE ETF CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO BDOM"
+   "nome": "Investo Market Vector Brazil Domestic Exposure ETF - Fundo de Investimento de Índice",
+   "nome_curto": "INVESTO BDOM",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "Market Vector Brazil Domestic Exposure (BRL) Index"
+  },
+  {
+   "ticker": "BDRE39",
+   "nome_curto": null,
+   "nome": "JPMorgan Diversified Return US SmallCap Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan Diversified Factor US Small Cap Equity Index"
+  },
+  {
+   "ticker": "BDRI39",
+   "nome_curto": null,
+   "nome": "Global X Autonomous & Electric Vehicles ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Autonomous & Electric Vehicles Index"
+  },
+  {
+   "ticker": "BDVD39",
+   "nome_curto": null,
+   "nome": "Global X SuperDividend US ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx SuperDividend® U.S. Low Volatility Index"
+  },
+  {
+   "ticker": "BDVE39",
+   "nome_curto": null,
+   "nome": "iShares Emerging Markets Dividend ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones Emerging Markets Select Dividend Index"
+  },
+  {
+   "ticker": "BDVY39",
+   "nome_curto": null,
+   "nome": "ISHARES SELECT DIVIDEND ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Dividend"
+  },
+  {
+   "ticker": "BEAG39",
+   "nome_curto": null,
+   "nome": "iShares ESG Aware US Aggregate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg Barclays MSCI US Aggregate ESG Focus Index (USD)"
+  },
+  {
+   "ticker": "BECH39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI CHILE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Chile IMI 25/50 Index"
+  },
+  {
+   "ticker": "BEDC39",
+   "nome_curto": null,
+   "nome": "Global X Telemedicine & Digital Health ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Telemedicine & Digital Health Index"
+  },
+  {
+   "ticker": "BEEM39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI EMERGING MARKETS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Emerging Markets"
+  },
+  {
+   "ticker": "BEFA39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI EAFE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE"
+  },
+  {
+   "ticker": "BEFG39",
+   "nome_curto": null,
+   "nome": "iShares MSCI EAFE Growth ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE Growth"
+  },
+  {
+   "ticker": "BEFV39",
+   "nome_curto": null,
+   "nome": "iShares MSCI EAFE Value ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE Value"
+  },
+  {
+   "ticker": "BEGD39",
+   "nome_curto": null,
+   "nome": "ISHARES ESG AWARE MSCI EAFE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE Extended ESG Focus"
+  },
+  {
+   "ticker": "BEGE39",
+   "nome_curto": null,
+   "nome": "ISHARES ESG AWARE MSCI EM ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus"
+  },
+  {
+   "ticker": "BEGU39",
+   "nome_curto": null,
+   "nome": "ISHARES ESG AWARE MSCI USA ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Extended ESG Focus"
+  },
+  {
+   "ticker": "BEIS39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Israel ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Israel"
+  },
+  {
+   "ticker": "BEMC39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Emerging Markets ex China ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Emerging Markets ex China Index"
+  },
+  {
+   "ticker": "BEME39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI Emerging Markets UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI Emerging Net Total Return USD Index"
+  },
+  {
+   "ticker": "BEMV39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Emerging Markets Min Vol Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Emerging Markets Minimum Volatility"
+  },
+  {
+   "ticker": "BEPP39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Pacific ex Japan ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Pacific ex-Japan Index"
+  },
+  {
+   "ticker": "BEPU39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Peru and Global Exposure ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Peru and Global Exposure"
+  },
+  {
+   "ticker": "BEQW39",
+   "nome_curto": null,
+   "nome": "Xtrackers S&P 500 Equal Weight UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "S&P 500 Equal Weight Net Total Return"
+  },
+  {
+   "ticker": "BERU39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Russia ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Russia 25/50 Index"
   },
   {
    "ticker": "BEST11",
    "nome": "INVESTO BRAZIL BESST QUALITY FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOBEST"
+   "nome_curto": "INVESTOBEST",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index"
+  },
+  {
+   "ticker": "BEUA39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI USA UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI USA Net Total Return USD Index"
+  },
+  {
+   "ticker": "BEUF39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Europe Financials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Europe Financials Index"
+  },
+  {
+   "ticker": "BEUR39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI Europe UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI Europe Net Total Return USD Index"
+  },
+  {
+   "ticker": "BEUW39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI USA EQUAL WEIGHTED ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Equal Weighted Index"
+  },
+  {
+   "ticker": "BEWA39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Australia ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Australia"
+  },
+  {
+   "ticker": "BEWC39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Canada ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Canada Custom Capped"
+  },
+  {
+   "ticker": "BEWD39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Sweden ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Sweden"
+  },
+  {
+   "ticker": "BEWG39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI GERMANY ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Germany"
+  },
+  {
+   "ticker": "BEWH39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI HONG KONG ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Hong Kong 25/50"
+  },
+  {
+   "ticker": "BEWI39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Italy ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Italy"
+  },
+  {
+   "ticker": "BEWJ39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI JAPAN ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Japan"
+  },
+  {
+   "ticker": "BEWL39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Switzerland ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Switzerland 25/50"
+  },
+  {
+   "ticker": "BEWM39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Malaysia ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Malaysia"
+  },
+  {
+   "ticker": "BEWN39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Netherlands ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Netherlands"
+  },
+  {
+   "ticker": "BEWO39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Austria ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Austria IMI 25/50"
+  },
+  {
+   "ticker": "BEWP39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI SPAIN ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Spain 25/50"
+  },
+  {
+   "ticker": "BEWQ39",
+   "nome_curto": null,
+   "nome": "iShares MSCI France ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI France"
+  },
+  {
+   "ticker": "BEWS39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Singapore ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Singapore"
+  },
+  {
+   "ticker": "BEWT39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI TAIWAN ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Taiwan 25/50"
+  },
+  {
+   "ticker": "BEWU39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI UNITED KINGDOM ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI United Kingdom"
+  },
+  {
+   "ticker": "BEWW39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI MEXICO ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Mexico IMI 25/50"
+  },
+  {
+   "ticker": "BEWY39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI SOUTH KOREA ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Korea 25/50"
+  },
+  {
+   "ticker": "BEWZ39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI BRAZIL ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Brazil 25/50"
+  },
+  {
+   "ticker": "BEZA39",
+   "nome_curto": null,
+   "nome": "iShares MSCI South Africa ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI South Africa"
+  },
+  {
+   "ticker": "BEZU39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI EUROZONE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EMU"
+  },
+  {
+   "ticker": "BFAL39",
+   "nome_curto": null,
+   "nome": "iShares Fallen Angels USD Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg US High Yield Fallen Angel 3% Capped Index"
+  },
+  {
+   "ticker": "BFAV39",
+   "nome_curto": null,
+   "nome": "iShares MSCI EAFE Min Vol Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE Minimum Volatility (USD)"
+  },
+  {
+   "ticker": "BFBI39",
+   "nome_curto": null,
+   "nome": "First Trust Nyse Arca Biotechnology Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "NYSE Arca Biotechnology Index"
+  },
+  {
+   "ticker": "BFCG39",
+   "nome_curto": null,
+   "nome": "First Trust Natural Gas ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "ISE Revere Natural Gas Index"
+  },
+  {
+   "ticker": "BFDA39",
+   "nome_curto": null,
+   "nome": "First Trust Rising Dividend Achievers ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "NASDAQ US Rising Dividend Achievers Index"
+  },
+  {
+   "ticker": "BFDL39",
+   "nome_curto": null,
+   "nome": "First Trust Morningstar Dividend Leaders Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Morningstar Dividend Leaders Index"
+  },
+  {
+   "ticker": "BFDN39",
+   "nome_curto": null,
+   "nome": "First Trust Dow Jones Internet Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Dow Jones Internet Composite Index"
+  },
+  {
+   "ticker": "BFEM39",
+   "nome_curto": null,
+   "nome": "First Trust Emerging Markets AlphaDEX Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq AlphaDEX® Emerging Markets"
+  },
+  {
+   "ticker": "BFIW39",
+   "nome_curto": null,
+   "nome": "First Trust Water ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "ISE Clean Edge Water"
+  },
+  {
+   "ticker": "BFLO39",
+   "nome_curto": null,
+   "nome": "iShares Floating Rate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg US Floating Rate Note < 5 Years Index (USD)"
+  },
+  {
+   "ticker": "BFNX39",
+   "nome_curto": null,
+   "nome": "Global X FinTech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Global FinTech Thematic Index"
+  },
+  {
+   "ticker": "BFPI39",
+   "nome_curto": null,
+   "nome": "First Trust International Equity Opportunities ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "IPOX® International Index"
+  },
+  {
+   "ticker": "BFPX39",
+   "nome_curto": null,
+   "nome": "First Trust US Equity Opportunities ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "IPOX® 100 U.S. Index"
+  },
+  {
+   "ticker": "BFTA39",
+   "nome_curto": null,
+   "nome": "First Trust Technology AlphaDEX Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "StrataQuant Technology Index"
+  },
+  {
+   "ticker": "BFTC39",
+   "nome_curto": null,
+   "nome": "First Trust Large Cap Growth Alphadex",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq Alphadex Large Cap Growth Index"
+  },
+  {
+   "ticker": "BFTG39",
+   "nome_curto": null,
+   "nome": "First Trust Growth Strength ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "The Growth Strength"
+  },
+  {
+   "ticker": "BFTS39",
+   "nome_curto": null,
+   "nome": "First Trust Capital Strength",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "The Capital Strength Index"
+  },
+  {
+   "ticker": "BFVD39",
+   "nome_curto": null,
+   "nome": "First Trust Value Line Dividend",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Value Line Dividend Index"
+  },
+  {
+   "ticker": "BFXH39",
+   "nome_curto": null,
+   "nome": "First Trust Health Care AlphaDEX Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "StrataQuant Health Care Index"
+  },
+  {
+   "ticker": "BFXI39",
+   "nome_curto": null,
+   "nome": "iShares China Large-Cap ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE China 50"
+  },
+  {
+   "ticker": "BGAR39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA Quality GARP ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Quality GARP"
+  },
+  {
+   "ticker": "BGLC39",
+   "nome_curto": null,
+   "nome": "ISHARES GLOBAL 100 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 100 Index"
+  },
+  {
+   "ticker": "BGNO39",
+   "nome_curto": null,
+   "nome": "Global X Genomics & Biotechnology ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solative Genomics Index"
+  },
+  {
+   "ticker": "BGOV39",
+   "nome_curto": null,
+   "nome": "iShares US Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "IDC US Treasury Core Index"
+  },
+  {
+   "ticker": "BGOZ39",
+   "nome_curto": null,
+   "nome": "ISHARES 25+ YEAR TREASURY STRIPS BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE BofA Long US Treasury Principal STRIPS Index (USD)"
+  },
+  {
+   "ticker": "BGRI39",
+   "nome_curto": null,
+   "nome": "First Trust NASDAQ CleanEdge Smart Grid Infra Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq Clean Edge Smart Grid Infrastructure"
+  },
+  {
+   "ticker": "BGRT39",
+   "nome_curto": null,
+   "nome": "iShares Global REIT ETF",
+   "classe_ativo": "Imobiliário",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE EPRA Nareit Global REITS"
+  },
+  {
+   "ticker": "BGWH39",
+   "nome_curto": null,
+   "nome": "iShares Core Dividend Growth ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Morningstar US Dividend Growth"
+  },
+  {
+   "ticker": "BHDV39",
+   "nome_curto": null,
+   "nome": "iShares Core High Dividend ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Morningstar Dividend Yield Focus Index"
+  },
+  {
+   "ticker": "BHEF39",
+   "nome_curto": null,
+   "nome": "iShares Currency Hedged MSCI EAFE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE 100% Hedged to USD"
+  },
+  {
+   "ticker": "BHER39",
+   "nome_curto": null,
+   "nome": "Global X Video Games & Esports ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Video Games & Esports Index"
+  },
+  {
+   "ticker": "BHEW39",
+   "nome_curto": null,
+   "nome": "iShares Currency Hedged MSCI Japan ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Japan 100% Hedged to USD Index"
+  },
+  {
+   "ticker": "BHEZ39",
+   "nome_curto": null,
+   "nome": "iShares Currency Hedged MSCI Eurozone ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EMU 100% USD Hedged Index"
+  },
+  {
+   "ticker": "BHIX39",
+   "nome_curto": null,
+   "nome": "Global X MSCI China Financials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "MSCI China Financials 10/50 Index"
+  },
+  {
+   "ticker": "BHYC39",
+   "nome_curto": null,
+   "nome": "iShares 0-5 Year High Yield Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index"
+  },
+  {
+   "ticker": "BHYG39",
+   "nome_curto": null,
+   "nome": "iShares iBoxx $ High Yield Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index"
+  },
+  {
+   "ticker": "BHYS39",
+   "nome_curto": null,
+   "nome": "PIMCO 0-5 Year High Yield Corp Bond Index Exchange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA 0-5 Yeat US High Tield Constrained Index"
+  },
+  {
+   "ticker": "BIAG39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE INTERNATIONAL AGGREGATE BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg Global Aggregate ex USD 10% Issuer Capped (Hedged) Index"
+  },
+  {
+   "ticker": "BIAI39",
+   "nome_curto": null,
+   "nome": "iShares US BrokerDealer & Securities Exchanges ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "US BrokerDealer & Securities Exchanges"
+  },
+  {
+   "ticker": "BIAK39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Insurance ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "U.S. Insurance"
+  },
+  {
+   "ticker": "BIAT39",
+   "nome_curto": null,
+   "nome": "ISHARES U.S. REGIONAL BANKS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Regional Banks Index"
+  },
+  {
+   "ticker": "BIAU39",
+   "nome_curto": null,
+   "nome": "ISHARES GOLD TRUST",
+   "classe_ativo": "Commodities",
+   "gestor": "BlackRock",
+   "indice_referencia": "LBMA Gold Price"
+  },
+  {
+   "ticker": "BIBB39",
+   "nome_curto": null,
+   "nome": "ISHARES NASDAQ BIOTECHNOLOGY ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Nasdaq Biotechnology"
+  },
+  {
+   "ticker": "BICL39",
+   "nome_curto": null,
+   "nome": "iShares Global Clean Energy ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global Clean Energy Index"
+  },
+  {
+   "ticker": "BICV39",
+   "nome_curto": null,
+   "nome": "iShares Convertible Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg U.S. Convertible Cash Pay Bond > $250MM Index"
+  },
+  {
+   "ticker": "BIDN39",
+   "nome_curto": null,
+   "nome": "iShares Genomics Immunology and Healthcare ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "NYSE FactSet Global Genomics and Immuno Biopharma Index"
+  },
+  {
+   "ticker": "BIDR39",
+   "nome_curto": null,
+   "nome": "iShares Self-Driving EV and Tech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "NYSE FactSet Global Autonomous Driving and Eletric Vehicle Index"
+  },
+  {
+   "ticker": "BIDV39",
+   "nome_curto": null,
+   "nome": "iShares International Select Dividend ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones EPAC Select Dividend Index"
+  },
+  {
+   "ticker": "BIEF39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE MSCI EAFE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE IMI"
+  },
+  {
+   "ticker": "BIEI39",
+   "nome_curto": null,
+   "nome": "iShares 3-7 Year Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "IDC US Treasury 3-7 Year Index"
+  },
+  {
+   "ticker": "BIEM39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE MSCI EMERGING MARKETS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Emerging Markets Investable Market"
+  },
+  {
+   "ticker": "BIEO39",
+   "nome_curto": null,
+   "nome": "iShares US Oil & Gas Exploration & Production ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Oil Exploration & Production Index"
+  },
+  {
+   "ticker": "BIET39",
+   "nome_curto": null,
+   "nome": "iShares Expanded Tech-Software Sector ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P North American Expanded Technology Software Index"
+  },
+  {
+   "ticker": "BIEU39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE MSCI EUROPE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Europe Investable Market"
+  },
+  {
+   "ticker": "BIEV39",
+   "nome_curto": null,
+   "nome": "iShares Europe ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Europe 350"
+  },
+  {
+   "ticker": "BIEZ39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Oil Equipment & Services ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "U.S. Oil Equipment & Services"
+  },
+  {
+   "ticker": "BIFR39",
+   "nome_curto": null,
+   "nome": "iShares US Infrastructure ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "NYSE FactSet U.S Infrastructure Index"
+  },
+  {
+   "ticker": "BIGE39",
+   "nome_curto": null,
+   "nome": "iShares North American Natural Resources ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P North American Natural Resources Sector Index™"
+  },
+  {
+   "ticker": "BIGF39",
+   "nome_curto": null,
+   "nome": "ISHARES GLOBAL INFRASTRUCTURE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global Infrastructure"
+  },
+  {
+   "ticker": "BIGL39",
+   "nome_curto": null,
+   "nome": "ISHARES 10+ YEAR INVESTM GRADE CORPORATE BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE BofA 10+ Year US Corporate Index"
+  },
+  {
+   "ticker": "BIGO39",
+   "nome_curto": null,
+   "nome": "ISHARES INTERNATIONAL TREASURY BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE World Government Bond Index - Developed Markets Capped (USD)"
+  },
+  {
+   "ticker": "BIGS39",
+   "nome_curto": null,
+   "nome": "iShares 1-5 Year Investm Grade Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE BofA 1-5 Year US Corporate Index (USD)"
+  },
+  {
+   "ticker": "BIHA39",
+   "nome_curto": null,
+   "nome": "iShares Cybersecurity and Tech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "NYSE FactSet Global Cyber Security Index"
+  },
+  {
+   "ticker": "BIHE39",
+   "nome_curto": null,
+   "nome": "iShares US Pharmaceuticals ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Pharmaceuticals Index"
+  },
+  {
+   "ticker": "BIHF39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Healthcare Providers ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Healthcare Providers Index"
+  },
+  {
+   "ticker": "BIHI39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Medical Devices ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Medical Equipment"
+  },
+  {
+   "ticker": "BIJH39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE S&P MID-CAP ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P MidCap 400"
+  },
+  {
+   "ticker": "BIJR39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE S&P SMALL-CAP ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P SmallCap 600"
+  },
+  {
+   "ticker": "BIJS39",
+   "nome_curto": null,
+   "nome": "iShares S&P Small-Cap 600 Value ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P SmallCap 600® Value Index"
+  },
+  {
+   "ticker": "BIJT39",
+   "nome_curto": null,
+   "nome": "iShares S&P Small-Cap 600 Growth ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Small-Cap 600 Growth"
+  },
+  {
+   "ticker": "BILF39",
+   "nome_curto": null,
+   "nome": "ISHARES LATIN AMERICA 40 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Latin America 40"
+  },
+  {
+   "ticker": "BIPC39",
+   "nome_curto": null,
+   "nome": "iShares Core MSCI Pacific ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Pacific Investable Market Index"
+  },
+  {
+   "ticker": "BIPZ39",
+   "nome_curto": null,
+   "nome": "PIMCO Broad U.S. TIPS Index Exchange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA US Inflation-Linked Treasury Index"
+  },
+  {
+   "ticker": "BITB39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Home Construction ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Select Home Construction Index"
+  },
+  {
+   "ticker": "BITC11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA BITCOIN FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "BTG Pactual",
+   "indice_referencia": "Teva Bitcoin"
+  },
+  {
+   "ticker": "BITH11",
+   "nome_curto": null,
+   "nome": "Hashdex Nasdaq Bitcoin Reference Price Fundo de Índice",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq Bitcoin Reference Price"
+  },
+  {
+   "ticker": "BITI11",
+   "nome_curto": null,
+   "nome": "ETF IT NOW Bloomberg Galaxy Bitcoin Fundo de Índice",
+   "classe_ativo": "Cripto",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Bloomberg Galaxy Bitcoin Index"
+  },
+  {
+   "ticker": "BITO39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE S&P TOTAL US STOCK MARKET ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Total Market"
+  },
+  {
+   "ticker": "BIUS39",
+   "nome_curto": null,
+   "nome": "iShares Core Total USD Bond Market ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg U.S. Universal Index"
+  },
+  {
+   "ticker": "BIVB39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE S&P 500 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P 500"
+  },
+  {
+   "ticker": "BIVE39",
+   "nome_curto": null,
+   "nome": "iShares S&P 500 Value ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P 500 Value"
+  },
+  {
+   "ticker": "BIVW39",
+   "nome_curto": null,
+   "nome": "iShares S&P 500 Growth ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P 500 Growth"
+  },
+  {
+   "ticker": "BIWD39",
+   "nome_curto": null,
+   "nome": "iShares Russell 1000 Value ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russell 1000 Value"
+  },
+  {
+   "ticker": "BIWF39",
+   "nome_curto": null,
+   "nome": "iShares Russell 1000 Growth ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russell 1000 Growth"
+  },
+  {
+   "ticker": "BIWM39",
+   "nome_curto": null,
+   "nome": "ISHARES RUSSELL 2000 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russell 2000"
+  },
+  {
+   "ticker": "BIXC39",
+   "nome_curto": null,
+   "nome": "iShares Global Energy ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 1200 Energy Sector Index™"
+  },
+  {
+   "ticker": "BIXG39",
+   "nome_curto": null,
+   "nome": "iShares Global Financials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 1200 Financials"
+  },
+  {
+   "ticker": "BIXJ39",
+   "nome_curto": null,
+   "nome": "ISHARES GLOBAL HEALTHCARE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 1200 Healthcare Sector"
+  },
+  {
+   "ticker": "BIXN39",
+   "nome_curto": null,
+   "nome": "ISHARES GLOBAL TECH ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 1200 Information Technology Sector"
+  },
+  {
+   "ticker": "BIXU39",
+   "nome_curto": null,
+   "nome": "ISHARES CORE MSCI TOTAL INTERNATIONAL STOCK ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI ex USA IMI Index"
+  },
+  {
+   "ticker": "BIYC39",
+   "nome_curto": null,
+   "nome": "iShares US Consumer Discretionary ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russel 1000 Consumer Disc 40 Act 15/22.5 Daily Capped Index"
+  },
+  {
+   "ticker": "BIYE39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Energy ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Oil & Gas Index"
+  },
+  {
+   "ticker": "BIYF39",
+   "nome_curto": null,
+   "nome": "ISHARES US FINANCIALS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Financials Capped"
+  },
+  {
+   "ticker": "BIYG39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Financial Services ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Financial Services"
+  },
+  {
+   "ticker": "BIYJ39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Industrials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russell 1000 Industrials 40 Act 15/22.5 Daily Capped Index (USD)"
+  },
+  {
+   "ticker": "BIYK39",
+   "nome_curto": null,
+   "nome": "iShares US Consumer Staples ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russel 1000 Consumer Staples RIC 22.5/45 Capped Index"
+  },
+  {
+   "ticker": "BIYM39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Basic Materials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russell 1000 Basic Materials RIC 22.5/45 Capped Gross Index (USD)"
+  },
+  {
+   "ticker": "BIYP39",
+   "nome_curto": null,
+   "nome": "iShares US Transportation ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Transportation Select Industry FMC Capped Index (USD)"
+  },
+  {
+   "ticker": "BIYT39",
+   "nome_curto": null,
+   "nome": "iShares 7-10 Year Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "IDC US Treasury 7-10 Year Index"
+  },
+  {
+   "ticker": "BIYW39",
+   "nome_curto": null,
+   "nome": "ISHARES US TECHNOLOGY ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Dow Jones U.S. Technology Capped"
+  },
+  {
+   "ticker": "BIYZ39",
+   "nome_curto": null,
+   "nome": "iShares U.S. Telecommunications ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "U.S. Telecommunications"
   },
   {
    "ticker": "BIZD11",
    "nome": "INVESTO MVIS®US BUSINESS DEVELOPMENT COMPANIES INDEX ETF FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTO BIZD"
+   "nome_curto": "INVESTO BIZD",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "ÍNDICE MVIS®US BUSINESS DEVELOPMENT COMPANIES INDEX"
+  },
+  {
+   "ticker": "BJAP39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI Japan UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI Japan Net Total Return USD Index"
+  },
+  {
+   "ticker": "BJPI39",
+   "nome_curto": null,
+   "nome": "JPMorgan Diversified Return Internation Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JPMorgan Diversifies Factor Internacional Equity Index"
+  },
+  {
+   "ticker": "BJQU39",
+   "nome_curto": null,
+   "nome": "JPMorgan US Quality Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JPMorgan US Quality Factor Index"
+  },
+  {
+   "ticker": "BKBA39",
+   "nome_curto": null,
+   "nome": "KraneShares Bosera MSCI China A 50 Connect Idx ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Krane Funds Advisors LLC",
+   "indice_referencia": "MSCI China A 50 Connect Index"
+  },
+  {
+   "ticker": "BKCH39",
+   "nome_curto": null,
+   "nome": "Global X Blockchain ETF",
+   "classe_ativo": "Cripto",
+   "gestor": "Global X",
+   "indice_referencia": "Solative Blockchain Index"
+  },
+  {
+   "ticker": "BKSA39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Saudi Arabia ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Saudi Arabia IMI 25/50 Index"
+  },
+  {
+   "ticker": "BKWB39",
+   "nome_curto": null,
+   "nome": "KraneShares CSI China Internet ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Krane Funds Advisors LLC",
+   "indice_referencia": "CSI Overseas China Internet Index"
+  },
+  {
+   "ticker": "BKXI39",
+   "nome_curto": null,
+   "nome": "iShares Global Consumer Staples ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P Global 1200 Consumer Staples Sector Capped Index"
+  },
+  {
+   "ticker": "BKYY39",
+   "nome_curto": null,
+   "nome": "First Trust Cloud Computing ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "ISE CTA Cloud Computing Index"
+  },
+  {
+   "ticker": "BLBT39",
+   "nome_curto": null,
+   "nome": "Global X Lithium & Battery Tech ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global Lithium Index"
+  },
+  {
+   "ticker": "BLFT11",
+   "nome_curto": null,
+   "nome": "B-INDEX ETF TEVA LFT CURTO PRAZO FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "TEVA LFT"
+  },
+  {
+   "ticker": "BLPA39",
+   "nome_curto": null,
+   "nome": "Global X MLP ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive MLP Infrastructure Index"
+  },
+  {
+   "ticker": "BLPX39",
+   "nome_curto": null,
+   "nome": "Global X MLP & Energy Infrastructure ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive MLP & Energy Infrastructure Index"
+  },
+  {
+   "ticker": "BLQD39",
+   "nome_curto": null,
+   "nome": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Markit iBoxx USD Liquid Investment Grade Index"
+  },
+  {
+   "ticker": "BLTP39",
+   "nome_curto": null,
+   "nome": "PIMCO 15 Year U.S. TIPS Index Exchange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA 15+ Year US Inflation-Linked Treasury Index"
+  },
+  {
+   "ticker": "BLUZ39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI World Energy UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI World Energy Sector Net Total Return USD Index"
+  },
+  {
+   "ticker": "BMBB39",
+   "nome_curto": null,
+   "nome": "iShares MBS ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg U.S. MBS Index"
+  },
+  {
+   "ticker": "BMCE39",
+   "nome_curto": null,
+   "nome": "JPMorgan BetaBuilders US Mid Cap Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "MorningStar US Mid Cap Target Market Exposure Extended Index"
+  },
+  {
+   "ticker": "BMFE39",
+   "nome_curto": null,
+   "nome": "PIMCO RAFI Dynamic Multi-Factor EME ETF",
+   "classe_ativo": "Ações",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "RAFI Dynamic MultiFactor Emerging Markets Index"
+  },
+  {
+   "ticker": "BMIL39",
+   "nome_curto": null,
+   "nome": "Global X Millennial Consumer ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Millennials Thematic Index"
   },
   {
    "ticker": "BMMT11",
-   "nome": "B- INDEX MORNINGSTAR BRASIL MOMENTO FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX MOME"
+   "nome": "B-Index Morningstar Brasil Momento Fundo de Índice",
+   "nome_curto": "B INDEX MOME",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "Morningstar Brazil Target Momentum Index"
+  },
+  {
+   "ticker": "BMOM39",
+   "nome_curto": null,
+   "nome": "JPMorgan US Momentum Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan US Momentum Factor Index"
+  },
+  {
+   "ticker": "BMRE39",
+   "nome_curto": null,
+   "nome": "iShares Mortgage Real Estate ETF",
+   "classe_ativo": "Imobiliário",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE Nareit All Mortgage Capped Index"
+  },
+  {
+   "ticker": "BMTU39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA Momentum Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Momentum SR Variant"
+  },
+  {
+   "ticker": "BNDA39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI INDIA ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI India"
+  },
+  {
+   "ticker": "BNDX11",
+   "nome_curto": null,
+   "nome": "Investo Bloomberg Global Bond ETF Fundo de Investimento de Índice - Investimento no Exterior",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "Bloomberg Global Aggregate ex-USD Float Adjusted RIC Capped Index"
   },
   {
    "ticker": "BNKS11",
-   "nome": "INVESTO BRASIL BANCOS B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTOBANK"
+   "nome": "Índice Bancos Brasil B3",
+   "nome_curto": "INVESTOBANK",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "Índice Bancos Brasil B3"
+  },
+  {
+   "ticker": "BOEF39",
+   "nome_curto": null,
+   "nome": "iShares S&P 100 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P 100"
+  },
+  {
+   "ticker": "BOL511",
+   "nome_curto": null,
+   "nome": "B-INDEX ETF IMA-B 5 P2 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "IMA-B5 P2"
+  },
+  {
+   "ticker": "BOTZ39",
+   "nome_curto": null,
+   "nome": "Global X Robotics & Artificial Intelligence ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Global Robotics & Artificial Intelligence Thematic Index"
   },
   {
    "ticker": "BOVA11",
-   "nome": "ISHARES IBOVESPA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES BOVA"
+   "nome": "ISHARES IBOVESPA FUNDO DE ÍNDICE",
+   "nome_curto": "ISHARES BOVA",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "BOVB11",
-   "nome": "ETF BRADESCO IBOVESPA FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BRA IBOV"
+   "nome": "ETF BRADESCO IBOVESPA FDO DE INDICE",
+   "nome_curto": "ETF BRA IBOV",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "BOVS11",
-   "nome": "SAFRA ETF IBOVESPA FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "SAFRAETFIBOV"
+   "nome": "SAFRA IBOVESPA FUNDO DE ÍNDICE",
+   "nome_curto": "SAFRAETFIBOV",
+   "classe_ativo": "Ações",
+   "gestor": "Safra Asset Management",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "BOVV11",
-   "nome": "IT NOW IBOVESPA FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW IBOV"
+   "nome": "IT NOW IBOVESPA FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW IBOV",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "BOVX11",
-   "nome": "TREND ETF IBOVESPA CLASSE DE ÍNDICE -  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND IBOVX"
+   "nome": "TREND ETF IBOVESPA FUNDO DE ÍNDICE",
+   "nome_curto": "TREND IBOVX",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "Ibovespa B3"
+  },
+  {
+   "ticker": "BPEM39",
+   "nome_curto": null,
+   "nome": "JPMorgan Diversified Return Emerging Markets Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan Diversified Factor Emerging Markets Equity Index"
+  },
+  {
+   "ticker": "BPFR39",
+   "nome_curto": null,
+   "nome": "Global X US Preferred ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Global X",
+   "indice_referencia": "Ice BofA Diversified Core U.S Preferred Securities Index"
+  },
+  {
+   "ticker": "BPFV39",
+   "nome_curto": null,
+   "nome": "Global X Variable Rate Preferred ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Global X",
+   "indice_referencia": "Ice U.S. Variable Rate Preferred Securities Index"
+  },
+  {
+   "ticker": "BPIC39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Global Metals & Mining Producers ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI Select Metals & Mining Producers Ex Gold & Silver Investable Market Index"
+  },
+  {
+   "ticker": "BPME39",
+   "nome_curto": null,
+   "nome": "JPMorgan Diversified Return US Mid Cap Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan Diversified Factor US Mid Cap Equity"
+  },
+  {
+   "ticker": "BPOT39",
+   "nome_curto": null,
+   "nome": "Global X Cannabis ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Cannabis Index"
+  },
+  {
+   "ticker": "BPRE11",
+   "nome_curto": null,
+   "nome": "B-INDEX ETF IRF-M P2 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "IMA-IRFM P2"
+  },
+  {
+   "ticker": "BPUS39",
+   "nome_curto": null,
+   "nome": "JPMorgan Diversified Return US Equity ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan Diversified Factor US Equity Index"
+  },
+  {
+   "ticker": "BPVE39",
+   "nome_curto": null,
+   "nome": "Global X US Infrastructure Development ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx U.S. Infraestucture Development Index"
+  },
+  {
+   "ticker": "BQCL39",
+   "nome_curto": null,
+   "nome": "First Trust Nasdaq Clean Edge Green Energy Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "First Trust Nasdaq Clean Edge Green Energy Index Fund"
+  },
+  {
+   "ticker": "BQLT39",
+   "nome_curto": null,
+   "nome": "iShares Aaa - A Rated Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg U.S. Corporate Aaa - A Capped Index"
+  },
+  {
+   "ticker": "BQQW39",
+   "nome_curto": null,
+   "nome": "First Trust Nasdaq-100 Equal Weighted Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "NASDAQ 100 Equal Weighted Index"
+  },
+  {
+   "ticker": "BQTC39",
+   "nome_curto": null,
+   "nome": "First Trust Nasdaq-100- Technology Sector Index Fund",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq-100"
+  },
+  {
+   "ticker": "BQUA39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA Quality Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Sector Neutral Quality"
+  },
+  {
+   "ticker": "BQYL39",
+   "nome_curto": null,
+   "nome": "Global X Nasdaq 100 Covered Call ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Cboe Nasdaq-100 BuyWrite V2 Index"
   },
   {
    "ticker": "BRAX11",
-   "nome": "ISHARES IBRX - ÍNDICE  BRASIL (IBRX-100) CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES BRAX"
+   "nome": "ISHARES IBRX - ÍNDICE BRASIL (IBRX-100) FDO ÍNDICE",
+   "nome_curto": "ISHARES BRAX",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "IBrX 100 B3"
   },
   {
    "ticker": "BRAZ11",
-   "nome": "BB ETF ÍNDICE BOVESPA B3 BR+ FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF BRAZ"
+   "nome": "BB ETF IBOVESPA B3 BR+ FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
+   "nome_curto": "BB ETF BRAZ",
+   "classe_ativo": "Ações",
+   "gestor": "BB ASSET",
+   "indice_referencia": "Ibovespa B3 BR+"
   },
   {
    "ticker": "BREW11",
-   "nome": "B-INDEX MORNINGSTAR BRASIL PESOS IGUAIS FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX BREW"
+   "nome": "B-Index Morningstar Brasil Pesos Iguais Fundo de índice",
+   "nome_curto": "B INDEX BREW",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "Morningstar Brazil Equal Weighted Index"
+  },
+  {
+   "ticker": "BREZ39",
+   "nome_curto": null,
+   "nome": "iShares Residential Multisector Real Estate ETF",
+   "classe_ativo": "Imobiliário",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE Nareit All Residential Capped Index"
   },
   {
    "ticker": "BRIA11",
    "nome": "B-INDEX ETF FTSE AI GLOBAL LEADERS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B-INDEX BRIA"
+   "nome_curto": "B-INDEX BRIA",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "BROB39",
+   "nome_curto": null,
+   "nome": "First Trust Nasdaq AI and Robotics ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq CTA Artificial Intelligence and Robotics"
   },
   {
    "ticker": "BRXC11",
-   "nome": "BTG PACTUAL TEVA IABR SELECTOR FUNDO DE ÍNDICE",
-   "nome_curto": "BTGIABRSELEC"
+   "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL TEVA IABR SELECTOR FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "BTGIABRSELEC",
+   "classe_ativo": "Ações",
+   "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
+   "indice_referencia": "Indice Teva IABR Selector"
+  },
+  {
+   "ticker": "BSCZ39",
+   "nome_curto": null,
+   "nome": "iShares MSCI EAFE Small-Cap ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI EAFE Small Cap Index"
+  },
+  {
+   "ticker": "BSDG39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Global Sustainable Develop Goals ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI Sustainable Impact Index"
+  },
+  {
+   "ticker": "BSDV39",
+   "nome_curto": null,
+   "nome": "Global X SuperDividend ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global SuperDividend® Index"
+  },
+  {
+   "ticker": "BSDY39",
+   "nome_curto": null,
+   "nome": "First Trust SMID Cap Rising Dividend Achievers ETF",
+   "classe_ativo": "Ações",
+   "gestor": "First Trust",
+   "indice_referencia": "Nasdaq US Small Mid Cap Rising Dividend Achievers"
+  },
+  {
+   "ticker": "BSGO39",
+   "nome_curto": null,
+   "nome": "iShares 0-3 Month Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)"
+  },
+  {
+   "ticker": "BSHV39",
+   "nome_curto": null,
+   "nome": "iShares Short Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE Short US Treasury Securities Index"
+  },
+  {
+   "ticker": "BSHY39",
+   "nome_curto": null,
+   "nome": "iShares 1-3 Year Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE US Treasury 1-3 Year Index"
+  },
+  {
+   "ticker": "BSIL39",
+   "nome_curto": null,
+   "nome": "Global X Silver Miners ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global Silver Miners Total Return Index"
+  },
+  {
+   "ticker": "BSIZ39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA Size Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Low Size"
+  },
+  {
+   "ticker": "BSLV39",
+   "nome_curto": null,
+   "nome": "ISHARES SILVER TRUST",
+   "classe_ativo": "Commodities",
+   "gestor": "BlackRock",
+   "indice_referencia": "LBMA Silver Price"
+  },
+  {
+   "ticker": "BSNS39",
+   "nome_curto": null,
+   "nome": "Global X Internet of Things ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Indxx Global Internet Of Things Thematic Index"
+  },
+  {
+   "ticker": "BSOC39",
+   "nome_curto": null,
+   "nome": "Global X Social Media ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Social Media Total Return Index"
+  },
+  {
+   "ticker": "BSOX39",
+   "nome_curto": null,
+   "nome": "iShares Semiconductor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE Semiconductor Index"
+  },
+  {
+   "ticker": "BSRE39",
+   "nome_curto": null,
+   "nome": "Global X SuperDividend REIT ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solative Global SuperDividend Reit Index"
+  },
+  {
+   "ticker": "BSTI39",
+   "nome_curto": null,
+   "nome": "iShares 0-5 Year TIPS Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE US Treasury 0-5 Year Inflation Linked Bond Index"
+  },
+  {
+   "ticker": "BSTP39",
+   "nome_curto": null,
+   "nome": "PIMCO 1-5 Year U.S. TIPS Index Echange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA 1-5 Year US Inflation-Linked Treasury Index"
+  },
+  {
+   "ticker": "BSUC39",
+   "nome_curto": null,
+   "nome": "iShares ESG Aware USD Corporate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg MSCI US Corporate ESG Focus Index"
+  },
+  {
+   "ticker": "BSUS39",
+   "nome_curto": null,
+   "nome": "iShares ESG MSCI USA Leaders ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Extended ESG Leaders"
+  },
+  {
+   "ticker": "BTCV39",
+   "nome_curto": null,
+   "nome": "Valour Bitcoin (BTC) Zero SEK",
+   "classe_ativo": "Cripto",
+   "gestor": "Valour Inc",
+   "indice_referencia": "Valour Bitcoin (BTC) Zero SEK"
+  },
+  {
+   "ticker": "BTEK11",
+   "nome_curto": null,
+   "nome": "Investo S&P Biotechnology Selection Industry",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "S&P Biotechnology Select Industry Index"
   },
   {
    "ticker": "BTER11",
-   "nome": "INVESTO BRAZIL BESST QUALITY ACUMULAÇÃO FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOBTER"
+   "nome": "MarketVector™ Brazil BESST Quality (BRL) Index",
+   "nome_curto": "INVESTOBTER",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index"
+  },
+  {
+   "ticker": "BTFL39",
+   "nome_curto": null,
+   "nome": "iShares Treasury Floating Rate Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Index"
+  },
+  {
+   "ticker": "BTHD39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Thailand ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Thailand"
+  },
+  {
+   "ticker": "BTIP39",
+   "nome_curto": null,
+   "nome": "iShares TIPS Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE US Treasury Inflation Linked Bond Index (USD)"
+  },
+  {
+   "ticker": "BTLH39",
+   "nome_curto": null,
+   "nome": "ISHARES 10-20 YEAR TREASURY BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE US Treasury 10-20 Year Bond Index"
+  },
+  {
+   "ticker": "BTLT39",
+   "nome_curto": null,
+   "nome": "iShares 20+ Year Treasury Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE US Treasury 20+ Year Index"
+  },
+  {
+   "ticker": "BTWO39",
+   "nome_curto": null,
+   "nome": "Xtrackers Russell 2000 UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "Russell 2000 Net Return"
+  },
+  {
+   "ticker": "BUAE39",
+   "nome_curto": null,
+   "nome": "iShares MSCI UAE ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI UAE"
+  },
+  {
+   "ticker": "BUFF39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI World Value UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI WORLD ENHANCED VALUE Net Total Return USD EOD Index"
+  },
+  {
+   "ticker": "BULZ11",
+   "nome_curto": null,
+   "nome": "GENIAL TEVA AÇÕES HIGH BETA FUNDO DE ÍNDICE",
+   "classe_ativo": "Ações",
+   "gestor": "PLURAL GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "ITHB – Índice Teva Ações High Beta"
+  },
+  {
+   "ticker": "BURA39",
+   "nome_curto": null,
+   "nome": "Global X Uranium ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global Uranium & Nuclear Components Total Return Index"
+  },
+  {
+   "ticker": "BURT39",
+   "nome_curto": null,
+   "nome": "iShares MSCI World ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "iShares MSCI World ETF"
+  },
+  {
+   "ticker": "BUSA39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA ESG Select ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Extended ESG Select Index"
+  },
+  {
+   "ticker": "BUSF39",
+   "nome_curto": null,
+   "nome": "WisdomTree Floating Rate Treasury Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "WisdomTree Asset Management Inc",
+   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Bond Index"
+  },
+  {
+   "ticker": "BUSM39",
+   "nome_curto": null,
+   "nome": "ISHARES MSCI USA MIN VOL FACTOR ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Minimum Volatility (USD)"
+  },
+  {
+   "ticker": "BUSR39",
+   "nome_curto": null,
+   "nome": "iShares Core US REIT ETF",
+   "classe_ativo": "Imobiliário",
+   "gestor": "BlackRock",
+   "indice_referencia": "FTSE Nareit Equity REITS"
+  },
+  {
+   "ticker": "BUTL39",
+   "nome_curto": null,
+   "nome": "iShares US Utilities ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Russel 1000 Utilities RIC 22.5/45 Capped Index"
+  },
+  {
+   "ticker": "BUZZ39",
+   "nome_curto": null,
+   "nome": "Vaneck Vectors Social Sentiment ETF",
+   "classe_ativo": "Ações",
+   "gestor": "VanEck",
+   "indice_referencia": "NextGen AI US Sentiment Leaders"
   },
   {
    "ticker": "BVBR11",
-   "nome": "INVESTO CONSTÂNCIA FATORES DEFENSIVIDADE FUNDO DE ÍNDICE",
-   "nome_curto": "INVCONSTQBRL"
+   "nome": "INVESTO CONSTÂNCIA FATORES DEFENSIVIDADE FUN DE INDICE",
+   "nome_curto": "INVCONSTQBRL",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "Constância Fatores Defensividade"
+  },
+  {
+   "ticker": "BVEG39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Global Agriculture Producers ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI ACWI Select Agriculture Producers Investable Market Index"
+  },
+  {
+   "ticker": "BVLF39",
+   "nome_curto": null,
+   "nome": "JPMorgan US Value Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "JP Morgan US Value Factor Index"
+  },
+  {
+   "ticker": "BVLU39",
+   "nome_curto": null,
+   "nome": "iShares MSCI USA Value Factor ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI USA Enhanced Value"
+  },
+  {
+   "ticker": "BWCL39",
+   "nome_curto": null,
+   "nome": "WisdomTree Cloud Computing UCITS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "WisdomTree",
+   "indice_referencia": "BVP Nasdaq Emerging Cloud Index"
+  },
+  {
+   "ticker": "BWOR39",
+   "nome_curto": null,
+   "nome": "Xtrackers MSCI World UCITS",
+   "classe_ativo": "Ações",
+   "gestor": "DWS",
+   "indice_referencia": "MSCI World Net Total Return USD Index"
   },
   {
    "ticker": "BXPO11",
-   "nome": "INVESTO MARKETVECTOR BRAZIL GLOBAL EXPOSURE ETF CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO BXPO"
+   "nome": "Investo Market Vector Brazil Global Exposure ETF - Fundo de Investimento de Índice",
+   "nome_curto": "INVESTO BXPO",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "Market Vector Brazil Global Exposure (BRL) Index"
+  },
+  {
+   "ticker": "BXTC39",
+   "nome_curto": null,
+   "nome": "ISHARES EXPONENTIAL TECHNOLOGIES ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Morningstar Exponential Technologies"
   },
   {
    "ticker": "BZEQ11",
    "nome": "BTG PACTUAL MSCI BRAZIL 25/50 FUNDO DE ÍNDICE",
-   "nome_curto": "BTGP BZEQ"
+   "nome_curto": "BTGP BZEQ",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "BZRO39",
+   "nome_curto": null,
+   "nome": "PIMCO 25 Year Zero Coupon U.S. Treasury Index Exchange-Traded Fund",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "PIMCO Investments LLC",
+   "indice_referencia": "ICE BofA Long Us Treasury Principal STRIPS Index"
   },
   {
    "ticker": "CAPE11",
    "nome": "ISHARES BOVESPA BR+ CAP 5% B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES CAP5"
+   "nome_curto": "ISHARES CAP5",
+   "classe_ativo": "Ações e BDRs",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bovespa BR+ Cap 5% B3"
   },
   {
    "ticker": "CASA11",
-   "nome": "BUENA VISTA NEOS REAL ESTATE HIGH INCOME BR INDEX FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF CASA"
+   "nome": "BUENA VISTA NASDAQ-100 HIGH BETA INDEX FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "ETF CASA",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX"
+  },
+  {
+   "ticker": "CBTC39",
+   "nome_curto": null,
+   "nome": "21SHARES BITCOIN CORE ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares Bitcoin Core ETP"
+  },
+  {
+   "ticker": "CDIB11",
+   "nome_curto": null,
+   "nome": "IT NOW TEVA ITBR SELIC IPCA TARGET 800 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ UNIBANCO ASSET MANAGEMENT LTDA.",
+   "indice_referencia": "Índice Teva ITBR Selic IPCA Target 800"
   },
   {
    "ticker": "CHIP11",
-   "nome": "INVESTO ETF US LISTED  SEMICONDUCTOR 25 INDEX CLASSE DE ÍNDICE IE RESP LIMITADA",
-   "nome_curto": "INVESTO CHIP"
+   "nome": "Investo ETF US Listed Semiconductor 25 Index Fundo de Indice - Investimento no Exterior",
+   "nome_curto": "INVESTO CHIP",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "MVIS® US Listed Semiconductor 25 Index"
+  },
+  {
+   "ticker": "CLOB11",
+   "nome_curto": null,
+   "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL CLO SMART FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG",
+   "indice_referencia": "Dynamic Balanced CLO Index (BRL)"
   },
   {
    "ticker": "CMDB11",
-   "nome": "BTG PACTUAL TEVA AÇÕES COMMODITIES BRASIL FUNDO DE ÍNDICE",
-   "nome_curto": "BTG COMMODIT"
+   "nome": "BTG Pactual TEVA Ações Commodities Brasil",
+   "nome_curto": "BTG COMMODIT",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "Teva Ações Commodities Brasil Index"
   },
   {
    "ticker": "COIN11",
-   "nome": "BUENA VISTA NEOS BITCOIN HIGH INCOME INDEX FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV COIN"
+   "nome": "BUENA VISTA NEOS BITCOIN HIGH INCOME INDEX FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA / BUENA VISTA III FUNDO DE ÍNDICE",
+   "nome_curto": "ETF BV COIN",
+   "classe_ativo": "Cripto",
+   "gestor": "Buena Vista",
+   "indice_referencia": "NEOS Bitcoin High Income"
+  },
+  {
+   "ticker": "COLO39",
+   "nome_curto": null,
+   "nome": "GLOBAL X MSCI COLOMBIA ETF",
+   "classe_ativo": "Renda Variável",
+   "gestor": "Global X",
+   "indice_referencia": "MSCI All Colombia Select 25/50 Index"
   },
   {
    "ticker": "CORN11",
-   "nome": "BB ETF ÍNDICE FUTURO DE MILHO B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF MILHO"
+   "nome": "BB ETF Índice Futuro de Milho B3 - Fundo de Índice",
+   "nome_curto": "BB ETF MILHO",
+   "classe_ativo": "Commodities",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "Índice Futuro de Milho B3"
+  },
+  {
+   "ticker": "CRPT11",
+   "nome_curto": null,
+   "nome": "Empiricus Teva Criptomoeda Top 20 Fundo de Índice Investimento no Exterior",
+   "classe_ativo": "Cripto",
+   "gestor": "Vitreo",
+   "indice_referencia": "Teva Criptomoedas Top20"
+  },
+  {
+   "ticker": "DBOA11",
+   "nome_curto": null,
+   "nome": "ORYX BONDS CONVERSÍVEIS EUA ETF FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ORYX",
+   "indice_referencia": "Bloomberg U.S. Convertibles Liquid Bond Index"
+  },
+  {
+   "ticker": "DEBB11",
+   "nome_curto": null,
+   "nome": "BTG Pactual Teva Debêntures DI Fundo de Índice",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "Índice Teva Debentures DI"
+  },
+  {
+   "ticker": "DEFI11",
+   "nome_curto": null,
+   "nome": "HASHDEX DEFI INDEX FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "CF DeFi Market Cap Weight Composite Index"
   },
   {
    "ticker": "DIGY11",
    "nome": "ORANJEBTC MARKETVECTOR BITCOIN  TREASURY PREFERRED EQUITY BRL HEDGED INDEX FUNDO DE ÍNDICE",
-   "nome_curto": "OBTC DIG YLD"
+   "nome_curto": "OBTC DIG YLD",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "DINF11",
    "nome": "BTG PACTUAL TEVA INFRAESTRUTURA HÍBRIDO FUNDO DE ÍNDICE",
-   "nome_curto": "BTGP DINF"
+   "nome_curto": "BTGP DINF",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "DIVD11",
-   "nome": "IT NOW IDIV RENDA DIVIDENDOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW DIVD"
+   "nome": "IT NOW IDIV RENDA DIVIDENDOS FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW DIVD",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Índice Dividendos B3"
   },
   {
    "ticker": "DIVO11",
-   "nome": "IT NOW IDIV FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW IDIV"
+   "nome": "IT NOW IDIV FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW IDIV",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IDIV B3 Dividendos"
+  },
+  {
+   "ticker": "DNAI11",
+   "nome_curto": null,
+   "nome": "IT NOW MSCI USA IMI GENOMIC INNOVATION SELECT 50",
+   "classe_ativo": "Ações",
+   "gestor": "Itaú Asset Management",
+   "indice_referencia": "MSCI USA IMI Genomic Innovation Select 50"
   },
   {
    "ticker": "DOLA11",
-   "nome": "BB ETF ÍNDICE FUTURO DE DOLAR S&P/B3 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF DOLAR"
+   "nome": "BB ETF ÍNDICE FUTURO DE DÓLAR S&P/B3 FUNDO DE ÍNDICE",
+   "nome_curto": "BB ETF DOLAR",
+   "classe_ativo": "Moedas",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
   },
   {
    "ticker": "DOLB11",
-   "nome": "BTG PACTUAL REFERENCE S&P/B3 CAMBIAL FUNDO DE ÍNDICE",
-   "nome_curto": "BTG SP DOLAR"
+   "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL REFERENCE S&P/B3 CAMBIAL FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "BTG SP DOLAR",
+   "classe_ativo": "Moedas",
+   "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
+  },
+  {
+   "ticker": "DOLL39",
+   "nome_curto": null,
+   "nome": "ISHARES 0-3 MONTH TREASURY BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)"
   },
   {
    "ticker": "DOLX11",
-   "nome": "TREND ETF S&P / B3 DOLAR CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND DOLAR"
+   "nome": "TREND ETF S&P / B3 DOLAR CLASSE DE ÍNDICE -RESPONSABILIDADE LIMITADA",
+   "nome_curto": "TREND DOLAR",
+   "classe_ativo": "Moedas",
+   "gestor": "XP ALLOCATION ASSET MANAGEMENT LTDA",
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
   },
   {
    "ticker": "DORO11",
    "nome": "BB ETF ÍNDICE FUTURO DE OURO B3 FUNDO DE ÍNDICE  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF OURO"
+   "nome_curto": "BB ETF OURO",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "DTCR39",
+   "nome_curto": null,
+   "nome": "Global X Data Center & Digital Infrastructure ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Data Center REITs & Digital Infrastructure"
   },
   {
    "ticker": "DVER11",
-   "nome": "BB ETF ÍNDICE DIVERSIDADE B3 INVESTIMENTO SUSTENTÁVEL FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF DVER"
+   "nome": "BB ETF IDIVERSA",
+   "nome_curto": "BB ETF DVER",
+   "classe_ativo": "Ações",
+   "gestor": "Banco do Brasil DTVM",
+   "indice_referencia": "Índice de diversidade B3"
+  },
+  {
+   "ticker": "EBIT11",
+   "nome_curto": null,
+   "nome": "EMPIRICUS TEVA BITCOIN FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "Empiricus",
+   "indice_referencia": "Teva Bitcoin"
   },
   {
    "ticker": "ECOO11",
-   "nome": "ISHARES INDICE CARBONO EFICIENTE (ICO2)  BRASIL IS CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES ECOO"
+   "nome": "ISHARES ÍNDICE CARBONO EFIC. (ICO2) BRASIL-FDO ÍND",
+   "nome_curto": "ISHARES ECOO",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICO2 B3 - Índice Carbono Eficiente"
+  },
+  {
+   "ticker": "EDEN39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Denmark ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Denmark IMI 25/50"
+  },
+  {
+   "ticker": "EIDO39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Indonesia ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Indonesia"
   },
   {
    "ticker": "ELAS11",
-   "nome": "SAFRA ETF MULHERES NA LIDERANÇA FUNDO DE ÍNDICE DE AÇÕES INVESTIMENTO SUSTENTÁVEL - RESP LIMITADA",
-   "nome_curto": "SAFRAETFELAS"
+   "nome": "Safra ETF Mulheres na Liderança Fundo de Índice de Ações",
+   "nome_curto": "SAFRAETFELAS",
+   "classe_ativo": "Ações",
+   "gestor": "Safra Asset Management",
+   "indice_referencia": "Teva ESG Mulheres na Liderança"
+  },
+  {
+   "ticker": "EMEG11",
+   "nome_curto": null,
+   "nome": "Trend ETF MSCI Mercados Emergentes Fundo de Investimento de Índice – Investimento no Exterior",
+   "classe_ativo": "Ações",
+   "gestor": "XP Inc",
+   "indice_referencia": "iShares MSCI Emerging Markets"
+  },
+  {
+   "ticker": "EMLC39",
+   "nome_curto": null,
+   "nome": "Vaneck J.P. Morgan EM Local Currency Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Van Eck Associates",
+   "indice_referencia": "J.P. Morgan – J.P. Morgan GBI-EM Global Core Index"
+  },
+  {
+   "ticker": "EPHE39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Philippines ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Philippines"
+  },
+  {
+   "ticker": "EPOL39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Poland ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Poland"
   },
   {
    "ticker": "ESGB11",
-   "nome": "BTG PACTUAL ESG FUNDO DE ÍNDICE S&P/B3 BRAZIL ESG",
-   "nome_curto": "ETF ESG BTG"
+   "nome": "BTG PACTUAL ESG FUNDO DE ÍNDICE S&P/B3 BRAZIL ES",
+   "nome_curto": "ETF ESG BTG",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "S&P/ B3 Brasil ESG"
+  },
+  {
+   "ticker": "ESGD11",
+   "nome_curto": null,
+   "nome": "TREND ETF MSCI EAFE ESG",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI EAFE Extended ESG Focus"
+  },
+  {
+   "ticker": "ESGE11",
+   "nome_curto": null,
+   "nome": "TREND ETF MSCI EMERGING MARKETS ESG",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus"
+  },
+  {
+   "ticker": "ESGU11",
+   "nome_curto": null,
+   "nome": "TREND ETF MSCI USA ESG",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI USA Extended ESG Focus"
+  },
+  {
+   "ticker": "ETHA39",
+   "nome_curto": null,
+   "nome": "iShares Ethereum Trust ETF",
+   "classe_ativo": "Cripto",
+   "gestor": "BlackRock",
+   "indice_referencia": "CME CF Ether-Dollar Reference Rate-New York Variant"
+  },
+  {
+   "ticker": "ETHE11",
+   "nome_curto": null,
+   "nome": "HASHDEX NASDAQ ETHEREUM REFERENCE PRICE FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq Ethereum Reference Price"
+  },
+  {
+   "ticker": "ETHV39",
+   "nome_curto": null,
+   "nome": "Valour Ethereum (ETH) Zero SEK",
+   "classe_ativo": "Cripto",
+   "gestor": "Valour Inc",
+   "indice_referencia": "Valour Ethereum (ETH) Zero SEK"
+  },
+  {
+   "ticker": "ETHY11",
+   "nome_curto": null,
+   "nome": "BUENA VISTA DEX VETTAFI NEOS ETHEREUM HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "Buena Vista",
+   "indice_referencia": "DEX VettaFi NEOS Ethereum High Income Index"
   },
   {
    "ticker": "EUAT11",
    "nome": "GALAPAGOS MORNINGSTAR US TOTAL MARKET AÇÕES FUNDO DE ÍNDICE",
-   "nome_curto": "GLPG EUA TM"
+   "nome_curto": "GLPG EUA TM",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "EURP11",
+   "nome_curto": null,
+   "nome": "TREND ETF MSCI EUROPA FDO. INV. ÍNDICE - INV. EXT.",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI Europe Investable Market"
   },
   {
    "ticker": "EWBZ11",
    "nome": "ISHARES BOVESPA BR+ EQUAL WEIGHT B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES EQWE"
+   "nome_curto": "ISHARES EQWE",
+   "classe_ativo": "Ações e BDRs",
+   "gestor": "BlackRock",
+   "indice_referencia": "Bovespa BR+ Equal Weight B3"
+  },
+  {
+   "ticker": "EWJV39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Japan Value ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Japan Value"
   },
   {
    "ticker": "FIND11",
-   "nome": "IT NOW IFNC FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW IFNC"
+   "nome": "IT NOW IFNC FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW IFNC",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IFNC B3"
+  },
+  {
+   "ticker": "FIXA11",
+   "nome_curto": null,
+   "nome": "MIRAE ASSET RENDA FIXA PRE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Mirae Asset Global Investimentos",
+   "indice_referencia": "S&P/B3 Futuros de taxa de juros DI 3 anos"
   },
   {
    "ticker": "FIXX11",
    "nome": "BUENA VISTA NEOS ENCHANCED INCOME 1-3 MONTH T-BILL ETF BR INDEX FUNDO DE ÍNDICE - RESP LIMITADA",
-   "nome_curto": "ETF FIXX"
+   "nome_curto": "ETF FIXX",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "FOMO11",
+   "nome_curto": null,
+   "nome": "HASHDEX MOMENTUM FI - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Kaiko Hashdex Risk Parity Momentum Crypto Index"
+  },
+  {
+   "ticker": "FOOD11",
+   "nome_curto": null,
+   "nome": "Investo ETF Global Agribusiness Fundo de Investimento de Índice - Investimento no Exterior",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "MVIS Global Agribusiness Index"
+  },
+  {
+   "ticker": "G1TR39",
+   "nome_curto": null,
+   "nome": "abrdn Physical Precious Metals Basket Shares ETF",
+   "classe_ativo": "Commodities",
+   "gestor": "Aberdeen",
+   "indice_referencia": "Aberdeen Standard Physical Precious Metals Index"
+  },
+  {
+   "ticker": "GBIT11",
+   "nome_curto": null,
+   "nome": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Galapagos",
+   "indice_referencia": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE"
+  },
+  {
+   "ticker": "GBTC11",
+   "nome_curto": null,
+   "nome": "BUENA VISTA HASHDEX GOLD & BITCOIN FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "Buena Vista",
+   "indice_referencia": "FTSE Bitcoin and Gold Risk Weighted Index"
   },
   {
    "ticker": "GDIV11",
    "nome": "BUENA VISTA DEX NEOS INTERNATIONAL HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV GDIV"
+   "nome_curto": "ETF BV GDIV",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista Gestora de Recursos LTDA",
+   "indice_referencia": "DEX NEOS International High Income Index"
+  },
+  {
+   "ticker": "GDXB39",
+   "nome_curto": null,
+   "nome": "VANECK VECTORS GOLD MINERS ETF",
+   "classe_ativo": "Ações",
+   "gestor": "VanEck",
+   "indice_referencia": "NYSE Arca Gold Miners"
   },
   {
    "ticker": "GENB11",
    "nome": "BTG PACTUAL S&P/B3 INGENIUS FUNDO DE ÍNDICE",
-   "nome_curto": "ETF BTG GENB"
+   "nome_curto": "ETF BTG GENB",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "S&P/B3 Ingenius"
+  },
+  {
+   "ticker": "GICP11",
+   "nome_curto": null,
+   "nome": "GENIAL TEVA DEBÊNTURES DI QUALITY HIGH BETA FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Genial",
+   "indice_referencia": "Teva Debêntures DI Quality High Beta"
   },
   {
    "ticker": "GLDI11",
-   "nome": "IT NOW GOLD BRL FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW GOLD"
+   "nome": "IT NOW GOLD BRL FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "IT NOW GOLD",
+   "classe_ativo": "Commodities",
+   "gestor": "Itaú",
+   "indice_referencia": "IFGold B3"
   },
   {
    "ticker": "GLDX11",
-   "nome": "CLASSE A DA INVESTO ETF SOLACTIVE GOLD SPOT INDEX DE FUNDO DE ÍNDICE  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO GLDX"
+   "nome": "Investo ETF Solactive Gold Spot Index Fundo de Índice",
+   "nome_curto": "INVESTO GLDX",
+   "classe_ativo": "Commodities",
+   "gestor": "Investo",
+   "indice_referencia": "Solactive Gold Spot Index"
+  },
+  {
+   "ticker": "GLFT11",
+   "nome_curto": null,
+   "nome": "GALAPAGOS TEVA TESOURO SELIC FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Galapagos",
+   "indice_referencia": "Índice Teva ITBR SELIC 30/70"
   },
   {
    "ticker": "GLMP11",
    "nome": "GALAPAGOS TEVA AÇÕES ENERGIA LIMPA IS ESG FUNDO DE ÍNDICE",
-   "nome_curto": "GLPG ENE LMP"
+   "nome_curto": "GLPG ENE LMP",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "GOAT11",
+   "nome_curto": null,
+   "nome": "IT NOW S&P IMA-B FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "S&P 500 and Brazil Sovereign Real Interest Rate Bond 20/80 Blend Index"
+  },
+  {
+   "ticker": "GOEX39",
+   "nome_curto": null,
+   "nome": "GLOBAL X GOLD EXPLORERS ETF",
+   "classe_ativo": "Renda Variável",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive Global Gold Explorers & Developers Total Return Index"
   },
   {
    "ticker": "GOLB11",
    "nome": "BTG PACTUAL FUTURO DE OURO B3 FUNDO DE ÍNDICE",
-   "nome_curto": "BTGP GOLB"
+   "nome_curto": "BTGP GOLB",
+   "classe_ativo": "Commodities",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Índice de Futuro de Ouro da B3"
   },
   {
    "ticker": "GOLD11",
-   "nome": "TREND ETF LBMA OURO CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND OURO"
+   "nome": "TREND ETF LBMA OURO FDO. INV. ÍNDICE - INVEST. EXT",
+   "nome_curto": "TREND OURO",
+   "classe_ativo": "Commodities",
+   "gestor": "XP Asset",
+   "indice_referencia": "LBMA Gold Price"
   },
   {
    "ticker": "GOLX11",
-   "nome": "TREND ETF B3 OURO CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND OURO H"
+   "nome": "TREND ETF B3 OURO CLASSE DE ÍNDICE",
+   "nome_curto": "TREND OURO H",
+   "classe_ativo": "Commodities",
+   "gestor": "XP Asset",
+   "indice_referencia": "Índice de Futuro de Ouro da B3"
   },
   {
    "ticker": "GOVE11",
-   "nome": "IT NOW IGCT FUNDO DE INDICE INVESTIMENTO SUSTENTÁVEL RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW IGCT"
+   "nome": "IT NOW IGCT FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW IGCT",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IGCT B3 Governança Corporativa Trade"
+  },
+  {
+   "ticker": "GPCA11",
+   "nome_curto": null,
+   "nome": "GRÃO TEVA ITBR TESOURO IPCA 2 ANOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "GRÃO GESTÃO DE RECURSOS LTDA",
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2 Anos"
   },
   {
    "ticker": "GPUS11",
    "nome": "INVESTO GP ETF S&P 500 FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOGPS&P"
+   "nome_curto": "INVESTOGPS&P",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "S&P 500"
+  },
+  {
+   "ticker": "GURU11",
+   "nome_curto": null,
+   "nome": "Inter EQI Teva ETF Grandes Gurus Do Mercado",
+   "classe_ativo": "Ações",
+   "gestor": "Inter/EQI",
+   "indice_referencia": "Teva Grandes Gurus do Mercado"
   },
   {
    "ticker": "GXUS11",
-   "nome": "GALAPAGOS FTSE GLOBAL EQUITIES EX US FUNDO DE ÍNDICE",
-   "nome_curto": "GLPG GLBEXUS"
+   "nome": "GALAPAGOS FTSE GLOBAL EQUITIES EX US FUN DE ÍNDICE",
+   "nome_curto": "GLPG GLBEXUS",
+   "classe_ativo": "Ações",
+   "gestor": "GALAPAGOS CAPITAL INVESTIMENTOS E PART LTDA.",
+   "indice_referencia": "FTSE Global All Cap ex US Index"
+  },
+  {
+   "ticker": "HASH11",
+   "nome_curto": null,
+   "nome": "HASHDEX NASDAQ CRYPTO INDEX FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq Crypto Index"
+  },
+  {
+   "ticker": "HERT11",
+   "nome_curto": null,
+   "nome": "HEDGE BRASIL EQUITY REITS FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Imobiliário",
+   "gestor": "HEDGE INVESTMENTS REAL ESTATE GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "FTSE HEDGE BRAZIL ALL EQUITY REITS INDEX"
+  },
+  {
+   "ticker": "HGBR11",
+   "nome_curto": null,
+   "nome": "NU IBOXX INVESTMENT GRADE HEDGE CARRY BRL CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR - RESP LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "NU ASSET",
+   "indice_referencia": "iBoxx USD Liquid Investment Grade BRL Hedge Carry Index BRL"
   },
   {
    "ticker": "HIGH11",
-   "nome": "NU IBOV SMART HIGH BETA B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NUIBOVHIGHBT"
+   "nome": "NU IBOV SMART HIGH BETA B3 FUNDO DE ÍNDICE",
+   "nome_curto": "NUIBOVHIGHBT",
+   "classe_ativo": "Ações",
+   "gestor": "Nubank",
+   "indice_referencia": "Ibov Smart High Beta"
+  },
+  {
+   "ticker": "HODL11",
+   "nome_curto": null,
+   "nome": "INVESTO ETF MARKETVECTOR BITCOIN BENCHMARK RATE FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "MarketVector Bitcoin Benchmark Rate"
   },
   {
    "ticker": "HTEK11",
-   "nome": "IT NOW MORNINGSTAR XT US HEALTHCARE FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW HCARE"
+   "nome": "IT NOW MORNINGSTAR XT US HEALTHCARE FDO. IND.",
+   "nome_curto": "IT NOW HCARE",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Morningstar US Exponential Technologies Healthcare"
+  },
+  {
+   "ticker": "HYBR11",
+   "nome_curto": null,
+   "nome": "NU IBOXX HIGH YIELD HEDGE CARRY BRL CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR- RESP LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "NU ASSET",
+   "indice_referencia": "iBoxx USD Liquid High Yield BRL Hedge Carry Index BRL"
+  },
+  {
+   "ticker": "HYEM39",
+   "nome_curto": null,
+   "nome": "VanEck Emerging Markets High Yield Bond ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "VanEck",
+   "indice_referencia": "ICE BofA Diversified High Yield US Emerging Markets Corporate Plus Index"
+  },
+  {
+   "ticker": "HYPH11",
+   "nome_curto": null,
+   "nome": "HASHDEX NASDAQ HYPERLIQUID FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq Hyperliquid Settlement Price Index™"
+  },
+  {
+   "ticker": "HYPL11",
+   "nome_curto": null,
+   "nome": "GALAPAGOS FTSE HYPERLIQUID STAKING FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "Galapagos Capital",
+   "indice_referencia": "FTSE Hyperliquid Staking Index"
+  },
+  {
+   "ticker": "IB5M11",
+   "nome_curto": null,
+   "nome": "IT NOW IMA-B5+",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IMA-B5+"
+  },
+  {
+   "ticker": "IBIT39",
+   "nome_curto": null,
+   "nome": "IShares Bitcoin Trust ETF",
+   "classe_ativo": "Cripto",
+   "gestor": "BlackRock",
+   "indice_referencia": "CME CF Bitcoin Reference Rate (BRRNY)"
   },
   {
    "ticker": "IBOB11",
-   "nome": "BTG PACTUAL B3 IBOVESPA FUNDO DE ÍNDICE",
-   "nome_curto": "PACTUAL IBOV"
+   "nome": "BTG Pactual B3 Ibovespa Fundo de Índice",
+   "nome_curto": "PACTUAL IBOV",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "Ibovespa B3"
+  },
+  {
+   "ticker": "IDKA11",
+   "nome_curto": null,
+   "nome": "IT NOW IRF-M P3 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IRF-M P3"
+  },
+  {
+   "ticker": "IMAB11",
+   "nome_curto": null,
+   "nome": "IT NOW ID ETF IMA-B",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IMA-B"
+  },
+  {
+   "ticker": "IMBB11",
+   "nome_curto": null,
+   "nome": "ETF BRADESCO IMA-B",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "IMA-B"
+  },
+  {
+   "ticker": "IRFM11",
+   "nome_curto": null,
+   "nome": "IT NOW IRF-M P2",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IRF-M P2"
   },
   {
    "ticker": "ISUS11",
-   "nome": "IT NOW ISE FUNDO DE ÍNDICE INVESTIMENTO SUSTENTÁVEL - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW ISE"
+   "nome": "IT NOW ISE FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW ISE",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "ISE B3 Sustentabilidade Empresarial"
   },
   {
    "ticker": "IVVB11",
-   "nome": "ISHARES S&P 500 CLASSE DE ÍNDICE EM COTAS DE CLASSES DE ÍNDICE IE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARE SP500"
+   "nome": "ISHARES S&P 500 FDO INV COTAS FDO INDICE",
+   "nome_curto": "ISHARE SP500",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "S&P 500"
   },
   {
    "ticker": "IVWO11",
-   "nome": "INVESTO FTSE EMERGING MARKETS ALL CAP CHINA  A INCLUSION CLASSE DE ÍNDICE RESPONS LIMITADADA",
-   "nome_curto": "INVESTOEMERG"
+   "nome": "FTSE Emerging Markets All Cap China A Inclusion",
+   "nome_curto": "INVESTOEMERG",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "FTSE Emerging Markets All Cap China A Inclusion"
   },
   {
    "ticker": "IWMI11",
-   "nome": "BUENA VISTA NEOS RUSSELL 2000 HIGH INCOME INDEX FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV IWMI"
+   "nome": "BUENA VISTA NEOS RUSSELL 2000® HIGH INCOME INDEX FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "ETF BV IWMI",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "NEOS RUSSELL 2000® HIGH INCOME INDEX"
+  },
+  {
+   "ticker": "JEPI39",
+   "nome_curto": null,
+   "nome": "JPMorgan Equity Premium Income ETF",
+   "classe_ativo": "Ações",
+   "gestor": "JP Morgan",
+   "indice_referencia": "S&P 500 INDEX / ICE BofA 3-Month US Treasury Bill Index"
   },
   {
    "ticker": "JOGO11",
-   "nome": "INVESTO ETF GLOBAL VIDEO GAMING & ESPORTS CLASSE DE ÍNDICE - IE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO JOGO"
+   "nome": "Investo Global Video Gaming & Esports",
+   "nome_curto": "INVESTO JOGO",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "MVIS Video Gaming & E-sports Index"
+  },
+  {
+   "ticker": "JTEK39",
+   "nome_curto": null,
+   "nome": "JPMorgan US Tech Leaders ETF",
+   "classe_ativo": "Renda Variável",
+   "gestor": "JP Morgan",
+   "indice_referencia": "Russell 1000 Equal Weight Technology Index"
+  },
+  {
+   "ticker": "LFIN11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA LETRAS FINANCEIRAS DI QUALIDADE FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Teva LFIN DI Qualidade"
+  },
+  {
+   "ticker": "LFIX11",
+   "nome_curto": null,
+   "nome": "INVESTO V8 LETRA FINANCEIRA B3 FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "ÍNDICE LETRA FINANCEIRA B3"
+  },
+  {
+   "ticker": "LFTB11",
+   "nome_curto": null,
+   "nome": "INVESTO ETF MARKETVECTOR BRAZIL TREASURY 760 DAY TARGET DURATION FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "MarketVector Brazil Treasury 760 Day Target Duration"
+  },
+  {
+   "ticker": "LFTI11",
+   "nome_curto": null,
+   "nome": "IT NOW TEVA TESOURO SELIC FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Itaú",
+   "indice_referencia": "Índice Teva Tesouro Selic"
+  },
+  {
+   "ticker": "LFTS11",
+   "nome_curto": null,
+   "nome": "Investo Teva Tesouro Selic ETF - Fundo de Investimento de Índice",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "Teva Tesouro Selic"
+  },
+  {
+   "ticker": "LFTX11",
+   "nome_curto": null,
+   "nome": "TREND ETF B3 TESOURO SELIC CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP",
+   "indice_referencia": "Tesouro Selic Low Turnover B3"
+  },
+  {
+   "ticker": "LLFT11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA TESOURO SELIC FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "ITBR Selic Low Turnover"
+  },
+  {
+   "ticker": "LTBX11",
+   "nome_curto": null,
+   "nome": "TREND ETF TEVA ITBR SELIC TARGET 760 LIQUIDEZ CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP",
+   "indice_referencia": "TEVA ITBR Selic Target 760"
+  },
+  {
+   "ticker": "LTNB11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL IRF-M P2 FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Indice IRF-M P2, subíndice que pertence à família de índices IMA – Índice de Mercado ANBIMA"
   },
   {
    "ticker": "LVOL11",
-   "nome": "NU IBOV SMART LOW VOLATILITY B3 CLASSE DE  ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NUIBOVLOWVOL"
+   "nome": "NU IBOV SMART LOW VOLATILITY B3 FUNDO DE ÍNDICE",
+   "nome_curto": "NUIBOVLOWVOL",
+   "classe_ativo": "Ações",
+   "gestor": "Nubank",
+   "indice_referencia": "Ibov Smart Low Volatility"
+  },
+  {
+   "ticker": "MARG11",
+   "nome_curto": null,
+   "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL MARGEM DEBÊNTURES ULTRA QUALIDADE DI B3 FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
+   "indice_referencia": "Índice de Debêntures Ultra Qualidade DI B3"
   },
   {
    "ticker": "MATB11",
-   "nome": "IT NOW IMAT FUNDO DE INDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW IMAT"
+   "nome": "IT NOW IMAT FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW IMAT",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IMAT B3 Materiais Básicos"
+  },
+  {
+   "ticker": "MIDB11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA ITBR TESOURO IPCA 2035 FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG",
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2035"
   },
   {
    "ticker": "MILL11",
-   "nome": "IT NOW MORNINGSTAR US DIGITAL LIFESTYLE FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "DIGITAL LIFE"
+   "nome": "IT NOW MORNINGSTAR US DIGITAL LIFESTYLE FUNDO DE ÍNDICE",
+   "nome_curto": "DIGITAL LIFE",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Morningstar® US Digital Lifestyle IndexTM"
   },
   {
    "ticker": "MOND11",
    "nome": "BUENA VISTA BLOOMBERG MULTI-THEMATIC TOTAL RETURN FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV MOND"
+   "nome_curto": "ETF BV MOND",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "MOTB39",
+   "nome_curto": null,
+   "nome": "Vaneck Vectors Morningstar Wide Moat ETF",
+   "classe_ativo": "Ações",
+   "gestor": "VanEck",
+   "indice_referencia": "Morningstar Wide Moat Focus"
   },
   {
    "ticker": "MUND11",
    "nome": "INVESTO FTSE GLOBAL ALL CAP FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOMUND"
+   "nome_curto": "INVESTOMUND",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "NASD11",
-   "nome": "TREND ETF NASDAQ 100 CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR - RESPONSABILIDADE  LIMITADA",
-   "nome_curto": "TREND NASDAQ"
+   "nome": "TREND ETF NASDAQ 100 FDO. INV. ÍNDICE. INV. EXT.",
+   "nome_curto": "TREND NASDAQ",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "Nasdaq-100"
+  },
+  {
+   "ticker": "NBIT11",
+   "nome_curto": null,
+   "nome": "NU NASDAQ BRAZIL BITCOIN CARRY FUTURES CLASSE DE ÍNDICE - RESPONSABILI- DADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "NU ASSET",
+   "indice_referencia": "Nasdaq Brazil Bitcoin Futures TR Index"
   },
   {
    "ticker": "NBOV11",
-   "nome": "NU IBOVESPA B3 BR+ CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NUIBOVBRMAIS"
+   "nome": "NU IBOVESPA B3 BR+ FUNDO DE ÍNDICE",
+   "nome_curto": "NUIBOVBRMAIS",
+   "classe_ativo": "Ações",
+   "gestor": "NU ASSET",
+   "indice_referencia": "Ibovespa B3 BR+"
+  },
+  {
+   "ticker": "NCDI11",
+   "nome_curto": null,
+   "nome": "NU CDI TESOURO SELIC B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "NU ASSET",
+   "indice_referencia": "Tesouro Selic B3"
   },
   {
    "ticker": "NDIV11",
-   "nome": "NU RENDA IBOV SMART DIVIDENDOS CLASSE DE  ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NU REND IBOV"
+   "nome": "Nu Renda Ibov Smart Dividendos Fundo de Índice",
+   "nome_curto": "NU REND IBOV",
+   "classe_ativo": "Ações",
+   "gestor": "Nubank",
+   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Price Return"
+  },
+  {
+   "ticker": "NLFA11",
+   "nome_curto": null,
+   "nome": "NU LETRAS FINANCEIRAS ANBIMA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "NU ASSET",
+   "indice_referencia": "índice ILFA"
   },
   {
    "ticker": "NOVO11",
    "nome": "BUENA VISTA NASDAQ NOVO BRAZIL TOTAL RETURN FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF BV NOVO"
+   "nome_curto": "ETF BV NOVO",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "NSDV11",
-   "nome": "NU IBOV SMART DIVIDENDOS CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NU IBOV DIV"
+   "nome": "Nu Ibov Smart Dividendos Fundo de Índice",
+   "nome_curto": "NU IBOV DIV",
+   "classe_ativo": "Ações",
+   "gestor": "Nubank",
+   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Total Return"
+  },
+  {
+   "ticker": "NTNS11",
+   "nome_curto": null,
+   "nome": "INVESTO TEVA TESOURO IPCA+ 0 A 4 ANOS ETF – FUNDO DE INVESTIMENTO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "Teva Tesouro IPCA 0 a 4 Anos"
   },
   {
    "ticker": "NUCL11",
-   "nome": "INVESTO MVIS GLOBAL URANIUM &  NUCLEAR ENERGY ETF CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO NUCL"
+   "nome": "Investo MVIS Global Uranium & Nuclear Energy ETF Fundo de Índice",
+   "nome_curto": "INVESTO NUCL",
+   "classe_ativo": "Commodities",
+   "gestor": "Investo",
+   "indice_referencia": "MVIS Global Uranium & Nuclear Energy Index"
   },
   {
    "ticker": "OBRA11",
    "nome": "TREND ETF INFRAESTRUTURA ESG B3 CLASSE DE  ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND INFRA"
+   "nome_curto": "TREND INFRA",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "OLEO11",
    "nome": "INVESTO OIL SERVICES CLASSE DE ÍNDICE -  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTOOLEO"
+   "nome_curto": "INVESTOOLEO",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "OROF11",
-   "nome": "GALAPAGOS OURO FÍSICO DEX FUNDO DE ÍNDICE",
-   "nome_curto": "GLPG OURO"
+   "nome": "GALAPAGOS OURO FISICO FUNDO DE ÍNDICE",
+   "nome_curto": "GLPG OURO",
+   "classe_ativo": "Commodities",
+   "gestor": "Galapagos",
+   "indice_referencia": "DEX VettaFi Physical Gold Shares Index"
   },
   {
    "ticker": "OURO11",
-   "nome": "B-INDEX ETF OURO BRL B3 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX OURO"
+   "nome": "B-INDEX ETF OURO BRL B3 FUNDO DE INDICE",
+   "nome_curto": "B INDEX OURO",
+   "classe_ativo": "Commodities",
+   "gestor": "Bradesco Asset",
+   "indice_referencia": "Índice de Futuro de Ouro da B3"
+  },
+  {
+   "ticker": "PACB11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA TESOURO IPCA ULTRA LONGO CE FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "Teva Tesouro IPCA Ultra Longo Convexity Enhanced"
+  },
+  {
+   "ticker": "PACC11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL IMA-B 5 P2 ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "IMA-B 5 P2"
+  },
+  {
+   "ticker": "PACG11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL IMA-B ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "IMA-B"
+  },
+  {
+   "ticker": "PACL11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL IMA-B 5+ FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "IMA-B 5+"
   },
   {
    "ticker": "PEVC11",
-   "nome": "INVESTO BLUESTAR TOP 10 US LISTED ALTERNATIVE ASSET MANAGERS ETF FUNDO DE INVESTIMENTO DE ÍNDICE - I",
-   "nome_curto": "INVESTO PEVC"
+   "nome": "Investo Bluestar Top 10 US Listed Alternative Asset Managers ETF Fundo de Investimento de Índice - Investimento no Exterior",
+   "nome_curto": "INVESTO PEVC",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "BlueStar Top 10 US Listed Alternative Asset Managers Index"
+  },
+  {
+   "ticker": "PFJR11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL PF TEVA ITBR TESOURO IPCA FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA"
+  },
+  {
+   "ticker": "PFXF39",
+   "nome_curto": null,
+   "nome": "VanEck Preferred Securities EX Financials ETF",
+   "classe_ativo": "Ações",
+   "gestor": "VanEck",
+   "indice_referencia": "ICE Exchange Listed Fixed & Adjustable Rate Non-Financial Preferred"
+  },
+  {
+   "ticker": "PHIP11",
+   "nome_curto": null,
+   "nome": "PHRONESIS TEVA IPCA DYNAMIC YIELD SELECTION FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Phronesis Investimentos Ltda",
+   "indice_referencia": "ITBR IPCA – Dnamic Yield Selection"
   },
   {
    "ticker": "PIBB11",
-   "nome": "IT NOW PIBB IBRX-50 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW PIBB"
+   "nome": "IT NOW PIBB IBRX-50 - FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW PIBB",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "IBrX 50 B3"
   },
   {
    "ticker": "PIPE11",
-   "nome": "BUENA VISTA DEX VETTAFI NEOS ENERGY INFRASTRUCTURE HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE L",
-   "nome_curto": "ETF BV PIPE"
+   "nome": "BUENA VISTA DEX VETTAFI NEOS ENERGY INFRASTRUCTURE",
+   "nome_curto": "ETF BV PIPE",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "Dex Vettafi Neos Mlp & Energy Infrastructure High Income Index"
   },
   {
    "ticker": "PKIN11",
    "nome": "B-INDEX ETF CONNECT CHINA UNIVERSAL CSI 300 FUNDO DE ÍNDICE - RESP LIMITADA",
-   "nome_curto": "B INDEX PKIN"
+   "nome_curto": "B INDEX PKIN",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "CSI 300"
+  },
+  {
+   "ticker": "POSB11",
+   "nome_curto": null,
+   "nome": "GALAPAGOS TEVA TESOURO SELIC & IPCA+ FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Galapagos",
+   "indice_referencia": "Teva ITBR Tesouro Selic IPCA+"
   },
   {
    "ticker": "POWR11",
    "nome": "INVESTO B3 ENERGIA ELÉTRICA FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOPOWR"
+   "nome_curto": "INVESTOPOWR",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "PRAF11",
-   "nome": "GALAPAGOS PRATA FÍSICA DEX FUNDO DE ÍNDICE",
-   "nome_curto": "GLPG PRATA"
+   "nome": "GALAPAGOS PRATA FISICA FUNDO DE ÍNDICE",
+   "nome_curto": "GLPG PRATA",
+   "classe_ativo": "Commodities",
+   "gestor": "Galapagos",
+   "indice_referencia": "DEX VettaFi Physical Silver Shares Index"
+  },
+  {
+   "ticker": "PREX11",
+   "nome_curto": null,
+   "nome": "TREND ETF IRMF P2 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP Asset Management",
+   "indice_referencia": "IRF-M P2"
+  },
+  {
+   "ticker": "QBTC11",
+   "nome_curto": null,
+   "nome": "QR CME CF BITCOIN REFERENCE RATE FUNDO DE ÍNDICE - INVESTIMENTO NO EXTERIOR",
+   "classe_ativo": "Cripto",
+   "gestor": "QR Capital",
+   "indice_referencia": "CME CF Bitcoin Reference Rate"
+  },
+  {
+   "ticker": "QDFI11",
+   "nome_curto": null,
+   "nome": "QR BLOOMBERG DEFI FUNDO DE ÍNDICE – INVESTIMENTO NO EXTERIOR",
+   "classe_ativo": "Cripto",
+   "gestor": "QR Capital",
+   "indice_referencia": "Bloomberg Galaxy DEFI Index"
+  },
+  {
+   "ticker": "QETH11",
+   "nome_curto": null,
+   "nome": "QR CME CF ETHER REFERENCE RATE FUNDO DE ÍNDICE - INVESTIMENTO NO EXTERIOR",
+   "classe_ativo": "Cripto",
+   "gestor": "QR Capital",
+   "indice_referencia": "CME CF Ether-Dollar Reference Rate"
   },
   {
    "ticker": "QLBR11",
    "nome": "RIO BRAVO INVESTO MARKETVECTOR BRAZIL MULTIFACTOR QUALITY FUNDO DE ÍNDICE",
-   "nome_curto": "RBINVESTOETF"
+   "nome_curto": "RBINVESTOETF",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "MarketVector™ Brazil Multifactor Quality"
   },
   {
    "ticker": "QQQI11",
-   "nome": "BUENA VISTA NASDAQ-100 NEOS HIGH INCOME ETF INDEX (NDXHIEN) FUNDO DE ÍNDICE - RESPONSABILIDADE LIM",
-   "nome_curto": "ETF BV QQQI"
+   "nome": "BUENA VISTA NASDAQ-100® NEOS HIGH INCOME ETF® INDEX (NDXHIEN) FUNDO DE ÍNDICE",
+   "nome_curto": "ETF BV QQQI",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "Nasdaq-100"
   },
   {
    "ticker": "QQQQ11",
-   "nome": "BUENA VISTA NASDAQ-100 HIGH BETA INDEX FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ETF QQQQ"
+   "nome": "BUENA VISTA NASDAQ-100 HIGH BETA INDEX FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
+   "nome_curto": "ETF QQQQ",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX"
+  },
+  {
+   "ticker": "QSOL11",
+   "nome_curto": null,
+   "nome": "QR CME CF SOLANA FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "QR Capital",
+   "indice_referencia": "CME CF Solana Dollar Reference Rate"
+  },
+  {
+   "ticker": "QTOP39",
+   "nome_curto": null,
+   "nome": "iShares Nasdaq Top 30 Stocks ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Nasdaq Top 30 Stocks"
   },
   {
    "ticker": "RARA11",
-   "nome": "INVESTO RARE EARTH/STRATEGIC METALS FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTRARA11"
+   "nome": "MVIS® Global Rare Earth/Strategic Metals Index",
+   "nome_curto": "INVESTRARA11",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "MVIS® Global Rare Earth/Strategic Metals Index"
   },
   {
    "ticker": "REAL11",
    "nome": "TREND ETF B3 REALBRLCLASSE DE ÍNDICE  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND REAL"
+   "nome_curto": "TREND REAL",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "REVE11",
-   "nome": "IT NOW RUSSELL® 1000 GREEN REVENUES 50 FUNDO DE ÍNDICE INVESTIMENTO SUSTENTÁVEL RESP LIMITADA",
-   "nome_curto": "IT NOW GREEN"
+   "nome": "IT NOW RUSSELL 1000 GREEN REVENUES 50 FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW GREEN",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "Russell 1000 Green Revenues 50"
   },
   {
    "ticker": "RICO11",
-   "nome": "BUENA VISTA BLOOMBERG US BILLIONAIRES INVESTMENT SELECT INDEX FUNDO DE ÍNDICE - RESP LIMITADA",
-   "nome_curto": "ETF RICO"
+   "nome": "BUENA VISTA BLOOMBERG US BILLIONAIRES INVESTMENT SELECT INDEX FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "nome_curto": "ETF RICO",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "Bloomberg US Billionaires Investment Select Index"
+  },
+  {
+   "ticker": "RSSL39",
+   "nome_curto": null,
+   "nome": "Global X Russell 2000 ETF",
+   "classe_ativo": "Ações",
+   "gestor": "Global X",
+   "indice_referencia": "Russell 2000 RIC Capped"
   },
   {
    "ticker": "RVDI11",
    "nome": "INVESTO B3 MARKET NEUTRAL CLASSE DE ÍNDICE -  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTORVDI"
+   "nome_curto": "INVESTORVDI",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "S1BK11",
    "nome": "BTG PACTUAL REFERENCE TEVA AÇÕES BANCOS S1 FUNDO DE ÍNDICE",
-   "nome_curto": "BTGP S1BK"
+   "nome_curto": "BTGP S1BK",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "SCVB11",
-   "nome": "INVESTO MARKETVECTOR BRAZIL SMALL CAP VALUE ETF CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO SCVB"
+   "nome": "Investo Market Vector Brazil Small Cap Value ETF - Fundo de Investimento de Índice",
+   "nome_curto": "INVESTO SCVB",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "Market Vector Brazil Small Cap Value (BRL) Index"
+  },
+  {
+   "ticker": "SFIX11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA ITBR IPCA 95-5 FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Teva ITBR IPCA 95/5"
+  },
+  {
+   "ticker": "SHLD39",
+   "nome_curto": null,
+   "nome": "GLOBAL X DEFENSE TECH ETF",
+   "classe_ativo": "Renda Variável",
+   "gestor": "Global X",
+   "indice_referencia": "Global X Defense Tech Index"
+  },
+  {
+   "ticker": "SHOT11",
+   "nome_curto": null,
+   "nome": "IT NOW S&P® KENSHO® MOONSHOTS FUNDO DE ÍNDICE",
+   "classe_ativo": "Ações",
+   "gestor": "Itaú Asset Management",
+   "indice_referencia": "S&P Kensho Moonshots"
   },
   {
    "ticker": "SILK11",
-   "nome": "IT NOW ETF CONNECT E FUND MSCI CHINA  A50 FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW CHINA"
+   "nome": "IT NOW MSCI CHINA A50 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "nome_curto": "IT NOW CHINA",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "MSCI China A 50 Connect Index"
+  },
+  {
+   "ticker": "SIVR39",
+   "nome_curto": null,
+   "nome": "Abrdn Physical Silver Shares ETF",
+   "classe_ativo": "Commodities",
+   "gestor": "Aberdeen",
+   "indice_referencia": "LBMA Silver Price"
   },
   {
    "ticker": "SLVR11",
-   "nome": "TREND ETF LBMA PRATA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND PRATA"
+   "nome": "TREND ETF LBMA PRATA",
+   "nome_curto": "TREND PRATA",
+   "classe_ativo": "Commodities",
+   "gestor": "XP Asset",
+   "indice_referencia": "LBMA Silver Price"
+  },
+  {
+   "ticker": "SLXB39",
+   "nome_curto": null,
+   "nome": "VANECK VECTORS STEEL ETF",
+   "classe_ativo": "Ações",
+   "gestor": "VanEck",
+   "indice_referencia": "NYSE Arca Steel"
   },
   {
    "ticker": "SMAB11",
    "nome": "BTG PACTUAL SMLL B3 FUNDO DE ÍNDICE",
-   "nome_curto": "BTG SMLL CAP"
+   "nome_curto": "BTG SMLL CAP",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "SMLL B3 Small Cap"
   },
   {
    "ticker": "SMAC11",
-   "nome": "IT NOW SMALL CAPS FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW SMALL"
+   "nome": "IT NOW SMALL CAPS FDO ÍNDICE",
+   "nome_curto": "IT NOW SMALL",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "SMLL B3 Small Cap"
   },
   {
    "ticker": "SMAL11",
-   "nome": "ISHARES BM&FBOVESPA SMALL CAP CLASSE DE  ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ISHARES SMAL"
+   "nome": "ISHARES BMFBOVESPA SMALL CAP FUNDO DE ÍNDICE",
+   "nome_curto": "ISHARES SMAL",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "SMLL B3 Small Cap"
+  },
+  {
+   "ticker": "SMIN39",
+   "nome_curto": null,
+   "nome": "iShares MSCI India Small-Cap ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI India Small-Cap"
+  },
+  {
+   "ticker": "SOLH11",
+   "nome_curto": null,
+   "nome": "ETF Hashdex Nasdaq Solana Fundo de Índice",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq Solana Reference Price Index"
+  },
+  {
+   "ticker": "SOLN39",
+   "nome_curto": null,
+   "nome": "21Shares Solana Staking ETP",
+   "classe_ativo": "Cripto",
+   "gestor": "21 Shares",
+   "indice_referencia": "21Shares Solana Staking ETP"
   },
   {
    "ticker": "SPBB11",
    "nome": "BB ETF ÍNDICE S&P 500 FUTURES QUANTO BRL FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "BB ETF SP"
+   "nome_curto": "BB ETF SP",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "SPBZ11",
-   "nome": "BTG PACTUAL S&P 500 FUTURES QUANTO BRL FUNDO DE ÍNDICE",
-   "nome_curto": "BTG SPHEDGE"
+   "nome": "BTG PACTUAL S&P 500 FUTURES QUANTO BRL",
+   "nome_curto": "BTG SPHEDGE",
+   "classe_ativo": "Ações",
+   "gestor": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
+   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index (BRL)"
   },
   {
    "ticker": "SPUB11",
    "nome": "SAFRA ETF IBOVESPA EMPRESAS ESTATAIS FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "SAFRAIBOVEST"
+   "nome_curto": "SAFRAIBOVEST",
+   "classe_ativo": "Ações",
+   "gestor": "SAFRA ASSET",
+   "indice_referencia": "Ibovespa B3 Empresas Estatais"
   },
   {
    "ticker": "SPVT11",
    "nome": "SAFRA ETF IBOVESPA EMPRESAS PRIVADAS FUNDO DE INDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "SAFRAIBOVPVT"
+   "nome_curto": "SAFRAIBOVPVT",
+   "classe_ativo": "Ações",
+   "gestor": "SAFRA ASSET",
+   "indice_referencia": "Ibovespa B3 Empresas Privadas"
   },
   {
    "ticker": "SPXB11",
    "nome": "BTG PACTUAL S&P 500 FUNDO DE ÍNDICE",
-   "nome_curto": "BTG S&P 500"
+   "nome_curto": "BTG S&P 500",
+   "classe_ativo": "Ações",
+   "gestor": "BTG Pactual Asset Management",
+   "indice_referencia": "S&P 500"
   },
   {
    "ticker": "SPXH11",
-   "nome": "TREND ETF S&P 500 QUANTO CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND SP BRL"
+   "nome": "TREND ETF S&P 500 QUANTO CL DE ÍNDICE - RESP LIM",
+   "nome_curto": "TREND SP BRL",
+   "classe_ativo": "Ações",
+   "gestor": "XP ALLOCATION ASSET MANAGEMENT LTDA",
+   "indice_referencia": "S&P500 Futures Quanto USD-BRL Currency Adjusted Index"
   },
   {
    "ticker": "SPXI11",
-   "nome": "IT NOW S&P500® TRN FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW SPXI"
+   "nome": "IT NOW S&P500 TRN FUNDO DE INDICE",
+   "nome_curto": "IT NOW SPXI",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "S&P 500"
   },
   {
    "ticker": "SPXR11",
    "nome": "IT NOW S&P 500 FUTURES QUANTO BRL FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW SP BR"
+   "nome_curto": "IT NOW SP BR",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index"
   },
   {
    "ticker": "SPXU11",
-   "nome": "TREND ETF S&P 500 FUTURES USD-BRLCLASSE DE  ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TRD SPX USD"
+   "nome": "TREND ETF S&P 500 FUTURES USD-BRL FUNDO DE ÍNDICE",
+   "nome_curto": "TRD SPX USD",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "S&P500 Futures USD-BRL Currency Exposure Index"
   },
   {
    "ticker": "SPYI11",
-   "nome": "BUENA VISTA US HIGH INCOME ETF FUNDO DE ÍNDICE NEOS U.S. EQUITY HIGH INCOME INDEX - RESPONSABILIDADE",
-   "nome_curto": "ETF BV SPYI"
+   "nome": "Buena Vista US High Income ETF",
+   "nome_curto": "ETF BV SPYI",
+   "classe_ativo": "Opções",
+   "gestor": "Buena Vista",
+   "indice_referencia": "Índice NEOSSPYI"
   },
   {
    "ticker": "SPYR11",
-   "nome": "B-INDEX ETF S&P 500 BRL FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "B INDEX SPYR"
+   "nome": "B-INDEX ETF 500 BRL FUNDO DE ÍNDICE",
+   "nome_curto": "B INDEX SPYR",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco",
+   "indice_referencia": "500 FUTURES QUANTO USD-BRL CURRENCY ADJUSTED INDEX (BRL)"
   },
   {
    "ticker": "STRH11",
    "nome": "HASHDEX STRATEGY PREFERRED STRC DIVIDENDOS BRL FUNDO DE ÍNDICE",
-   "nome_curto": "STRC HASH"
+   "nome_curto": "STRC HASH",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "SVAL11",
-   "nome": "INVESTO ETF S&P SMALLCAP 600 VALUE CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO SVAL"
+   "nome": "Investo ETF S&P SmallCap 600 Value Fundo de Investimento de Índice - Investimento no Exterior",
+   "nome_curto": "INVESTO SVAL",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "S&P SmallCap 600 Value"
+  },
+  {
+   "ticker": "T10R11",
+   "nome_curto": null,
+   "nome": "IT NOW S&P TESOURO AMERICANO 10 ANOS BRL FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "S&P 10-Year US Treasury Futures Quanto USD-BRL Currency Adjusted Index (BRL)"
+  },
+  {
+   "ticker": "TBIL39",
+   "nome_curto": null,
+   "nome": "Global X 1-3 Month T-Bill ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Global X",
+   "indice_referencia": "Solactive 1-3 month US T-Bill Index"
   },
   {
    "ticker": "TECK11",
-   "nome": "IT NOW NYSE FANG+T FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW TECK"
+   "nome": "IT NOW NYSE FANG+TM FUNDO DE ÍNDICE",
+   "nome_curto": "IT NOW TECK",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "NYSE FANG+"
   },
   {
    "ticker": "TECX11",
    "nome": "B-INDEX ETF CONNECT CHINA AMC CHINEXT FUNDO DE ÍNDICE - RESP LIMITADA",
-   "nome_curto": "B INDEX TECX"
+   "nome_curto": "B INDEX TECX",
+   "classe_ativo": "Ações",
+   "gestor": "Bradesco Asset Management",
+   "indice_referencia": "CHINEXT"
+  },
+  {
+   "ticker": "TIRB11",
+   "nome_curto": null,
+   "nome": "BTG Pactual Teva Dividendos Ativos Reais Listados Fundo de Índice",
+   "classe_ativo": "Ações",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "Teva Dividendos Ativos Reais"
+  },
+  {
+   "ticker": "TOPB39",
+   "nome_curto": null,
+   "nome": "iShares Top 20 US Stocks ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "Top 20 US Stocks"
   },
   {
    "ticker": "TOPY11",
-   "nome": "BUENA VISTA DEX VETTAFI NEOS MULTI HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITAD",
-   "nome_curto": "ETF BV TOPY"
+   "nome": "BDEXTOPY",
+   "nome_curto": "ETF BV TOPY",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "BDEXTOPY"
   },
   {
    "ticker": "TRIG11",
-   "nome": "ETF TRÍGONO TEVA AÇÕES MICRO CAP / SMALL CAP FUNDO DE ÍNDICE",
-   "nome_curto": "TRG SMIC CAP"
+   "nome": "Trígono Teva Ações Micro Cap / Small Cap",
+   "nome_curto": "TRG SMIC CAP",
+   "classe_ativo": "Ações",
+   "gestor": "Trígono",
+   "indice_referencia": "Teva Ações Micro Cap / Small Cap Index"
   },
   {
    "ticker": "TUDO11",
    "nome": "IT NOW FTSE GLOBAL ALL CAP FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "ITNOWGLOBAL"
+   "nome_curto": "ITNOWGLOBAL",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "TURK39",
+   "nome_curto": null,
+   "nome": "iShares MSCI Turkey ETF",
+   "classe_ativo": "Ações",
+   "gestor": "BlackRock",
+   "indice_referencia": "MSCI Turkey"
+  },
+  {
+   "ticker": "URET11",
+   "nome_curto": null,
+   "nome": "Trend ETF FTSE US REITS Fundo de Investimento de Índice",
+   "classe_ativo": "Imobiliário",
+   "gestor": "XP Asset",
+   "indice_referencia": "FTSE Nareit Equity REITS"
+  },
+  {
+   "ticker": "USDB11",
+   "nome_curto": null,
+   "nome": "Investo Bloomberg US Bond ETF Fundo de Investimento de Índice - Investimento no Exterior",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "Investo",
+   "indice_referencia": "Bloomberg US Aggregate Bond Float Adjusted Index"
+  },
+  {
+   "ticker": "USIG39",
+   "nome_curto": null,
+   "nome": "ISHARES BROAD USD INVESTMENT GRADE CORP BOND ETF",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BlackRock",
+   "indice_referencia": "ICE BofA US Corporate Index"
   },
   {
    "ticker": "USTK11",
-   "nome": "INVESTO ETF MSCI US TECHNOLOGY CLASSE DE ÍNDICE - INVESTIMENTO NO EXTERIOR - RESP LIMITADA",
-   "nome_curto": "INVESTO USTK"
+   "nome": "INVESTO ETF MSCI US TECHNOLOGY FUNDO DE INVESTIMENTO DE ÍNDICE – INVESTIMENTO NO EXTERIOR",
+   "nome_curto": "INVESTO USTK",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "MSCI US Investable Market Information Technology 25/50"
   },
   {
    "ticker": "UTEC11",
-   "nome": "TREND ETF BLOOMBERG US 3000 TECHNOLOGY  CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "XPETFUSTECH"
+   "nome": "Trend ETF MSCI US Technology Fundo de Investimento de Índice",
+   "nome_curto": "XPETFUSTECH",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI US Investable Market Information Technology 25/50"
   },
   {
    "ticker": "UTLI11",
    "nome": "IT NOW UTILIDADE PÚBLICA FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA",
-   "nome_curto": "IT NOW UTIL"
+   "nome_curto": "IT NOW UTIL",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "UTLL11",
    "nome": "INVESTO B3 UTILIDADE PÚBLICA FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOUTIL"
+   "nome_curto": "INVESTOUTIL",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "Utilidade Pública BM&FBOVESPA"
+  },
+  {
+   "ticker": "VSOL39",
+   "nome_curto": null,
+   "nome": "Valour Solana (SOL) SEK",
+   "classe_ativo": "Cripto",
+   "gestor": "Valour Inc",
+   "indice_referencia": "Valour Solana (SOL) SEK"
+  },
+  {
+   "ticker": "VSUI39",
+   "nome_curto": null,
+   "nome": "Valour SUI (SUI) SEK",
+   "classe_ativo": "Cripto",
+   "gestor": "Valour Inc",
+   "indice_referencia": "Valour SUI (SUI) SEK"
   },
   {
    "ticker": "VTBR11",
    "nome": "NU FTSE GLOBAL ALL CAP BRL HEDGE CLASSE DE ÍNDICE -  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NUVTGLOBALBR"
+   "nome_curto": "NUVTGLOBALBR",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "VTUS11",
    "nome": "NU FTSE GLOBAL ALL CAP USD CLASSE DE ÍNDICE -  RESPONSABILIDADE LIMITADA",
-   "nome_curto": "NUVTGLOBALUS"
+   "nome_curto": "NUVTGLOBALUS",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "VWRA11",
    "nome": "INVESTO FTSE ALL-WORLD FUNDO DE ÍNDICE",
-   "nome_curto": "INVESTOVWRA"
+   "nome_curto": "INVESTOVWRA",
+   "classe_ativo": "Ações",
+   "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
+   "indice_referencia": "FTSE Global All Cap Index"
+  },
+  {
+   "ticker": "WEB311",
+   "nome_curto": null,
+   "nome": "HASHDEX SMART CONTRACT PLATFORMS INDEX ETF",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "CF Smart Contract Platforms Index"
+  },
+  {
+   "ticker": "WEJR11",
+   "nome_curto": null,
+   "nome": "BTG PACTUAL TEVA ITBR IPCA FUNDO DE ÍNDICE",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "BTG ASSET",
+   "indice_referencia": "ITBR IPCA 5 Anos"
   },
   {
    "ticker": "WRLD11",
-   "nome": "INVESTO FTSE GLOBAL EQUITIES ETF CLASSE DE ÍNDICE - IE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "INVESTO WRLD"
+   "nome": "Investo FTSE Global Equities",
+   "nome_curto": "INVESTO WRLD",
+   "classe_ativo": "Ações",
+   "gestor": "Investo",
+   "indice_referencia": "FTSE Global All Cap Index"
+  },
+  {
+   "ticker": "XB3011",
+   "nome_curto": null,
+   "nome": "TREND ETF IDEX B30 CLASSE DE INDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP",
+   "indice_referencia": "Idex NTN-B 30"
+  },
+  {
+   "ticker": "XB3511",
+   "nome_curto": null,
+   "nome": "TREND ETF IDEX B35 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP Asset",
+   "indice_referencia": "Idex NTN-B 35"
+  },
+  {
+   "ticker": "XB4511",
+   "nome_curto": null,
+   "nome": "TREND ETF IDEX B45 CLASSE DE INDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP",
+   "indice_referencia": "Idex NTN-B 45"
+  },
+  {
+   "ticker": "XB5011",
+   "nome_curto": null,
+   "nome": "TREND ETF IDEX B50 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Renda Fixa",
+   "gestor": "XP Asset",
+   "indice_referencia": "Idex-NTN-B 50"
   },
   {
    "ticker": "XBCI11",
-   "nome": "BUENA VISTA DEX VETTAFI NEOS BOOSTED BITCOIN HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITAD",
-   "nome_curto": "ETF BV XBCI"
+   "nome": "BUENA VISTA DEX VETTAFI NEOS BOOSTED BITCOIN HICH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
+   "nome_curto": "ETF BV XBCI",
+   "classe_ativo": "Cripto",
+   "gestor": "Buena Vista",
+   "indice_referencia": "DEX VETTAFI NEOS BOOSTED BITCOIN HIGH INCOME INDEX"
+  },
+  {
+   "ticker": "XBIT11",
+   "nome_curto": null,
+   "nome": "Trend ETF Bloomberg Bitcoin",
+   "classe_ativo": "Cripto",
+   "gestor": "XP",
+   "indice_referencia": "TREND ETF BLOOMBERG BITCOIN INDEX METHODOLOGY"
   },
   {
    "ticker": "XBOV11",
-   "nome": "CAIXA ETF IBOVESPA FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "CAIXAETFXBOV"
+   "nome": "CAIXA ETF IBOVESPA FUNDO DE INDICE",
+   "nome_curto": "CAIXAETFXBOV",
+   "classe_ativo": "Ações",
+   "gestor": "Caixa Econômica Federal",
+   "indice_referencia": "Ibovespa B3"
   },
   {
    "ticker": "XCAP11",
    "nome": "TREND ETF SMALL CAPS SMART REBAL B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND SMALL"
+   "nome_curto": "TREND SMALL",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
   },
   {
    "ticker": "XDIV11",
    "nome": "TREND ETF DIVIDENDOS B3 FUNDO DE ÍNDICE  CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND IDIV"
+   "nome_curto": "TREND IDIV",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "XETH11",
+   "nome_curto": null,
+   "nome": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE",
+   "classe_ativo": "Cripto",
+   "gestor": "XP",
+   "indice_referencia": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE"
+  },
+  {
+   "ticker": "XFIX11",
+   "nome_curto": null,
+   "nome": "TREND ETF IFIX-L FUNDO DE ÍNDICE",
+   "classe_ativo": "Imobiliário",
+   "gestor": "XP Asset",
+   "indice_referencia": "IFIX L B3 Fundos de Investimentos Imobiliários de Alta Liquidez"
   },
   {
    "ticker": "XINA11",
-   "nome": "TREND ETF BLOOMBERG CHINA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA INVESTIMENTO NO EXTERIOR",
-   "nome_curto": "XPETFCHINA"
+   "nome": "TREND ETF MSCI CHINA FDO. INV. ÍNDICE - INV. EXT.",
+   "nome_curto": "XPETFCHINA",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "MSCI China"
+  },
+  {
+   "ticker": "XMAL11",
+   "nome_curto": null,
+   "nome": "TREND ETF SMALL CAPS FUNDO DE ÍNDICE",
+   "classe_ativo": "Ações",
+   "gestor": "XP Asset",
+   "indice_referencia": "SMLL B3 Small Cap"
+  },
+  {
+   "ticker": "XRPH11",
+   "nome_curto": null,
+   "nome": "HASHDEX NASDAQ XRP FI - RESPONSABILIDADE LIMITADA",
+   "classe_ativo": "Cripto",
+   "gestor": "Hashdex",
+   "indice_referencia": "Nasdaq XRP Reference Price Index"
+  },
+  {
+   "ticker": "XRPV39",
+   "nome_curto": null,
+   "nome": "Valour Ripple (XRP) SEK",
+   "classe_ativo": "Cripto",
+   "gestor": "Valour Inc",
+   "indice_referencia": "Valour Ripple (XRP) SEK"
   },
   {
    "ticker": "XSPI11",
-   "nome": "BUENA VISTA DEX VETTAFI NEOS BOOSTED S&P 500 HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITAD",
-   "nome_curto": "ETF BV XSPI"
+   "nome": "NEOS Boosted S&P 500 High Income ETF",
+   "nome_curto": "ETF BV XSPI",
+   "classe_ativo": "Ações",
+   "gestor": "Buena Vista",
+   "indice_referencia": "NEOS Boosted S&P 500 High Income ETF"
   },
   {
    "ticker": "XVAL11",
    "nome": "TREND ETF GIANT VALOR BRASIL CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
-   "nome_curto": "TREND VALOR"
+   "nome_curto": "TREND VALOR",
+   "classe_ativo": null,
+   "gestor": null,
+   "indice_referencia": null
+  },
+  {
+   "ticker": "YDRO11",
+   "nome_curto": null,
+   "nome": "IT NOW S&P KENSHO HYDROGEN FUNDO DE ÍNDICE",
+   "classe_ativo": "Ações",
+   "gestor": "ITAÚ ASSET",
+   "indice_referencia": "S&P Kensho Hydrogen Economy Index"
   }
  ]
 }
