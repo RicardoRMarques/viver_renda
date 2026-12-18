@@ -10968,9 +10968,6 @@
           if (!cot || typeof cot.preco !== 'number') return false;
 
           statusEl.textContent = '';
-          const dataFormatada = cot.atualizado_em
-            ? new Date(cot.atualizado_em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
-            : null;
           const objetoCard = {
             symbol: ticker,
             name: etf.nome_curto || etf.nome || ticker,
@@ -10983,7 +10980,6 @@
           atualizarBotaoFavoritarEstado();
           hgRenderizarAtivoTwelveData(objetoCard, null, {
             badgeFonte: 'ETF da B3 · Yahoo Finance',
-            avisoSuave: `A HG Brasil (nossa fonte de cotação ao vivo) ainda não tem esse ativo. Preço de fechamento${dataFormatada ? ` de ${dataFormatada}` : ''}, via Yahoo Finance — não é cotação em tempo real.`,
           });
           return true;
         } catch (e) {
@@ -11051,7 +11047,6 @@
                   <div class="hg-setor">${a.exchange || '—'}</div>
                 </div>
               </div>
-              ${opcoes.avisoSuave ? `<p class="hg-aviso-suave" style="margin:0; flex-basis:100%;">${opcoes.avisoSuave}</p>` : ''}
               <div class="hg-card-topo-acoes">
                 <button type="button" class="hg-btn-secundario-pequeno" id="hgBtnCompartilhar" title="Copiar link desta consulta">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
