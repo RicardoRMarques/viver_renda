@@ -10860,6 +10860,14 @@
           // sem nenhum sentido ("faltam créditos da TwelveData") pra quem
           // digitou um ticker brasileiro.
           if (/^[A-Z]{4}\d{1,2}$/.test(digitado)) {
+            // Antes de desistir: alguns ETFs (ex: NLFA11, LTBX11, ambos
+            // de renda fixa) ficam de fora do universo da HG Brasil, mas
+            // o robô coletar_etfs_b3.py já guarda um snapshot diário do
+            // Yahoo Finance pra esses casos em data/etfs_b3.json — não é
+            // cotação ao vivo (Yahoo não libera CORS pro navegador, só
+            // dá pra buscar de um servidor), mas é melhor que nada.
+            const achouYahoo = await hgBuscarCotacaoAlternativaEtfB3(digitado);
+            if (achouYahoo) return;
             statusEl.className = 'hg-status erro';
             statusEl.textContent = `"${digitado}" parece um ativo da B3, mas a HG Brasil (nossa fonte de cotação) ainda não tem dados dele — não dá pra consultar o preço agora. O cadastro dela é atualizado aos poucos; tente de novo daqui a uns dias.`;
             return;
@@ -10940,6 +10948,50 @@
         }
       }
 
+      // Fallback pra ETFs da B3 que a HG Brasil ainda não cobre (ex:
+      // NLFA11, LTBX11) — busca o snapshot diário do Yahoo Finance que o
+      // robô coletar_etfs_b3.py já deixa pronto em data/etfs_b3.json
+      // (campo cotacao_alternativa). Nunca chama o Yahoo Finance direto
+      // do navegador: o endpoint dele não libera CORS, teria que vir de
+      // um servidor mesmo — por isso é um fetch separado desse JSON, e
+      // não uma chamada de API ao vivo. Retorna true se achou e já
+      // renderizou, false se não (ticker não está no cadastro, ou está
+      // mas sem cotacao_alternativa).
+      async function hgBuscarCotacaoAlternativaEtfB3(ticker) {
+        try {
+          const resp = await fetch('data/etfs_b3.json', { cache: 'no-store' });
+          if (!resp.ok) return false;
+          const dados = await resp.json();
+          const etfs = Array.isArray(dados?.etfs) ? dados.etfs : [];
+          const etf = etfs.find(e => e.ticker === ticker);
+          const cot = etf?.cotacao_alternativa;
+          if (!cot || typeof cot.preco !== 'number') return false;
+
+          statusEl.textContent = '';
+          const dataFormatada = cot.atualizado_em
+            ? new Date(cot.atualizado_em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+            : null;
+          const objetoCard = {
+            symbol: ticker,
+            name: etf.nome_curto || etf.nome || ticker,
+            exchange: 'B3',
+            currency: 'BRL',
+            close: cot.preco,
+            percent_change: cot.variacao_pct,
+          };
+          hgUltimoAtivoConsultado = { symbol: ticker };
+          atualizarBotaoFavoritarEstado();
+          hgRenderizarAtivoTwelveData(objetoCard, null, {
+            badgeFonte: 'ETF da B3 · Yahoo Finance',
+            avisoSuave: `A HG Brasil (nossa fonte de cotação ao vivo) ainda não tem esse ativo. Preço de fechamento${dataFormatada ? ` de ${dataFormatada}` : ''}, via Yahoo Finance — não é cotação em tempo real.`,
+          });
+          return true;
+        } catch (e) {
+          console.warn('ETF B3: não consegui buscar cotação alternativa de', ticker, e);
+          return false;
+        }
+      }
+
       // Fallback pra Stocks/ETFs internacionais (ex: AAPL, SPY, QQQ) via
       // TwelveData, usado só quando o ticker não é encontrado na B3.
       // Retorna true se achou e já renderizou, false se não achou nada.
@@ -10982,13 +11034,14 @@
 
       // Card simplificado pra Stocks/ETFs (dados bem mais enxutos que o
       // payload da HG Brasil — sem fundamentos completos no plano free).
-      function hgRenderizarAtivoTwelveData(a, dividendYield) {
+      function hgRenderizarAtivoTwelveData(a, dividendYield, opcoes) {
+        opcoes = opcoes || {};
         const emAlta = parseFloat(a.percent_change) >= 0;
         const moeda = a.currency || 'USD';
         const nomeExibido = a.name || a.symbol;
         const parenteses = a.symbol;
         const ehCripto = SIMBOLOS_CRIPTO.has((a.symbol || '').toUpperCase());
-        const badgeFonte = ehCripto ? 'Criptomoeda · CoinGecko' : 'Stock/ETF · TwelveData';
+        const badgeFonte = opcoes.badgeFonte || (ehCripto ? 'Criptomoeda · CoinGecko' : 'Stock/ETF · TwelveData');
         resultadoEl.innerHTML = `
           <div class="hg-card">
             <div class="hg-card-topo">
@@ -10998,6 +11051,7 @@
                   <div class="hg-setor">${a.exchange || '—'}</div>
                 </div>
               </div>
+              ${opcoes.avisoSuave ? `<p class="hg-aviso-suave" style="margin:0; flex-basis:100%;">${opcoes.avisoSuave}</p>` : ''}
               <div class="hg-card-topo-acoes">
                 <button type="button" class="hg-btn-secundario-pequeno" id="hgBtnCompartilhar" title="Copiar link desta consulta">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
