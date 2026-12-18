@@ -23909,7 +23909,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${formatarVolume(c.volume_emissao)}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:135px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
               <td class="deb-num cri-valor-hoje">—</td>
             </tr>`;
         }).join('');
@@ -23927,13 +23927,20 @@
 
         conteudoEl.querySelectorAll('.cri-input-saldo').forEach((input, i) => {
           const c = daPagina[i];
+          // Mesma máscara de moeda do "Saldo bruto atual" do simulador de
+          // cupom — formata sozinho com milhar e sempre 2 casas decimais
+          // enquanto digita, em vez de deixar o texto cru (que, sem
+          // formatação nenhuma, ficava sem padrão com o resto do site e
+          // apertado demais pro número caber na caixa). Precisa ser
+          // registrado ANTES do listener abaixo: os dois ouvem o mesmo
+          // evento "input", e a ordem de registro é a ordem de execução —
+          // esse listener lê o valor já reformatado pela máscara.
+          hgAplicarMascaraMoeda(input);
           input.addEventListener('input', () => {
             const saida = input.closest('tr').querySelector('.cri-valor-hoje');
             if (!saida) return;
-            const texto = input.value.trim();
-            if (!texto) { saida.textContent = '—'; return; }
-            const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
-            if (!isFinite(valor) || valor <= 0 || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
+            const valor = hgValorMascarado(input);
+            if (!(valor > 0) || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
             saida.textContent = hgFormatMoeda(valor * c.pct_par / 100);
           });
         });
@@ -24939,7 +24946,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${typeof c.duration === 'number' ? hgFormatNumero(c.duration) + ' dias' : '—'}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:135px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
               <td class="deb-num cra-valor-hoje">—</td>
             </tr>`;
         }).join('');
@@ -24957,13 +24964,14 @@
 
         conteudoEl.querySelectorAll('.cra-input-saldo').forEach((input, i) => {
           const c = daPagina[i];
+          // Mesma máscara de moeda do "Saldo bruto atual" do simulador de
+          // cupom — ver comentário no CRI (mesmo padrão aqui).
+          hgAplicarMascaraMoeda(input);
           input.addEventListener('input', () => {
             const saida = input.closest('tr').querySelector('.cra-valor-hoje');
             if (!saida) return;
-            const texto = input.value.trim();
-            if (!texto) { saida.textContent = '—'; return; }
-            const valor = parseFloat(texto.replace(/\./g, '').replace(',', '.'));
-            if (!isFinite(valor) || valor <= 0 || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
+            const valor = hgValorMascarado(input);
+            if (!(valor > 0) || typeof c.pct_par !== 'number') { saida.textContent = '—'; return; }
             saida.textContent = hgFormatMoeda(valor * c.pct_par / 100);
           });
         });
