@@ -9627,6 +9627,7 @@
               Evolução dos Proventos (últimos 12 meses)
               <button type="button" class="hg-info-btn" data-glossario="gc-evolucao-proventos" aria-label="Como esse gráfico é calculado?" title="Como esse gráfico é calculado?">?</button>
             </h4>
+            <p id="gcEvolucaoAviso" class="hg-aviso-suave" hidden></p>
             <div class="gc-evolucao-corpo">
               <canvas id="gcCanvasEvolucao"></canvas>
             </div>
@@ -14663,6 +14664,24 @@
         await carteiraCarregarSalva();
         return carteira;
       };
+
+      // Idem, pro gráfico "Evolução dos Proventos" reconstruir a
+      // quantidade que a pessoa tinha de verdade EM CADA MÊS (não a de
+      // hoje) — só é possível pros ativos geridos via Lançamentos
+      // (compras e vendas têm data; dá pra "rebobinar" a posição até
+      // qualquer dia). Devolve null quando o ticker não tem nenhum
+      // lançamento (gerido só pela quantidade manual, sem histórico de
+      // datas) — índica ao chamador que precisa cair pra quantidade
+      // atual mesmo, não tem como saber a de antes.
+      window.hgQtdHistoricaPorTicker = function (ticker, dataLimite) {
+        const doTicker = carteiraLancamentos.filter(l => l.ticker === ticker);
+        if (!doTicker.length) return null;
+        const ateData = doTicker.filter(l => new Date(l.data + 'T00:00:00') <= dataLimite);
+        if (!ateData.length) return 0; // tinha lançamentos, mas todos depois dessa data
+        const { posicoes } = carteiraCalcularLancamentos(ateData);
+        const p = posicoes.get(ticker);
+        return p ? Math.round(p.qtd) : 0;
+      };
     })();
 
     // ============================================================
@@ -15648,12 +15667,16 @@
       // data de ANÚNCIO, não a de pagamento, por isso a busca começa ~90
       // dias antes do início da janela, e o filtro por mês é feito aqui,
       // olhando o payment_date de cada evento.
-      async function gcBuscarProventosPorMes(ticker, inicioJanela, fimJanela) {
+      // Devolve a lista de eventos (data de pagamento + valor por cota),
+      // NÃO já multiplicada pela quantidade — gcMontarEvolucao decide com
+      // que quantidade multiplicar cada evento, dia a dia (ver
+      // hgQtdHistoricaPorTicker).
+      async function gcBuscarEventosProventos(ticker, inicioJanela, fimJanela) {
         const inicioBusca = new Date(inicioJanela);
         inicioBusca.setDate(inicioBusca.getDate() - 90);
         const iso = d => d.toISOString().slice(0, 10);
         const url = `https://api.hgbrasil.com/v2/finance/dividends?format=json-cors&key=${encodeURIComponent(CHAVE_HG)}&tickers=${encodeURIComponent('B3:' + ticker)}&start_date=${iso(inicioBusca)}&end_date=${iso(fimJanela)}`;
-        const porMes = new Map();
+        const eventos = [];
         try {
           const resp = await fetch(url);
           const data = await resp.json();
@@ -15664,13 +15687,12 @@
             .forEach(ev => {
               const d = new Date(ev.payment_date + 'T00:00:00');
               if (d < inicioJanela || d > fimJanela) return;
-              const chave = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-              porMes.set(chave, (porMes.get(chave) || 0) + ev.amount);
+              eventos.push({ data: d, valorPorCota: ev.amount });
             });
         } catch (e) {
           console.warn(`Gráficos da Carteira: falha ao buscar o histórico de proventos de ${ticker}.`, e);
         }
-        return porMes;
+        return eventos;
       }
 
       // Evolução dos Proventos (últimos 12 meses) — busca à parte dos 4
@@ -15700,13 +15722,36 @@
 
         const totalPorMes = new Map(chaves.map(c => [c, 0]));
         const resultados = await Promise.all(
-          tickersB3.map(item => gcBuscarProventosPorMes(item.ticker, inicioJanela, fimJanela).then(porMes => ({ item, porMes })))
+          tickersB3.map(item => gcBuscarEventosProventos(item.ticker, inicioJanela, fimJanela).then(eventos => ({ item, eventos })))
         );
-        resultados.forEach(({ item, porMes }) => {
-          porMes.forEach((valor, chave) => {
-            if (totalPorMes.has(chave)) totalPorMes.set(chave, totalPorMes.get(chave) + valor * item.qtd);
+        // Pra cada evento, usa a quantidade que a pessoa tinha DE VERDADE
+        // naquela data exata (via Lançamentos, quando o ativo é gerido
+        // por eles) — só cai pra quantidade atual quando não há nenhum
+        // lançamento desse ticker (sem isso não tem como saber o
+        // passado). tickersSemHistorico junta os que caíram nesse
+        // fallback, pra avisar na tela.
+        const tickersSemHistorico = new Set();
+        resultados.forEach(({ item, eventos }) => {
+          eventos.forEach(({ data, valorPorCota }) => {
+            const chave = `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}`;
+            if (!totalPorMes.has(chave)) return;
+            const qtdHistorica = window.hgQtdHistoricaPorTicker?.(item.ticker, data);
+            const temHistorico = qtdHistorica !== null && qtdHistorica !== undefined;
+            if (!temHistorico) tickersSemHistorico.add(item.ticker);
+            const qtd = temHistorico ? qtdHistorica : item.qtd;
+            totalPorMes.set(chave, totalPorMes.get(chave) + valorPorCota * qtd);
           });
         });
+
+        const avisoEl = document.getElementById('gcEvolucaoAviso');
+        if (avisoEl) {
+          if (tickersSemHistorico.size > 0) {
+            avisoEl.hidden = false;
+            avisoEl.textContent = `⚠️ ${tickersSemHistorico.size === 1 ? 'Sem lançamentos de compra/venda pra' : 'Sem lançamentos de compra/venda pros ativos'} ${[...tickersSemHistorico].join(', ')} — pra ${tickersSemHistorico.size === 1 ? 'ele' : 'eles'}, os meses passados usam a quantidade de HOJE (não a real de cada mês). Cadastre as compras/vendas em "Lançamentos" na Carteira de Rendimentos pra corrigir isso.`;
+          } else {
+            avisoEl.hidden = true;
+          }
+        }
 
         const valores = chaves.map(c => totalPorMes.get(c));
         await hgCarregarChartJs();
@@ -27730,7 +27775,7 @@
 
         'etf-dy-indisponivel': 'A fonte de dados do site (HG Brasil) ainda não tem o histórico de dividendos completo para todos os ETFs da B3 — por isso o DY e o Provento do mês de alguns deles pode aparecer zerado mesmo quando o ETF paga rendimentos normalmente.\n\nIsso não significa que o ETF não paga nada: confira o histórico de dividendos direto no site da gestora ou da B3 antes de decidir com base só nesse número.',
 
-        'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses, multiplicado pela quantidade que você tem HOJE daquele ativo — não é uma média nem uma projeção.\n\nDuas simplificações: (1) a quantidade usada é a de hoje, mesmo pros meses passados — se você comprou/vendeu cotas ao longo do caminho, os meses mais antigos não refletem a posição que você tinha de verdade naquela época; (2) ativos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
+        'gc-evolucao-proventos': 'Pra cada ativo da B3 na sua carteira, soma os eventos REAIS (anunciados ou pagos) da Agenda de Proventos em cada um dos últimos 12 meses — não é uma média nem uma projeção.\n\nA quantidade usada em cada evento é a que você tinha DE VERDADE na data daquele pagamento, reconstruída a partir dos seus Lançamentos (compras e vendas) na Carteira de Rendimentos. Só cai pra quantidade de HOJE quando o ativo não tem nenhum lançamento cadastrado (sem isso não tem como saber a posição no passado) — nesse caso aparece um aviso no card listando quais ativos estão nessa situação.\n\nAtivos Stocks/ETFs internacionais (TwelveData) não entram aqui, porque essa fonte não tem uma agenda de proventos por evento como a da B3.\n\nUm mês sem barra (ou barra zerada) significa que nenhum provento com pagamento naquele mês foi encontrado pra nenhum ativo da carteira — pode ser porque o ativo não paga todo mês, ou porque ainda não foi anunciado.',
 
         'cra-simulador-cupom': 'Esta tela só tem a taxa de mercado secundário (ANBIMA) de cada papel — ela não sabe o cronograma de pagamentos (periodicidade do cupom, se amortiza ou é só no vencimento), porque isso está no Termo de Securitização de cada CRI/CRA, que não é um dado público estruturado.\n\nPor isso o saldo e a taxa de juros vêm do SEU extrato (banco/corretora) — são os dois números que todo app de investimento mostra. Só a periodicidade normalmente não aparece ali; confirme na aba "Agenda de Eventos" da página do papel em data.anbima.com.br, ou com seu assessor.\n\nImportante: a taxa do seu extrato pode ser um pouco MENOR que a "taxa contratada" que aparece na tabela desta tela — é comum o distribuidor (banco/corretora) revender uma fração do papel pro cliente final com uma taxa reduzida, ficando com a diferença. Use sempre a taxa que está no SEU extrato, não a desta tabela.\n\nA conta usa a MESMA fórmula que a ANBIMA usa oficialmente pra precificar CRI/CRA (seção "Cálculo PU PAR" da metodologia dela):\nJuros% = [(1 + taxa/100)^(dias do período ÷ 252 ou 360) − 1] × 100\nValor do cupom = saldo bruto × Juros% ÷ 100\n\nOs "dias do período" vêm de uma aproximação pela periodicidade escolhida (ex.: semestral ≈ 126 dias úteis ou 180 dias corridos) — o número exato de dias entre dois pagamentos específicos pode variar um pouco (feriados, fins de semana), então este é um valor ESTIMADO, não o que vai cair oficialmente na sua conta.\n\nSe você preencher a data de vencimento (também vem do seu extrato), a tela estima a próxima data de pagamento supondo que os cupons caem sempre no mesmo dia do mês do vencimento, contando pra trás na periodicidade escolhida (ex.: vencimento 15/10, semestral → eventos em 15/04 e 15/10 todo ano). Também é uma estimativa — alguns papéis têm calendários diferentes.',
 
