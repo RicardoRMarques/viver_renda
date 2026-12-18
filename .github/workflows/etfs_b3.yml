@@ -45,6 +45,8 @@ jobs:
         run: pip install --upgrade requests lxml
 
       - name: Coletar o cadastro de ETFs da B3
+        env:
+          HGBRASIL_TOKEN: ${{ secrets.HGBRASIL_TOKEN }}
         run: python coletar_etfs_b3.py
 
       - name: Commitar e enviar

@@ -52,6 +52,36 @@ borainvestir (HTML, tabela <table><tbody>):
   O ticker já vem pronto na 1ª coluna (não precisa somar "11" — aqui
   aparecem também ETPs com sufixo "39", como CBTC39).
 
+Cotação alternativa (Yahoo Finance) pros ativos sem HG Brasil
+--------------------------------------------------------------
+Pedido do usuário depois de testar NLFA11/LTBX11 no site: o ticker já
+aparece reconhecido (via este robô), mas a Consulta Rápida não consegue
+mostrar PREÇO nenhum, porque a fonte de cotação ao vivo do site (HG
+Brasil) não tem esses dois. O Yahoo Finance tem (confirmado testando:
+endpoint não-oficial v8/finance/chart, mesmo usado no robô de
+Reinvestimento de Dividendos), mas NÃO manda cabeçalho CORS — dá pra
+buscar de um servidor (aqui, com `requests`), mas NUNCA direto do
+navegador da pessoa (bloqueado pelo CORS/CSP). Por isso a cotação
+alternativa é coletada aqui, 1x por dia, e só consumida como dado
+estático pelo site — não em tempo real.
+
+Escopo deliberadamente limitado a dois filtros, pra não disparar
+centenas de requisições inúteis por dia:
+  1) só ativos que a HG Brasil REALMENTE não tem (checado em lote,
+     /v2/finance/quotes, 5 por vez — mesmo limite que o resto do site
+     já usa) — a grande maioria dos ~549 ETFs já tem HG Brasil normal;
+  2) só terminados em "11" (o formato clássico de FII/ETF/cota da B3).
+     Ficam de fora os ~300 ETPs com sufixo "39" (BDRs de criptomoedas e
+     fundos de país/setor da iShares/21Shares, ex.: BITC11, CBTC39) —
+     são um universo bem mais nichado, fora do foco de um site de
+     dividendos, e tentar todos multiplicaria por 3-4x o tempo do robô
+     pra um público que praticamente não busca esses tickers.
+
+Precisa de HGBRASIL_TOKEN (a mesma chave de servidor usada pelo
+coletar_mercado.py) pra checar a cobertura. Se a variável não estiver
+definida, o robô pula essa etapa inteira e grava o cadastro sem
+cotação alternativa — nunca quebra o resto por causa disso.
+
 Saída: data/etfs_b3.json
 ---------------------------------------------------------------------
 """
@@ -61,6 +91,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 
 import lxml.html
@@ -68,10 +99,15 @@ import requests
 
 URL_API_B3 = "https://sistemaswebb3-listados.b3.com.br/fundsListedProxy/Search/GetListFunds"
 URL_BORAINVESTIR = "https://borainvestir.b3.com.br/cotacoes/etfs/"
+URL_HG_QUOTES = "https://api.hgbrasil.com/v2/finance/quotes"
+URL_YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA"
 TIPO_ETF = "ETF"
 TAMANHO_PAGINA = 100
 TIMEOUT = 30
 CAMINHO_SAIDA = "data/etfs_b3.json"
+CHAVE_HG = os.environ.get("HGBRASIL_TOKEN", "").strip()
+LOTE_HG_QUOTES = 5  # a HG limita cotações a 5 tickers por requisição
+PAUSA_ENTRE_CHAMADAS = 0.2  # só pra não martelar os dois servidores sem necessidade
 
 UA_NAVEGADOR = {
     "User-Agent": (
@@ -145,6 +181,96 @@ def buscar_borainvestir():
     return etfs
 
 
+def checar_cobertura_hg_brasil(tickers):
+    """Quais desses tickers a HG Brasil (nossa fonte de cotação ao vivo no
+    site) realmente tem — em lotes de 5, o limite da API pra cotações.
+    Sem HGBRASIL_TOKEN, não dá pra checar nada: devolve conjunto vazio (o
+    chamador trata isso como "nenhum coberto" e segue em frente sem travar
+    o robô todo por falta dessa chave)."""
+    if not CHAVE_HG:
+        print("  AVISO: HGBRASIL_TOKEN não definido — pulando checagem de cobertura da HG Brasil.", file=sys.stderr)
+        return set()
+    cobertos = set()
+    lotes = [tickers[i:i + LOTE_HG_QUOTES] for i in range(0, len(tickers), LOTE_HG_QUOTES)]
+    for lote in lotes:
+        try:
+            resp = requests.get(URL_HG_QUOTES, params={
+                "key": CHAVE_HG, "symbols": ",".join(f"B3:{t}" for t in lote),
+            }, timeout=TIMEOUT)
+            resp.raise_for_status()
+            resultados = (resp.json().get("results") or [])
+            for r in resultados:
+                simbolo = (r.get("symbol") or "").replace("B3:", "").strip().upper()
+                if simbolo and (r.get("quote") or {}).get("value") is not None:
+                    cobertos.add(simbolo)
+        except (requests.RequestException, ValueError) as e:
+            print(f"  AVISO: falha checando cobertura HG Brasil do lote {lote}: {e}", file=sys.stderr)
+        time.sleep(PAUSA_ENTRE_CHAMADAS)
+    return cobertos
+
+
+def buscar_cotacao_yahoo(ticker):
+    """Cotação alternativa pro ticker, via Yahoo Finance (mesmo endpoint
+    não-oficial do coletar_reinv_yahoo.py). Devolve None se o Yahoo
+    também não tiver o ativo (ele não cobre 100% dos casos nem dentro do
+    universo de ETFs de renda fixa) ou se a chamada falhar por qualquer
+    motivo — nunca propaga erro, só reporta."""
+    try:
+        resp = requests.get(
+            URL_YAHOO_CHART.format(ticker=ticker),
+            params={"range": "5d", "interval": "1d"},
+            headers=UA_NAVEGADOR, timeout=TIMEOUT,
+        )
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        meta = (((resp.json() or {}).get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
+        preco = meta.get("regularMarketPrice")
+        if preco is None:
+            return None
+        fechamento_anterior = meta.get("chartPreviousClose") or meta.get("previousClose")
+        variacao_pct = None
+        if fechamento_anterior:
+            variacao_pct = round((preco - fechamento_anterior) / fechamento_anterior * 100, 2)
+        return {
+            "preco": preco,
+            "variacao_pct": variacao_pct,
+            "fechamento_anterior": fechamento_anterior,
+            "atualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fonte": "Yahoo Finance",
+        }
+    except (requests.RequestException, ValueError, KeyError, IndexError) as e:
+        print(f"  AVISO: falha buscando cotação Yahoo de {ticker}: {e}", file=sys.stderr)
+        return None
+
+
+def enriquecer_com_cotacao_alternativa(etfs):
+    """Pros ETFs terminados em '11' que a HG Brasil não cobre, tenta uma
+    cotação alternativa no Yahoo Finance — é o caso real que motivou isso
+    (NLFA11, LTBX11: a HG Brasil não tem, mas são negociados normalmente).
+    Fica de fora de propósito o sufixo '39' (ETPs de criptomoeda/país,
+    bem mais nichados) — ver docstring do módulo."""
+    candidatos = [e["ticker"] for e in etfs if e["ticker"].endswith("11")]
+    if not candidatos:
+        return etfs
+    cobertos = checar_cobertura_hg_brasil(candidatos)
+    sem_cobertura = [t for t in candidatos if t not in cobertos]
+    if not sem_cobertura:
+        print("  Cobertura HG Brasil: todos os ETFs terminados em '11' já têm cotação.")
+        return etfs
+    print(f"  Cobertura HG Brasil: {len(sem_cobertura)} ETFs sem cotação — tentando Yahoo Finance...")
+    cotacoes = {}
+    for ticker in sem_cobertura:
+        cotacao = buscar_cotacao_yahoo(ticker)
+        if cotacao:
+            cotacoes[ticker] = cotacao
+        time.sleep(PAUSA_ENTRE_CHAMADAS)
+    print(f"  Yahoo Finance: {len(cotacoes)}/{len(sem_cobertura)} ETFs com cotação alternativa encontrada.")
+    for e in etfs:
+        e["cotacao_alternativa"] = cotacoes.get(e["ticker"])
+    return etfs
+
+
 def fundir(api_oficial, borainvestir):
     """União pelo ticker — prefere os campos mais ricos do borainvestir
     quando o ativo aparece lá; cai pro nome da API oficial quando só ela
@@ -191,6 +317,9 @@ def main():
     so_bora = sum(1 for e in etfs if e["nome_curto"] is None)
     print(f"\n  {len(etfs)} ETFs únicos ({so_api} só na API oficial, {so_bora} só no borainvestir)")
 
+    etfs = enriquecer_com_cotacao_alternativa(etfs)
+    com_cotacao_alt = sum(1 for e in etfs if e.get("cotacao_alternativa"))
+
     saida = {
         "_leia_me": (
             "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API "
@@ -199,8 +328,11 @@ def main():
             "Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' "
             "e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no "
             "borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é "
-            "fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil (ou, "
-            "quando ela não tiver o ativo, não há cotação ao vivo disponível no site hoje)."
+            "fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil. Exceção: "
+            "'cotacao_alternativa' traz um snapshot diário do Yahoo Finance (preço de fechamento "
+            "do pregão anterior, não cotação ao vivo) só para os ETFs terminados em '11' que a "
+            "HG Brasil ainda não cobre — null quando a HG Brasil já cobre o ativo ou quando nem "
+            "o Yahoo Finance o encontrou."
         ),
         "fontes": {
             "api_oficial": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",
@@ -216,7 +348,8 @@ def main():
         json.dump(saida, arquivo, ensure_ascii=False, indent=1)
 
     tamanho = os.path.getsize(CAMINHO_SAIDA) / 1024
-    print(f"\n  {CAMINHO_SAIDA} gravado ({tamanho:.0f} KB) — {len(etfs)} ETFs")
+    print(f"\n  {CAMINHO_SAIDA} gravado ({tamanho:.0f} KB) — {len(etfs)} ETFs, "
+          f"{com_cotacao_alt} com cotação alternativa (Yahoo Finance)")
     return 0
 
 
