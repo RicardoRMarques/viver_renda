@@ -13533,6 +13533,33 @@
       }
       carteiraPopularSugestoes(); // já popula na hora, pois "Consulta Rápida" e "Análise Fundamentalista" ficam visíveis assim que a página carrega (não só dentro do modal da Carteira)
 
+      // Cadastro OFICIAL de ETFs da B3 (data/etfs_b3.json, robô
+      // coletar_etfs_b3.py) — cobre todo o universo real de ETFs
+      // listados, não só os ~15 que entraram manualmente na lista acima.
+      // Só ACRESCENTA opções novas no fim da datalist (nunca substitui o
+      // que já tinha) — se o fetch falhar, a lista estática continua
+      // funcionando normalmente, só sem esse extra.
+      async function carteiraCarregarEtfsB3() {
+        try {
+          const resp = await fetch('data/etfs_b3.json', { cache: 'no-store' });
+          if (!resp.ok) return;
+          const dados = await resp.json();
+          const etfs = Array.isArray(dados?.etfs) ? dados.etfs : [];
+          if (!etfs.length) return;
+          const datalist = document.getElementById('sugestoesTickersB3');
+          if (!datalist) return;
+          const existentes = new Set(Array.from(datalist.options).map(o => o.value));
+          const novas = etfs.filter(e => e.ticker && !existentes.has(e.ticker));
+          if (!novas.length) return;
+          datalist.insertAdjacentHTML('beforeend', novas
+            .map(e => `<option value="${e.ticker}">${e.nome_curto || e.ticker}</option>`)
+            .join(''));
+        } catch (e) {
+          console.warn('ETFs B3: não consegui carregar data/etfs_b3.json', e);
+        }
+      }
+      carteiraCarregarEtfsB3();
+
       // ================= Autocomplete real via HG Brasil =================
       // A lista estática acima (CARTEIRA_TICKERS_SUGERIDOS) cobre só ~150
       // tickers manualmente escolhidos — não tem BDRs, ETFs nem a B3
