@@ -23899,7 +23899,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${formatarVolume(c.volume_emissao)}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
               <td class="deb-num cri-valor-hoje">—</td>
             </tr>`;
         }).join('');
@@ -24929,7 +24929,7 @@
               <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${typeof c.duration === 'number' ? hgFormatNumero(c.duration) + ' dias' : '—'}</td>
-              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'disabled title="Esse papel não tem % do par hoje — a ANBIMA não precificou"' : ''}></td>
+              <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:85px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
               <td class="deb-num cra-valor-hoje">—</td>
             </tr>`;
         }).join('');
