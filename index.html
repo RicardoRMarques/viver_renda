@@ -10432,6 +10432,42 @@
       }[c]));
     }
 
+    // Só uma calculadora/ferramenta (".calc-overlay") visível por vez.
+    // Reportado pelo usuário: cada ferramenta tem seu próprio abrirModal()
+    // independente — nenhuma delas fecha as outras — então abrir uma
+    // calculadora com outra já aberta deixava as DUAS com hidden=false ao
+    // mesmo tempo; qual ficava por cima dependia só da ordem delas no
+    // HTML, sem relação nenhuma com qual foi clicada por último — às
+    // vezes a mais nova ficava escondida atrás da mais antiga, parecendo
+    // que o clique não fez nada. Em vez de editar as ~30 funções
+    // abrirModal() espalhadas pelo site (risco de esquecer alguma e de
+    // quebrar a limpeza própria de cada uma), observa o atributo `hidden`
+    // de toda .calc-overlay existente e, assim que uma é mostrada, fecha
+    // as outras direto (só esconde — o document.body.style.overflow
+    // continua travado, porque a calculadora que acabou de abrir já faz
+    // isso sozinha no próprio abrirModal()).
+    //
+    // Exceções de propósito: #authOverlay (login) e #mcrtAddOverlay
+    // (lançamento da Minha Carteira) ficam de fora — os dois são feitos
+    // pra abrir POR CIMA de outro modal já aberto (login: ex. clicou em
+    // "favoritar" sem estar logado; mcrtAddOverlay: sempre abre de
+    // dentro do #mcrtOverlay já aberto), com z-index maior (2100) só pra
+    // isso, voltando a mostrar o modal de baixo depois de fechar. Se
+    // entrassem aqui, abrir um desses fecharia a calculadora de baixo.
+    (function () {
+      const overlaysDeCalculadora = document.querySelectorAll('.calc-overlay:not(#authOverlay):not(#mcrtAddOverlay)');
+      const observador = new MutationObserver((mutacoes) => {
+        mutacoes.forEach((m) => {
+          const overlay = m.target;
+          if (overlay.hidden) return; // ficou escondida — não é o caso que interessa aqui
+          overlaysDeCalculadora.forEach((outra) => {
+            if (outra !== overlay && !outra.hidden) outra.hidden = true;
+          });
+        });
+      });
+      overlaysDeCalculadora.forEach((overlay) => observador.observe(overlay, { attributes: true, attributeFilter: ['hidden'] }));
+    })();
+
     // Carrega o Chart.js sob demanda (só quando alguma calculadora abre um
     // gráfico), em vez de deixá-lo no carregamento inicial da página.
     // Reaproveitado por todas as calculadoras que têm gráfico.
