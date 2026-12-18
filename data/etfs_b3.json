@@ -1,10 +1,10 @@
 {
- "_leia_me": "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API oficial de fundos listados da B3 (typeFund=ETF) e a página pública de cotações do borainvestir.b3.com.br (o portal de educação do investidor da própria B3). Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil. Exceção: 'cotacao_alternativa' traz um snapshot diário do Yahoo Finance (preço de fechamento do pregão anterior, não cotação ao vivo) só para os ETFs terminados em '11' que a HG Brasil ainda não cobre — null quando a HG Brasil já cobre o ativo ou quando nem o Yahoo Finance o encontrou.",
+ "_leia_me": "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API oficial de fundos listados da B3 (typeFund=ETF) e a página pública de cotações do borainvestir.b3.com.br (o portal de educação do investidor da própria B3). Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil. Exceção: 'cotacao_alternativa' traz um snapshot diário (preço, mín/máx do dia, rentabilidade do dia/mês/ano — não cotação ao vivo) só para os ETFs terminados em '11' que a HG Brasil ainda não cobre, buscado na página individual do ativo no borainvestir.b3.com.br (fonte principal) e, só quando o borainvestir não lista o ticker, no Yahoo Finance (fallback — por isso 'fonte' varia por ativo). Null quando a HG Brasil já cobre o ativo ou quando nenhuma das duas fontes o encontrou.",
  "fontes": {
   "api_oficial": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",
   "borainvestir": "https://borainvestir.b3.com.br/cotacoes/etfs/"
  },
- "atualizado_em": "2026-12-18T13:54:09+00:00",
+ "atualizado_em": "2026-12-18T14:16:10+00:00",
  "total": 549,
  "etfs": [
   {
@@ -16,10 +16,13 @@
    "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 3 anos",
    "cotacao_alternativa": {
     "preco": 54.96,
-    "variacao_pct": 0.83,
-    "fechamento_anterior": 54.51,
-    "atualizado_em": "2026-12-18T13:53:34+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 54.68,
+    "maximo_dia": 54.96,
+    "variacao_dia_pct": 0.2,
+    "variacao_mes_pct": 0.7,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:09+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -30,11 +33,14 @@
    "gestor": "Itaú",
    "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 5 Anos",
    "cotacao_alternativa": {
-    "preco": 53.94,
-    "variacao_pct": 1.26,
-    "fechamento_anterior": 53.27,
-    "atualizado_em": "2026-12-18T13:53:34+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 54.11,
+    "minimo_dia": 53.94,
+    "maximo_dia": 54.17,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": 0.97,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:12+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -63,11 +69,14 @@
    "gestor": "BTG",
    "indice_referencia": "Teva Bitcoin Fear Arbitrage",
    "cotacao_alternativa": {
-    "preco": 82.89,
-    "variacao_pct": -5.36,
-    "fechamento_anterior": 87.58,
-    "atualizado_em": "2026-12-18T13:53:34+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 82.64,
+    "minimo_dia": 82.3,
+    "maximo_dia": 91.42,
+    "variacao_dia_pct": -3.47,
+    "variacao_mes_pct": -20.37,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:15+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -133,10 +142,13 @@
    "indice_referencia": "Teva ITBR IPCA Rendimento",
    "cotacao_alternativa": {
     "preco": 109.08,
-    "variacao_pct": 0.46,
-    "fechamento_anterior": 108.58,
-    "atualizado_em": "2026-12-18T13:53:34+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 109.08,
+    "maximo_dia": 109.41,
+    "variacao_dia_pct": 0.28,
+    "variacao_mes_pct": 1.56,
+    "variacao_ano_pct": 9.61,
+    "atualizado_em": "2026-12-18T14:11:15+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -175,10 +187,13 @@
    "indice_referencia": "Índice Teva ITBR Liquidez",
    "cotacao_alternativa": {
     "preco": 113.94,
-    "variacao_pct": 0.21,
-    "fechamento_anterior": 113.7,
-    "atualizado_em": "2026-12-18T13:53:35+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 113.91,
+    "maximo_dia": 114.16,
+    "variacao_dia_pct": 0.03,
+    "variacao_mes_pct": 0.86,
+    "variacao_ano_pct": 13.8,
+    "atualizado_em": "2026-12-18T14:11:19+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -226,10 +241,13 @@
    "indice_referencia": "IMA-B5+",
    "cotacao_alternativa": {
     "preco": 141.07,
-    "variacao_pct": 1.27,
-    "fechamento_anterior": 139.3,
-    "atualizado_em": "2026-12-18T13:53:35+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 141.07,
+    "maximo_dia": 141.78,
+    "variacao_dia_pct": 0.31,
+    "variacao_mes_pct": 1.58,
+    "variacao_ano_pct": 13.76,
+    "atualizado_em": "2026-12-18T14:11:20+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -240,11 +258,14 @@
    "gestor": "Bradesco Asset Management",
    "indice_referencia": "IMA-B5 P2",
    "cotacao_alternativa": {
-    "preco": 116.99,
-    "variacao_pct": 0.55,
-    "fechamento_anterior": 116.35,
-    "atualizado_em": "2026-12-18T13:53:35+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 117.2,
+    "minimo_dia": 116.88,
+    "maximo_dia": 117.36,
+    "variacao_dia_pct": 0.31,
+    "variacao_mes_pct": 1.3,
+    "variacao_ano_pct": 16.3,
+    "atualizado_em": "2026-12-18T14:11:20+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -606,11 +627,14 @@
    "gestor": "Banco do Brasil DTVM",
    "indice_referencia": "Índice DAP5 B3",
    "cotacao_alternativa": {
-    "preco": 13.83,
-    "variacao_pct": 1.54,
-    "fechamento_anterior": 13.62,
-    "atualizado_em": "2026-12-18T13:53:36+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 13.79,
+    "minimo_dia": 13.79,
+    "maximo_dia": 13.83,
+    "variacao_dia_pct": 0.22,
+    "variacao_mes_pct": 1.25,
+    "variacao_ano_pct": 15.59,
+    "atualizado_em": "2026-12-18T14:11:23+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -631,9 +655,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 99.85,
-    "variacao_pct": -0.24,
-    "fechamento_anterior": 100.09,
-    "atualizado_em": "2026-12-18T13:53:36+00:00",
+    "minimo_dia": 99.85,
+    "maximo_dia": 99.85,
+    "variacao_dia_pct": -0.399,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:25+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -1761,11 +1788,14 @@
    "gestor": "BTG Pactual",
    "indice_referencia": "Teva Bitcoin",
    "cotacao_alternativa": {
-    "preco": 41.26,
-    "variacao_pct": -4.25,
-    "fechamento_anterior": 43.09,
-    "atualizado_em": "2026-12-18T13:53:36+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 40.09,
+    "minimo_dia": 39.99,
+    "maximo_dia": 41.26,
+    "variacao_dia_pct": -4.41,
+    "variacao_mes_pct": -24.07,
+    "variacao_ano_pct": -47.91,
+    "atualizado_em": "2026-12-18T14:11:28+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -1785,11 +1815,14 @@
    "gestor": "ITAÚ ASSET",
    "indice_referencia": "Bloomberg Galaxy Bitcoin Index",
    "cotacao_alternativa": {
-    "preco": 22.34,
-    "variacao_pct": -6.88,
-    "fechamento_anterior": 23.99,
-    "atualizado_em": "2026-12-18T13:53:37+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 22.29,
+    "minimo_dia": 22.28,
+    "maximo_dia": 23.71,
+    "variacao_dia_pct": -6.66,
+    "variacao_mes_pct": -23.03,
+    "variacao_ano_pct": -47.39,
+    "atualizado_em": "2026-12-18T14:11:30+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2116,10 +2149,13 @@
    "indice_referencia": "TEVA LFT",
    "cotacao_alternativa": {
     "preco": 116.7,
-    "variacao_pct": 0.27,
-    "fechamento_anterior": 116.39,
-    "atualizado_em": "2026-12-18T13:53:37+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 116.63,
+    "maximo_dia": 116.81,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": 0.71,
+    "variacao_ano_pct": 13.92,
+    "atualizado_em": "2026-12-18T14:11:34+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2256,11 +2292,14 @@
    "gestor": "Investo",
    "indice_referencia": "Bloomberg Global Aggregate ex-USD Float Adjusted RIC Capped Index",
    "cotacao_alternativa": {
-    "preco": 109.5,
-    "variacao_pct": -1.21,
-    "fechamento_anterior": 110.84,
-    "atualizado_em": "2026-12-18T13:53:37+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 108.64,
+    "minimo_dia": 108.61,
+    "maximo_dia": 109.75,
+    "variacao_dia_pct": 0.38,
+    "variacao_mes_pct": 1.99,
+    "variacao_ano_pct": 2.69,
+    "atualizado_em": "2026-12-18T14:11:37+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2271,11 +2310,14 @@
    "gestor": "Investo",
    "indice_referencia": "Índice Bancos Brasil B3",
    "cotacao_alternativa": {
-    "preco": 41.5,
-    "variacao_pct": -1.35,
-    "fechamento_anterior": 42.07,
-    "atualizado_em": "2026-12-18T13:53:37+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 41.59,
+    "minimo_dia": 41.5,
+    "maximo_dia": 41.59,
+    "variacao_dia_pct": -0.6,
+    "variacao_mes_pct": -11.25,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:39+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2296,10 +2338,13 @@
    "indice_referencia": "IMA-B5 P2",
    "cotacao_alternativa": {
     "preco": 118.32,
-    "variacao_pct": 0.78,
-    "fechamento_anterior": 117.41,
-    "atualizado_em": "2026-12-18T13:53:38+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 118.32,
+    "maximo_dia": 118.32,
+    "variacao_dia_pct": 0.3,
+    "variacao_mes_pct": 1.29,
+    "variacao_ano_pct": 16.05,
+    "atualizado_em": "2026-12-18T14:11:42+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2419,10 +2464,13 @@
    "indice_referencia": "IMA-IRFM P2",
    "cotacao_alternativa": {
     "preco": 115.39,
-    "variacao_pct": 0.77,
-    "fechamento_anterior": 114.51,
-    "atualizado_em": "2026-12-18T13:53:38+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 115.07,
+    "maximo_dia": 115.39,
+    "variacao_dia_pct": 0.21,
+    "variacao_mes_pct": 0.66,
+    "variacao_ano_pct": 12.75,
+    "atualizado_em": "2026-12-18T14:11:45+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2542,9 +2590,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 102.38,
-    "variacao_pct": 2.93,
-    "fechamento_anterior": 99.47,
-    "atualizado_em": "2026-12-18T13:53:38+00:00",
+    "minimo_dia": 102.38,
+    "maximo_dia": 102.38,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:48+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -2744,7 +2795,16 @@
    "classe_ativo": "Ações",
    "gestor": "Investo",
    "indice_referencia": "S&P Biotechnology Select Industry Index",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 60.88,
+    "minimo_dia": 58.01,
+    "maximo_dia": 60.97,
+    "variacao_dia_pct": 2.01,
+    "variacao_mes_pct": -6.77,
+    "variacao_ano_pct": -9.86,
+    "atualizado_em": "2026-12-18T14:11:50+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "BTER11",
@@ -2754,11 +2814,14 @@
    "gestor": "Investo",
    "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index",
    "cotacao_alternativa": {
-    "preco": 19.42,
-    "variacao_pct": 0.0,
-    "fechamento_anterior": 19.42,
-    "atualizado_em": "2026-12-18T13:53:39+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 19.47,
+    "minimo_dia": 19.42,
+    "maximo_dia": 19.55,
+    "variacao_dia_pct": -0.46,
+    "variacao_mes_pct": -8.07,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:53+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -2994,10 +3057,13 @@
    "gestor": null,
    "indice_referencia": null,
    "cotacao_alternativa": {
-    "preco": 95.19,
-    "variacao_pct": -0.38,
-    "fechamento_anterior": 95.55,
-    "atualizado_em": "2026-12-18T13:53:39+00:00",
+    "preco": 94.76,
+    "minimo_dia": 94.76,
+    "maximo_dia": 94.76,
+    "variacao_dia_pct": -0.45,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:56+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -3045,11 +3111,14 @@
    "gestor": "ITAÚ UNIBANCO ASSET MANAGEMENT LTDA.",
    "indice_referencia": "Índice Teva ITBR Selic IPCA Target 800",
    "cotacao_alternativa": {
-    "preco": 53.73,
-    "variacao_pct": 0.34,
-    "fechamento_anterior": 53.55,
-    "atualizado_em": "2026-12-18T13:53:39+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 53.78,
+    "minimo_dia": 53.66,
+    "maximo_dia": 53.81,
+    "variacao_dia_pct": 0.3,
+    "variacao_mes_pct": 0.9,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:56+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3070,10 +3139,13 @@
    "indice_referencia": "Dynamic Balanced CLO Index (BRL)",
    "cotacao_alternativa": {
     "preco": 104.48,
-    "variacao_pct": -1.53,
-    "fechamento_anterior": 106.1,
-    "atualizado_em": "2026-12-18T13:53:40+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 104.43,
+    "maximo_dia": 104.48,
+    "variacao_dia_pct": -1.77,
+    "variacao_mes_pct": 1.77,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:11:59+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3121,10 +3193,13 @@
    "indice_referencia": "Teva Criptomoedas Top20",
    "cotacao_alternativa": {
     "preco": 9.58,
-    "variacao_pct": -2.74,
-    "fechamento_anterior": 9.85,
-    "atualizado_em": "2026-12-18T13:53:40+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 9.58,
+    "maximo_dia": 9.59,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": -20.3,
+    "variacao_ano_pct": -44.04,
+    "atualizado_em": "2026-12-18T14:11:59+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3134,7 +3209,16 @@
    "classe_ativo": "Renda Fixa",
    "gestor": "ORYX",
    "indice_referencia": "Bloomberg U.S. Convertibles Liquid Bond Index",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 12.24,
+    "minimo_dia": 11.93,
+    "maximo_dia": 12.25,
+    "variacao_dia_pct": 2.6,
+    "variacao_mes_pct": 10.17,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:02+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "DEBB11",
@@ -3145,10 +3229,13 @@
    "indice_referencia": "Índice Teva Debentures DI",
    "cotacao_alternativa": {
     "preco": 17.54,
-    "variacao_pct": 0.23,
-    "fechamento_anterior": 17.5,
-    "atualizado_em": "2026-12-18T13:53:40+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 17.53,
+    "maximo_dia": 17.55,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": 0.75,
+    "variacao_ano_pct": 13.09,
+    "atualizado_em": "2026-12-18T14:12:03+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3160,10 +3247,13 @@
    "indice_referencia": "CF DeFi Market Cap Weight Composite Index",
    "cotacao_alternativa": {
     "preco": 11.2,
-    "variacao_pct": 0.36,
-    "fechamento_anterior": 11.16,
-    "atualizado_em": "2026-12-18T13:53:41+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 11.2,
+    "maximo_dia": 11.69,
+    "variacao_dia_pct": -2.18,
+    "variacao_mes_pct": -14.7,
+    "variacao_ano_pct": -36.51,
+    "atualizado_em": "2026-12-18T14:12:05+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3175,9 +3265,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 9.4,
-    "variacao_pct": 0.0,
-    "fechamento_anterior": 9.4,
-    "atualizado_em": "2026-12-18T13:53:41+00:00",
+    "minimo_dia": 9.36,
+    "maximo_dia": 9.58,
+    "variacao_dia_pct": -1.266,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:08+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -3190,9 +3283,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 10.06,
-    "variacao_pct": 1.31,
-    "fechamento_anterior": 9.93,
-    "atualizado_em": "2026-12-18T13:53:41+00:00",
+    "minimo_dia": 10.06,
+    "maximo_dia": 10.06,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:11+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -3221,7 +3317,16 @@
    "classe_ativo": "Ações",
    "gestor": "Itaú Asset Management",
    "indice_referencia": "MSCI USA IMI Genomic Innovation Select 50",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 35.11,
+    "minimo_dia": 35.11,
+    "maximo_dia": 36.47,
+    "variacao_dia_pct": -2.58,
+    "variacao_mes_pct": -6.67,
+    "variacao_ano_pct": 12.1,
+    "atualizado_em": "2026-12-18T14:12:13+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "DOLA11",
@@ -3294,11 +3399,14 @@
    "gestor": "Empiricus",
    "indice_referencia": "Teva Bitcoin",
    "cotacao_alternativa": {
-    "preco": 43.61,
-    "variacao_pct": -1.51,
-    "fechamento_anterior": 44.28,
-    "atualizado_em": "2026-12-18T13:53:42+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 43.55,
+    "minimo_dia": 42.05,
+    "maximo_dia": 43.63,
+    "variacao_dia_pct": 6.48,
+    "variacao_mes_pct": -18.48,
+    "variacao_ano_pct": -44.26,
+    "atualizado_em": "2026-12-18T14:12:16+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3389,7 +3497,16 @@
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
    "indice_referencia": "MSCI EAFE Extended ESG Focus",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 11.74,
+    "minimo_dia": 11.34,
+    "maximo_dia": 11.74,
+    "variacao_dia_pct": 3.53,
+    "variacao_mes_pct": 5.77,
+    "variacao_ano_pct": 37.63,
+    "atualizado_em": "2026-12-18T14:12:22+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "ESGE11",
@@ -3398,7 +3515,16 @@
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
    "indice_referencia": "MSCI Emerging Markets Extended ESG Focus",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 9.7,
+    "minimo_dia": 9.7,
+    "maximo_dia": 9.73,
+    "variacao_dia_pct": 2.11,
+    "variacao_mes_pct": 4.75,
+    "variacao_ano_pct": 39.37,
+    "atualizado_em": "2026-12-18T14:12:24+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "ESGU11",
@@ -3407,7 +3533,16 @@
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
    "indice_referencia": "MSCI USA Extended ESG Focus",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 12.14,
+    "minimo_dia": 12.14,
+    "maximo_dia": 12.23,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": 2.79,
+    "variacao_ano_pct": 38.58,
+    "atualizado_em": "2026-12-18T14:12:27+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "ETHA39",
@@ -3445,10 +3580,13 @@
    "indice_referencia": "DEX VettaFi NEOS Ethereum High Income Index",
    "cotacao_alternativa": {
     "preco": 36.0,
-    "variacao_pct": -3.56,
-    "fechamento_anterior": 37.33,
-    "atualizado_em": "2026-12-18T13:53:44+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 35.81,
+    "maximo_dia": 37.18,
+    "variacao_dia_pct": -3.17,
+    "variacao_mes_pct": -8.93,
+    "variacao_ano_pct": -47.95,
+    "atualizado_em": "2026-12-18T14:12:27+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3460,9 +3598,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 101.76,
-    "variacao_pct": -0.35,
-    "fechamento_anterior": 102.12,
-    "atualizado_em": "2026-12-18T13:53:44+00:00",
+    "minimo_dia": 101.76,
+    "maximo_dia": 101.76,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:30+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -3473,7 +3614,16 @@
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
    "indice_referencia": "MSCI Europe Investable Market",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 13.19,
+    "minimo_dia": 12.83,
+    "maximo_dia": 13.27,
+    "variacao_dia_pct": -0.53,
+    "variacao_mes_pct": 1.85,
+    "variacao_ano_pct": 29.7,
+    "atualizado_em": "2026-12-18T14:12:33+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "EWBZ11",
@@ -3529,10 +3679,13 @@
    "indice_referencia": "Kaiko Hashdex Risk Parity Momentum Crypto Index",
    "cotacao_alternativa": {
     "preco": 14.0,
-    "variacao_pct": -2.1,
-    "fechamento_anterior": 14.3,
-    "atualizado_em": "2026-12-18T13:53:44+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 14.0,
+    "maximo_dia": 14.01,
+    "variacao_dia_pct": -3.58,
+    "variacao_mes_pct": -13.37,
+    "variacao_ano_pct": -44.22,
+    "atualizado_em": "2026-12-18T14:12:36+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3542,7 +3695,16 @@
    "classe_ativo": "Ações",
    "gestor": "Investo",
    "indice_referencia": "MVIS Global Agribusiness Index",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 83.89,
+    "minimo_dia": 83.06,
+    "maximo_dia": 84.83,
+    "variacao_dia_pct": -1.64,
+    "variacao_mes_pct": -2.59,
+    "variacao_ano_pct": 5.38,
+    "atualizado_em": "2026-12-18T14:12:41+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "G1TR39",
@@ -3562,10 +3724,13 @@
    "indice_referencia": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE",
    "cotacao_alternativa": {
     "preco": 49.6,
-    "variacao_pct": -2.99,
-    "fechamento_anterior": 51.13,
-    "atualizado_em": "2026-12-18T13:53:45+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 49.6,
+    "maximo_dia": 49.6,
+    "variacao_dia_pct": 4.03,
+    "variacao_mes_pct": -20.64,
+    "variacao_ano_pct": -46.43,
+    "atualizado_em": "2026-12-18T14:12:43+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3577,10 +3742,13 @@
    "indice_referencia": "FTSE Bitcoin and Gold Risk Weighted Index",
    "cotacao_alternativa": {
     "preco": 23.78,
-    "variacao_pct": -3.53,
-    "fechamento_anterior": 24.65,
-    "atualizado_em": "2026-12-18T13:53:45+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 23.78,
+    "maximo_dia": 23.78,
+    "variacao_dia_pct": -1.61,
+    "variacao_mes_pct": -4.07,
+    "variacao_ano_pct": -24.34,
+    "atualizado_em": "2026-12-18T14:12:46+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3619,10 +3787,13 @@
    "indice_referencia": "Teva Debêntures DI Quality High Beta",
    "cotacao_alternativa": {
     "preco": 11.53,
-    "variacao_pct": 0.52,
-    "fechamento_anterior": 11.47,
-    "atualizado_em": "2026-12-18T13:53:46+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 11.53,
+    "maximo_dia": 11.53,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": 0.96,
+    "variacao_ano_pct": 12.82,
+    "atualizado_em": "2026-12-18T14:12:49+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3652,10 +3823,13 @@
    "indice_referencia": "Índice Teva ITBR SELIC 30/70",
    "cotacao_alternativa": {
     "preco": 117.03,
-    "variacao_pct": 0.22,
-    "fechamento_anterior": 116.77,
-    "atualizado_em": "2026-12-18T13:53:46+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 117.0,
+    "maximo_dia": 117.03,
+    "variacao_dia_pct": 0.04,
+    "variacao_mes_pct": 0.71,
+    "variacao_ano_pct": 13.75,
+    "atualizado_em": "2026-12-18T14:12:52+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3667,9 +3841,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 93.43,
-    "variacao_pct": 1.74,
-    "fechamento_anterior": 91.83,
-    "atualizado_em": "2026-12-18T13:53:46+00:00",
+    "minimo_dia": 93.43,
+    "maximo_dia": 93.43,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:55+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -3682,10 +3859,13 @@
    "indice_referencia": "S&P 500 and Brazil Sovereign Real Interest Rate Bond 20/80 Blend Index",
    "cotacao_alternativa": {
     "preco": 60.9,
-    "variacao_pct": 0.86,
-    "fechamento_anterior": 60.38,
-    "atualizado_em": "2026-12-18T13:53:46+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 60.59,
+    "maximo_dia": 60.9,
+    "variacao_dia_pct": 0.48,
+    "variacao_mes_pct": 0.83,
+    "variacao_ano_pct": 12.72,
+    "atualizado_em": "2026-12-18T14:12:57+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3741,11 +3921,14 @@
    "gestor": "GRÃO GESTÃO DE RECURSOS LTDA",
    "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2 Anos",
    "cotacao_alternativa": {
-    "preco": 27.27,
-    "variacao_pct": 0.37,
-    "fechamento_anterior": 27.17,
-    "atualizado_em": "2026-12-18T13:53:47+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 27.35,
+    "minimo_dia": 27.28,
+    "maximo_dia": 27.35,
+    "variacao_dia_pct": 0.29,
+    "variacao_mes_pct": 1.33,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:12:58+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3764,7 +3947,16 @@
    "classe_ativo": "Ações",
    "gestor": "Inter/EQI",
    "indice_referencia": "Teva Grandes Gurus do Mercado",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 9.89,
+    "minimo_dia": 9.89,
+    "maximo_dia": 10.06,
+    "variacao_dia_pct": -0.6,
+    "variacao_mes_pct": -2.08,
+    "variacao_ano_pct": -8.17,
+    "atualizado_em": "2026-12-18T14:13:01+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "GXUS11",
@@ -3793,10 +3985,13 @@
    "indice_referencia": "FTSE HEDGE BRAZIL ALL EQUITY REITS INDEX",
    "cotacao_alternativa": {
     "preco": 18.25,
-    "variacao_pct": -5.19,
-    "fechamento_anterior": 19.25,
-    "atualizado_em": "2026-12-18T13:53:47+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 18.25,
+    "maximo_dia": 18.25,
+    "variacao_dia_pct": -3.23,
+    "variacao_mes_pct": -10.28,
+    "variacao_ano_pct": -14.8,
+    "atualizado_em": "2026-12-18T14:13:01+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3808,10 +4003,13 @@
    "indice_referencia": "iBoxx USD Liquid Investment Grade BRL Hedge Carry Index BRL",
    "cotacao_alternativa": {
     "preco": 57.5,
-    "variacao_pct": 0.44,
-    "fechamento_anterior": 57.25,
-    "atualizado_em": "2026-12-18T13:53:47+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 57.5,
+    "maximo_dia": 57.5,
+    "variacao_dia_pct": 0.35,
+    "variacao_mes_pct": 0.89,
+    "variacao_ano_pct": 11.54,
+    "atualizado_em": "2026-12-18T14:13:02+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3831,11 +4029,14 @@
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
    "indice_referencia": "MarketVector Bitcoin Benchmark Rate",
    "cotacao_alternativa": {
-    "preco": 42.15,
-    "variacao_pct": -6.23,
-    "fechamento_anterior": 44.95,
-    "atualizado_em": "2026-12-18T13:53:48+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 42.2,
+    "minimo_dia": 41.86,
+    "maximo_dia": 42.6,
+    "variacao_dia_pct": -3.67,
+    "variacao_mes_pct": -22.54,
+    "variacao_ano_pct": -46.58,
+    "atualizado_em": "2026-12-18T14:13:05+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3856,10 +4057,13 @@
    "indice_referencia": "iBoxx USD Liquid High Yield BRL Hedge Carry Index BRL",
    "cotacao_alternativa": {
     "preco": 56.48,
-    "variacao_pct": 0.46,
-    "fechamento_anterior": 56.22,
-    "atualizado_em": "2026-12-18T13:53:48+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 56.48,
+    "maximo_dia": 56.49,
+    "variacao_dia_pct": 0.21,
+    "variacao_mes_pct": 0.55,
+    "variacao_ano_pct": 9.37,
+    "atualizado_em": "2026-12-18T14:13:07+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3880,10 +4084,13 @@
    "indice_referencia": "Nasdaq Hyperliquid Settlement Price Index™",
    "cotacao_alternativa": {
     "preco": 23.33,
-    "variacao_pct": 9.38,
-    "fechamento_anterior": 21.33,
-    "atualizado_em": "2026-12-18T13:53:48+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 23.31,
+    "maximo_dia": 23.91,
+    "variacao_dia_pct": 1.57,
+    "variacao_mes_pct": 3.69,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:10+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3895,10 +4102,13 @@
    "indice_referencia": "FTSE Hyperliquid Staking Index",
    "cotacao_alternativa": {
     "preco": 11.21,
-    "variacao_pct": 0.0,
-    "fechamento_anterior": 11.21,
-    "atualizado_em": "2026-12-18T13:53:49+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 11.21,
+    "maximo_dia": 11.23,
+    "variacao_dia_pct": 2.66,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:13+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3910,10 +4120,13 @@
    "indice_referencia": "IMA-B5+",
    "cotacao_alternativa": {
     "preco": 133.0,
-    "variacao_pct": 1.08,
-    "fechamento_anterior": 131.58,
-    "atualizado_em": "2026-12-18T13:53:49+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 132.89,
+    "maximo_dia": 133.9,
+    "variacao_dia_pct": -0.06,
+    "variacao_mes_pct": 1.67,
+    "variacao_ano_pct": 13.18,
+    "atualizado_em": "2026-12-18T14:13:15+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3942,11 +4155,14 @@
    "gestor": "ITAÚ ASSET",
    "indice_referencia": "IRF-M P3",
    "cotacao_alternativa": {
-    "preco": 64.18,
-    "variacao_pct": 1.05,
-    "fechamento_anterior": 63.51,
-    "atualizado_em": "2026-12-18T13:53:49+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 64.22,
+    "minimo_dia": 64.22,
+    "maximo_dia": 64.25,
+    "variacao_dia_pct": 0.17,
+    "variacao_mes_pct": 0.96,
+    "variacao_ano_pct": 13.26,
+    "atualizado_em": "2026-12-18T14:13:15+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3967,10 +4183,13 @@
    "indice_referencia": "IMA-B",
    "cotacao_alternativa": {
     "preco": 161.25,
-    "variacao_pct": 0.86,
-    "fechamento_anterior": 159.88,
-    "atualizado_em": "2026-12-18T13:53:49+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 161.0,
+    "maximo_dia": 162.24,
+    "variacao_dia_pct": 0.45,
+    "variacao_mes_pct": 1.01,
+    "variacao_ano_pct": 14.58,
+    "atualizado_em": "2026-12-18T14:13:19+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -3982,10 +4201,13 @@
    "indice_referencia": "IRF-M P2",
    "cotacao_alternativa": {
     "preco": 108.89,
-    "variacao_pct": 0.89,
-    "fechamento_anterior": 107.93,
-    "atualizado_em": "2026-12-18T13:53:50+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 108.73,
+    "maximo_dia": 108.92,
+    "variacao_dia_pct": 0.14,
+    "variacao_mes_pct": 0.82,
+    "variacao_ano_pct": 13.18,
+    "atualizado_em": "2026-12-18T14:13:20+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4015,10 +4237,13 @@
    "indice_referencia": "FTSE Emerging Markets All Cap China A Inclusion",
    "cotacao_alternativa": {
     "preco": 21.47,
-    "variacao_pct": 1.04,
-    "fechamento_anterior": 21.25,
-    "atualizado_em": "2026-12-18T13:53:50+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 21.47,
+    "maximo_dia": 21.47,
+    "variacao_dia_pct": 1.04,
+    "variacao_mes_pct": 0.66,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:22+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4066,10 +4291,13 @@
    "indice_referencia": "Teva LFIN DI Qualidade",
    "cotacao_alternativa": {
     "preco": 117.93,
-    "variacao_pct": 0.26,
-    "fechamento_anterior": 117.62,
-    "atualizado_em": "2026-12-18T13:53:50+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 117.77,
+    "maximo_dia": 117.98,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": 0.63,
+    "variacao_ano_pct": 14.34,
+    "atualizado_em": "2026-12-18T14:13:23+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4080,11 +4308,14 @@
    "gestor": "Investo",
    "indice_referencia": "ÍNDICE LETRA FINANCEIRA B3",
    "cotacao_alternativa": {
-    "preco": 22.43,
-    "variacao_pct": 0.27,
-    "fechamento_anterior": 22.37,
-    "atualizado_em": "2026-12-18T13:53:51+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 22.41,
+    "minimo_dia": 22.41,
+    "maximo_dia": 22.43,
+    "variacao_dia_pct": -0.09,
+    "variacao_mes_pct": 0.54,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:26+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4105,10 +4336,13 @@
    "indice_referencia": "Índice Teva Tesouro Selic",
    "cotacao_alternativa": {
     "preco": 56.93,
-    "variacao_pct": 0.3,
-    "fechamento_anterior": 56.76,
-    "atualizado_em": "2026-12-18T13:53:51+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 56.89,
+    "maximo_dia": 57.0,
+    "variacao_dia_pct": 0.09,
+    "variacao_mes_pct": 0.73,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:28+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4128,11 +4362,14 @@
    "gestor": "XP",
    "indice_referencia": "Tesouro Selic Low Turnover B3",
    "cotacao_alternativa": {
-    "preco": 27.47,
-    "variacao_pct": 0.04,
-    "fechamento_anterior": 27.46,
-    "atualizado_em": "2026-12-18T13:53:51+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 27.46,
+    "minimo_dia": 27.45,
+    "maximo_dia": 27.47,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": 0.7,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:32+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4144,10 +4381,13 @@
    "indice_referencia": "ITBR Selic Low Turnover",
    "cotacao_alternativa": {
     "preco": 122.68,
-    "variacao_pct": 0.29,
-    "fechamento_anterior": 122.32,
-    "atualizado_em": "2026-12-18T13:53:51+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 122.64,
+    "maximo_dia": 122.79,
+    "variacao_dia_pct": 0.07,
+    "variacao_mes_pct": 0.75,
+    "variacao_ano_pct": 13.98,
+    "atualizado_em": "2026-12-18T14:13:35+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4159,10 +4399,13 @@
    "indice_referencia": "TEVA ITBR Selic Target 760",
    "cotacao_alternativa": {
     "preco": 27.49,
-    "variacao_pct": 0.44,
-    "fechamento_anterior": 27.37,
-    "atualizado_em": "2026-12-18T13:53:52+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 27.47,
+    "maximo_dia": 27.49,
+    "variacao_dia_pct": 0.07,
+    "variacao_mes_pct": 0.73,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:38+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4174,10 +4417,13 @@
    "indice_referencia": "Indice IRF-M P2, subíndice que pertence à família de índices IMA – Índice de Mercado ANBIMA",
    "cotacao_alternativa": {
     "preco": 119.74,
-    "variacao_pct": 1.0,
-    "fechamento_anterior": 118.55,
-    "atualizado_em": "2026-12-18T13:53:52+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 119.31,
+    "maximo_dia": 119.93,
+    "variacao_dia_pct": 0.24,
+    "variacao_mes_pct": 0.65,
+    "variacao_ano_pct": 12.56,
+    "atualizado_em": "2026-12-18T14:13:41+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4198,10 +4444,13 @@
    "indice_referencia": "Índice de Debêntures Ultra Qualidade DI B3",
    "cotacao_alternativa": {
     "preco": 127.19,
-    "variacao_pct": -0.16,
-    "fechamento_anterior": 127.39,
-    "atualizado_em": "2026-12-18T13:53:52+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 127.18,
+    "maximo_dia": 127.65,
+    "variacao_dia_pct": -0.16,
+    "variacao_mes_pct": 0.54,
+    "variacao_ano_pct": 14.32,
+    "atualizado_em": "2026-12-18T14:13:44+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4222,10 +4471,13 @@
    "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2035",
    "cotacao_alternativa": {
     "preco": 111.35,
-    "variacao_pct": 0.76,
-    "fechamento_anterior": 110.51,
-    "atualizado_em": "2026-12-18T13:53:52+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 111.35,
+    "maximo_dia": 111.35,
+    "variacao_dia_pct": 0.4,
+    "variacao_mes_pct": 0.91,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:46+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4246,9 +4498,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 51.52,
-    "variacao_pct": 3.04,
-    "fechamento_anterior": 50.0,
-    "atualizado_em": "2026-12-18T13:53:53+00:00",
+    "minimo_dia": 51.52,
+    "maximo_dia": 51.52,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:48+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4270,9 +4525,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 102.18,
-    "variacao_pct": -0.11,
-    "fechamento_anterior": 102.29,
-    "atualizado_em": "2026-12-18T13:53:53+00:00",
+    "minimo_dia": 101.95,
+    "maximo_dia": 103.48,
+    "variacao_dia_pct": -0.078,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:13:51+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4294,10 +4552,13 @@
    "indice_referencia": "Nasdaq Brazil Bitcoin Futures TR Index",
    "cotacao_alternativa": {
     "preco": 19.49,
-    "variacao_pct": -7.06,
-    "fechamento_anterior": 20.97,
-    "atualizado_em": "2026-12-18T13:53:53+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 19.49,
+    "maximo_dia": 19.62,
+    "variacao_dia_pct": -4.13,
+    "variacao_mes_pct": -23.54,
+    "variacao_ano_pct": -47.73,
+    "atualizado_em": "2026-12-18T14:13:53+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4318,10 +4579,13 @@
    "indice_referencia": "Tesouro Selic B3",
    "cotacao_alternativa": {
     "preco": 116.88,
-    "variacao_pct": 0.38,
-    "fechamento_anterior": 116.44,
-    "atualizado_em": "2026-12-18T13:53:54+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 116.88,
+    "maximo_dia": 116.88,
+    "variacao_dia_pct": 0.19,
+    "variacao_mes_pct": 0.85,
+    "variacao_ano_pct": 14.06,
+    "atualizado_em": "2026-12-18T14:13:58+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4342,10 +4606,13 @@
    "indice_referencia": "índice ILFA",
    "cotacao_alternativa": {
     "preco": 114.28,
-    "variacao_pct": 0.35,
-    "fechamento_anterior": 113.88,
-    "atualizado_em": "2026-12-18T13:53:54+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 113.74,
+    "maximo_dia": 114.28,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": 0.76,
+    "variacao_ano_pct": 14.13,
+    "atualizado_em": "2026-12-18T14:13:59+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4357,9 +4624,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 48.7,
-    "variacao_pct": -0.59,
-    "fechamento_anterior": 48.99,
-    "atualizado_em": "2026-12-18T13:53:54+00:00",
+    "minimo_dia": 48.7,
+    "maximo_dia": 48.7,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:01+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4381,10 +4651,13 @@
    "indice_referencia": "Teva Tesouro IPCA 0 a 4 Anos",
    "cotacao_alternativa": {
     "preco": 70.89,
-    "variacao_pct": 0.54,
-    "fechamento_anterior": 70.51,
-    "atualizado_em": "2026-12-18T13:53:54+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 70.8,
+    "maximo_dia": 71.17,
+    "variacao_dia_pct": 0.13,
+    "variacao_mes_pct": 1.13,
+    "variacao_ano_pct": 15.63,
+    "atualizado_em": "2026-12-18T14:14:04+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4405,9 +4678,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 47.84,
-    "variacao_pct": -0.08,
-    "fechamento_anterior": 47.88,
-    "atualizado_em": "2026-12-18T13:53:55+00:00",
+    "minimo_dia": 47.84,
+    "maximo_dia": 47.84,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:07+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4420,9 +4696,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 19.43,
-    "variacao_pct": 0.31,
-    "fechamento_anterior": 19.37,
-    "atualizado_em": "2026-12-18T13:53:55+00:00",
+    "minimo_dia": 19.43,
+    "maximo_dia": 19.43,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:09+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4435,10 +4714,13 @@
    "indice_referencia": "DEX VettaFi Physical Gold Shares Index",
    "cotacao_alternativa": {
     "preco": 94.15,
-    "variacao_pct": -1.58,
-    "fechamento_anterior": 95.66,
-    "atualizado_em": "2026-12-18T13:53:55+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 94.15,
+    "maximo_dia": 94.47,
+    "variacao_dia_pct": 0.37,
+    "variacao_mes_pct": 3.9,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:13+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4459,10 +4741,13 @@
    "indice_referencia": "Teva Tesouro IPCA Ultra Longo Convexity Enhanced",
    "cotacao_alternativa": {
     "preco": 11.65,
-    "variacao_pct": 1.57,
-    "fechamento_anterior": 11.47,
-    "atualizado_em": "2026-12-18T13:53:56+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 11.61,
+    "maximo_dia": 11.7,
+    "variacao_dia_pct": 0.34,
+    "variacao_mes_pct": 2.01,
+    "variacao_ano_pct": 13.0,
+    "atualizado_em": "2026-12-18T14:14:13+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4474,10 +4759,13 @@
    "indice_referencia": "IMA-B 5 P2",
    "cotacao_alternativa": {
     "preco": 127.98,
-    "variacao_pct": 0.65,
-    "fechamento_anterior": 127.15,
-    "atualizado_em": "2026-12-18T13:53:56+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 127.67,
+    "maximo_dia": 128.0,
+    "variacao_dia_pct": 0.13,
+    "variacao_mes_pct": 1.1,
+    "variacao_ano_pct": 15.81,
+    "atualizado_em": "2026-12-18T14:14:14+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4488,11 +4776,14 @@
    "gestor": "BTG ASSET",
    "indice_referencia": "IMA-B",
    "cotacao_alternativa": {
-    "preco": 125.21,
-    "variacao_pct": 1.93,
-    "fechamento_anterior": 122.84,
-    "atualizado_em": "2026-12-18T13:53:56+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 124.85,
+    "minimo_dia": 124.84,
+    "maximo_dia": 125.21,
+    "variacao_dia_pct": 0.24,
+    "variacao_mes_pct": 1.41,
+    "variacao_ano_pct": 14.93,
+    "atualizado_em": "2026-12-18T14:14:16+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4504,10 +4795,13 @@
    "indice_referencia": "IMA-B 5+",
    "cotacao_alternativa": {
     "preco": 117.57,
-    "variacao_pct": 0.58,
-    "fechamento_anterior": 116.89,
-    "atualizado_em": "2026-12-18T13:53:56+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 117.05,
+    "maximo_dia": 117.76,
+    "variacao_dia_pct": 0.31,
+    "variacao_mes_pct": 1.27,
+    "variacao_ano_pct": 13.22,
+    "atualizado_em": "2026-12-18T14:14:20+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4528,10 +4822,13 @@
    "indice_referencia": "Índice Teva ITBR Tesouro IPCA",
    "cotacao_alternativa": {
     "preco": 108.33,
-    "variacao_pct": 0.92,
-    "fechamento_anterior": 107.34,
-    "atualizado_em": "2026-12-18T13:53:57+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 108.33,
+    "maximo_dia": 108.33,
+    "variacao_dia_pct": 0.44,
+    "variacao_mes_pct": 1.39,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:24+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4552,10 +4849,13 @@
    "indice_referencia": "ITBR IPCA – Dnamic Yield Selection",
    "cotacao_alternativa": {
     "preco": 127.33,
-    "variacao_pct": 1.52,
-    "fechamento_anterior": 125.42,
-    "atualizado_em": "2026-12-18T13:53:57+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 126.64,
+    "maximo_dia": 127.33,
+    "variacao_dia_pct": 0.54,
+    "variacao_mes_pct": 1.73,
+    "variacao_ano_pct": 14.59,
+    "atualizado_em": "2026-12-18T14:14:27+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4593,11 +4893,14 @@
    "gestor": "Galapagos",
    "indice_referencia": "Teva ITBR Tesouro Selic IPCA+",
    "cotacao_alternativa": {
-    "preco": 110.33,
-    "variacao_pct": 0.35,
-    "fechamento_anterior": 109.94,
-    "atualizado_em": "2026-12-18T13:53:57+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 110.32,
+    "minimo_dia": 110.15,
+    "maximo_dia": 110.48,
+    "variacao_dia_pct": 0.15,
+    "variacao_mes_pct": 0.84,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:32+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4609,9 +4912,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 40.7,
-    "variacao_pct": 0.79,
-    "fechamento_anterior": 40.38,
-    "atualizado_em": "2026-12-18T13:53:57+00:00",
+    "minimo_dia": 40.7,
+    "maximo_dia": 41.29,
+    "variacao_dia_pct": -0.659,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:35+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4624,10 +4930,13 @@
    "indice_referencia": "DEX VettaFi Physical Silver Shares Index",
    "cotacao_alternativa": {
     "preco": 72.4,
-    "variacao_pct": -1.4,
-    "fechamento_anterior": 73.43,
-    "atualizado_em": "2026-12-18T13:53:58+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 72.02,
+    "maximo_dia": 72.4,
+    "variacao_dia_pct": 2.14,
+    "variacao_mes_pct": 2.87,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:39+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4638,11 +4947,14 @@
    "gestor": "XP Asset Management",
    "indice_referencia": "IRF-M P2",
    "cotacao_alternativa": {
-    "preco": 54.32,
-    "variacao_pct": 1.04,
-    "fechamento_anterior": 53.76,
-    "atualizado_em": "2026-12-18T13:53:58+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 54.33,
+    "minimo_dia": 54.32,
+    "maximo_dia": 54.33,
+    "variacao_dia_pct": 0.09,
+    "variacao_mes_pct": 0.82,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:43+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4662,11 +4974,14 @@
    "gestor": "QR Capital",
    "indice_referencia": "Bloomberg Galaxy DEFI Index",
    "cotacao_alternativa": {
-    "preco": 1.65,
-    "variacao_pct": 8.55,
-    "fechamento_anterior": 1.52,
-    "atualizado_em": "2026-12-18T13:53:58+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 1.68,
+    "minimo_dia": 1.65,
+    "maximo_dia": 1.69,
+    "variacao_dia_pct": 1.82,
+    "variacao_mes_pct": -8.2,
+    "variacao_ano_pct": -23.64,
+    "atualizado_em": "2026-12-18T14:14:46+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4713,11 +5028,14 @@
    "gestor": "QR Capital",
    "indice_referencia": "CME CF Solana Dollar Reference Rate",
    "cotacao_alternativa": {
-    "preco": 3.83,
-    "variacao_pct": -4.25,
-    "fechamento_anterior": 4.0,
-    "atualizado_em": "2026-12-18T13:53:59+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 3.84,
+    "minimo_dia": 3.8,
+    "maximo_dia": 3.89,
+    "variacao_dia_pct": -4.95,
+    "variacao_mes_pct": -21.47,
+    "variacao_ano_pct": -52.06,
+    "atualizado_em": "2026-12-18T14:14:50+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4737,11 +5055,14 @@
    "gestor": "Investo",
    "indice_referencia": "MVIS® Global Rare Earth/Strategic Metals Index",
    "cotacao_alternativa": {
-    "preco": 11.79,
-    "variacao_pct": 3.79,
-    "fechamento_anterior": 11.36,
-    "atualizado_em": "2026-12-18T13:53:59+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 11.66,
+    "minimo_dia": 11.66,
+    "maximo_dia": 11.79,
+    "variacao_dia_pct": -0.51,
+    "variacao_mes_pct": 2.28,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:53+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4753,9 +5074,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 45.83,
-    "variacao_pct": 0.0,
-    "fechamento_anterior": 45.83,
-    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "minimo_dia": 45.83,
+    "maximo_dia": 45.83,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:55+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4795,9 +5119,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 51.71,
-    "variacao_pct": 0.23,
-    "fechamento_anterior": 51.59,
-    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "minimo_dia": 51.71,
+    "maximo_dia": 51.71,
+    "variacao_dia_pct": 0.174,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:14:59+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4810,9 +5137,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 70.22,
-    "variacao_pct": 0.0,
-    "fechamento_anterior": 70.22,
-    "atualizado_em": "2026-12-18T13:54:00+00:00",
+    "minimo_dia": 70.22,
+    "maximo_dia": 70.22,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:03+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -4834,10 +5164,13 @@
    "indice_referencia": "Teva ITBR IPCA 95/5",
    "cotacao_alternativa": {
     "preco": 118.89,
-    "variacao_pct": 0.62,
-    "fechamento_anterior": 118.16,
-    "atualizado_em": "2026-12-18T13:54:00+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 118.88,
+    "maximo_dia": 119.1,
+    "variacao_dia_pct": 0.13,
+    "variacao_mes_pct": 1.11,
+    "variacao_ano_pct": 15.45,
+    "atualizado_em": "2026-12-18T14:15:05+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4856,7 +5189,16 @@
    "classe_ativo": "Ações",
    "gestor": "Itaú Asset Management",
    "indice_referencia": "S&P Kensho Moonshots",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 13.32,
+    "minimo_dia": 13.32,
+    "maximo_dia": 13.98,
+    "variacao_dia_pct": -4.72,
+    "variacao_mes_pct": -7.76,
+    "variacao_ano_pct": -11.14,
+    "atualizado_em": "2026-12-18T14:15:08+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "SILK11",
@@ -4885,10 +5227,13 @@
    "indice_referencia": "LBMA Silver Price",
    "cotacao_alternativa": {
     "preco": 29.39,
-    "variacao_pct": -4.45,
-    "fechamento_anterior": 30.76,
-    "atualizado_em": "2026-12-18T13:54:01+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 29.39,
+    "maximo_dia": 29.99,
+    "variacao_dia_pct": -2.84,
+    "variacao_mes_pct": 0.07,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:08+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -4944,11 +5289,14 @@
    "gestor": "Hashdex",
    "indice_referencia": "Nasdaq Solana Reference Price Index",
    "cotacao_alternativa": {
-    "preco": 8.66,
-    "variacao_pct": -2.7,
-    "fechamento_anterior": 8.9,
-    "atualizado_em": "2026-12-18T13:54:01+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 8.65,
+    "minimo_dia": 8.65,
+    "maximo_dia": 8.84,
+    "variacao_dia_pct": -5.98,
+    "variacao_mes_pct": -20.86,
+    "variacao_ano_pct": -52.5,
+    "atualizado_em": "2026-12-18T14:15:09+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5041,10 +5389,13 @@
    "indice_referencia": "S&P500 Futures USD-BRL Currency Exposure Index",
    "cotacao_alternativa": {
     "preco": 17.56,
-    "variacao_pct": 0.34,
-    "fechamento_anterior": 17.5,
-    "atualizado_em": "2026-12-18T13:54:01+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 17.55,
+    "maximo_dia": 17.65,
+    "variacao_dia_pct": 0.06,
+    "variacao_mes_pct": -0.06,
+    "variacao_ano_pct": 9.14,
+    "atualizado_em": "2026-12-18T14:15:14+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5092,10 +5443,13 @@
    "indice_referencia": "S&P 10-Year US Treasury Futures Quanto USD-BRL Currency Adjusted Index (BRL)",
    "cotacao_alternativa": {
     "preco": 57.0,
-    "variacao_pct": 0.64,
-    "fechamento_anterior": 56.64,
-    "atualizado_em": "2026-12-18T13:54:02+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 57.0,
+    "maximo_dia": 57.0,
+    "variacao_dia_pct": 0.92,
+    "variacao_mes_pct": 1.26,
+    "variacao_ano_pct": 8.57,
+    "atualizado_em": "2026-12-18T14:15:19+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5152,10 +5506,13 @@
    "indice_referencia": "BDEXTOPY",
    "cotacao_alternativa": {
     "preco": 117.47,
-    "variacao_pct": 2.14,
-    "fechamento_anterior": 115.01,
-    "atualizado_em": "2026-12-18T13:54:02+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 116.63,
+    "maximo_dia": 117.47,
+    "variacao_dia_pct": 1.38,
+    "variacao_mes_pct": 2.09,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:22+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5176,9 +5533,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 48.1,
-    "variacao_pct": -0.21,
-    "fechamento_anterior": 48.2,
-    "atualizado_em": "2026-12-18T13:54:03+00:00",
+    "minimo_dia": 48.0,
+    "maximo_dia": 48.32,
+    "variacao_dia_pct": 0.313,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:24+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5198,7 +5558,16 @@
    "classe_ativo": "Imobiliário",
    "gestor": "XP Asset",
    "indice_referencia": "FTSE Nareit Equity REITS",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 11.34,
+    "minimo_dia": 11.07,
+    "maximo_dia": 11.38,
+    "variacao_dia_pct": 0.71,
+    "variacao_mes_pct": -0.09,
+    "variacao_ano_pct": 26.85,
+    "atualizado_em": "2026-12-18T14:15:27+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "USDB11",
@@ -5208,11 +5577,14 @@
    "gestor": "Investo",
    "indice_referencia": "Bloomberg US Aggregate Bond Float Adjusted Index",
    "cotacao_alternativa": {
-    "preco": 108.38,
-    "variacao_pct": -1.57,
-    "fechamento_anterior": 110.11,
-    "atualizado_em": "2026-12-18T13:54:04+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 107.85,
+    "minimo_dia": 107.84,
+    "maximo_dia": 108.5,
+    "variacao_dia_pct": 0.01,
+    "variacao_mes_pct": 1.42,
+    "variacao_ano_pct": 0.98,
+    "atualizado_em": "2026-12-18T14:15:30+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5287,9 +5659,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 96.64,
-    "variacao_pct": 2.37,
-    "fechamento_anterior": 94.4,
-    "atualizado_em": "2026-12-18T13:54:04+00:00",
+    "minimo_dia": 95.77,
+    "maximo_dia": 96.66,
+    "variacao_dia_pct": 1.024,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:32+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5301,10 +5676,13 @@
    "gestor": null,
    "indice_referencia": null,
    "cotacao_alternativa": {
-    "preco": 99.31,
-    "variacao_pct": 0.75,
-    "fechamento_anterior": 98.57,
-    "atualizado_em": "2026-12-18T13:54:05+00:00",
+    "preco": 99.38,
+    "minimo_dia": 99.31,
+    "maximo_dia": 99.38,
+    "variacao_dia_pct": 1.078,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:35+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5326,10 +5704,13 @@
    "indice_referencia": "CF Smart Contract Platforms Index",
    "cotacao_alternativa": {
     "preco": 11.78,
-    "variacao_pct": 1.64,
-    "fechamento_anterior": 11.59,
-    "atualizado_em": "2026-12-18T13:54:05+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 11.77,
+    "maximo_dia": 11.78,
+    "variacao_dia_pct": -1.83,
+    "variacao_mes_pct": -7.97,
+    "variacao_ano_pct": -45.29,
+    "atualizado_em": "2026-12-18T14:15:35+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5341,10 +5722,13 @@
    "indice_referencia": "ITBR IPCA 5 Anos",
    "cotacao_alternativa": {
     "preco": 116.57,
-    "variacao_pct": 0.71,
-    "fechamento_anterior": 115.75,
-    "atualizado_em": "2026-12-18T13:54:05+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 116.57,
+    "maximo_dia": 116.57,
+    "variacao_dia_pct": 0.34,
+    "variacao_mes_pct": 1.15,
+    "variacao_ano_pct": 13.69,
+    "atualizado_em": "2026-12-18T14:15:38+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5365,10 +5749,13 @@
    "indice_referencia": "Idex NTN-B 30",
    "cotacao_alternativa": {
     "preco": 57.57,
-    "variacao_pct": 3.47,
-    "fechamento_anterior": 55.64,
-    "atualizado_em": "2026-12-18T13:54:05+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 56.44,
+    "maximo_dia": 57.58,
+    "variacao_dia_pct": 2.88,
+    "variacao_mes_pct": 3.92,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:38+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5380,10 +5767,13 @@
    "indice_referencia": "Idex NTN-B 35",
    "cotacao_alternativa": {
     "preco": 56.5,
-    "variacao_pct": 0.82,
-    "fechamento_anterior": 56.04,
-    "atualizado_em": "2026-12-18T13:54:06+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 56.25,
+    "maximo_dia": 56.5,
+    "variacao_dia_pct": 0.41,
+    "variacao_mes_pct": 0.96,
+    "variacao_ano_pct": 13.14,
+    "atualizado_em": "2026-12-18T14:15:39+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5395,10 +5785,13 @@
    "indice_referencia": "Idex NTN-B 45",
    "cotacao_alternativa": {
     "preco": 54.87,
-    "variacao_pct": 0.66,
-    "fechamento_anterior": 54.51,
-    "atualizado_em": "2026-12-18T13:54:06+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 54.87,
+    "maximo_dia": 54.87,
+    "variacao_dia_pct": 0.24,
+    "variacao_mes_pct": 1.4,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:41+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5410,10 +5803,13 @@
    "indice_referencia": "Idex-NTN-B 50",
    "cotacao_alternativa": {
     "preco": 56.01,
-    "variacao_pct": 1.01,
-    "fechamento_anterior": 55.45,
-    "atualizado_em": "2026-12-18T13:54:06+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 56.01,
+    "maximo_dia": 56.3,
+    "variacao_dia_pct": 0.07,
+    "variacao_mes_pct": 1.5,
+    "variacao_ano_pct": 12.58,
+    "atualizado_em": "2026-12-18T14:15:44+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5424,11 +5820,14 @@
    "gestor": "Buena Vista",
    "indice_referencia": "DEX VETTAFI NEOS BOOSTED BITCOIN HIGH INCOME INDEX",
    "cotacao_alternativa": {
-    "preco": 39.28,
-    "variacao_pct": -9.49,
-    "fechamento_anterior": 43.4,
-    "atualizado_em": "2026-12-18T13:54:06+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 39.31,
+    "minimo_dia": 39.0,
+    "maximo_dia": 39.74,
+    "variacao_dia_pct": -4.77,
+    "variacao_mes_pct": -30.39,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:46+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5440,10 +5839,13 @@
    "indice_referencia": "TREND ETF BLOOMBERG BITCOIN INDEX METHODOLOGY",
    "cotacao_alternativa": {
     "preco": 24.9,
-    "variacao_pct": -3.68,
-    "fechamento_anterior": 25.85,
-    "atualizado_em": "2026-12-18T13:54:07+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 24.9,
+    "maximo_dia": 25.32,
+    "variacao_dia_pct": -1.66,
+    "variacao_mes_pct": -20.9,
+    "variacao_ano_pct": -45.41,
+    "atualizado_em": "2026-12-18T14:15:49+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5463,10 +5865,13 @@
    "gestor": null,
    "indice_referencia": null,
    "cotacao_alternativa": {
-    "preco": 46.84,
-    "variacao_pct": 1.12,
-    "fechamento_anterior": 46.32,
-    "atualizado_em": "2026-12-18T13:54:07+00:00",
+    "preco": 46.7,
+    "minimo_dia": 46.69,
+    "maximo_dia": 46.84,
+    "variacao_dia_pct": -0.299,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:52+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5479,9 +5884,12 @@
    "indice_referencia": null,
    "cotacao_alternativa": {
     "preco": 49.65,
-    "variacao_pct": 0.63,
-    "fechamento_anterior": 49.34,
-    "atualizado_em": "2026-12-18T13:54:07+00:00",
+    "minimo_dia": 49.65,
+    "maximo_dia": 49.65,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:15:55+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5494,10 +5902,13 @@
    "indice_referencia": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE",
    "cotacao_alternativa": {
     "preco": 22.56,
-    "variacao_pct": 2.08,
-    "fechamento_anterior": 22.1,
-    "atualizado_em": "2026-12-18T13:54:08+00:00",
-    "fonte": "Yahoo Finance"
+    "minimo_dia": 22.56,
+    "maximo_dia": 22.56,
+    "variacao_dia_pct": 0.0,
+    "variacao_mes_pct": -7.01,
+    "variacao_ano_pct": -45.32,
+    "atualizado_em": "2026-12-18T14:15:57+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5525,7 +5936,16 @@
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
    "indice_referencia": "SMLL B3 Small Cap",
-   "cotacao_alternativa": null
+   "cotacao_alternativa": {
+    "preco": 7.37,
+    "minimo_dia": 7.28,
+    "maximo_dia": 7.46,
+    "variacao_dia_pct": -0.81,
+    "variacao_mes_pct": 7.75,
+    "variacao_ano_pct": 12.86,
+    "atualizado_em": "2026-12-18T14:16:00+00:00",
+    "fonte": "borainvestir.b3.com.br"
+   }
   },
   {
    "ticker": "XRPH11",
@@ -5535,11 +5955,14 @@
    "gestor": "Hashdex",
    "indice_referencia": "Nasdaq XRP Reference Price Index",
    "cotacao_alternativa": {
-    "preco": 6.61,
-    "variacao_pct": -4.06,
-    "fechamento_anterior": 6.89,
-    "atualizado_em": "2026-12-18T13:54:08+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 6.58,
+    "minimo_dia": 6.53,
+    "maximo_dia": 6.68,
+    "variacao_dia_pct": -5.32,
+    "variacao_mes_pct": -20.44,
+    "variacao_ano_pct": -58.06,
+    "atualizado_em": "2026-12-18T14:16:02+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5559,11 +5982,14 @@
    "gestor": "Buena Vista",
    "indice_referencia": "NEOS Boosted S&P 500 High Income ETF",
    "cotacao_alternativa": {
-    "preco": 104.44,
-    "variacao_pct": 1.2,
-    "fechamento_anterior": 103.2,
-    "atualizado_em": "2026-12-18T13:54:08+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 103.31,
+    "minimo_dia": 103.31,
+    "maximo_dia": 105.1,
+    "variacao_dia_pct": -0.75,
+    "variacao_mes_pct": 0.15,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:16:05+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   },
   {
@@ -5574,10 +6000,13 @@
    "gestor": null,
    "indice_referencia": null,
    "cotacao_alternativa": {
-    "preco": 41.0,
-    "variacao_pct": 0.54,
-    "fechamento_anterior": 40.78,
-    "atualizado_em": "2026-12-18T13:54:09+00:00",
+    "preco": 41.14,
+    "minimo_dia": 41.0,
+    "maximo_dia": 41.26,
+    "variacao_dia_pct": -0.867,
+    "variacao_mes_pct": null,
+    "variacao_ano_pct": null,
+    "atualizado_em": "2026-12-18T14:16:07+00:00",
     "fonte": "Yahoo Finance"
    }
   },
@@ -5589,11 +6018,14 @@
    "gestor": "ITAÚ ASSET",
    "indice_referencia": "S&P Kensho Hydrogen Economy Index",
    "cotacao_alternativa": {
-    "preco": 0.0,
-    "variacao_pct": null,
-    "fechamento_anterior": null,
-    "atualizado_em": "2026-12-18T13:54:09+00:00",
-    "fonte": "Yahoo Finance"
+    "preco": 48.45,
+    "minimo_dia": 47.62,
+    "maximo_dia": 49.97,
+    "variacao_dia_pct": -1.32,
+    "variacao_mes_pct": -0.84,
+    "variacao_ano_pct": 12.62,
+    "atualizado_em": "2026-12-18T14:16:10+00:00",
+    "fonte": "borainvestir.b3.com.br"
    }
   }
  ]
