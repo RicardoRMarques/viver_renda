@@ -52,18 +52,34 @@ borainvestir (HTML, tabela <table><tbody>):
   O ticker já vem pronto na 1ª coluna (não precisa somar "11" — aqui
   aparecem também ETPs com sufixo "39", como CBTC39).
 
-Cotação alternativa (Yahoo Finance) pros ativos sem HG Brasil
+Cotação alternativa pros ativos sem HG Brasil
 --------------------------------------------------------------
 Pedido do usuário depois de testar NLFA11/LTBX11 no site: o ticker já
 aparece reconhecido (via este robô), mas a Consulta Rápida não consegue
 mostrar PREÇO nenhum, porque a fonte de cotação ao vivo do site (HG
-Brasil) não tem esses dois. O Yahoo Finance tem (confirmado testando:
-endpoint não-oficial v8/finance/chart, mesmo usado no robô de
-Reinvestimento de Dividendos), mas NÃO manda cabeçalho CORS — dá pra
-buscar de um servidor (aqui, com `requests`), mas NUNCA direto do
-navegador da pessoa (bloqueado pelo CORS/CSP). Por isso a cotação
-alternativa é coletada aqui, 1x por dia, e só consumida como dado
-estático pelo site — não em tempo real.
+Brasil) não tem esses dois.
+
+Primeira versão disso usava só o Yahoo Finance, mas o usuário reparou
+que ficava "muito pouca informação" — só preço — comparado com a própria
+página individual do ativo no borainvestir.b3.com.br (ex.:
+https://borainvestir.b3.com.br/cotacoes/etfs/LTBX11/), que já tem
+valor atual, mín/máx do dia e rentabilidade do dia/mês/ano, renderizados
+no servidor (mesmo HTML estático do resto do site, sem precisar de
+JavaScript). Por isso a ordem agora é:
+  1) borainvestir.b3.com.br/cotacoes/etfs/{ticker}/ — fonte PRINCIPAL,
+     mais rica, e é a própria B3 (mesma fonte já usada pro cadastro). Dá
+     404 limpo pro ticker que ela não lista (confirmado: alguns ETFs só
+     aparecem na API oficial, não no catálogo do borainvestir — ex.:
+     BDEV11, MUND11, SPBB11).
+  2) Yahoo Finance (query1.finance.yahoo.com/v8/finance/chart, mesmo
+     endpoint não-oficial usado no robô de Reinvestimento de
+     Dividendos) — fallback só pros tickers que o borainvestir não
+     lista, pra não perder a cobertura que ele já tinha.
+
+Nenhuma das duas libera CORS pro navegador (confirmado testando as
+duas) — por isso a cotação alternativa é sempre coletada aqui, 1x por
+dia, e só consumida como dado já pronto pelo site, nunca com uma
+chamada ao vivo do navegador.
 
 Escopo deliberadamente limitado a dois filtros, pra não disparar
 centenas de requisições inúteis por dia:
@@ -209,12 +225,62 @@ def checar_cobertura_hg_brasil(tickers):
     return cobertos
 
 
+def _num_pt(texto):
+    """'27,49' -> 27.49, '0,07%' -> 0.07, '-' / 'Não disponível' -> None —
+    número no formato pt-BR que o borainvestir usa em toda a página."""
+    texto = (texto or "").strip()
+    if not texto or texto in ("-", "—"):
+        return None
+    texto = texto.replace("%", "").strip().replace(".", "").replace(",", ".")
+    try:
+        return float(texto)
+    except ValueError:
+        return None
+
+
+def buscar_cotacao_borainvestir(ticker):
+    """Cotação alternativa pro ticker, na própria página individual do
+    ativo no borainvestir (ex.: /cotacoes/etfs/LTBX11/) — bem mais rica
+    que o Yahoo Finance (tem mín/máx do dia e rentabilidade do dia/mês/
+    ano, não só o preço). Devolve None se o borainvestir não listar esse
+    ticker (404 limpo — confirmado que nem todo ETF da API oficial está
+    no catálogo dele) ou se a página não tiver o valor atual."""
+    try:
+        resp = requests.get(f"{URL_BORAINVESTIR}{ticker}/", headers=UA_NAVEGADOR, timeout=TIMEOUT)
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        arvore = lxml.html.fromstring(resp.text)
+        campos = {}
+        for item in arvore.xpath('//li[contains(@class,"asset__info__item")]'):
+            valor, desc = item.xpath(".//span"), item.xpath(".//p")
+            if valor and desc:
+                campos[_texto(desc[0])] = _texto(valor[0])
+        preco = _num_pt(campos.get("Valor atual (R$)"))
+        if preco is None:
+            return None
+        return {
+            "preco": preco,
+            "minimo_dia": _num_pt(campos.get("Mín (dia)")),
+            "maximo_dia": _num_pt(campos.get("Máx (dia)")),
+            "variacao_dia_pct": _num_pt(campos.get("Renta. dia")),
+            "variacao_mes_pct": _num_pt(campos.get("Renta. mês")),
+            "variacao_ano_pct": _num_pt(campos.get("Renta. ano")),
+            "atualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fonte": "borainvestir.b3.com.br",
+        }
+    except requests.RequestException as e:
+        print(f"  AVISO: falha buscando cotação borainvestir de {ticker}: {e}", file=sys.stderr)
+        return None
+
+
 def buscar_cotacao_yahoo(ticker):
-    """Cotação alternativa pro ticker, via Yahoo Finance (mesmo endpoint
-    não-oficial do coletar_reinv_yahoo.py). Devolve None se o Yahoo
-    também não tiver o ativo (ele não cobre 100% dos casos nem dentro do
-    universo de ETFs de renda fixa) ou se a chamada falhar por qualquer
-    motivo — nunca propaga erro, só reporta."""
+    """Fallback pro ticker que o borainvestir não lista (ex.: BDEV11,
+    MUND11, SPBB11 — confirmado que existem na API oficial da B3 mas não
+    no catálogo do borainvestir). Mesmo endpoint não-oficial já usado no
+    coletar_reinv_yahoo.py. Devolve None se o Yahoo também não tiver o
+    ativo ou se a chamada falhar por qualquer motivo — nunca propaga
+    erro, só reporta."""
     try:
         resp = requests.get(
             URL_YAHOO_CHART.format(ticker=ticker),
@@ -228,14 +294,13 @@ def buscar_cotacao_yahoo(ticker):
         preco = meta.get("regularMarketPrice")
         if preco is None:
             return None
-        fechamento_anterior = meta.get("chartPreviousClose") or meta.get("previousClose")
-        variacao_pct = None
-        if fechamento_anterior:
-            variacao_pct = round((preco - fechamento_anterior) / fechamento_anterior * 100, 2)
         return {
             "preco": preco,
-            "variacao_pct": variacao_pct,
-            "fechamento_anterior": fechamento_anterior,
+            "minimo_dia": meta.get("regularMarketDayLow"),
+            "maximo_dia": meta.get("regularMarketDayHigh"),
+            "variacao_dia_pct": meta.get("regularMarketChangePercent"),
+            "variacao_mes_pct": None,
+            "variacao_ano_pct": None,
             "atualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "fonte": "Yahoo Finance",
         }
@@ -246,10 +311,12 @@ def buscar_cotacao_yahoo(ticker):
 
 def enriquecer_com_cotacao_alternativa(etfs):
     """Pros ETFs terminados em '11' que a HG Brasil não cobre, tenta uma
-    cotação alternativa no Yahoo Finance — é o caso real que motivou isso
-    (NLFA11, LTBX11: a HG Brasil não tem, mas são negociados normalmente).
-    Fica de fora de propósito o sufixo '39' (ETPs de criptomoeda/país,
-    bem mais nichados) — ver docstring do módulo."""
+    cotação alternativa — primeiro no borainvestir (mais rica), e só cai
+    pro Yahoo Finance se o borainvestir não listar o ticker. É o caso
+    real que motivou isso (NLFA11, LTBX11: a HG Brasil não tem, mas são
+    negociados normalmente). Fica de fora de propósito o sufixo '39'
+    (ETPs de criptomoeda/país, bem mais nichados) — ver docstring do
+    módulo."""
     candidatos = [e["ticker"] for e in etfs if e["ticker"].endswith("11")]
     if not candidatos:
         return etfs
@@ -258,14 +325,20 @@ def enriquecer_com_cotacao_alternativa(etfs):
     if not sem_cobertura:
         print("  Cobertura HG Brasil: todos os ETFs terminados em '11' já têm cotação.")
         return etfs
-    print(f"  Cobertura HG Brasil: {len(sem_cobertura)} ETFs sem cotação — tentando Yahoo Finance...")
-    cotacoes = {}
+    print(f"  Cobertura HG Brasil: {len(sem_cobertura)} ETFs sem cotação — tentando borainvestir/Yahoo Finance...")
+    cotacoes, via_yahoo = {}, 0
     for ticker in sem_cobertura:
-        cotacao = buscar_cotacao_yahoo(ticker)
+        cotacao = buscar_cotacao_borainvestir(ticker)
+        time.sleep(PAUSA_ENTRE_CHAMADAS)
+        if not cotacao:
+            cotacao = buscar_cotacao_yahoo(ticker)
+            time.sleep(PAUSA_ENTRE_CHAMADAS)
+            if cotacao:
+                via_yahoo += 1
         if cotacao:
             cotacoes[ticker] = cotacao
-        time.sleep(PAUSA_ENTRE_CHAMADAS)
-    print(f"  Yahoo Finance: {len(cotacoes)}/{len(sem_cobertura)} ETFs com cotação alternativa encontrada.")
+    print(f"  Cotação alternativa: {len(cotacoes)}/{len(sem_cobertura)} ETFs encontrados "
+          f"({len(cotacoes) - via_yahoo} via borainvestir, {via_yahoo} via Yahoo Finance).")
     for e in etfs:
         e["cotacao_alternativa"] = cotacoes.get(e["ticker"])
     return etfs
@@ -329,10 +402,12 @@ def main():
             "e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no "
             "borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é "
             "fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil. Exceção: "
-            "'cotacao_alternativa' traz um snapshot diário do Yahoo Finance (preço de fechamento "
-            "do pregão anterior, não cotação ao vivo) só para os ETFs terminados em '11' que a "
-            "HG Brasil ainda não cobre — null quando a HG Brasil já cobre o ativo ou quando nem "
-            "o Yahoo Finance o encontrou."
+            "'cotacao_alternativa' traz um snapshot diário (preço, mín/máx do dia, rentabilidade "
+            "do dia/mês/ano — não cotação ao vivo) só para os ETFs terminados em '11' que a HG "
+            "Brasil ainda não cobre, buscado na página individual do ativo no borainvestir.b3.com.br "
+            "(fonte principal) e, só quando o borainvestir não lista o ticker, no Yahoo Finance "
+            "(fallback — por isso 'fonte' varia por ativo). Null quando a HG Brasil já cobre o "
+            "ativo ou quando nenhuma das duas fontes o encontrou."
         ),
         "fontes": {
             "api_oficial": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",

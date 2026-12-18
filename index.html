@@ -10949,14 +10949,15 @@
       }
 
       // Fallback pra ETFs da B3 que a HG Brasil ainda não cobre (ex:
-      // NLFA11, LTBX11) — busca o snapshot diário do Yahoo Finance que o
+      // NLFA11, LTBX11) — busca o snapshot diário (borainvestir.b3.com.br,
+      // ou Yahoo Finance quando o borainvestir não lista o ticker) que o
       // robô coletar_etfs_b3.py já deixa pronto em data/etfs_b3.json
-      // (campo cotacao_alternativa). Nunca chama o Yahoo Finance direto
-      // do navegador: o endpoint dele não libera CORS, teria que vir de
-      // um servidor mesmo — por isso é um fetch separado desse JSON, e
-      // não uma chamada de API ao vivo. Retorna true se achou e já
-      // renderizou, false se não (ticker não está no cadastro, ou está
-      // mas sem cotacao_alternativa).
+      // (campo cotacao_alternativa). Nunca chama essas fontes direto do
+      // navegador: nenhuma libera CORS, teria que vir de um servidor
+      // mesmo — por isso é um fetch separado desse JSON, e não uma
+      // chamada de API ao vivo. Retorna true se achou e já renderizou,
+      // false se não (ticker não está no cadastro, ou está mas sem
+      // cotacao_alternativa).
       async function hgBuscarCotacaoAlternativaEtfB3(ticker) {
         try {
           const resp = await fetch('data/etfs_b3.json', { cache: 'no-store' });
@@ -10974,12 +10975,22 @@
             exchange: 'B3',
             currency: 'BRL',
             close: cot.preco,
-            percent_change: cot.variacao_pct,
+            percent_change: cot.variacao_dia_pct,
+            high: cot.maximo_dia,
+            low: cot.minimo_dia,
           };
+          const linhasExtras = [];
+          if (typeof cot.variacao_mes_pct === 'number') {
+            linhasExtras.push({ label: 'Rentabilidade (mês)', valor: `${cot.variacao_mes_pct.toFixed(2)}%` });
+          }
+          if (typeof cot.variacao_ano_pct === 'number') {
+            linhasExtras.push({ label: 'Rentabilidade (ano)', valor: `${cot.variacao_ano_pct.toFixed(2)}%` });
+          }
           hgUltimoAtivoConsultado = { symbol: ticker };
           atualizarBotaoFavoritarEstado();
           hgRenderizarAtivoTwelveData(objetoCard, null, {
-            badgeFonte: 'ETF da B3 · Yahoo Finance',
+            badgeFonte: cot.fonte === 'Yahoo Finance' ? 'ETF da B3 · Yahoo Finance' : 'ETF da B3 · borainvestir (B3)',
+            linhasExtras,
           });
           return true;
         } catch (e) {
@@ -11078,6 +11089,11 @@
                 <span>Dividend Yield</span>
                 <strong>${hgFormatNumero(dividendYield)}%</strong>
               </div>` : ''}
+              ${(opcoes.linhasExtras || []).map(l => `
+              <div>
+                <span>${l.label}</span>
+                <strong>${l.valor}</strong>
+              </div>`).join('')}
             </div>
           </div>`;
 
