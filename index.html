@@ -1469,7 +1469,10 @@
     .glossario-az-btn[data-letra="todos"] { width: auto; padding: 0 10px; }
     .glossario-az-btn:disabled { opacity: 0.3; cursor: default; }
     .glossario-az-btn:disabled:hover { border-color: var(--border); color: var(--muted); }
-    .glossario-lista { max-height: 55vh; overflow-y: auto; }
+    /* Antes era `max-height:55vh; overflow-y:auto` — caixa com rolagem
+       própria, mesmo padrão já corrigido nos modais e no Tesouro Direto
+       (PR #199-203): agora a lista cresce com o modal e quem rola é o
+       .calc-overlay (barra única, nativa do navegador). */
     .glossario-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
     .glossario-item:last-child { border-bottom: none; }
     .glossario-termo { font-weight: 700; font-size: 0.92rem; color: var(--primary); margin-bottom: 4px; }
