@@ -4558,6 +4558,16 @@
       font-family: inherit; font-size: 0.95rem; padding: 8px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--deep); color: var(--text);
     }
+    /* Campo "Saldo (R$)" das tabelas de CRI/CRA — reportado pelo usuário
+       com print: sem nenhuma regra própria, o input ficava com o estilo
+       padrão branco do navegador, destoando do tema escuro do resto do
+       site (incluindo do próprio campo "Saldo bruto atual" do simulador
+       de cupom, que já tinha essa estilização). Mesma aparência do
+       .cupom-grid input acima. */
+    .cri-input-saldo, .cra-input-saldo {
+      font-family: inherit; font-size: 0.9rem; padding: 6px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--deep); color: var(--text);
+    }
     .cupom-resultado { display: flex; flex-direction: column; gap: 8px; }
     .cupom-resultado > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; color: var(--muted); }
     .cupom-resultado > div strong { color: var(--text); font-family: 'IBM Plex Mono', monospace; }
