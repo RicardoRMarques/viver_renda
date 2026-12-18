@@ -10849,6 +10849,22 @@
             statusEl.textContent = `Não encontrei dados do ${digitado} agora. Tente novamente em instantes.`;
             return;
           }
+          // Padrão B3: 4 letras + 1 ou 2 dígitos (ex: PETR4, NLFA11,
+          // LTBX11) — símbolo da TwelveData nunca tem esse formato (ações
+          // americanas não terminam em dígito). Um ticker nesse formato
+          // que a HG Brasil não achou é claramente um ativo da B3 que ela
+          // ainda não indexou (foi exatamente o caso de NLFA11/LTBX11,
+          // reais e negociados, mas de fora do universo dela) — tentar a
+          // TwelveData aqui é certeza de erro, só queima a cota de API
+          // (rate limit baixo no plano free) e mostra uma mensagem de erro
+          // sem nenhum sentido ("faltam créditos da TwelveData") pra quem
+          // digitou um ticker brasileiro.
+          if (/^[A-Z]{4}\d{1,2}$/.test(digitado)) {
+            statusEl.className = 'hg-status erro';
+            statusEl.textContent = `"${digitado}" parece um ativo da B3, mas a HG Brasil (nossa fonte de cotação) ainda não tem dados dele — não dá pra consultar o preço agora. O cadastro dela é atualizado aos poucos; tente de novo daqui a uns dias.`;
+            return;
+          }
+
           // Não é ticker da B3 — tenta como Stock/ETF internacional via
           // TwelveData antes de desistir de vez.
           const achouTwelveData = await hgBuscarTwelveData(digitado);
