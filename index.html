@@ -9522,6 +9522,19 @@
             <input type="number" id="carteiraLCustos" placeholder="Custos (opcional)" min="0" step="0.01" aria-label="Custos (corretagem, emolumentos...)" />
             <button type="button" class="hg-btn" id="carteiraLBtn">+ Lançar</button>
           </div>
+          <div class="ap-lanc-barra">
+            <button type="button" class="cmp-btn-secundario" id="carteiraLBtnColar" aria-expanded="false"><svg class="ap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><line x1="8" y1="11" x2="16" y2="11"></line><line x1="8" y1="15" x2="13" y2="15"></line></svg> Colar da planilha</button>
+          </div>
+          <div id="carteiraLColarBox" class="ap-colar" hidden>
+            <label for="carteiraLColarTexto">Na aba <strong>Compras &amp; Vendas</strong> da planilha, selecione a linha de cabeçalho
+              (<em>DATA, OPERAÇÃO, ATIVO, SETOR, QUANTIDADE, PREÇO UNITÁRIO…</em>) junto com as linhas das operações,
+              copie e cole aqui. As colunas calculadas da planilha (subtotal, preço médio…) são ignoradas — o site refaz as contas.</label>
+            <textarea id="carteiraLColarTexto" rows="5" placeholder="DATA        OPERAÇÃO  ATIVO   SETOR  QUANTIDADE  PREÇO UNITÁRIO&#10;01/01/2024  COMPRA    BTAL11  AGRO   226         R$ 90,02&#10;01/01/2024  COMPRA    MXRF11  PAPEL  514         R$ 10,04&#10;31/07/2024  VENDA     VINO11  LAJES  845         R$ 6,19"></textarea>
+            <div class="cmp-acoes-linha">
+              <button type="button" class="hg-btn" id="carteiraLColarAplicar">Lançar estas operações</button>
+              <label class="ap-check" style="margin:0;"><input type="checkbox" id="carteiraLColarSubstituir" /> <span>Substituir todos os lançamentos</span></label>
+            </div>
+          </div>
           <div class="cmp-tabela-wrap ap-lanc-wrap" id="carteiraLWrap" hidden>
             <table class="cmp-tabela ap-tabela" id="carteiraLTabela"></table>
           </div>
@@ -14163,6 +14176,73 @@
         }
       }
 
+      // Colar da planilha (Compras & Vendas) — reaproveita o MESMO parser
+      // já testado da Calculadora de Aportes (window.vrLerLancamentosAporte),
+      // só muda o que fazer com cada lançamento depois de ler: aqui vira
+      // um item de carteiraLancamentos (campo "custos" único, sem IRRF —
+      // a Carteira de Rendimentos não rastreia IRRF, só o necessário pra
+      // reconstruir quantidade/custo). Cada ticker novo (que a carteira
+      // ainda não conhece) precisa ser hidratado na HG Brasil primeiro
+      // (mesma exigência do "+Lançar" avulso) — por isso o status fica
+      // "Lançando..." enquanto isso roda, ticker por ticker.
+      async function carteiraColarLancamentos() {
+        const campoTexto = document.getElementById('carteiraLColarTexto');
+        const btn = document.getElementById('carteiraLColarAplicar');
+        const novos = typeof window.vrLerLancamentosAporte === 'function' ? window.vrLerLancamentosAporte(campoTexto.value) : [];
+        if (!novos.length) {
+          statusEl.className = 'hg-status erro';
+          statusEl.textContent = 'Não reconheci nenhuma operação. Copie junto a linha de cabeçalho (DATA, OPERAÇÃO, ATIVO, QUANTIDADE, PREÇO UNITÁRIO…).';
+          return;
+        }
+        const substituir = document.getElementById('carteiraLColarSubstituir').checked;
+        if (substituir && carteiraLancamentos.length && !confirm(`Apagar os ${carteiraLancamentos.length} lançamentos atuais e usar só os colados?`)) return;
+        if (substituir) carteiraLancamentos = [];
+
+        btn.disabled = true;
+        statusEl.className = 'hg-status';
+        statusEl.textContent = 'Lançando operações...';
+        try {
+          const semTicker = new Set();
+          const tickersUnicos = [...new Set(novos.map(n => n.ticker))];
+          for (const ticker of tickersUnicos) {
+            if (carteira.find(x => x.ticker === ticker)) continue;
+            const ok = await buscarEEmpilhar(ticker, 0);
+            if (!ok) semTicker.add(ticker);
+          }
+
+          const chave = (l) => [l.data, l.op, l.ticker, l.qtd, Number(l.preco).toFixed(4)].join('|');
+          const existentes = new Set(carteiraLancamentos.map(chave));
+          let add = 0, rep = 0;
+          novos.forEach(n => {
+            if (semTicker.has(n.ticker)) return;
+            if (existentes.has(chave(n))) { rep++; return; }
+            const item = carteira.find(x => x.ticker === n.ticker);
+            carteiraLancamentos.push({
+              id: carteiraNovoId(), data: n.data, op: n.op, ticker: n.ticker,
+              kind: item ? item.kind : 'stock', qtd: n.qtd, preco: n.preco,
+              custos: (n.taxas || 0) + (n.irrf || 0), ordem: carteiraLancamentos.length,
+            });
+            add++;
+          });
+
+          campoTexto.value = '';
+          document.getElementById('carteiraLColarBox').hidden = true;
+          document.getElementById('carteiraLBtnColar').setAttribute('aria-expanded', 'false');
+          await carteiraAposMudarLanc();
+
+          const partes = [`${add} operação(ões) lançada(s)`];
+          if (rep) partes.push(`${rep} já estavam lançadas e foram ignoradas`);
+          if (semTicker.size) partes.push(`${semTicker.size} ativo(s) não encontrado(s): ${[...semTicker].join(', ')}`);
+          statusEl.className = semTicker.size ? 'hg-status atencao' : 'hg-status';
+          statusEl.textContent = partes.join('; ') + '.';
+        } catch (e) {
+          statusEl.className = 'hg-status erro';
+          statusEl.textContent = 'Não foi possível lançar essas operações agora. Tente novamente.';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
       function carteiraLancCarregarLocal() {
         try {
           const lista = JSON.parse(localStorage.getItem(CARTEIRA_LANC_LOCAL_KEY));
@@ -14200,6 +14280,13 @@
 
       document.getElementById('carteiraLBtn')?.addEventListener('click', carteiraLancar);
       document.getElementById('carteiraLPreco')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); carteiraLancar(); } });
+      document.getElementById('carteiraLBtnColar')?.addEventListener('click', () => {
+        const box = document.getElementById('carteiraLColarBox');
+        box.hidden = !box.hidden;
+        document.getElementById('carteiraLBtnColar').setAttribute('aria-expanded', String(!box.hidden));
+        if (!box.hidden) document.getElementById('carteiraLColarTexto').focus();
+      });
+      document.getElementById('carteiraLColarAplicar')?.addEventListener('click', carteiraColarLancamentos);
 
       function abrirModal() {
         overlay.hidden = false;
