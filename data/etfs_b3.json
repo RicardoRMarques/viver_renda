@@ -1,10 +1,10 @@
 {
- "_leia_me": "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API oficial de fundos listados da B3 (typeFund=ETF) e a página pública de cotações do borainvestir.b3.com.br (o portal de educação do investidor da própria B3). Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil (ou, quando ela não tiver o ativo, não há cotação ao vivo disponível no site hoje).",
+ "_leia_me": "Cadastro de ETFs negociados na B3, de DUAS fontes fundidas pelo ticker: a API oficial de fundos listados da B3 (typeFund=ETF) e a página pública de cotações do borainvestir.b3.com.br (o portal de educação do investidor da própria B3). Nenhuma das duas sozinha é completa — por isso a fusão. 'classe_ativo', 'gestor' e 'indice_referencia' só vêm preenchidos para os ativos que aparecem no borainvestir. Alimenta só a sugestão de autocomplete de ticker do site — não é fonte de cotação, preço nem dividendo: isso continua vindo da HG Brasil. Exceção: 'cotacao_alternativa' traz um snapshot diário do Yahoo Finance (preço de fechamento do pregão anterior, não cotação ao vivo) só para os ETFs terminados em '11' que a HG Brasil ainda não cobre — null quando a HG Brasil já cobre o ativo ou quando nem o Yahoo Finance o encontrou.",
  "fontes": {
   "api_oficial": "https://sistemaswebb3-listados.b3.com.br/fundsListedPage/ETF",
   "borainvestir": "https://borainvestir.b3.com.br/cotacoes/etfs/"
  },
- "atualizado_em": "2026-12-18T13:17:11+00:00",
+ "atualizado_em": "2026-12-18T13:54:09+00:00",
  "total": 549,
  "etfs": [
   {
@@ -13,7 +13,14 @@
    "nome": "GALAPAGOS TEVA ITBR TESOURO PRÉ FIXADO 3 ANOS FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "GALAPAGOS CAPITAL INVESTIMENTOS E PARTICIPAÇÕES LTDA.",
-   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 3 anos"
+   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 3 anos",
+   "cotacao_alternativa": {
+    "preco": 54.96,
+    "variacao_pct": 0.83,
+    "fechamento_anterior": 54.51,
+    "atualizado_em": "2026-12-18T13:53:34+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "5PRE11",
@@ -21,7 +28,14 @@
    "nome": "IT NOW TEVA ITBR PRÉ 5 ANOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Itaú",
-   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 5 Anos"
+   "indice_referencia": "Índice Teva ITBR Tesouro Pré Fixado 5 Anos",
+   "cotacao_alternativa": {
+    "preco": 53.94,
+    "variacao_pct": 1.26,
+    "fechamento_anterior": 53.27,
+    "atualizado_em": "2026-12-18T13:53:34+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "AADA39",
@@ -29,7 +43,8 @@
    "nome": "21SHARES CARDANO ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares Cardano ETP"
+   "indice_referencia": "21Shares Cardano ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ABGD39",
@@ -37,7 +52,8 @@
    "nome": "Abrdn Physical Gold Shares ETF",
    "classe_ativo": "Commodities",
    "gestor": "Aberdeen",
-   "indice_referencia": "LBMA Gold Price"
+   "indice_referencia": "LBMA Gold Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ABTC11",
@@ -45,7 +61,14 @@
    "nome": "BTG PACTUAL TEVA BITCOIN FEAR",
    "classe_ativo": "Cripto",
    "gestor": "BTG",
-   "indice_referencia": "Teva Bitcoin Fear Arbitrage"
+   "indice_referencia": "Teva Bitcoin Fear Arbitrage",
+   "cotacao_alternativa": {
+    "preco": 82.89,
+    "variacao_pct": -5.36,
+    "fechamento_anterior": 87.58,
+    "atualizado_em": "2026-12-18T13:53:34+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "ACWI11",
@@ -53,7 +76,8 @@
    "nome_curto": "XPETFACWI",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI ACWI"
+   "indice_referencia": "MSCI ACWI",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ACWX39",
@@ -61,7 +85,8 @@
    "nome": "iShares MSCI ACWI ex U.S. ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI ex U.S."
+   "indice_referencia": "MSCI ACWI ex U.S.",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AETH39",
@@ -69,7 +94,8 @@
    "nome": "21SHARES ETHEREUM STAKING ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares Ethereum Staking ETP"
+   "indice_referencia": "21Shares Ethereum Staking ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AGRI11",
@@ -77,7 +103,8 @@
    "nome_curto": "BB ETF IAGRO",
    "classe_ativo": "Ações",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "IAGRO B3"
+   "indice_referencia": "IAGRO B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ALUG11",
@@ -85,7 +112,8 @@
    "nome_curto": "INVESTO ALUG",
    "classe_ativo": "Imobiliário",
    "gestor": "Investo",
-   "indice_referencia": "MSCI US IMI Real Estate 25/50 Index"
+   "indice_referencia": "MSCI US IMI Real Estate 25/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ANGV39",
@@ -93,7 +121,8 @@
    "nome": "VanEck Fallen Angel High Yield Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "VanEck",
-   "indice_referencia": "ICE US Fallen Angel High Yield 10% Constrained Index"
+   "indice_referencia": "ICE US Fallen Angel High Yield 10% Constrained Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AREA11",
@@ -101,7 +130,14 @@
    "nome": "BTG PACTUAL TEVA AUVP RENDA AUTOMÁTICA ITBR IPCA RENDIMENTO FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Teva ITBR IPCA Rendimento"
+   "indice_referencia": "Teva ITBR IPCA Rendimento",
+   "cotacao_alternativa": {
+    "preco": 109.08,
+    "variacao_pct": 0.46,
+    "fechamento_anterior": 108.58,
+    "atualizado_em": "2026-12-18T13:53:34+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "ARGE11",
@@ -109,7 +145,8 @@
    "nome_curto": "INVESTOARGE",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "MarketVector US Listed Argentina Index Global Exposure"
+   "indice_referencia": "MarketVector US Listed Argentina Index Global Exposure",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ARGT39",
@@ -117,7 +154,8 @@
    "nome": "Global X MSCI Argentina ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "MSCI All Argentina 25/50"
+   "indice_referencia": "MSCI All Argentina 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ASIA11",
@@ -125,7 +163,8 @@
    "nome": "TREND ETF MSCI Asia ex-Japão Fundo Investimento no Exterior",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI AC Asia ex Japan"
+   "indice_referencia": "MSCI AC Asia ex Japan",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AUPO11",
@@ -133,7 +172,14 @@
    "nome": "BTG PACTUAL TEVA AUVP ITBR LIQUIDEZ FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG",
-   "indice_referencia": "Índice Teva ITBR Liquidez"
+   "indice_referencia": "Índice Teva ITBR Liquidez",
+   "cotacao_alternativa": {
+    "preco": 113.94,
+    "variacao_pct": 0.21,
+    "fechamento_anterior": 113.7,
+    "atualizado_em": "2026-12-18T13:53:35+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "AURO11",
@@ -141,7 +187,8 @@
    "nome_curto": "ETF BV AURO",
    "classe_ativo": "Commodities",
    "gestor": "Buena Vista Gestora de Recursos LTDA",
-   "indice_referencia": "NEOS Gold High Income BR"
+   "indice_referencia": "NEOS Gold High Income BR",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AUVP11",
@@ -149,7 +196,8 @@
    "nome_curto": "BTGTEVA AUVP",
    "classe_ativo": "Ações e Units",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "Índice Teva Ações Fundamentos IAFD"
+   "indice_referencia": "Índice Teva Ações Fundamentos IAFD",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "AXRP39",
@@ -157,7 +205,8 @@
    "nome": "21SHARES XRP ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares XRP ETP"
+   "indice_referencia": "21Shares XRP ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "B3BR11",
@@ -165,7 +214,8 @@
    "nome_curto": "IT NOW B3BR+",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Ibovespa B3 BR+"
+   "indice_referencia": "Ibovespa B3 BR+",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "B5MB11",
@@ -173,7 +223,14 @@
    "nome": "ETF BRADESCO IMA-B5",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "IMA-B5+"
+   "indice_referencia": "IMA-B5+",
+   "cotacao_alternativa": {
+    "preco": 141.07,
+    "variacao_pct": 1.27,
+    "fechamento_anterior": 139.3,
+    "atualizado_em": "2026-12-18T13:53:35+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "B5P211",
@@ -181,7 +238,14 @@
    "nome": "IT NOW IMA-B5 P2 FUNDO DE INDICE RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "IMA-B5 P2"
+   "indice_referencia": "IMA-B5 P2",
+   "cotacao_alternativa": {
+    "preco": 116.99,
+    "variacao_pct": 0.55,
+    "fechamento_anterior": 116.35,
+    "atualizado_em": "2026-12-18T13:53:35+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BAAX39",
@@ -189,7 +253,8 @@
    "nome": "ISHARES MSCI ALL COUNTRY ASIA EX JAPAN ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI AC Asia ex Japan"
+   "indice_referencia": "MSCI AC Asia ex Japan",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BACW39",
@@ -197,7 +262,8 @@
    "nome": "ISHARES MSCI ACWI ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI"
+   "indice_referencia": "MSCI ACWI",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAER39",
@@ -205,7 +271,8 @@
    "nome": "iShares US Aerospace & Defense ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Aerospace & Defense"
+   "indice_referencia": "Dow Jones U.S. Select Aerospace & Defense",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAGG39",
@@ -213,7 +280,8 @@
    "nome": "iShares Core U.S. Aggregate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg US Aggregate Bond Index"
+   "indice_referencia": "Bloomberg US Aggregate Bond Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAGY39",
@@ -221,7 +289,8 @@
    "nome": "WisdomTree Yield Enhanced US Aggregate Bond Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "WisdomTree Asset Management Inc",
-   "indice_referencia": "Bloomberg U.S. Aggregate Enhanced Yield Index"
+   "indice_referencia": "Bloomberg U.S. Aggregate Enhanced Yield Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAIQ39",
@@ -229,7 +298,8 @@
    "nome": "Global X Artificial Intelligence & Technology ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Artificial Intelligence & Big Data Index"
+   "indice_referencia": "Indxx Artificial Intelligence & Big Data Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAIR39",
@@ -237,7 +307,8 @@
    "nome": "First Trust RBA American Industrial Renaissance ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Richard Bernstein Advisors American Industrial Renaissance"
+   "indice_referencia": "Richard Bernstein Advisors American Industrial Renaissance",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAOA39",
@@ -245,7 +316,8 @@
    "nome": "iShares Core Aggressive Allocation ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Target Risk Aggressive Index"
+   "indice_referencia": "S&P Target Risk Aggressive Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAOK39",
@@ -253,7 +325,8 @@
    "nome": "iShares Core Conservative Allocation ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Target Risk Conservative Index"
+   "indice_referencia": "S&P Target Risk Conservative Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAOM39",
@@ -261,7 +334,8 @@
    "nome": "iShares Core Moderate Allocation ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Target Risk Moderate Index"
+   "indice_referencia": "S&P Target Risk Moderate Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BAOR39",
@@ -269,7 +343,8 @@
    "nome": "iShares Core Growth Allocation ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Target Risk Growth Index"
+   "indice_referencia": "S&P Target Risk Growth Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BARY39",
@@ -277,7 +352,8 @@
    "nome": "iShares Future AI & Tech ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Morningstar Global Artificial Intelligence Select Index"
+   "indice_referencia": "Morningstar Global Artificial Intelligence Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BASK39",
@@ -285,7 +361,8 @@
    "nome": "21Shares Crypto Basket Index ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares Crypto Basket Index ETP"
+   "indice_referencia": "21Shares Crypto Basket Index ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBAJ39",
@@ -293,7 +370,8 @@
    "nome": "JPMorgan BetaBuilders Dev Asia Pacific-ex JPN ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar Developed Asia Pacific ex-Japan Target Market Exposure Index"
+   "indice_referencia": "MorningStar Developed Asia Pacific ex-Japan Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBCN39",
@@ -301,7 +379,8 @@
    "nome": "JPMorgan BetaBuilders Canada ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar Canada Target Market Exposure Index"
+   "indice_referencia": "MorningStar Canada Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBER39",
@@ -309,7 +388,8 @@
    "nome": "JPMorgan BetaBuilders Europe ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar Developed Europe Target Market Exposure Index"
+   "indice_referencia": "MorningStar Developed Europe Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBGR39",
@@ -317,7 +397,8 @@
    "nome": "iShares USD Green Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg MSCI USD Green Bond Select Index"
+   "indice_referencia": "Bloomberg MSCI USD Green Bond Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBIL39",
@@ -325,7 +406,8 @@
    "nome": "JPMorgan BetaBuilders International Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar Developed Markets ex-North America Target Market Exposure Index"
+   "indice_referencia": "MorningStar Developed Markets ex-North America Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBJP39",
@@ -333,7 +415,8 @@
    "nome": "JPMorgan BetaBuilders Japan ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar Japan Target Market Exposure Index"
+   "indice_referencia": "MorningStar Japan Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBMR39",
@@ -341,7 +424,8 @@
    "nome": "JPMorgan BetaBuilders MSCI US REIT ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MSCI US REIT Custom Capped Index"
+   "indice_referencia": "MSCI US REIT Custom Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBOI11",
@@ -349,7 +433,8 @@
    "nome_curto": "BB ETF BOI G",
    "classe_ativo": "Commodities",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "Índice Futuro de Boi Gordo B3"
+   "indice_referencia": "Índice Futuro de Boi Gordo B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBOV11",
@@ -357,7 +442,8 @@
    "nome_curto": "BB ETF IBOV",
    "classe_ativo": "Ações",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBSD11",
@@ -365,7 +451,8 @@
    "nome_curto": "BB ETF SP DV",
    "classe_ativo": "Ações",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "S&P Dividendos Brasil"
+   "indice_referencia": "S&P Dividendos Brasil",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBUG39",
@@ -373,7 +460,8 @@
    "nome": "Global X Cybersecurity ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Cybersecurity Index"
+   "indice_referencia": "Indxx Cybersecurity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BBUS39",
@@ -381,7 +469,8 @@
    "nome": "JPMorgan BetaBuilders US Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar US Target Market Exposure Index"
+   "indice_referencia": "MorningStar US Target Market Exposure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCAT39",
@@ -389,7 +478,8 @@
    "nome": "Global X S&P 500 Catholic Values ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "S&P Catholic Values Index"
+   "indice_referencia": "S&P Catholic Values Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCHA39",
@@ -397,7 +487,8 @@
    "nome": "Xtrackers MSCI China UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI China Net Total Return USD Index"
+   "indice_referencia": "MSCI China Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCHI39",
@@ -405,7 +496,8 @@
    "nome": "ISHARES MSCI CHINA ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI China"
+   "indice_referencia": "MSCI China",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCHQ39",
@@ -413,7 +505,8 @@
    "nome": "Global X MSCI China Consumer Discretionary ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "MSCI China Consumer Discretionary 10/50 Index"
+   "indice_referencia": "MSCI China Consumer Discretionary 10/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCIC11",
@@ -421,7 +514,8 @@
    "nome_curto": "B INDEX CICL",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "Morningstar Brazil Cyclical Sectors Equal Weighted Select Index"
+   "indice_referencia": "Morningstar Brazil Cyclical Sectors Equal Weighted Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCIR39",
@@ -429,7 +523,8 @@
    "nome": "First Trust Nasdaq Cybersecurity ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq CTA Cybersecurity Index"
+   "indice_referencia": "Nasdaq CTA Cybersecurity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCLO39",
@@ -437,7 +532,8 @@
    "nome": "Global X Cloud Computing ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Global Cloud Computing Index"
+   "indice_referencia": "Indxx Global Cloud Computing Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCNY39",
@@ -445,7 +541,8 @@
    "nome": "iShares MSCI China A ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI China A Inclusion Index"
+   "indice_referencia": "MSCI China A Inclusion Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCOM39",
@@ -453,7 +550,8 @@
    "nome": "iShares GSCI Commodity Dynamic Roll Strategy ETF",
    "classe_ativo": "Commodities",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P GSCI Dynamic Roll (USD) Total Return Index"
+   "indice_referencia": "S&P GSCI Dynamic Roll (USD) Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCPX39",
@@ -461,7 +559,8 @@
    "nome": "Global X Copper Miners ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global Copper Miners Total Return Index"
+   "indice_referencia": "Solactive Global Copper Miners Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCRB39",
@@ -469,7 +568,8 @@
    "nome": "iShares MSCI ACWI Low Carbon Target ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI Low Carbon Target Index"
+   "indice_referencia": "MSCI ACWI Low Carbon Target Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCRP39",
@@ -477,7 +577,8 @@
    "nome": "PIMCO Investment Grade Corp Bond Index Exchange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA US Corporate Index"
+   "indice_referencia": "ICE BofA US Corporate Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCTE39",
@@ -485,7 +586,8 @@
    "nome": "Global X CleanTech ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Global CleanTech Index"
+   "indice_referencia": "Indxx Global CleanTech Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BCWV39",
@@ -493,7 +595,8 @@
    "nome": "iShares MSCI Global Min Vol Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI All Country World Minimum Volatility"
+   "indice_referencia": "MSCI All Country World Minimum Volatility",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDAP11",
@@ -501,7 +604,14 @@
    "nome": "BB ETF Índice DAP5 B3 Fundo de Índice",
    "classe_ativo": "Renda Fixa",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "Índice DAP5 B3"
+   "indice_referencia": "Índice DAP5 B3",
+   "cotacao_alternativa": {
+    "preco": 13.83,
+    "variacao_pct": 1.54,
+    "fechamento_anterior": 13.62,
+    "atualizado_em": "2026-12-18T13:53:36+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BDEF11",
@@ -509,7 +619,8 @@
    "nome_curto": "B INDEX DEFE",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "Morningstar Brazil Defensive Sectors Equal Weighted Select Index"
+   "indice_referencia": "Morningstar Brazil Defensive Sectors Equal Weighted Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDEV11",
@@ -517,7 +628,14 @@
    "nome_curto": "B INDEX BDEV",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 99.85,
+    "variacao_pct": -0.24,
+    "fechamento_anterior": 100.09,
+    "atualizado_em": "2026-12-18T13:53:36+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BDOM11",
@@ -525,7 +643,8 @@
    "nome_curto": "INVESTO BDOM",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "Market Vector Brazil Domestic Exposure (BRL) Index"
+   "indice_referencia": "Market Vector Brazil Domestic Exposure (BRL) Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDRE39",
@@ -533,7 +652,8 @@
    "nome": "JPMorgan Diversified Return US SmallCap Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan Diversified Factor US Small Cap Equity Index"
+   "indice_referencia": "JP Morgan Diversified Factor US Small Cap Equity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDRI39",
@@ -541,7 +661,8 @@
    "nome": "Global X Autonomous & Electric Vehicles ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Autonomous & Electric Vehicles Index"
+   "indice_referencia": "Solactive Autonomous & Electric Vehicles Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDVD39",
@@ -549,7 +670,8 @@
    "nome": "Global X SuperDividend US ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx SuperDividend® U.S. Low Volatility Index"
+   "indice_referencia": "Indxx SuperDividend® U.S. Low Volatility Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDVE39",
@@ -557,7 +679,8 @@
    "nome": "iShares Emerging Markets Dividend ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones Emerging Markets Select Dividend Index"
+   "indice_referencia": "Dow Jones Emerging Markets Select Dividend Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BDVY39",
@@ -565,7 +688,8 @@
    "nome": "ISHARES SELECT DIVIDEND ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Dividend"
+   "indice_referencia": "Dow Jones U.S. Select Dividend",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEAG39",
@@ -573,7 +697,8 @@
    "nome": "iShares ESG Aware US Aggregate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg Barclays MSCI US Aggregate ESG Focus Index (USD)"
+   "indice_referencia": "Bloomberg Barclays MSCI US Aggregate ESG Focus Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BECH39",
@@ -581,7 +706,8 @@
    "nome": "ISHARES MSCI CHILE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Chile IMI 25/50 Index"
+   "indice_referencia": "MSCI Chile IMI 25/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEDC39",
@@ -589,7 +715,8 @@
    "nome": "Global X Telemedicine & Digital Health ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Telemedicine & Digital Health Index"
+   "indice_referencia": "Solactive Telemedicine & Digital Health Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEEM39",
@@ -597,7 +724,8 @@
    "nome": "ISHARES MSCI EMERGING MARKETS ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Emerging Markets"
+   "indice_referencia": "MSCI Emerging Markets",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEFA39",
@@ -605,7 +733,8 @@
    "nome": "ISHARES MSCI EAFE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE"
+   "indice_referencia": "MSCI EAFE",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEFG39",
@@ -613,7 +742,8 @@
    "nome": "iShares MSCI EAFE Growth ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE Growth"
+   "indice_referencia": "MSCI EAFE Growth",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEFV39",
@@ -621,7 +751,8 @@
    "nome": "iShares MSCI EAFE Value ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE Value"
+   "indice_referencia": "MSCI EAFE Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEGD39",
@@ -629,7 +760,8 @@
    "nome": "ISHARES ESG AWARE MSCI EAFE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE Extended ESG Focus"
+   "indice_referencia": "MSCI EAFE Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEGE39",
@@ -637,7 +769,8 @@
    "nome": "ISHARES ESG AWARE MSCI EM ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus"
+   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEGU39",
@@ -645,7 +778,8 @@
    "nome": "ISHARES ESG AWARE MSCI USA ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Extended ESG Focus"
+   "indice_referencia": "MSCI USA Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEIS39",
@@ -653,7 +787,8 @@
    "nome": "iShares MSCI Israel ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Israel"
+   "indice_referencia": "MSCI Israel",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEMC39",
@@ -661,7 +796,8 @@
    "nome": "iShares MSCI Emerging Markets ex China ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Emerging Markets ex China Index"
+   "indice_referencia": "MSCI Emerging Markets ex China Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEME39",
@@ -669,7 +805,8 @@
    "nome": "Xtrackers MSCI Emerging Markets UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI Emerging Net Total Return USD Index"
+   "indice_referencia": "MSCI Emerging Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEMV39",
@@ -677,7 +814,8 @@
    "nome": "iShares MSCI Emerging Markets Min Vol Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Emerging Markets Minimum Volatility"
+   "indice_referencia": "MSCI Emerging Markets Minimum Volatility",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEPP39",
@@ -685,7 +823,8 @@
    "nome": "iShares MSCI Pacific ex Japan ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Pacific ex-Japan Index"
+   "indice_referencia": "MSCI Pacific ex-Japan Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEPU39",
@@ -693,7 +832,8 @@
    "nome": "iShares MSCI Peru and Global Exposure ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Peru and Global Exposure"
+   "indice_referencia": "MSCI Peru and Global Exposure",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEQW39",
@@ -701,7 +841,8 @@
    "nome": "Xtrackers S&P 500 Equal Weight UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "S&P 500 Equal Weight Net Total Return"
+   "indice_referencia": "S&P 500 Equal Weight Net Total Return",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BERU39",
@@ -709,7 +850,8 @@
    "nome": "iShares MSCI Russia ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Russia 25/50 Index"
+   "indice_referencia": "MSCI Russia 25/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEST11",
@@ -717,7 +859,8 @@
    "nome_curto": "INVESTOBEST",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index"
+   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEUA39",
@@ -725,7 +868,8 @@
    "nome": "Xtrackers MSCI USA UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI USA Net Total Return USD Index"
+   "indice_referencia": "MSCI USA Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEUF39",
@@ -733,7 +877,8 @@
    "nome": "iShares MSCI Europe Financials ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Europe Financials Index"
+   "indice_referencia": "MSCI Europe Financials Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEUR39",
@@ -741,7 +886,8 @@
    "nome": "Xtrackers MSCI Europe UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI Europe Net Total Return USD Index"
+   "indice_referencia": "MSCI Europe Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEUW39",
@@ -749,7 +895,8 @@
    "nome": "ISHARES MSCI USA EQUAL WEIGHTED ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Equal Weighted Index"
+   "indice_referencia": "MSCI USA Equal Weighted Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWA39",
@@ -757,7 +904,8 @@
    "nome": "iShares MSCI Australia ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Australia"
+   "indice_referencia": "MSCI Australia",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWC39",
@@ -765,7 +913,8 @@
    "nome": "iShares MSCI Canada ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Canada Custom Capped"
+   "indice_referencia": "MSCI Canada Custom Capped",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWD39",
@@ -773,7 +922,8 @@
    "nome": "iShares MSCI Sweden ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Sweden"
+   "indice_referencia": "MSCI Sweden",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWG39",
@@ -781,7 +931,8 @@
    "nome": "ISHARES MSCI GERMANY ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Germany"
+   "indice_referencia": "MSCI Germany",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWH39",
@@ -789,7 +940,8 @@
    "nome": "ISHARES MSCI HONG KONG ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Hong Kong 25/50"
+   "indice_referencia": "MSCI Hong Kong 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWI39",
@@ -797,7 +949,8 @@
    "nome": "iShares MSCI Italy ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Italy"
+   "indice_referencia": "MSCI Italy",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWJ39",
@@ -805,7 +958,8 @@
    "nome": "ISHARES MSCI JAPAN ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Japan"
+   "indice_referencia": "MSCI Japan",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWL39",
@@ -813,7 +967,8 @@
    "nome": "iShares MSCI Switzerland ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Switzerland 25/50"
+   "indice_referencia": "MSCI Switzerland 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWM39",
@@ -821,7 +976,8 @@
    "nome": "iShares MSCI Malaysia ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Malaysia"
+   "indice_referencia": "MSCI Malaysia",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWN39",
@@ -829,7 +985,8 @@
    "nome": "iShares MSCI Netherlands ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Netherlands"
+   "indice_referencia": "MSCI Netherlands",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWO39",
@@ -837,7 +994,8 @@
    "nome": "iShares MSCI Austria ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Austria IMI 25/50"
+   "indice_referencia": "MSCI Austria IMI 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWP39",
@@ -845,7 +1003,8 @@
    "nome": "ISHARES MSCI SPAIN ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Spain 25/50"
+   "indice_referencia": "MSCI Spain 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWQ39",
@@ -853,7 +1012,8 @@
    "nome": "iShares MSCI France ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI France"
+   "indice_referencia": "MSCI France",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWS39",
@@ -861,7 +1021,8 @@
    "nome": "iShares MSCI Singapore ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Singapore"
+   "indice_referencia": "MSCI Singapore",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWT39",
@@ -869,7 +1030,8 @@
    "nome": "ISHARES MSCI TAIWAN ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Taiwan 25/50"
+   "indice_referencia": "MSCI Taiwan 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWU39",
@@ -877,7 +1039,8 @@
    "nome": "ISHARES MSCI UNITED KINGDOM ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI United Kingdom"
+   "indice_referencia": "MSCI United Kingdom",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWW39",
@@ -885,7 +1048,8 @@
    "nome": "ISHARES MSCI MEXICO ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Mexico IMI 25/50"
+   "indice_referencia": "MSCI Mexico IMI 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWY39",
@@ -893,7 +1057,8 @@
    "nome": "ISHARES MSCI SOUTH KOREA ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Korea 25/50"
+   "indice_referencia": "MSCI Korea 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEWZ39",
@@ -901,7 +1066,8 @@
    "nome": "ISHARES MSCI BRAZIL ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Brazil 25/50"
+   "indice_referencia": "MSCI Brazil 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEZA39",
@@ -909,7 +1075,8 @@
    "nome": "iShares MSCI South Africa ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI South Africa"
+   "indice_referencia": "MSCI South Africa",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BEZU39",
@@ -917,7 +1084,8 @@
    "nome": "ISHARES MSCI EUROZONE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EMU"
+   "indice_referencia": "MSCI EMU",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFAL39",
@@ -925,7 +1093,8 @@
    "nome": "iShares Fallen Angels USD Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg US High Yield Fallen Angel 3% Capped Index"
+   "indice_referencia": "Bloomberg US High Yield Fallen Angel 3% Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFAV39",
@@ -933,7 +1102,8 @@
    "nome": "iShares MSCI EAFE Min Vol Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE Minimum Volatility (USD)"
+   "indice_referencia": "MSCI EAFE Minimum Volatility (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFBI39",
@@ -941,7 +1111,8 @@
    "nome": "First Trust Nyse Arca Biotechnology Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "NYSE Arca Biotechnology Index"
+   "indice_referencia": "NYSE Arca Biotechnology Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFCG39",
@@ -949,7 +1120,8 @@
    "nome": "First Trust Natural Gas ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "ISE Revere Natural Gas Index"
+   "indice_referencia": "ISE Revere Natural Gas Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFDA39",
@@ -957,7 +1129,8 @@
    "nome": "First Trust Rising Dividend Achievers ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "NASDAQ US Rising Dividend Achievers Index"
+   "indice_referencia": "NASDAQ US Rising Dividend Achievers Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFDL39",
@@ -965,7 +1138,8 @@
    "nome": "First Trust Morningstar Dividend Leaders Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Morningstar Dividend Leaders Index"
+   "indice_referencia": "Morningstar Dividend Leaders Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFDN39",
@@ -973,7 +1147,8 @@
    "nome": "First Trust Dow Jones Internet Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Dow Jones Internet Composite Index"
+   "indice_referencia": "Dow Jones Internet Composite Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFEM39",
@@ -981,7 +1156,8 @@
    "nome": "First Trust Emerging Markets AlphaDEX Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq AlphaDEX® Emerging Markets"
+   "indice_referencia": "Nasdaq AlphaDEX® Emerging Markets",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFIW39",
@@ -989,7 +1165,8 @@
    "nome": "First Trust Water ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "ISE Clean Edge Water"
+   "indice_referencia": "ISE Clean Edge Water",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFLO39",
@@ -997,7 +1174,8 @@
    "nome": "iShares Floating Rate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg US Floating Rate Note < 5 Years Index (USD)"
+   "indice_referencia": "Bloomberg US Floating Rate Note < 5 Years Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFNX39",
@@ -1005,7 +1183,8 @@
    "nome": "Global X FinTech ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Global FinTech Thematic Index"
+   "indice_referencia": "Indxx Global FinTech Thematic Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFPI39",
@@ -1013,7 +1192,8 @@
    "nome": "First Trust International Equity Opportunities ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "IPOX® International Index"
+   "indice_referencia": "IPOX® International Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFPX39",
@@ -1021,7 +1201,8 @@
    "nome": "First Trust US Equity Opportunities ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "IPOX® 100 U.S. Index"
+   "indice_referencia": "IPOX® 100 U.S. Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFTA39",
@@ -1029,7 +1210,8 @@
    "nome": "First Trust Technology AlphaDEX Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "StrataQuant Technology Index"
+   "indice_referencia": "StrataQuant Technology Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFTC39",
@@ -1037,7 +1219,8 @@
    "nome": "First Trust Large Cap Growth Alphadex",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq Alphadex Large Cap Growth Index"
+   "indice_referencia": "Nasdaq Alphadex Large Cap Growth Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFTG39",
@@ -1045,7 +1228,8 @@
    "nome": "First Trust Growth Strength ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "The Growth Strength"
+   "indice_referencia": "The Growth Strength",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFTS39",
@@ -1053,7 +1237,8 @@
    "nome": "First Trust Capital Strength",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "The Capital Strength Index"
+   "indice_referencia": "The Capital Strength Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFVD39",
@@ -1061,7 +1246,8 @@
    "nome": "First Trust Value Line Dividend",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Value Line Dividend Index"
+   "indice_referencia": "Value Line Dividend Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFXH39",
@@ -1069,7 +1255,8 @@
    "nome": "First Trust Health Care AlphaDEX Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "StrataQuant Health Care Index"
+   "indice_referencia": "StrataQuant Health Care Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BFXI39",
@@ -1077,7 +1264,8 @@
    "nome": "iShares China Large-Cap ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE China 50"
+   "indice_referencia": "FTSE China 50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGAR39",
@@ -1085,7 +1273,8 @@
    "nome": "iShares MSCI USA Quality GARP ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Quality GARP"
+   "indice_referencia": "MSCI USA Quality GARP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGLC39",
@@ -1093,7 +1282,8 @@
    "nome": "ISHARES GLOBAL 100 ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 100 Index"
+   "indice_referencia": "S&P Global 100 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGNO39",
@@ -1101,7 +1291,8 @@
    "nome": "Global X Genomics & Biotechnology ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solative Genomics Index"
+   "indice_referencia": "Solative Genomics Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGOV39",
@@ -1109,7 +1300,8 @@
    "nome": "iShares US Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "IDC US Treasury Core Index"
+   "indice_referencia": "IDC US Treasury Core Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGOZ39",
@@ -1117,7 +1309,8 @@
    "nome": "ISHARES 25+ YEAR TREASURY STRIPS BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE BofA Long US Treasury Principal STRIPS Index (USD)"
+   "indice_referencia": "ICE BofA Long US Treasury Principal STRIPS Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGRI39",
@@ -1125,7 +1318,8 @@
    "nome": "First Trust NASDAQ CleanEdge Smart Grid Infra Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq Clean Edge Smart Grid Infrastructure"
+   "indice_referencia": "Nasdaq Clean Edge Smart Grid Infrastructure",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGRT39",
@@ -1133,7 +1327,8 @@
    "nome": "iShares Global REIT ETF",
    "classe_ativo": "Imobiliário",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE EPRA Nareit Global REITS"
+   "indice_referencia": "FTSE EPRA Nareit Global REITS",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BGWH39",
@@ -1141,7 +1336,8 @@
    "nome": "iShares Core Dividend Growth ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Morningstar US Dividend Growth"
+   "indice_referencia": "Morningstar US Dividend Growth",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHDV39",
@@ -1149,7 +1345,8 @@
    "nome": "iShares Core High Dividend ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Morningstar Dividend Yield Focus Index"
+   "indice_referencia": "Morningstar Dividend Yield Focus Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHEF39",
@@ -1157,7 +1354,8 @@
    "nome": "iShares Currency Hedged MSCI EAFE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE 100% Hedged to USD"
+   "indice_referencia": "MSCI EAFE 100% Hedged to USD",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHER39",
@@ -1165,7 +1363,8 @@
    "nome": "Global X Video Games & Esports ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Video Games & Esports Index"
+   "indice_referencia": "Solactive Video Games & Esports Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHEW39",
@@ -1173,7 +1372,8 @@
    "nome": "iShares Currency Hedged MSCI Japan ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Japan 100% Hedged to USD Index"
+   "indice_referencia": "MSCI Japan 100% Hedged to USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHEZ39",
@@ -1181,7 +1381,8 @@
    "nome": "iShares Currency Hedged MSCI Eurozone ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EMU 100% USD Hedged Index"
+   "indice_referencia": "MSCI EMU 100% USD Hedged Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHIX39",
@@ -1189,7 +1390,8 @@
    "nome": "Global X MSCI China Financials ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "MSCI China Financials 10/50 Index"
+   "indice_referencia": "MSCI China Financials 10/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHYC39",
@@ -1197,7 +1399,8 @@
    "nome": "iShares 0-5 Year High Yield Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index"
+   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHYG39",
@@ -1205,7 +1408,8 @@
    "nome": "iShares iBoxx $ High Yield Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index"
+   "indice_referencia": "Markit iBoxx USD Liquid High Yield 0-5 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BHYS39",
@@ -1213,7 +1417,8 @@
    "nome": "PIMCO 0-5 Year High Yield Corp Bond Index Exchange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA 0-5 Yeat US High Tield Constrained Index"
+   "indice_referencia": "ICE BofA 0-5 Yeat US High Tield Constrained Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIAG39",
@@ -1221,7 +1426,8 @@
    "nome": "ISHARES CORE INTERNATIONAL AGGREGATE BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg Global Aggregate ex USD 10% Issuer Capped (Hedged) Index"
+   "indice_referencia": "Bloomberg Global Aggregate ex USD 10% Issuer Capped (Hedged) Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIAI39",
@@ -1229,7 +1435,8 @@
    "nome": "iShares US BrokerDealer & Securities Exchanges ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "US BrokerDealer & Securities Exchanges"
+   "indice_referencia": "US BrokerDealer & Securities Exchanges",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIAK39",
@@ -1237,7 +1444,8 @@
    "nome": "iShares U.S. Insurance ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "U.S. Insurance"
+   "indice_referencia": "U.S. Insurance",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIAT39",
@@ -1245,7 +1453,8 @@
    "nome": "ISHARES U.S. REGIONAL BANKS ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Regional Banks Index"
+   "indice_referencia": "Dow Jones U.S. Select Regional Banks Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIAU39",
@@ -1253,7 +1462,8 @@
    "nome": "ISHARES GOLD TRUST",
    "classe_ativo": "Commodities",
    "gestor": "BlackRock",
-   "indice_referencia": "LBMA Gold Price"
+   "indice_referencia": "LBMA Gold Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIBB39",
@@ -1261,7 +1471,8 @@
    "nome": "ISHARES NASDAQ BIOTECHNOLOGY ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Nasdaq Biotechnology"
+   "indice_referencia": "Nasdaq Biotechnology",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BICL39",
@@ -1269,7 +1480,8 @@
    "nome": "iShares Global Clean Energy ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global Clean Energy Index"
+   "indice_referencia": "S&P Global Clean Energy Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BICV39",
@@ -1277,7 +1489,8 @@
    "nome": "iShares Convertible Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg U.S. Convertible Cash Pay Bond > $250MM Index"
+   "indice_referencia": "Bloomberg U.S. Convertible Cash Pay Bond > $250MM Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIDN39",
@@ -1285,7 +1498,8 @@
    "nome": "iShares Genomics Immunology and Healthcare ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "NYSE FactSet Global Genomics and Immuno Biopharma Index"
+   "indice_referencia": "NYSE FactSet Global Genomics and Immuno Biopharma Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIDR39",
@@ -1293,7 +1507,8 @@
    "nome": "iShares Self-Driving EV and Tech ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "NYSE FactSet Global Autonomous Driving and Eletric Vehicle Index"
+   "indice_referencia": "NYSE FactSet Global Autonomous Driving and Eletric Vehicle Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIDV39",
@@ -1301,7 +1516,8 @@
    "nome": "iShares International Select Dividend ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones EPAC Select Dividend Index"
+   "indice_referencia": "Dow Jones EPAC Select Dividend Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEF39",
@@ -1309,7 +1525,8 @@
    "nome": "ISHARES CORE MSCI EAFE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE IMI"
+   "indice_referencia": "MSCI EAFE IMI",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEI39",
@@ -1317,7 +1534,8 @@
    "nome": "iShares 3-7 Year Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "IDC US Treasury 3-7 Year Index"
+   "indice_referencia": "IDC US Treasury 3-7 Year Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEM39",
@@ -1325,7 +1543,8 @@
    "nome": "ISHARES CORE MSCI EMERGING MARKETS ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Emerging Markets Investable Market"
+   "indice_referencia": "MSCI Emerging Markets Investable Market",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEO39",
@@ -1333,7 +1552,8 @@
    "nome": "iShares US Oil & Gas Exploration & Production ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Oil Exploration & Production Index"
+   "indice_referencia": "Dow Jones U.S. Select Oil Exploration & Production Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIET39",
@@ -1341,7 +1561,8 @@
    "nome": "iShares Expanded Tech-Software Sector ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P North American Expanded Technology Software Index"
+   "indice_referencia": "S&P North American Expanded Technology Software Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEU39",
@@ -1349,7 +1570,8 @@
    "nome": "ISHARES CORE MSCI EUROPE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Europe Investable Market"
+   "indice_referencia": "MSCI Europe Investable Market",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEV39",
@@ -1357,7 +1579,8 @@
    "nome": "iShares Europe ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Europe 350"
+   "indice_referencia": "S&P Europe 350",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIEZ39",
@@ -1365,7 +1588,8 @@
    "nome": "iShares U.S. Oil Equipment & Services ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "U.S. Oil Equipment & Services"
+   "indice_referencia": "U.S. Oil Equipment & Services",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIFR39",
@@ -1373,7 +1597,8 @@
    "nome": "iShares US Infrastructure ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "NYSE FactSet U.S Infrastructure Index"
+   "indice_referencia": "NYSE FactSet U.S Infrastructure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIGE39",
@@ -1381,7 +1606,8 @@
    "nome": "iShares North American Natural Resources ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P North American Natural Resources Sector Index™"
+   "indice_referencia": "S&P North American Natural Resources Sector Index™",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIGF39",
@@ -1389,7 +1615,8 @@
    "nome": "ISHARES GLOBAL INFRASTRUCTURE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global Infrastructure"
+   "indice_referencia": "S&P Global Infrastructure",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIGL39",
@@ -1397,7 +1624,8 @@
    "nome": "ISHARES 10+ YEAR INVESTM GRADE CORPORATE BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE BofA 10+ Year US Corporate Index"
+   "indice_referencia": "ICE BofA 10+ Year US Corporate Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIGO39",
@@ -1405,7 +1633,8 @@
    "nome": "ISHARES INTERNATIONAL TREASURY BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE World Government Bond Index - Developed Markets Capped (USD)"
+   "indice_referencia": "FTSE World Government Bond Index - Developed Markets Capped (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIGS39",
@@ -1413,7 +1642,8 @@
    "nome": "iShares 1-5 Year Investm Grade Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE BofA 1-5 Year US Corporate Index (USD)"
+   "indice_referencia": "ICE BofA 1-5 Year US Corporate Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIHA39",
@@ -1421,7 +1651,8 @@
    "nome": "iShares Cybersecurity and Tech ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "NYSE FactSet Global Cyber Security Index"
+   "indice_referencia": "NYSE FactSet Global Cyber Security Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIHE39",
@@ -1429,7 +1660,8 @@
    "nome": "iShares US Pharmaceuticals ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Pharmaceuticals Index"
+   "indice_referencia": "Dow Jones U.S. Select Pharmaceuticals Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIHF39",
@@ -1437,7 +1669,8 @@
    "nome": "iShares U.S. Healthcare Providers ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Healthcare Providers Index"
+   "indice_referencia": "Dow Jones U.S. Select Healthcare Providers Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIHI39",
@@ -1445,7 +1678,8 @@
    "nome": "iShares U.S. Medical Devices ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Medical Equipment"
+   "indice_referencia": "Dow Jones U.S. Select Medical Equipment",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIJH39",
@@ -1453,7 +1687,8 @@
    "nome": "ISHARES CORE S&P MID-CAP ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P MidCap 400"
+   "indice_referencia": "S&P MidCap 400",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIJR39",
@@ -1461,7 +1696,8 @@
    "nome": "ISHARES CORE S&P SMALL-CAP ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P SmallCap 600"
+   "indice_referencia": "S&P SmallCap 600",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIJS39",
@@ -1469,7 +1705,8 @@
    "nome": "iShares S&P Small-Cap 600 Value ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P SmallCap 600® Value Index"
+   "indice_referencia": "S&P SmallCap 600® Value Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIJT39",
@@ -1477,7 +1714,8 @@
    "nome": "iShares S&P Small-Cap 600 Growth ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Small-Cap 600 Growth"
+   "indice_referencia": "S&P Small-Cap 600 Growth",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BILF39",
@@ -1485,7 +1723,8 @@
    "nome": "ISHARES LATIN AMERICA 40 ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Latin America 40"
+   "indice_referencia": "S&P Latin America 40",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIPC39",
@@ -1493,7 +1732,8 @@
    "nome": "iShares Core MSCI Pacific ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Pacific Investable Market Index"
+   "indice_referencia": "MSCI Pacific Investable Market Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIPZ39",
@@ -1501,7 +1741,8 @@
    "nome": "PIMCO Broad U.S. TIPS Index Exchange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA US Inflation-Linked Treasury Index"
+   "indice_referencia": "ICE BofA US Inflation-Linked Treasury Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BITB39",
@@ -1509,7 +1750,8 @@
    "nome": "iShares U.S. Home Construction ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Select Home Construction Index"
+   "indice_referencia": "Dow Jones U.S. Select Home Construction Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BITC11",
@@ -1517,7 +1759,14 @@
    "nome": "BTG PACTUAL TEVA BITCOIN FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "BTG Pactual",
-   "indice_referencia": "Teva Bitcoin"
+   "indice_referencia": "Teva Bitcoin",
+   "cotacao_alternativa": {
+    "preco": 41.26,
+    "variacao_pct": -4.25,
+    "fechamento_anterior": 43.09,
+    "atualizado_em": "2026-12-18T13:53:36+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BITH11",
@@ -1525,7 +1774,8 @@
    "nome": "Hashdex Nasdaq Bitcoin Reference Price Fundo de Índice",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq Bitcoin Reference Price"
+   "indice_referencia": "Nasdaq Bitcoin Reference Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BITI11",
@@ -1533,7 +1783,14 @@
    "nome": "ETF IT NOW Bloomberg Galaxy Bitcoin Fundo de Índice",
    "classe_ativo": "Cripto",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Bloomberg Galaxy Bitcoin Index"
+   "indice_referencia": "Bloomberg Galaxy Bitcoin Index",
+   "cotacao_alternativa": {
+    "preco": 22.34,
+    "variacao_pct": -6.88,
+    "fechamento_anterior": 23.99,
+    "atualizado_em": "2026-12-18T13:53:37+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BITO39",
@@ -1541,7 +1798,8 @@
    "nome": "ISHARES CORE S&P TOTAL US STOCK MARKET ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Total Market"
+   "indice_referencia": "S&P Total Market",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIUS39",
@@ -1549,7 +1807,8 @@
    "nome": "iShares Core Total USD Bond Market ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg U.S. Universal Index"
+   "indice_referencia": "Bloomberg U.S. Universal Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIVB39",
@@ -1557,7 +1816,8 @@
    "nome": "ISHARES CORE S&P 500 ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P 500"
+   "indice_referencia": "S&P 500",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIVE39",
@@ -1565,7 +1825,8 @@
    "nome": "iShares S&P 500 Value ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P 500 Value"
+   "indice_referencia": "S&P 500 Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIVW39",
@@ -1573,7 +1834,8 @@
    "nome": "iShares S&P 500 Growth ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P 500 Growth"
+   "indice_referencia": "S&P 500 Growth",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIWD39",
@@ -1581,7 +1843,8 @@
    "nome": "iShares Russell 1000 Value ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russell 1000 Value"
+   "indice_referencia": "Russell 1000 Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIWF39",
@@ -1589,7 +1852,8 @@
    "nome": "iShares Russell 1000 Growth ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russell 1000 Growth"
+   "indice_referencia": "Russell 1000 Growth",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIWM39",
@@ -1597,7 +1861,8 @@
    "nome": "ISHARES RUSSELL 2000 ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russell 2000"
+   "indice_referencia": "Russell 2000",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIXC39",
@@ -1605,7 +1870,8 @@
    "nome": "iShares Global Energy ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 1200 Energy Sector Index™"
+   "indice_referencia": "S&P Global 1200 Energy Sector Index™",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIXG39",
@@ -1613,7 +1879,8 @@
    "nome": "iShares Global Financials ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 1200 Financials"
+   "indice_referencia": "S&P Global 1200 Financials",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIXJ39",
@@ -1621,7 +1888,8 @@
    "nome": "ISHARES GLOBAL HEALTHCARE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 1200 Healthcare Sector"
+   "indice_referencia": "S&P Global 1200 Healthcare Sector",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIXN39",
@@ -1629,7 +1897,8 @@
    "nome": "ISHARES GLOBAL TECH ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 1200 Information Technology Sector"
+   "indice_referencia": "S&P Global 1200 Information Technology Sector",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIXU39",
@@ -1637,7 +1906,8 @@
    "nome": "ISHARES CORE MSCI TOTAL INTERNATIONAL STOCK ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI ex USA IMI Index"
+   "indice_referencia": "MSCI ACWI ex USA IMI Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYC39",
@@ -1645,7 +1915,8 @@
    "nome": "iShares US Consumer Discretionary ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russel 1000 Consumer Disc 40 Act 15/22.5 Daily Capped Index"
+   "indice_referencia": "Russel 1000 Consumer Disc 40 Act 15/22.5 Daily Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYE39",
@@ -1653,7 +1924,8 @@
    "nome": "iShares U.S. Energy ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Oil & Gas Index"
+   "indice_referencia": "Dow Jones U.S. Oil & Gas Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYF39",
@@ -1661,7 +1933,8 @@
    "nome": "ISHARES US FINANCIALS ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Financials Capped"
+   "indice_referencia": "Dow Jones U.S. Financials Capped",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYG39",
@@ -1669,7 +1942,8 @@
    "nome": "iShares U.S. Financial Services ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Financial Services"
+   "indice_referencia": "Dow Jones U.S. Financial Services",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYJ39",
@@ -1677,7 +1951,8 @@
    "nome": "iShares U.S. Industrials ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russell 1000 Industrials 40 Act 15/22.5 Daily Capped Index (USD)"
+   "indice_referencia": "Russell 1000 Industrials 40 Act 15/22.5 Daily Capped Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYK39",
@@ -1685,7 +1960,8 @@
    "nome": "iShares US Consumer Staples ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russel 1000 Consumer Staples RIC 22.5/45 Capped Index"
+   "indice_referencia": "Russel 1000 Consumer Staples RIC 22.5/45 Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYM39",
@@ -1693,7 +1969,8 @@
    "nome": "iShares U.S. Basic Materials ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russell 1000 Basic Materials RIC 22.5/45 Capped Gross Index (USD)"
+   "indice_referencia": "Russell 1000 Basic Materials RIC 22.5/45 Capped Gross Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYP39",
@@ -1701,7 +1978,8 @@
    "nome": "iShares US Transportation ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Transportation Select Industry FMC Capped Index (USD)"
+   "indice_referencia": "S&P Transportation Select Industry FMC Capped Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYT39",
@@ -1709,7 +1987,8 @@
    "nome": "iShares 7-10 Year Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "IDC US Treasury 7-10 Year Index"
+   "indice_referencia": "IDC US Treasury 7-10 Year Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYW39",
@@ -1717,7 +1996,8 @@
    "nome": "ISHARES US TECHNOLOGY ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Dow Jones U.S. Technology Capped"
+   "indice_referencia": "Dow Jones U.S. Technology Capped",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIYZ39",
@@ -1725,7 +2005,8 @@
    "nome": "iShares U.S. Telecommunications ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "U.S. Telecommunications"
+   "indice_referencia": "U.S. Telecommunications",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BIZD11",
@@ -1733,7 +2014,8 @@
    "nome_curto": "INVESTO BIZD",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "ÍNDICE MVIS®US BUSINESS DEVELOPMENT COMPANIES INDEX"
+   "indice_referencia": "ÍNDICE MVIS®US BUSINESS DEVELOPMENT COMPANIES INDEX",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BJAP39",
@@ -1741,7 +2023,8 @@
    "nome": "Xtrackers MSCI Japan UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI Japan Net Total Return USD Index"
+   "indice_referencia": "MSCI Japan Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BJPI39",
@@ -1749,7 +2032,8 @@
    "nome": "JPMorgan Diversified Return Internation Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JPMorgan Diversifies Factor Internacional Equity Index"
+   "indice_referencia": "JPMorgan Diversifies Factor Internacional Equity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BJQU39",
@@ -1757,7 +2041,8 @@
    "nome": "JPMorgan US Quality Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JPMorgan US Quality Factor Index"
+   "indice_referencia": "JPMorgan US Quality Factor Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKBA39",
@@ -1765,7 +2050,8 @@
    "nome": "KraneShares Bosera MSCI China A 50 Connect Idx ETF",
    "classe_ativo": "Ações",
    "gestor": "Krane Funds Advisors LLC",
-   "indice_referencia": "MSCI China A 50 Connect Index"
+   "indice_referencia": "MSCI China A 50 Connect Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKCH39",
@@ -1773,7 +2059,8 @@
    "nome": "Global X Blockchain ETF",
    "classe_ativo": "Cripto",
    "gestor": "Global X",
-   "indice_referencia": "Solative Blockchain Index"
+   "indice_referencia": "Solative Blockchain Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKSA39",
@@ -1781,7 +2068,8 @@
    "nome": "iShares MSCI Saudi Arabia ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Saudi Arabia IMI 25/50 Index"
+   "indice_referencia": "MSCI Saudi Arabia IMI 25/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKWB39",
@@ -1789,7 +2077,8 @@
    "nome": "KraneShares CSI China Internet ETF",
    "classe_ativo": "Ações",
    "gestor": "Krane Funds Advisors LLC",
-   "indice_referencia": "CSI Overseas China Internet Index"
+   "indice_referencia": "CSI Overseas China Internet Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKXI39",
@@ -1797,7 +2086,8 @@
    "nome": "iShares Global Consumer Staples ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P Global 1200 Consumer Staples Sector Capped Index"
+   "indice_referencia": "S&P Global 1200 Consumer Staples Sector Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BKYY39",
@@ -1805,7 +2095,8 @@
    "nome": "First Trust Cloud Computing ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "ISE CTA Cloud Computing Index"
+   "indice_referencia": "ISE CTA Cloud Computing Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLBT39",
@@ -1813,7 +2104,8 @@
    "nome": "Global X Lithium & Battery Tech ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global Lithium Index"
+   "indice_referencia": "Solactive Global Lithium Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLFT11",
@@ -1821,7 +2113,14 @@
    "nome": "B-INDEX ETF TEVA LFT CURTO PRAZO FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "TEVA LFT"
+   "indice_referencia": "TEVA LFT",
+   "cotacao_alternativa": {
+    "preco": 116.7,
+    "variacao_pct": 0.27,
+    "fechamento_anterior": 116.39,
+    "atualizado_em": "2026-12-18T13:53:37+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BLPA39",
@@ -1829,7 +2128,8 @@
    "nome": "Global X MLP ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive MLP Infrastructure Index"
+   "indice_referencia": "Solactive MLP Infrastructure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLPX39",
@@ -1837,7 +2137,8 @@
    "nome": "Global X MLP & Energy Infrastructure ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive MLP & Energy Infrastructure Index"
+   "indice_referencia": "Solactive MLP & Energy Infrastructure Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLQD39",
@@ -1845,7 +2146,8 @@
    "nome": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Markit iBoxx USD Liquid Investment Grade Index"
+   "indice_referencia": "Markit iBoxx USD Liquid Investment Grade Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLTP39",
@@ -1853,7 +2155,8 @@
    "nome": "PIMCO 15 Year U.S. TIPS Index Exchange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA 15+ Year US Inflation-Linked Treasury Index"
+   "indice_referencia": "ICE BofA 15+ Year US Inflation-Linked Treasury Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BLUZ39",
@@ -1861,7 +2164,8 @@
    "nome": "Xtrackers MSCI World Energy UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI World Energy Sector Net Total Return USD Index"
+   "indice_referencia": "MSCI World Energy Sector Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMBB39",
@@ -1869,7 +2173,8 @@
    "nome": "iShares MBS ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg U.S. MBS Index"
+   "indice_referencia": "Bloomberg U.S. MBS Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMCE39",
@@ -1877,7 +2182,8 @@
    "nome": "JPMorgan BetaBuilders US Mid Cap Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "MorningStar US Mid Cap Target Market Exposure Extended Index"
+   "indice_referencia": "MorningStar US Mid Cap Target Market Exposure Extended Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMFE39",
@@ -1885,7 +2191,8 @@
    "nome": "PIMCO RAFI Dynamic Multi-Factor EME ETF",
    "classe_ativo": "Ações",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "RAFI Dynamic MultiFactor Emerging Markets Index"
+   "indice_referencia": "RAFI Dynamic MultiFactor Emerging Markets Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMIL39",
@@ -1893,7 +2200,8 @@
    "nome": "Global X Millennial Consumer ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Millennials Thematic Index"
+   "indice_referencia": "Indxx Millennials Thematic Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMMT11",
@@ -1901,7 +2209,8 @@
    "nome_curto": "B INDEX MOME",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "Morningstar Brazil Target Momentum Index"
+   "indice_referencia": "Morningstar Brazil Target Momentum Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMOM39",
@@ -1909,7 +2218,8 @@
    "nome": "JPMorgan US Momentum Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan US Momentum Factor Index"
+   "indice_referencia": "JP Morgan US Momentum Factor Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMRE39",
@@ -1917,7 +2227,8 @@
    "nome": "iShares Mortgage Real Estate ETF",
    "classe_ativo": "Imobiliário",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE Nareit All Mortgage Capped Index"
+   "indice_referencia": "FTSE Nareit All Mortgage Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BMTU39",
@@ -1925,7 +2236,8 @@
    "nome": "iShares MSCI USA Momentum Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Momentum SR Variant"
+   "indice_referencia": "MSCI USA Momentum SR Variant",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BNDA39",
@@ -1933,7 +2245,8 @@
    "nome": "ISHARES MSCI INDIA ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI India"
+   "indice_referencia": "MSCI India",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BNDX11",
@@ -1941,7 +2254,14 @@
    "nome": "Investo Bloomberg Global Bond ETF Fundo de Investimento de Índice - Investimento no Exterior",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "Bloomberg Global Aggregate ex-USD Float Adjusted RIC Capped Index"
+   "indice_referencia": "Bloomberg Global Aggregate ex-USD Float Adjusted RIC Capped Index",
+   "cotacao_alternativa": {
+    "preco": 109.5,
+    "variacao_pct": -1.21,
+    "fechamento_anterior": 110.84,
+    "atualizado_em": "2026-12-18T13:53:37+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BNKS11",
@@ -1949,7 +2269,14 @@
    "nome_curto": "INVESTOBANK",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "Índice Bancos Brasil B3"
+   "indice_referencia": "Índice Bancos Brasil B3",
+   "cotacao_alternativa": {
+    "preco": 41.5,
+    "variacao_pct": -1.35,
+    "fechamento_anterior": 42.07,
+    "atualizado_em": "2026-12-18T13:53:37+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BOEF39",
@@ -1957,7 +2284,8 @@
    "nome": "iShares S&P 100 ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P 100"
+   "indice_referencia": "S&P 100",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOL511",
@@ -1965,7 +2293,14 @@
    "nome": "B-INDEX ETF IMA-B 5 P2 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "IMA-B5 P2"
+   "indice_referencia": "IMA-B5 P2",
+   "cotacao_alternativa": {
+    "preco": 118.32,
+    "variacao_pct": 0.78,
+    "fechamento_anterior": 117.41,
+    "atualizado_em": "2026-12-18T13:53:38+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BOTZ39",
@@ -1973,7 +2308,8 @@
    "nome": "Global X Robotics & Artificial Intelligence ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Global Robotics & Artificial Intelligence Thematic Index"
+   "indice_referencia": "Indxx Global Robotics & Artificial Intelligence Thematic Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOVA11",
@@ -1981,7 +2317,8 @@
    "nome_curto": "ISHARES BOVA",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOVB11",
@@ -1989,7 +2326,8 @@
    "nome_curto": "ETF BRA IBOV",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOVS11",
@@ -1997,7 +2335,8 @@
    "nome_curto": "SAFRAETFIBOV",
    "classe_ativo": "Ações",
    "gestor": "Safra Asset Management",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOVV11",
@@ -2005,7 +2344,8 @@
    "nome_curto": "IT NOW IBOV",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BOVX11",
@@ -2013,7 +2353,8 @@
    "nome_curto": "TREND IBOVX",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPEM39",
@@ -2021,7 +2362,8 @@
    "nome": "JPMorgan Diversified Return Emerging Markets Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan Diversified Factor Emerging Markets Equity Index"
+   "indice_referencia": "JP Morgan Diversified Factor Emerging Markets Equity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPFR39",
@@ -2029,7 +2371,8 @@
    "nome": "Global X US Preferred ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "Global X",
-   "indice_referencia": "Ice BofA Diversified Core U.S Preferred Securities Index"
+   "indice_referencia": "Ice BofA Diversified Core U.S Preferred Securities Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPFV39",
@@ -2037,7 +2380,8 @@
    "nome": "Global X Variable Rate Preferred ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "Global X",
-   "indice_referencia": "Ice U.S. Variable Rate Preferred Securities Index"
+   "indice_referencia": "Ice U.S. Variable Rate Preferred Securities Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPIC39",
@@ -2045,7 +2389,8 @@
    "nome": "iShares MSCI Global Metals & Mining Producers ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI Select Metals & Mining Producers Ex Gold & Silver Investable Market Index"
+   "indice_referencia": "MSCI ACWI Select Metals & Mining Producers Ex Gold & Silver Investable Market Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPME39",
@@ -2053,7 +2398,8 @@
    "nome": "JPMorgan Diversified Return US Mid Cap Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan Diversified Factor US Mid Cap Equity"
+   "indice_referencia": "JP Morgan Diversified Factor US Mid Cap Equity",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPOT39",
@@ -2061,7 +2407,8 @@
    "nome": "Global X Cannabis ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Cannabis Index"
+   "indice_referencia": "Cannabis Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPRE11",
@@ -2069,7 +2416,14 @@
    "nome": "B-INDEX ETF IRF-M P2 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "IMA-IRFM P2"
+   "indice_referencia": "IMA-IRFM P2",
+   "cotacao_alternativa": {
+    "preco": 115.39,
+    "variacao_pct": 0.77,
+    "fechamento_anterior": 114.51,
+    "atualizado_em": "2026-12-18T13:53:38+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BPUS39",
@@ -2077,7 +2431,8 @@
    "nome": "JPMorgan Diversified Return US Equity ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan Diversified Factor US Equity Index"
+   "indice_referencia": "JP Morgan Diversified Factor US Equity Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BPVE39",
@@ -2085,7 +2440,8 @@
    "nome": "Global X US Infrastructure Development ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx U.S. Infraestucture Development Index"
+   "indice_referencia": "Indxx U.S. Infraestucture Development Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQCL39",
@@ -2093,7 +2449,8 @@
    "nome": "First Trust Nasdaq Clean Edge Green Energy Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "First Trust Nasdaq Clean Edge Green Energy Index Fund"
+   "indice_referencia": "First Trust Nasdaq Clean Edge Green Energy Index Fund",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQLT39",
@@ -2101,7 +2458,8 @@
    "nome": "iShares Aaa - A Rated Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg U.S. Corporate Aaa - A Capped Index"
+   "indice_referencia": "Bloomberg U.S. Corporate Aaa - A Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQQW39",
@@ -2109,7 +2467,8 @@
    "nome": "First Trust Nasdaq-100 Equal Weighted Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "NASDAQ 100 Equal Weighted Index"
+   "indice_referencia": "NASDAQ 100 Equal Weighted Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQTC39",
@@ -2117,7 +2476,8 @@
    "nome": "First Trust Nasdaq-100- Technology Sector Index Fund",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq-100"
+   "indice_referencia": "Nasdaq-100",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQUA39",
@@ -2125,7 +2485,8 @@
    "nome": "iShares MSCI USA Quality Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Sector Neutral Quality"
+   "indice_referencia": "MSCI USA Sector Neutral Quality",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BQYL39",
@@ -2133,7 +2494,8 @@
    "nome": "Global X Nasdaq 100 Covered Call ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Cboe Nasdaq-100 BuyWrite V2 Index"
+   "indice_referencia": "Cboe Nasdaq-100 BuyWrite V2 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BRAX11",
@@ -2141,7 +2503,8 @@
    "nome_curto": "ISHARES BRAX",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "IBrX 100 B3"
+   "indice_referencia": "IBrX 100 B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BRAZ11",
@@ -2149,7 +2512,8 @@
    "nome_curto": "BB ETF BRAZ",
    "classe_ativo": "Ações",
    "gestor": "BB ASSET",
-   "indice_referencia": "Ibovespa B3 BR+"
+   "indice_referencia": "Ibovespa B3 BR+",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BREW11",
@@ -2157,7 +2521,8 @@
    "nome_curto": "B INDEX BREW",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "Morningstar Brazil Equal Weighted Index"
+   "indice_referencia": "Morningstar Brazil Equal Weighted Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BREZ39",
@@ -2165,7 +2530,8 @@
    "nome": "iShares Residential Multisector Real Estate ETF",
    "classe_ativo": "Imobiliário",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE Nareit All Residential Capped Index"
+   "indice_referencia": "FTSE Nareit All Residential Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BRIA11",
@@ -2173,7 +2539,14 @@
    "nome_curto": "B-INDEX BRIA",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 102.38,
+    "variacao_pct": 2.93,
+    "fechamento_anterior": 99.47,
+    "atualizado_em": "2026-12-18T13:53:38+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BROB39",
@@ -2181,7 +2554,8 @@
    "nome": "First Trust Nasdaq AI and Robotics ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq CTA Artificial Intelligence and Robotics"
+   "indice_referencia": "Nasdaq CTA Artificial Intelligence and Robotics",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BRXC11",
@@ -2189,7 +2563,8 @@
    "nome_curto": "BTGIABRSELEC",
    "classe_ativo": "Ações",
    "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
-   "indice_referencia": "Indice Teva IABR Selector"
+   "indice_referencia": "Indice Teva IABR Selector",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSCZ39",
@@ -2197,7 +2572,8 @@
    "nome": "iShares MSCI EAFE Small-Cap ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI EAFE Small Cap Index"
+   "indice_referencia": "MSCI EAFE Small Cap Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSDG39",
@@ -2205,7 +2581,8 @@
    "nome": "iShares MSCI Global Sustainable Develop Goals ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI Sustainable Impact Index"
+   "indice_referencia": "MSCI ACWI Sustainable Impact Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSDV39",
@@ -2213,7 +2590,8 @@
    "nome": "Global X SuperDividend ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global SuperDividend® Index"
+   "indice_referencia": "Solactive Global SuperDividend® Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSDY39",
@@ -2221,7 +2599,8 @@
    "nome": "First Trust SMID Cap Rising Dividend Achievers ETF",
    "classe_ativo": "Ações",
    "gestor": "First Trust",
-   "indice_referencia": "Nasdaq US Small Mid Cap Rising Dividend Achievers"
+   "indice_referencia": "Nasdaq US Small Mid Cap Rising Dividend Achievers",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSGO39",
@@ -2229,7 +2608,8 @@
    "nome": "iShares 0-3 Month Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)"
+   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSHV39",
@@ -2237,7 +2617,8 @@
    "nome": "iShares Short Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE Short US Treasury Securities Index"
+   "indice_referencia": "ICE Short US Treasury Securities Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSHY39",
@@ -2245,7 +2626,8 @@
    "nome": "iShares 1-3 Year Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE US Treasury 1-3 Year Index"
+   "indice_referencia": "ICE US Treasury 1-3 Year Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSIL39",
@@ -2253,7 +2635,8 @@
    "nome": "Global X Silver Miners ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global Silver Miners Total Return Index"
+   "indice_referencia": "Solactive Global Silver Miners Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSIZ39",
@@ -2261,7 +2644,8 @@
    "nome": "iShares MSCI USA Size Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Low Size"
+   "indice_referencia": "MSCI USA Low Size",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSLV39",
@@ -2269,7 +2653,8 @@
    "nome": "ISHARES SILVER TRUST",
    "classe_ativo": "Commodities",
    "gestor": "BlackRock",
-   "indice_referencia": "LBMA Silver Price"
+   "indice_referencia": "LBMA Silver Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSNS39",
@@ -2277,7 +2662,8 @@
    "nome": "Global X Internet of Things ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Indxx Global Internet Of Things Thematic Index"
+   "indice_referencia": "Indxx Global Internet Of Things Thematic Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSOC39",
@@ -2285,7 +2671,8 @@
    "nome": "Global X Social Media ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Social Media Total Return Index"
+   "indice_referencia": "Solactive Social Media Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSOX39",
@@ -2293,7 +2680,8 @@
    "nome": "iShares Semiconductor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE Semiconductor Index"
+   "indice_referencia": "ICE Semiconductor Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSRE39",
@@ -2301,7 +2689,8 @@
    "nome": "Global X SuperDividend REIT ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solative Global SuperDividend Reit Index"
+   "indice_referencia": "Solative Global SuperDividend Reit Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSTI39",
@@ -2309,7 +2698,8 @@
    "nome": "iShares 0-5 Year TIPS Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE US Treasury 0-5 Year Inflation Linked Bond Index"
+   "indice_referencia": "ICE US Treasury 0-5 Year Inflation Linked Bond Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSTP39",
@@ -2317,7 +2707,8 @@
    "nome": "PIMCO 1-5 Year U.S. TIPS Index Echange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA 1-5 Year US Inflation-Linked Treasury Index"
+   "indice_referencia": "ICE BofA 1-5 Year US Inflation-Linked Treasury Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSUC39",
@@ -2325,7 +2716,8 @@
    "nome": "iShares ESG Aware USD Corporate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg MSCI US Corporate ESG Focus Index"
+   "indice_referencia": "Bloomberg MSCI US Corporate ESG Focus Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BSUS39",
@@ -2333,7 +2725,8 @@
    "nome": "iShares ESG MSCI USA Leaders ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Extended ESG Leaders"
+   "indice_referencia": "MSCI USA Extended ESG Leaders",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTCV39",
@@ -2341,7 +2734,8 @@
    "nome": "Valour Bitcoin (BTC) Zero SEK",
    "classe_ativo": "Cripto",
    "gestor": "Valour Inc",
-   "indice_referencia": "Valour Bitcoin (BTC) Zero SEK"
+   "indice_referencia": "Valour Bitcoin (BTC) Zero SEK",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTEK11",
@@ -2349,7 +2743,8 @@
    "nome": "Investo S&P Biotechnology Selection Industry",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "S&P Biotechnology Select Industry Index"
+   "indice_referencia": "S&P Biotechnology Select Industry Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTER11",
@@ -2357,7 +2752,14 @@
    "nome_curto": "INVESTOBTER",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index"
+   "indice_referencia": "Marketvectortm Brazil Besst Quality (BRL) Index",
+   "cotacao_alternativa": {
+    "preco": 19.42,
+    "variacao_pct": 0.0,
+    "fechamento_anterior": 19.42,
+    "atualizado_em": "2026-12-18T13:53:39+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BTFL39",
@@ -2365,7 +2767,8 @@
    "nome": "iShares Treasury Floating Rate Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Index"
+   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTHD39",
@@ -2373,7 +2776,8 @@
    "nome": "iShares MSCI Thailand ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Thailand"
+   "indice_referencia": "MSCI Thailand",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTIP39",
@@ -2381,7 +2785,8 @@
    "nome": "iShares TIPS Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE US Treasury Inflation Linked Bond Index (USD)"
+   "indice_referencia": "ICE US Treasury Inflation Linked Bond Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTLH39",
@@ -2389,7 +2794,8 @@
    "nome": "ISHARES 10-20 YEAR TREASURY BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE US Treasury 10-20 Year Bond Index"
+   "indice_referencia": "ICE US Treasury 10-20 Year Bond Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTLT39",
@@ -2397,7 +2803,8 @@
    "nome": "iShares 20+ Year Treasury Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE US Treasury 20+ Year Index"
+   "indice_referencia": "ICE US Treasury 20+ Year Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BTWO39",
@@ -2405,7 +2812,8 @@
    "nome": "Xtrackers Russell 2000 UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "Russell 2000 Net Return"
+   "indice_referencia": "Russell 2000 Net Return",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUAE39",
@@ -2413,7 +2821,8 @@
    "nome": "iShares MSCI UAE ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI UAE"
+   "indice_referencia": "MSCI UAE",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUFF39",
@@ -2421,7 +2830,8 @@
    "nome": "Xtrackers MSCI World Value UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI WORLD ENHANCED VALUE Net Total Return USD EOD Index"
+   "indice_referencia": "MSCI WORLD ENHANCED VALUE Net Total Return USD EOD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BULZ11",
@@ -2429,7 +2839,8 @@
    "nome": "GENIAL TEVA AÇÕES HIGH BETA FUNDO DE ÍNDICE",
    "classe_ativo": "Ações",
    "gestor": "PLURAL GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "ITHB – Índice Teva Ações High Beta"
+   "indice_referencia": "ITHB – Índice Teva Ações High Beta",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BURA39",
@@ -2437,7 +2848,8 @@
    "nome": "Global X Uranium ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global Uranium & Nuclear Components Total Return Index"
+   "indice_referencia": "Solactive Global Uranium & Nuclear Components Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BURT39",
@@ -2445,7 +2857,8 @@
    "nome": "iShares MSCI World ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "iShares MSCI World ETF"
+   "indice_referencia": "iShares MSCI World ETF",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUSA39",
@@ -2453,7 +2866,8 @@
    "nome": "iShares MSCI USA ESG Select ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Extended ESG Select Index"
+   "indice_referencia": "MSCI USA Extended ESG Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUSF39",
@@ -2461,7 +2875,8 @@
    "nome": "WisdomTree Floating Rate Treasury Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "WisdomTree Asset Management Inc",
-   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Bond Index"
+   "indice_referencia": "Bloomberg U.S. Treasury Floating Rate Bond Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUSM39",
@@ -2469,7 +2884,8 @@
    "nome": "ISHARES MSCI USA MIN VOL FACTOR ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Minimum Volatility (USD)"
+   "indice_referencia": "MSCI USA Minimum Volatility (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUSR39",
@@ -2477,7 +2893,8 @@
    "nome": "iShares Core US REIT ETF",
    "classe_ativo": "Imobiliário",
    "gestor": "BlackRock",
-   "indice_referencia": "FTSE Nareit Equity REITS"
+   "indice_referencia": "FTSE Nareit Equity REITS",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUTL39",
@@ -2485,7 +2902,8 @@
    "nome": "iShares US Utilities ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Russel 1000 Utilities RIC 22.5/45 Capped Index"
+   "indice_referencia": "Russel 1000 Utilities RIC 22.5/45 Capped Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BUZZ39",
@@ -2493,7 +2911,8 @@
    "nome": "Vaneck Vectors Social Sentiment ETF",
    "classe_ativo": "Ações",
    "gestor": "VanEck",
-   "indice_referencia": "NextGen AI US Sentiment Leaders"
+   "indice_referencia": "NextGen AI US Sentiment Leaders",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BVBR11",
@@ -2501,7 +2920,8 @@
    "nome_curto": "INVCONSTQBRL",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "Constância Fatores Defensividade"
+   "indice_referencia": "Constância Fatores Defensividade",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BVEG39",
@@ -2509,7 +2929,8 @@
    "nome": "iShares MSCI Global Agriculture Producers ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI ACWI Select Agriculture Producers Investable Market Index"
+   "indice_referencia": "MSCI ACWI Select Agriculture Producers Investable Market Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BVLF39",
@@ -2517,7 +2938,8 @@
    "nome": "JPMorgan US Value Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "JP Morgan US Value Factor Index"
+   "indice_referencia": "JP Morgan US Value Factor Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BVLU39",
@@ -2525,7 +2947,8 @@
    "nome": "iShares MSCI USA Value Factor ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI USA Enhanced Value"
+   "indice_referencia": "MSCI USA Enhanced Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BWCL39",
@@ -2533,7 +2956,8 @@
    "nome": "WisdomTree Cloud Computing UCITS ETF",
    "classe_ativo": "Ações",
    "gestor": "WisdomTree",
-   "indice_referencia": "BVP Nasdaq Emerging Cloud Index"
+   "indice_referencia": "BVP Nasdaq Emerging Cloud Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BWOR39",
@@ -2541,7 +2965,8 @@
    "nome": "Xtrackers MSCI World UCITS",
    "classe_ativo": "Ações",
    "gestor": "DWS",
-   "indice_referencia": "MSCI World Net Total Return USD Index"
+   "indice_referencia": "MSCI World Net Total Return USD Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BXPO11",
@@ -2549,7 +2974,8 @@
    "nome_curto": "INVESTO BXPO",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "Market Vector Brazil Global Exposure (BRL) Index"
+   "indice_referencia": "Market Vector Brazil Global Exposure (BRL) Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BXTC39",
@@ -2557,7 +2983,8 @@
    "nome": "ISHARES EXPONENTIAL TECHNOLOGIES ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Morningstar Exponential Technologies"
+   "indice_referencia": "Morningstar Exponential Technologies",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "BZEQ11",
@@ -2565,7 +2992,14 @@
    "nome_curto": "BTGP BZEQ",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 95.19,
+    "variacao_pct": -0.38,
+    "fechamento_anterior": 95.55,
+    "atualizado_em": "2026-12-18T13:53:39+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "BZRO39",
@@ -2573,7 +3007,8 @@
    "nome": "PIMCO 25 Year Zero Coupon U.S. Treasury Index Exchange-Traded Fund",
    "classe_ativo": "Renda Fixa",
    "gestor": "PIMCO Investments LLC",
-   "indice_referencia": "ICE BofA Long Us Treasury Principal STRIPS Index"
+   "indice_referencia": "ICE BofA Long Us Treasury Principal STRIPS Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CAPE11",
@@ -2581,7 +3016,8 @@
    "nome_curto": "ISHARES CAP5",
    "classe_ativo": "Ações e BDRs",
    "gestor": "BlackRock",
-   "indice_referencia": "Bovespa BR+ Cap 5% B3"
+   "indice_referencia": "Bovespa BR+ Cap 5% B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CASA11",
@@ -2589,7 +3025,8 @@
    "nome_curto": "ETF CASA",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX"
+   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CBTC39",
@@ -2597,7 +3034,8 @@
    "nome": "21SHARES BITCOIN CORE ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares Bitcoin Core ETP"
+   "indice_referencia": "21Shares Bitcoin Core ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CDIB11",
@@ -2605,7 +3043,14 @@
    "nome": "IT NOW TEVA ITBR SELIC IPCA TARGET 800 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ UNIBANCO ASSET MANAGEMENT LTDA.",
-   "indice_referencia": "Índice Teva ITBR Selic IPCA Target 800"
+   "indice_referencia": "Índice Teva ITBR Selic IPCA Target 800",
+   "cotacao_alternativa": {
+    "preco": 53.73,
+    "variacao_pct": 0.34,
+    "fechamento_anterior": 53.55,
+    "atualizado_em": "2026-12-18T13:53:39+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "CHIP11",
@@ -2613,7 +3058,8 @@
    "nome_curto": "INVESTO CHIP",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "MVIS® US Listed Semiconductor 25 Index"
+   "indice_referencia": "MVIS® US Listed Semiconductor 25 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CLOB11",
@@ -2621,7 +3067,14 @@
    "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL CLO SMART FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG",
-   "indice_referencia": "Dynamic Balanced CLO Index (BRL)"
+   "indice_referencia": "Dynamic Balanced CLO Index (BRL)",
+   "cotacao_alternativa": {
+    "preco": 104.48,
+    "variacao_pct": -1.53,
+    "fechamento_anterior": 106.1,
+    "atualizado_em": "2026-12-18T13:53:40+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "CMDB11",
@@ -2629,7 +3082,8 @@
    "nome_curto": "BTG COMMODIT",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "Teva Ações Commodities Brasil Index"
+   "indice_referencia": "Teva Ações Commodities Brasil Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "COIN11",
@@ -2637,7 +3091,8 @@
    "nome_curto": "ETF BV COIN",
    "classe_ativo": "Cripto",
    "gestor": "Buena Vista",
-   "indice_referencia": "NEOS Bitcoin High Income"
+   "indice_referencia": "NEOS Bitcoin High Income",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "COLO39",
@@ -2645,7 +3100,8 @@
    "nome": "GLOBAL X MSCI COLOMBIA ETF",
    "classe_ativo": "Renda Variável",
    "gestor": "Global X",
-   "indice_referencia": "MSCI All Colombia Select 25/50 Index"
+   "indice_referencia": "MSCI All Colombia Select 25/50 Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CORN11",
@@ -2653,7 +3109,8 @@
    "nome_curto": "BB ETF MILHO",
    "classe_ativo": "Commodities",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "Índice Futuro de Milho B3"
+   "indice_referencia": "Índice Futuro de Milho B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "CRPT11",
@@ -2661,7 +3118,14 @@
    "nome": "Empiricus Teva Criptomoeda Top 20 Fundo de Índice Investimento no Exterior",
    "classe_ativo": "Cripto",
    "gestor": "Vitreo",
-   "indice_referencia": "Teva Criptomoedas Top20"
+   "indice_referencia": "Teva Criptomoedas Top20",
+   "cotacao_alternativa": {
+    "preco": 9.58,
+    "variacao_pct": -2.74,
+    "fechamento_anterior": 9.85,
+    "atualizado_em": "2026-12-18T13:53:40+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "DBOA11",
@@ -2669,7 +3133,8 @@
    "nome": "ORYX BONDS CONVERSÍVEIS EUA ETF FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "ORYX",
-   "indice_referencia": "Bloomberg U.S. Convertibles Liquid Bond Index"
+   "indice_referencia": "Bloomberg U.S. Convertibles Liquid Bond Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DEBB11",
@@ -2677,7 +3142,14 @@
    "nome": "BTG Pactual Teva Debêntures DI Fundo de Índice",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "Índice Teva Debentures DI"
+   "indice_referencia": "Índice Teva Debentures DI",
+   "cotacao_alternativa": {
+    "preco": 17.54,
+    "variacao_pct": 0.23,
+    "fechamento_anterior": 17.5,
+    "atualizado_em": "2026-12-18T13:53:40+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "DEFI11",
@@ -2685,7 +3157,14 @@
    "nome": "HASHDEX DEFI INDEX FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "CF DeFi Market Cap Weight Composite Index"
+   "indice_referencia": "CF DeFi Market Cap Weight Composite Index",
+   "cotacao_alternativa": {
+    "preco": 11.2,
+    "variacao_pct": 0.36,
+    "fechamento_anterior": 11.16,
+    "atualizado_em": "2026-12-18T13:53:41+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "DIGY11",
@@ -2693,7 +3172,14 @@
    "nome_curto": "OBTC DIG YLD",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 9.4,
+    "variacao_pct": 0.0,
+    "fechamento_anterior": 9.4,
+    "atualizado_em": "2026-12-18T13:53:41+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "DINF11",
@@ -2701,7 +3187,14 @@
    "nome_curto": "BTGP DINF",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 10.06,
+    "variacao_pct": 1.31,
+    "fechamento_anterior": 9.93,
+    "atualizado_em": "2026-12-18T13:53:41+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "DIVD11",
@@ -2709,7 +3202,8 @@
    "nome_curto": "IT NOW DIVD",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Índice Dividendos B3"
+   "indice_referencia": "Índice Dividendos B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DIVO11",
@@ -2717,7 +3211,8 @@
    "nome_curto": "IT NOW IDIV",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IDIV B3 Dividendos"
+   "indice_referencia": "IDIV B3 Dividendos",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DNAI11",
@@ -2725,7 +3220,8 @@
    "nome": "IT NOW MSCI USA IMI GENOMIC INNOVATION SELECT 50",
    "classe_ativo": "Ações",
    "gestor": "Itaú Asset Management",
-   "indice_referencia": "MSCI USA IMI Genomic Innovation Select 50"
+   "indice_referencia": "MSCI USA IMI Genomic Innovation Select 50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DOLA11",
@@ -2733,7 +3229,8 @@
    "nome_curto": "BB ETF DOLAR",
    "classe_ativo": "Moedas",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DOLB11",
@@ -2741,7 +3238,8 @@
    "nome_curto": "BTG SP DOLAR",
    "classe_ativo": "Moedas",
    "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
-   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DOLL39",
@@ -2749,7 +3247,8 @@
    "nome": "ISHARES 0-3 MONTH TREASURY BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)"
+   "indice_referencia": "ICE 0-3 Month US Treasury Securities Index (USD)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DOLX11",
@@ -2757,7 +3256,8 @@
    "nome_curto": "TREND DOLAR",
    "classe_ativo": "Moedas",
    "gestor": "XP ALLOCATION ASSET MANAGEMENT LTDA",
-   "indice_referencia": "S&P/B3 BRL-USD Futures Index"
+   "indice_referencia": "S&P/B3 BRL-USD Futures Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DORO11",
@@ -2765,7 +3265,8 @@
    "nome_curto": "BB ETF OURO",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DTCR39",
@@ -2773,7 +3274,8 @@
    "nome": "Global X Data Center & Digital Infrastructure ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Data Center REITs & Digital Infrastructure"
+   "indice_referencia": "Solactive Data Center REITs & Digital Infrastructure",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "DVER11",
@@ -2781,7 +3283,8 @@
    "nome_curto": "BB ETF DVER",
    "classe_ativo": "Ações",
    "gestor": "Banco do Brasil DTVM",
-   "indice_referencia": "Índice de diversidade B3"
+   "indice_referencia": "Índice de diversidade B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EBIT11",
@@ -2789,7 +3292,14 @@
    "nome": "EMPIRICUS TEVA BITCOIN FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "Empiricus",
-   "indice_referencia": "Teva Bitcoin"
+   "indice_referencia": "Teva Bitcoin",
+   "cotacao_alternativa": {
+    "preco": 43.61,
+    "variacao_pct": -1.51,
+    "fechamento_anterior": 44.28,
+    "atualizado_em": "2026-12-18T13:53:42+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "ECOO11",
@@ -2797,7 +3307,8 @@
    "nome_curto": "ISHARES ECOO",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "ICO2 B3 - Índice Carbono Eficiente"
+   "indice_referencia": "ICO2 B3 - Índice Carbono Eficiente",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EDEN39",
@@ -2805,7 +3316,8 @@
    "nome": "iShares MSCI Denmark ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Denmark IMI 25/50"
+   "indice_referencia": "MSCI Denmark IMI 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EIDO39",
@@ -2813,7 +3325,8 @@
    "nome": "iShares MSCI Indonesia ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Indonesia"
+   "indice_referencia": "MSCI Indonesia",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ELAS11",
@@ -2821,7 +3334,8 @@
    "nome_curto": "SAFRAETFELAS",
    "classe_ativo": "Ações",
    "gestor": "Safra Asset Management",
-   "indice_referencia": "Teva ESG Mulheres na Liderança"
+   "indice_referencia": "Teva ESG Mulheres na Liderança",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EMEG11",
@@ -2829,7 +3343,8 @@
    "nome": "Trend ETF MSCI Mercados Emergentes Fundo de Investimento de Índice – Investimento no Exterior",
    "classe_ativo": "Ações",
    "gestor": "XP Inc",
-   "indice_referencia": "iShares MSCI Emerging Markets"
+   "indice_referencia": "iShares MSCI Emerging Markets",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EMLC39",
@@ -2837,7 +3352,8 @@
    "nome": "Vaneck J.P. Morgan EM Local Currency Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "Van Eck Associates",
-   "indice_referencia": "J.P. Morgan – J.P. Morgan GBI-EM Global Core Index"
+   "indice_referencia": "J.P. Morgan – J.P. Morgan GBI-EM Global Core Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EPHE39",
@@ -2845,7 +3361,8 @@
    "nome": "iShares MSCI Philippines ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Philippines"
+   "indice_referencia": "MSCI Philippines",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EPOL39",
@@ -2853,7 +3370,8 @@
    "nome": "iShares MSCI Poland ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Poland"
+   "indice_referencia": "MSCI Poland",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ESGB11",
@@ -2861,7 +3379,8 @@
    "nome_curto": "ETF ESG BTG",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "S&P/ B3 Brasil ESG"
+   "indice_referencia": "S&P/ B3 Brasil ESG",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ESGD11",
@@ -2869,7 +3388,8 @@
    "nome": "TREND ETF MSCI EAFE ESG",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI EAFE Extended ESG Focus"
+   "indice_referencia": "MSCI EAFE Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ESGE11",
@@ -2877,7 +3397,8 @@
    "nome": "TREND ETF MSCI EMERGING MARKETS ESG",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus"
+   "indice_referencia": "MSCI Emerging Markets Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ESGU11",
@@ -2885,7 +3406,8 @@
    "nome": "TREND ETF MSCI USA ESG",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI USA Extended ESG Focus"
+   "indice_referencia": "MSCI USA Extended ESG Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ETHA39",
@@ -2893,7 +3415,8 @@
    "nome": "iShares Ethereum Trust ETF",
    "classe_ativo": "Cripto",
    "gestor": "BlackRock",
-   "indice_referencia": "CME CF Ether-Dollar Reference Rate-New York Variant"
+   "indice_referencia": "CME CF Ether-Dollar Reference Rate-New York Variant",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ETHE11",
@@ -2901,7 +3424,8 @@
    "nome": "HASHDEX NASDAQ ETHEREUM REFERENCE PRICE FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq Ethereum Reference Price"
+   "indice_referencia": "Nasdaq Ethereum Reference Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ETHV39",
@@ -2909,7 +3433,8 @@
    "nome": "Valour Ethereum (ETH) Zero SEK",
    "classe_ativo": "Cripto",
    "gestor": "Valour Inc",
-   "indice_referencia": "Valour Ethereum (ETH) Zero SEK"
+   "indice_referencia": "Valour Ethereum (ETH) Zero SEK",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "ETHY11",
@@ -2917,7 +3442,14 @@
    "nome": "BUENA VISTA DEX VETTAFI NEOS ETHEREUM HIGH INCOME FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "Buena Vista",
-   "indice_referencia": "DEX VettaFi NEOS Ethereum High Income Index"
+   "indice_referencia": "DEX VettaFi NEOS Ethereum High Income Index",
+   "cotacao_alternativa": {
+    "preco": 36.0,
+    "variacao_pct": -3.56,
+    "fechamento_anterior": 37.33,
+    "atualizado_em": "2026-12-18T13:53:44+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "EUAT11",
@@ -2925,7 +3457,14 @@
    "nome_curto": "GLPG EUA TM",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 101.76,
+    "variacao_pct": -0.35,
+    "fechamento_anterior": 102.12,
+    "atualizado_em": "2026-12-18T13:53:44+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "EURP11",
@@ -2933,7 +3472,8 @@
    "nome": "TREND ETF MSCI EUROPA FDO. INV. ÍNDICE - INV. EXT.",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI Europe Investable Market"
+   "indice_referencia": "MSCI Europe Investable Market",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EWBZ11",
@@ -2941,7 +3481,8 @@
    "nome_curto": "ISHARES EQWE",
    "classe_ativo": "Ações e BDRs",
    "gestor": "BlackRock",
-   "indice_referencia": "Bovespa BR+ Equal Weight B3"
+   "indice_referencia": "Bovespa BR+ Equal Weight B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "EWJV39",
@@ -2949,7 +3490,8 @@
    "nome": "iShares MSCI Japan Value ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Japan Value"
+   "indice_referencia": "MSCI Japan Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "FIND11",
@@ -2957,7 +3499,8 @@
    "nome_curto": "IT NOW IFNC",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IFNC B3"
+   "indice_referencia": "IFNC B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "FIXA11",
@@ -2965,7 +3508,8 @@
    "nome": "MIRAE ASSET RENDA FIXA PRE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Mirae Asset Global Investimentos",
-   "indice_referencia": "S&P/B3 Futuros de taxa de juros DI 3 anos"
+   "indice_referencia": "S&P/B3 Futuros de taxa de juros DI 3 anos",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "FIXX11",
@@ -2973,7 +3517,8 @@
    "nome_curto": "ETF FIXX",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": null
   },
   {
    "ticker": "FOMO11",
@@ -2981,7 +3526,14 @@
    "nome": "HASHDEX MOMENTUM FI - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Kaiko Hashdex Risk Parity Momentum Crypto Index"
+   "indice_referencia": "Kaiko Hashdex Risk Parity Momentum Crypto Index",
+   "cotacao_alternativa": {
+    "preco": 14.0,
+    "variacao_pct": -2.1,
+    "fechamento_anterior": 14.3,
+    "atualizado_em": "2026-12-18T13:53:44+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "FOOD11",
@@ -2989,7 +3541,8 @@
    "nome": "Investo ETF Global Agribusiness Fundo de Investimento de Índice - Investimento no Exterior",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "MVIS Global Agribusiness Index"
+   "indice_referencia": "MVIS Global Agribusiness Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "G1TR39",
@@ -2997,7 +3550,8 @@
    "nome": "abrdn Physical Precious Metals Basket Shares ETF",
    "classe_ativo": "Commodities",
    "gestor": "Aberdeen",
-   "indice_referencia": "Aberdeen Standard Physical Precious Metals Index"
+   "indice_referencia": "Aberdeen Standard Physical Precious Metals Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GBIT11",
@@ -3005,7 +3559,14 @@
    "nome": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Galapagos",
-   "indice_referencia": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE"
+   "indice_referencia": "GALAPAGOS BITCOIN CME CF FUNDO DE ÍNDICE",
+   "cotacao_alternativa": {
+    "preco": 49.6,
+    "variacao_pct": -2.99,
+    "fechamento_anterior": 51.13,
+    "atualizado_em": "2026-12-18T13:53:45+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GBTC11",
@@ -3013,7 +3574,14 @@
    "nome": "BUENA VISTA HASHDEX GOLD & BITCOIN FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "Buena Vista",
-   "indice_referencia": "FTSE Bitcoin and Gold Risk Weighted Index"
+   "indice_referencia": "FTSE Bitcoin and Gold Risk Weighted Index",
+   "cotacao_alternativa": {
+    "preco": 23.78,
+    "variacao_pct": -3.53,
+    "fechamento_anterior": 24.65,
+    "atualizado_em": "2026-12-18T13:53:45+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GDIV11",
@@ -3021,7 +3589,8 @@
    "nome_curto": "ETF BV GDIV",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista Gestora de Recursos LTDA",
-   "indice_referencia": "DEX NEOS International High Income Index"
+   "indice_referencia": "DEX NEOS International High Income Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GDXB39",
@@ -3029,7 +3598,8 @@
    "nome": "VANECK VECTORS GOLD MINERS ETF",
    "classe_ativo": "Ações",
    "gestor": "VanEck",
-   "indice_referencia": "NYSE Arca Gold Miners"
+   "indice_referencia": "NYSE Arca Gold Miners",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GENB11",
@@ -3037,7 +3607,8 @@
    "nome_curto": "ETF BTG GENB",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "S&P/B3 Ingenius"
+   "indice_referencia": "S&P/B3 Ingenius",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GICP11",
@@ -3045,7 +3616,14 @@
    "nome": "GENIAL TEVA DEBÊNTURES DI QUALITY HIGH BETA FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Genial",
-   "indice_referencia": "Teva Debêntures DI Quality High Beta"
+   "indice_referencia": "Teva Debêntures DI Quality High Beta",
+   "cotacao_alternativa": {
+    "preco": 11.53,
+    "variacao_pct": 0.52,
+    "fechamento_anterior": 11.47,
+    "atualizado_em": "2026-12-18T13:53:46+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GLDI11",
@@ -3053,7 +3631,8 @@
    "nome_curto": "IT NOW GOLD",
    "classe_ativo": "Commodities",
    "gestor": "Itaú",
-   "indice_referencia": "IFGold B3"
+   "indice_referencia": "IFGold B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GLDX11",
@@ -3061,7 +3640,8 @@
    "nome_curto": "INVESTO GLDX",
    "classe_ativo": "Commodities",
    "gestor": "Investo",
-   "indice_referencia": "Solactive Gold Spot Index"
+   "indice_referencia": "Solactive Gold Spot Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GLFT11",
@@ -3069,7 +3649,14 @@
    "nome": "GALAPAGOS TEVA TESOURO SELIC FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Galapagos",
-   "indice_referencia": "Índice Teva ITBR SELIC 30/70"
+   "indice_referencia": "Índice Teva ITBR SELIC 30/70",
+   "cotacao_alternativa": {
+    "preco": 117.03,
+    "variacao_pct": 0.22,
+    "fechamento_anterior": 116.77,
+    "atualizado_em": "2026-12-18T13:53:46+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GLMP11",
@@ -3077,7 +3664,14 @@
    "nome_curto": "GLPG ENE LMP",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 93.43,
+    "variacao_pct": 1.74,
+    "fechamento_anterior": 91.83,
+    "atualizado_em": "2026-12-18T13:53:46+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GOAT11",
@@ -3085,7 +3679,14 @@
    "nome": "IT NOW S&P IMA-B FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "S&P 500 and Brazil Sovereign Real Interest Rate Bond 20/80 Blend Index"
+   "indice_referencia": "S&P 500 and Brazil Sovereign Real Interest Rate Bond 20/80 Blend Index",
+   "cotacao_alternativa": {
+    "preco": 60.9,
+    "variacao_pct": 0.86,
+    "fechamento_anterior": 60.38,
+    "atualizado_em": "2026-12-18T13:53:46+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GOEX39",
@@ -3093,7 +3694,8 @@
    "nome": "GLOBAL X GOLD EXPLORERS ETF",
    "classe_ativo": "Renda Variável",
    "gestor": "Global X",
-   "indice_referencia": "Solactive Global Gold Explorers & Developers Total Return Index"
+   "indice_referencia": "Solactive Global Gold Explorers & Developers Total Return Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GOLB11",
@@ -3101,7 +3703,8 @@
    "nome_curto": "BTGP GOLB",
    "classe_ativo": "Commodities",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Índice de Futuro de Ouro da B3"
+   "indice_referencia": "Índice de Futuro de Ouro da B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GOLD11",
@@ -3109,7 +3712,8 @@
    "nome_curto": "TREND OURO",
    "classe_ativo": "Commodities",
    "gestor": "XP Asset",
-   "indice_referencia": "LBMA Gold Price"
+   "indice_referencia": "LBMA Gold Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GOLX11",
@@ -3117,7 +3721,8 @@
    "nome_curto": "TREND OURO H",
    "classe_ativo": "Commodities",
    "gestor": "XP Asset",
-   "indice_referencia": "Índice de Futuro de Ouro da B3"
+   "indice_referencia": "Índice de Futuro de Ouro da B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GOVE11",
@@ -3125,7 +3730,8 @@
    "nome_curto": "IT NOW IGCT",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IGCT B3 Governança Corporativa Trade"
+   "indice_referencia": "IGCT B3 Governança Corporativa Trade",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GPCA11",
@@ -3133,7 +3739,14 @@
    "nome": "GRÃO TEVA ITBR TESOURO IPCA 2 ANOS FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "GRÃO GESTÃO DE RECURSOS LTDA",
-   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2 Anos"
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2 Anos",
+   "cotacao_alternativa": {
+    "preco": 27.27,
+    "variacao_pct": 0.37,
+    "fechamento_anterior": 27.17,
+    "atualizado_em": "2026-12-18T13:53:47+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "GPUS11",
@@ -3141,7 +3754,8 @@
    "nome_curto": "INVESTOGPS&P",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "S&P 500"
+   "indice_referencia": "S&P 500",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GURU11",
@@ -3149,7 +3763,8 @@
    "nome": "Inter EQI Teva ETF Grandes Gurus Do Mercado",
    "classe_ativo": "Ações",
    "gestor": "Inter/EQI",
-   "indice_referencia": "Teva Grandes Gurus do Mercado"
+   "indice_referencia": "Teva Grandes Gurus do Mercado",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "GXUS11",
@@ -3157,7 +3772,8 @@
    "nome_curto": "GLPG GLBEXUS",
    "classe_ativo": "Ações",
    "gestor": "GALAPAGOS CAPITAL INVESTIMENTOS E PART LTDA.",
-   "indice_referencia": "FTSE Global All Cap ex US Index"
+   "indice_referencia": "FTSE Global All Cap ex US Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "HASH11",
@@ -3165,7 +3781,8 @@
    "nome": "HASHDEX NASDAQ CRYPTO INDEX FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq Crypto Index"
+   "indice_referencia": "Nasdaq Crypto Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "HERT11",
@@ -3173,7 +3790,14 @@
    "nome": "HEDGE BRASIL EQUITY REITS FUNDO DE ÍNDICE DE RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Imobiliário",
    "gestor": "HEDGE INVESTMENTS REAL ESTATE GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "FTSE HEDGE BRAZIL ALL EQUITY REITS INDEX"
+   "indice_referencia": "FTSE HEDGE BRAZIL ALL EQUITY REITS INDEX",
+   "cotacao_alternativa": {
+    "preco": 18.25,
+    "variacao_pct": -5.19,
+    "fechamento_anterior": 19.25,
+    "atualizado_em": "2026-12-18T13:53:47+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "HGBR11",
@@ -3181,7 +3805,14 @@
    "nome": "NU IBOXX INVESTMENT GRADE HEDGE CARRY BRL CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR - RESP LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "NU ASSET",
-   "indice_referencia": "iBoxx USD Liquid Investment Grade BRL Hedge Carry Index BRL"
+   "indice_referencia": "iBoxx USD Liquid Investment Grade BRL Hedge Carry Index BRL",
+   "cotacao_alternativa": {
+    "preco": 57.5,
+    "variacao_pct": 0.44,
+    "fechamento_anterior": 57.25,
+    "atualizado_em": "2026-12-18T13:53:47+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "HIGH11",
@@ -3189,7 +3820,8 @@
    "nome_curto": "NUIBOVHIGHBT",
    "classe_ativo": "Ações",
    "gestor": "Nubank",
-   "indice_referencia": "Ibov Smart High Beta"
+   "indice_referencia": "Ibov Smart High Beta",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "HODL11",
@@ -3197,7 +3829,14 @@
    "nome": "INVESTO ETF MARKETVECTOR BITCOIN BENCHMARK RATE FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "MarketVector Bitcoin Benchmark Rate"
+   "indice_referencia": "MarketVector Bitcoin Benchmark Rate",
+   "cotacao_alternativa": {
+    "preco": 42.15,
+    "variacao_pct": -6.23,
+    "fechamento_anterior": 44.95,
+    "atualizado_em": "2026-12-18T13:53:48+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "HTEK11",
@@ -3205,7 +3844,8 @@
    "nome_curto": "IT NOW HCARE",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Morningstar US Exponential Technologies Healthcare"
+   "indice_referencia": "Morningstar US Exponential Technologies Healthcare",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "HYBR11",
@@ -3213,7 +3853,14 @@
    "nome": "NU IBOXX HIGH YIELD HEDGE CARRY BRL CLASSE DE ÍNDICE INVESTIMENTO NO EXTERIOR- RESP LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "NU ASSET",
-   "indice_referencia": "iBoxx USD Liquid High Yield BRL Hedge Carry Index BRL"
+   "indice_referencia": "iBoxx USD Liquid High Yield BRL Hedge Carry Index BRL",
+   "cotacao_alternativa": {
+    "preco": 56.48,
+    "variacao_pct": 0.46,
+    "fechamento_anterior": 56.22,
+    "atualizado_em": "2026-12-18T13:53:48+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "HYEM39",
@@ -3221,7 +3868,8 @@
    "nome": "VanEck Emerging Markets High Yield Bond ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "VanEck",
-   "indice_referencia": "ICE BofA Diversified High Yield US Emerging Markets Corporate Plus Index"
+   "indice_referencia": "ICE BofA Diversified High Yield US Emerging Markets Corporate Plus Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "HYPH11",
@@ -3229,7 +3877,14 @@
    "nome": "HASHDEX NASDAQ HYPERLIQUID FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq Hyperliquid Settlement Price Index™"
+   "indice_referencia": "Nasdaq Hyperliquid Settlement Price Index™",
+   "cotacao_alternativa": {
+    "preco": 23.33,
+    "variacao_pct": 9.38,
+    "fechamento_anterior": 21.33,
+    "atualizado_em": "2026-12-18T13:53:48+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "HYPL11",
@@ -3237,7 +3892,14 @@
    "nome": "GALAPAGOS FTSE HYPERLIQUID STAKING FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "Galapagos Capital",
-   "indice_referencia": "FTSE Hyperliquid Staking Index"
+   "indice_referencia": "FTSE Hyperliquid Staking Index",
+   "cotacao_alternativa": {
+    "preco": 11.21,
+    "variacao_pct": 0.0,
+    "fechamento_anterior": 11.21,
+    "atualizado_em": "2026-12-18T13:53:49+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "IB5M11",
@@ -3245,7 +3907,14 @@
    "nome": "IT NOW IMA-B5+",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IMA-B5+"
+   "indice_referencia": "IMA-B5+",
+   "cotacao_alternativa": {
+    "preco": 133.0,
+    "variacao_pct": 1.08,
+    "fechamento_anterior": 131.58,
+    "atualizado_em": "2026-12-18T13:53:49+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "IBIT39",
@@ -3253,7 +3922,8 @@
    "nome": "IShares Bitcoin Trust ETF",
    "classe_ativo": "Cripto",
    "gestor": "BlackRock",
-   "indice_referencia": "CME CF Bitcoin Reference Rate (BRRNY)"
+   "indice_referencia": "CME CF Bitcoin Reference Rate (BRRNY)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "IBOB11",
@@ -3261,7 +3931,8 @@
    "nome_curto": "PACTUAL IBOV",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "IDKA11",
@@ -3269,7 +3940,14 @@
    "nome": "IT NOW IRF-M P3 FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IRF-M P3"
+   "indice_referencia": "IRF-M P3",
+   "cotacao_alternativa": {
+    "preco": 64.18,
+    "variacao_pct": 1.05,
+    "fechamento_anterior": 63.51,
+    "atualizado_em": "2026-12-18T13:53:49+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "IMAB11",
@@ -3277,7 +3955,8 @@
    "nome": "IT NOW ID ETF IMA-B",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IMA-B"
+   "indice_referencia": "IMA-B",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "IMBB11",
@@ -3285,7 +3964,14 @@
    "nome": "ETF BRADESCO IMA-B",
    "classe_ativo": "Renda Fixa",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "IMA-B"
+   "indice_referencia": "IMA-B",
+   "cotacao_alternativa": {
+    "preco": 161.25,
+    "variacao_pct": 0.86,
+    "fechamento_anterior": 159.88,
+    "atualizado_em": "2026-12-18T13:53:49+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "IRFM11",
@@ -3293,7 +3979,14 @@
    "nome": "IT NOW IRF-M P2",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IRF-M P2"
+   "indice_referencia": "IRF-M P2",
+   "cotacao_alternativa": {
+    "preco": 108.89,
+    "variacao_pct": 0.89,
+    "fechamento_anterior": 107.93,
+    "atualizado_em": "2026-12-18T13:53:50+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "ISUS11",
@@ -3301,7 +3994,8 @@
    "nome_curto": "IT NOW ISE",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "ISE B3 Sustentabilidade Empresarial"
+   "indice_referencia": "ISE B3 Sustentabilidade Empresarial",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "IVVB11",
@@ -3309,7 +4003,8 @@
    "nome_curto": "ISHARE SP500",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "S&P 500"
+   "indice_referencia": "S&P 500",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "IVWO11",
@@ -3317,7 +4012,14 @@
    "nome_curto": "INVESTOEMERG",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "FTSE Emerging Markets All Cap China A Inclusion"
+   "indice_referencia": "FTSE Emerging Markets All Cap China A Inclusion",
+   "cotacao_alternativa": {
+    "preco": 21.47,
+    "variacao_pct": 1.04,
+    "fechamento_anterior": 21.25,
+    "atualizado_em": "2026-12-18T13:53:50+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "IWMI11",
@@ -3325,7 +4027,8 @@
    "nome_curto": "ETF BV IWMI",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "NEOS RUSSELL 2000® HIGH INCOME INDEX"
+   "indice_referencia": "NEOS RUSSELL 2000® HIGH INCOME INDEX",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "JEPI39",
@@ -3333,7 +4036,8 @@
    "nome": "JPMorgan Equity Premium Income ETF",
    "classe_ativo": "Ações",
    "gestor": "JP Morgan",
-   "indice_referencia": "S&P 500 INDEX / ICE BofA 3-Month US Treasury Bill Index"
+   "indice_referencia": "S&P 500 INDEX / ICE BofA 3-Month US Treasury Bill Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "JOGO11",
@@ -3341,7 +4045,8 @@
    "nome_curto": "INVESTO JOGO",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "MVIS Video Gaming & E-sports Index"
+   "indice_referencia": "MVIS Video Gaming & E-sports Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "JTEK39",
@@ -3349,7 +4054,8 @@
    "nome": "JPMorgan US Tech Leaders ETF",
    "classe_ativo": "Renda Variável",
    "gestor": "JP Morgan",
-   "indice_referencia": "Russell 1000 Equal Weight Technology Index"
+   "indice_referencia": "Russell 1000 Equal Weight Technology Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "LFIN11",
@@ -3357,7 +4063,14 @@
    "nome": "BTG PACTUAL TEVA LETRAS FINANCEIRAS DI QUALIDADE FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Teva LFIN DI Qualidade"
+   "indice_referencia": "Teva LFIN DI Qualidade",
+   "cotacao_alternativa": {
+    "preco": 117.93,
+    "variacao_pct": 0.26,
+    "fechamento_anterior": 117.62,
+    "atualizado_em": "2026-12-18T13:53:50+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LFIX11",
@@ -3365,7 +4078,14 @@
    "nome": "INVESTO V8 LETRA FINANCEIRA B3 FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "ÍNDICE LETRA FINANCEIRA B3"
+   "indice_referencia": "ÍNDICE LETRA FINANCEIRA B3",
+   "cotacao_alternativa": {
+    "preco": 22.43,
+    "variacao_pct": 0.27,
+    "fechamento_anterior": 22.37,
+    "atualizado_em": "2026-12-18T13:53:51+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LFTB11",
@@ -3373,7 +4093,8 @@
    "nome": "INVESTO ETF MARKETVECTOR BRAZIL TREASURY 760 DAY TARGET DURATION FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "MarketVector Brazil Treasury 760 Day Target Duration"
+   "indice_referencia": "MarketVector Brazil Treasury 760 Day Target Duration",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "LFTI11",
@@ -3381,7 +4102,14 @@
    "nome": "IT NOW TEVA TESOURO SELIC FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "Itaú",
-   "indice_referencia": "Índice Teva Tesouro Selic"
+   "indice_referencia": "Índice Teva Tesouro Selic",
+   "cotacao_alternativa": {
+    "preco": 56.93,
+    "variacao_pct": 0.3,
+    "fechamento_anterior": 56.76,
+    "atualizado_em": "2026-12-18T13:53:51+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LFTS11",
@@ -3389,7 +4117,8 @@
    "nome": "Investo Teva Tesouro Selic ETF - Fundo de Investimento de Índice",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "Teva Tesouro Selic"
+   "indice_referencia": "Teva Tesouro Selic",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "LFTX11",
@@ -3397,7 +4126,14 @@
    "nome": "TREND ETF B3 TESOURO SELIC CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP",
-   "indice_referencia": "Tesouro Selic Low Turnover B3"
+   "indice_referencia": "Tesouro Selic Low Turnover B3",
+   "cotacao_alternativa": {
+    "preco": 27.47,
+    "variacao_pct": 0.04,
+    "fechamento_anterior": 27.46,
+    "atualizado_em": "2026-12-18T13:53:51+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LLFT11",
@@ -3405,7 +4141,14 @@
    "nome": "BTG PACTUAL TEVA TESOURO SELIC FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "ITBR Selic Low Turnover"
+   "indice_referencia": "ITBR Selic Low Turnover",
+   "cotacao_alternativa": {
+    "preco": 122.68,
+    "variacao_pct": 0.29,
+    "fechamento_anterior": 122.32,
+    "atualizado_em": "2026-12-18T13:53:51+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LTBX11",
@@ -3413,7 +4156,14 @@
    "nome": "TREND ETF TEVA ITBR SELIC TARGET 760 LIQUIDEZ CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP",
-   "indice_referencia": "TEVA ITBR Selic Target 760"
+   "indice_referencia": "TEVA ITBR Selic Target 760",
+   "cotacao_alternativa": {
+    "preco": 27.49,
+    "variacao_pct": 0.44,
+    "fechamento_anterior": 27.37,
+    "atualizado_em": "2026-12-18T13:53:52+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LTNB11",
@@ -3421,7 +4171,14 @@
    "nome": "BTG PACTUAL IRF-M P2 FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Indice IRF-M P2, subíndice que pertence à família de índices IMA – Índice de Mercado ANBIMA"
+   "indice_referencia": "Indice IRF-M P2, subíndice que pertence à família de índices IMA – Índice de Mercado ANBIMA",
+   "cotacao_alternativa": {
+    "preco": 119.74,
+    "variacao_pct": 1.0,
+    "fechamento_anterior": 118.55,
+    "atualizado_em": "2026-12-18T13:53:52+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "LVOL11",
@@ -3429,7 +4186,8 @@
    "nome_curto": "NUIBOVLOWVOL",
    "classe_ativo": "Ações",
    "gestor": "Nubank",
-   "indice_referencia": "Ibov Smart Low Volatility"
+   "indice_referencia": "Ibov Smart Low Volatility",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "MARG11",
@@ -3437,7 +4195,14 @@
    "nome": "CLASSE ÚNICA DE COTAS DO BTG PACTUAL MARGEM DEBÊNTURES ULTRA QUALIDADE DI B3 FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
-   "indice_referencia": "Índice de Debêntures Ultra Qualidade DI B3"
+   "indice_referencia": "Índice de Debêntures Ultra Qualidade DI B3",
+   "cotacao_alternativa": {
+    "preco": 127.19,
+    "variacao_pct": -0.16,
+    "fechamento_anterior": 127.39,
+    "atualizado_em": "2026-12-18T13:53:52+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "MATB11",
@@ -3445,7 +4210,8 @@
    "nome_curto": "IT NOW IMAT",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IMAT B3 Materiais Básicos"
+   "indice_referencia": "IMAT B3 Materiais Básicos",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "MIDB11",
@@ -3453,7 +4219,14 @@
    "nome": "BTG PACTUAL TEVA ITBR TESOURO IPCA 2035 FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG",
-   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2035"
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA 2035",
+   "cotacao_alternativa": {
+    "preco": 111.35,
+    "variacao_pct": 0.76,
+    "fechamento_anterior": 110.51,
+    "atualizado_em": "2026-12-18T13:53:52+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "MILL11",
@@ -3461,7 +4234,8 @@
    "nome_curto": "DIGITAL LIFE",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Morningstar® US Digital Lifestyle IndexTM"
+   "indice_referencia": "Morningstar® US Digital Lifestyle IndexTM",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "MOND11",
@@ -3469,7 +4243,14 @@
    "nome_curto": "ETF BV MOND",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 51.52,
+    "variacao_pct": 3.04,
+    "fechamento_anterior": 50.0,
+    "atualizado_em": "2026-12-18T13:53:53+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "MOTB39",
@@ -3477,7 +4258,8 @@
    "nome": "Vaneck Vectors Morningstar Wide Moat ETF",
    "classe_ativo": "Ações",
    "gestor": "VanEck",
-   "indice_referencia": "Morningstar Wide Moat Focus"
+   "indice_referencia": "Morningstar Wide Moat Focus",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "MUND11",
@@ -3485,7 +4267,14 @@
    "nome_curto": "INVESTOMUND",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 102.18,
+    "variacao_pct": -0.11,
+    "fechamento_anterior": 102.29,
+    "atualizado_em": "2026-12-18T13:53:53+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NASD11",
@@ -3493,7 +4282,8 @@
    "nome_curto": "TREND NASDAQ",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "Nasdaq-100"
+   "indice_referencia": "Nasdaq-100",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "NBIT11",
@@ -3501,7 +4291,14 @@
    "nome": "NU NASDAQ BRAZIL BITCOIN CARRY FUTURES CLASSE DE ÍNDICE - RESPONSABILI- DADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "NU ASSET",
-   "indice_referencia": "Nasdaq Brazil Bitcoin Futures TR Index"
+   "indice_referencia": "Nasdaq Brazil Bitcoin Futures TR Index",
+   "cotacao_alternativa": {
+    "preco": 19.49,
+    "variacao_pct": -7.06,
+    "fechamento_anterior": 20.97,
+    "atualizado_em": "2026-12-18T13:53:53+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NBOV11",
@@ -3509,7 +4306,8 @@
    "nome_curto": "NUIBOVBRMAIS",
    "classe_ativo": "Ações",
    "gestor": "NU ASSET",
-   "indice_referencia": "Ibovespa B3 BR+"
+   "indice_referencia": "Ibovespa B3 BR+",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "NCDI11",
@@ -3517,7 +4315,14 @@
    "nome": "NU CDI TESOURO SELIC B3 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "NU ASSET",
-   "indice_referencia": "Tesouro Selic B3"
+   "indice_referencia": "Tesouro Selic B3",
+   "cotacao_alternativa": {
+    "preco": 116.88,
+    "variacao_pct": 0.38,
+    "fechamento_anterior": 116.44,
+    "atualizado_em": "2026-12-18T13:53:54+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NDIV11",
@@ -3525,7 +4330,8 @@
    "nome_curto": "NU REND IBOV",
    "classe_ativo": "Ações",
    "gestor": "Nubank",
-   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Price Return"
+   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Price Return",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "NLFA11",
@@ -3533,7 +4339,14 @@
    "nome": "NU LETRAS FINANCEIRAS ANBIMA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "NU ASSET",
-   "indice_referencia": "índice ILFA"
+   "indice_referencia": "índice ILFA",
+   "cotacao_alternativa": {
+    "preco": 114.28,
+    "variacao_pct": 0.35,
+    "fechamento_anterior": 113.88,
+    "atualizado_em": "2026-12-18T13:53:54+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NOVO11",
@@ -3541,7 +4354,14 @@
    "nome_curto": "ETF BV NOVO",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 48.7,
+    "variacao_pct": -0.59,
+    "fechamento_anterior": 48.99,
+    "atualizado_em": "2026-12-18T13:53:54+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NSDV11",
@@ -3549,7 +4369,8 @@
    "nome_curto": "NU IBOV DIV",
    "classe_ativo": "Ações",
    "gestor": "Nubank",
-   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Total Return"
+   "indice_referencia": "Índice Bovespa Smart Dividendos B3 - Total Return",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "NTNS11",
@@ -3557,7 +4378,14 @@
    "nome": "INVESTO TEVA TESOURO IPCA+ 0 A 4 ANOS ETF – FUNDO DE INVESTIMENTO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "Teva Tesouro IPCA 0 a 4 Anos"
+   "indice_referencia": "Teva Tesouro IPCA 0 a 4 Anos",
+   "cotacao_alternativa": {
+    "preco": 70.89,
+    "variacao_pct": 0.54,
+    "fechamento_anterior": 70.51,
+    "atualizado_em": "2026-12-18T13:53:54+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "NUCL11",
@@ -3565,7 +4393,8 @@
    "nome_curto": "INVESTO NUCL",
    "classe_ativo": "Commodities",
    "gestor": "Investo",
-   "indice_referencia": "MVIS Global Uranium & Nuclear Energy Index"
+   "indice_referencia": "MVIS Global Uranium & Nuclear Energy Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "OBRA11",
@@ -3573,7 +4402,14 @@
    "nome_curto": "TREND INFRA",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 47.84,
+    "variacao_pct": -0.08,
+    "fechamento_anterior": 47.88,
+    "atualizado_em": "2026-12-18T13:53:55+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "OLEO11",
@@ -3581,7 +4417,14 @@
    "nome_curto": "INVESTOOLEO",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 19.43,
+    "variacao_pct": 0.31,
+    "fechamento_anterior": 19.37,
+    "atualizado_em": "2026-12-18T13:53:55+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "OROF11",
@@ -3589,7 +4432,14 @@
    "nome_curto": "GLPG OURO",
    "classe_ativo": "Commodities",
    "gestor": "Galapagos",
-   "indice_referencia": "DEX VettaFi Physical Gold Shares Index"
+   "indice_referencia": "DEX VettaFi Physical Gold Shares Index",
+   "cotacao_alternativa": {
+    "preco": 94.15,
+    "variacao_pct": -1.58,
+    "fechamento_anterior": 95.66,
+    "atualizado_em": "2026-12-18T13:53:55+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "OURO11",
@@ -3597,7 +4447,8 @@
    "nome_curto": "B INDEX OURO",
    "classe_ativo": "Commodities",
    "gestor": "Bradesco Asset",
-   "indice_referencia": "Índice de Futuro de Ouro da B3"
+   "indice_referencia": "Índice de Futuro de Ouro da B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "PACB11",
@@ -3605,7 +4456,14 @@
    "nome": "BTG PACTUAL TEVA TESOURO IPCA ULTRA LONGO CE FUNDO DE ÍNDICE – RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "Teva Tesouro IPCA Ultra Longo Convexity Enhanced"
+   "indice_referencia": "Teva Tesouro IPCA Ultra Longo Convexity Enhanced",
+   "cotacao_alternativa": {
+    "preco": 11.65,
+    "variacao_pct": 1.57,
+    "fechamento_anterior": 11.47,
+    "atualizado_em": "2026-12-18T13:53:56+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PACC11",
@@ -3613,7 +4471,14 @@
    "nome": "BTG PACTUAL IMA-B 5 P2 ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "IMA-B 5 P2"
+   "indice_referencia": "IMA-B 5 P2",
+   "cotacao_alternativa": {
+    "preco": 127.98,
+    "variacao_pct": 0.65,
+    "fechamento_anterior": 127.15,
+    "atualizado_em": "2026-12-18T13:53:56+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PACG11",
@@ -3621,7 +4486,14 @@
    "nome": "BTG PACTUAL IMA-B ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "IMA-B"
+   "indice_referencia": "IMA-B",
+   "cotacao_alternativa": {
+    "preco": 125.21,
+    "variacao_pct": 1.93,
+    "fechamento_anterior": 122.84,
+    "atualizado_em": "2026-12-18T13:53:56+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PACL11",
@@ -3629,7 +4501,14 @@
    "nome": "BTG PACTUAL IMA-B 5+ FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "IMA-B 5+"
+   "indice_referencia": "IMA-B 5+",
+   "cotacao_alternativa": {
+    "preco": 117.57,
+    "variacao_pct": 0.58,
+    "fechamento_anterior": 116.89,
+    "atualizado_em": "2026-12-18T13:53:56+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PEVC11",
@@ -3637,7 +4516,8 @@
    "nome_curto": "INVESTO PEVC",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "BlueStar Top 10 US Listed Alternative Asset Managers Index"
+   "indice_referencia": "BlueStar Top 10 US Listed Alternative Asset Managers Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "PFJR11",
@@ -3645,7 +4525,14 @@
    "nome": "BTG PACTUAL PF TEVA ITBR TESOURO IPCA FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG PACTUAL ASSET MANAGEMENT S.A. DTVM",
-   "indice_referencia": "Índice Teva ITBR Tesouro IPCA"
+   "indice_referencia": "Índice Teva ITBR Tesouro IPCA",
+   "cotacao_alternativa": {
+    "preco": 108.33,
+    "variacao_pct": 0.92,
+    "fechamento_anterior": 107.34,
+    "atualizado_em": "2026-12-18T13:53:57+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PFXF39",
@@ -3653,7 +4540,8 @@
    "nome": "VanEck Preferred Securities EX Financials ETF",
    "classe_ativo": "Ações",
    "gestor": "VanEck",
-   "indice_referencia": "ICE Exchange Listed Fixed & Adjustable Rate Non-Financial Preferred"
+   "indice_referencia": "ICE Exchange Listed Fixed & Adjustable Rate Non-Financial Preferred",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "PHIP11",
@@ -3661,7 +4549,14 @@
    "nome": "PHRONESIS TEVA IPCA DYNAMIC YIELD SELECTION FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Phronesis Investimentos Ltda",
-   "indice_referencia": "ITBR IPCA – Dnamic Yield Selection"
+   "indice_referencia": "ITBR IPCA – Dnamic Yield Selection",
+   "cotacao_alternativa": {
+    "preco": 127.33,
+    "variacao_pct": 1.52,
+    "fechamento_anterior": 125.42,
+    "atualizado_em": "2026-12-18T13:53:57+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PIBB11",
@@ -3669,7 +4564,8 @@
    "nome_curto": "IT NOW PIBB",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "IBrX 50 B3"
+   "indice_referencia": "IBrX 50 B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "PIPE11",
@@ -3677,7 +4573,8 @@
    "nome_curto": "ETF BV PIPE",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "Dex Vettafi Neos Mlp & Energy Infrastructure High Income Index"
+   "indice_referencia": "Dex Vettafi Neos Mlp & Energy Infrastructure High Income Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "PKIN11",
@@ -3685,7 +4582,8 @@
    "nome_curto": "B INDEX PKIN",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "CSI 300"
+   "indice_referencia": "CSI 300",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "POSB11",
@@ -3693,7 +4591,14 @@
    "nome": "GALAPAGOS TEVA TESOURO SELIC & IPCA+ FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "Galapagos",
-   "indice_referencia": "Teva ITBR Tesouro Selic IPCA+"
+   "indice_referencia": "Teva ITBR Tesouro Selic IPCA+",
+   "cotacao_alternativa": {
+    "preco": 110.33,
+    "variacao_pct": 0.35,
+    "fechamento_anterior": 109.94,
+    "atualizado_em": "2026-12-18T13:53:57+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "POWR11",
@@ -3701,7 +4606,14 @@
    "nome_curto": "INVESTOPOWR",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 40.7,
+    "variacao_pct": 0.79,
+    "fechamento_anterior": 40.38,
+    "atualizado_em": "2026-12-18T13:53:57+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PRAF11",
@@ -3709,7 +4621,14 @@
    "nome_curto": "GLPG PRATA",
    "classe_ativo": "Commodities",
    "gestor": "Galapagos",
-   "indice_referencia": "DEX VettaFi Physical Silver Shares Index"
+   "indice_referencia": "DEX VettaFi Physical Silver Shares Index",
+   "cotacao_alternativa": {
+    "preco": 72.4,
+    "variacao_pct": -1.4,
+    "fechamento_anterior": 73.43,
+    "atualizado_em": "2026-12-18T13:53:58+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "PREX11",
@@ -3717,7 +4636,14 @@
    "nome": "TREND ETF IRMF P2 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP Asset Management",
-   "indice_referencia": "IRF-M P2"
+   "indice_referencia": "IRF-M P2",
+   "cotacao_alternativa": {
+    "preco": 54.32,
+    "variacao_pct": 1.04,
+    "fechamento_anterior": 53.76,
+    "atualizado_em": "2026-12-18T13:53:58+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "QBTC11",
@@ -3725,7 +4651,8 @@
    "nome": "QR CME CF BITCOIN REFERENCE RATE FUNDO DE ÍNDICE - INVESTIMENTO NO EXTERIOR",
    "classe_ativo": "Cripto",
    "gestor": "QR Capital",
-   "indice_referencia": "CME CF Bitcoin Reference Rate"
+   "indice_referencia": "CME CF Bitcoin Reference Rate",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "QDFI11",
@@ -3733,7 +4660,14 @@
    "nome": "QR BLOOMBERG DEFI FUNDO DE ÍNDICE – INVESTIMENTO NO EXTERIOR",
    "classe_ativo": "Cripto",
    "gestor": "QR Capital",
-   "indice_referencia": "Bloomberg Galaxy DEFI Index"
+   "indice_referencia": "Bloomberg Galaxy DEFI Index",
+   "cotacao_alternativa": {
+    "preco": 1.65,
+    "variacao_pct": 8.55,
+    "fechamento_anterior": 1.52,
+    "atualizado_em": "2026-12-18T13:53:58+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "QETH11",
@@ -3741,7 +4675,8 @@
    "nome": "QR CME CF ETHER REFERENCE RATE FUNDO DE ÍNDICE - INVESTIMENTO NO EXTERIOR",
    "classe_ativo": "Cripto",
    "gestor": "QR Capital",
-   "indice_referencia": "CME CF Ether-Dollar Reference Rate"
+   "indice_referencia": "CME CF Ether-Dollar Reference Rate",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "QLBR11",
@@ -3749,7 +4684,8 @@
    "nome_curto": "RBINVESTOETF",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "MarketVector™ Brazil Multifactor Quality"
+   "indice_referencia": "MarketVector™ Brazil Multifactor Quality",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "QQQI11",
@@ -3757,7 +4693,8 @@
    "nome_curto": "ETF BV QQQI",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "Nasdaq-100"
+   "indice_referencia": "Nasdaq-100",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "QQQQ11",
@@ -3765,7 +4702,8 @@
    "nome_curto": "ETF QQQQ",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX"
+   "indice_referencia": "NASDAQ-100 HIGH BETA INDEX",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "QSOL11",
@@ -3773,7 +4711,14 @@
    "nome": "QR CME CF SOLANA FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "QR Capital",
-   "indice_referencia": "CME CF Solana Dollar Reference Rate"
+   "indice_referencia": "CME CF Solana Dollar Reference Rate",
+   "cotacao_alternativa": {
+    "preco": 3.83,
+    "variacao_pct": -4.25,
+    "fechamento_anterior": 4.0,
+    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "QTOP39",
@@ -3781,7 +4726,8 @@
    "nome": "iShares Nasdaq Top 30 Stocks ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Nasdaq Top 30 Stocks"
+   "indice_referencia": "Nasdaq Top 30 Stocks",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "RARA11",
@@ -3789,7 +4735,14 @@
    "nome_curto": "INVESTRARA11",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "MVIS® Global Rare Earth/Strategic Metals Index"
+   "indice_referencia": "MVIS® Global Rare Earth/Strategic Metals Index",
+   "cotacao_alternativa": {
+    "preco": 11.79,
+    "variacao_pct": 3.79,
+    "fechamento_anterior": 11.36,
+    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "REAL11",
@@ -3797,7 +4750,14 @@
    "nome_curto": "TREND REAL",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 45.83,
+    "variacao_pct": 0.0,
+    "fechamento_anterior": 45.83,
+    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "REVE11",
@@ -3805,7 +4765,8 @@
    "nome_curto": "IT NOW GREEN",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "Russell 1000 Green Revenues 50"
+   "indice_referencia": "Russell 1000 Green Revenues 50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "RICO11",
@@ -3813,7 +4774,8 @@
    "nome_curto": "ETF RICO",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "Bloomberg US Billionaires Investment Select Index"
+   "indice_referencia": "Bloomberg US Billionaires Investment Select Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "RSSL39",
@@ -3821,7 +4783,8 @@
    "nome": "Global X Russell 2000 ETF",
    "classe_ativo": "Ações",
    "gestor": "Global X",
-   "indice_referencia": "Russell 2000 RIC Capped"
+   "indice_referencia": "Russell 2000 RIC Capped",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "RVDI11",
@@ -3829,7 +4792,14 @@
    "nome_curto": "INVESTORVDI",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 51.71,
+    "variacao_pct": 0.23,
+    "fechamento_anterior": 51.59,
+    "atualizado_em": "2026-12-18T13:53:59+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "S1BK11",
@@ -3837,7 +4807,14 @@
    "nome_curto": "BTGP S1BK",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 70.22,
+    "variacao_pct": 0.0,
+    "fechamento_anterior": 70.22,
+    "atualizado_em": "2026-12-18T13:54:00+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "SCVB11",
@@ -3845,7 +4822,8 @@
    "nome_curto": "INVESTO SCVB",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "Market Vector Brazil Small Cap Value (BRL) Index"
+   "indice_referencia": "Market Vector Brazil Small Cap Value (BRL) Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SFIX11",
@@ -3853,7 +4831,14 @@
    "nome": "BTG PACTUAL TEVA ITBR IPCA 95-5 FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Teva ITBR IPCA 95/5"
+   "indice_referencia": "Teva ITBR IPCA 95/5",
+   "cotacao_alternativa": {
+    "preco": 118.89,
+    "variacao_pct": 0.62,
+    "fechamento_anterior": 118.16,
+    "atualizado_em": "2026-12-18T13:54:00+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "SHLD39",
@@ -3861,7 +4846,8 @@
    "nome": "GLOBAL X DEFENSE TECH ETF",
    "classe_ativo": "Renda Variável",
    "gestor": "Global X",
-   "indice_referencia": "Global X Defense Tech Index"
+   "indice_referencia": "Global X Defense Tech Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SHOT11",
@@ -3869,7 +4855,8 @@
    "nome": "IT NOW S&P® KENSHO® MOONSHOTS FUNDO DE ÍNDICE",
    "classe_ativo": "Ações",
    "gestor": "Itaú Asset Management",
-   "indice_referencia": "S&P Kensho Moonshots"
+   "indice_referencia": "S&P Kensho Moonshots",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SILK11",
@@ -3877,7 +4864,8 @@
    "nome_curto": "IT NOW CHINA",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "MSCI China A 50 Connect Index"
+   "indice_referencia": "MSCI China A 50 Connect Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SIVR39",
@@ -3885,7 +4873,8 @@
    "nome": "Abrdn Physical Silver Shares ETF",
    "classe_ativo": "Commodities",
    "gestor": "Aberdeen",
-   "indice_referencia": "LBMA Silver Price"
+   "indice_referencia": "LBMA Silver Price",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SLVR11",
@@ -3893,7 +4882,14 @@
    "nome_curto": "TREND PRATA",
    "classe_ativo": "Commodities",
    "gestor": "XP Asset",
-   "indice_referencia": "LBMA Silver Price"
+   "indice_referencia": "LBMA Silver Price",
+   "cotacao_alternativa": {
+    "preco": 29.39,
+    "variacao_pct": -4.45,
+    "fechamento_anterior": 30.76,
+    "atualizado_em": "2026-12-18T13:54:01+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "SLXB39",
@@ -3901,7 +4897,8 @@
    "nome": "VANECK VECTORS STEEL ETF",
    "classe_ativo": "Ações",
    "gestor": "VanEck",
-   "indice_referencia": "NYSE Arca Steel"
+   "indice_referencia": "NYSE Arca Steel",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SMAB11",
@@ -3909,7 +4906,8 @@
    "nome_curto": "BTG SMLL CAP",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "SMLL B3 Small Cap"
+   "indice_referencia": "SMLL B3 Small Cap",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SMAC11",
@@ -3917,7 +4915,8 @@
    "nome_curto": "IT NOW SMALL",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "SMLL B3 Small Cap"
+   "indice_referencia": "SMLL B3 Small Cap",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SMAL11",
@@ -3925,7 +4924,8 @@
    "nome_curto": "ISHARES SMAL",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "SMLL B3 Small Cap"
+   "indice_referencia": "SMLL B3 Small Cap",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SMIN39",
@@ -3933,7 +4933,8 @@
    "nome": "iShares MSCI India Small-Cap ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI India Small-Cap"
+   "indice_referencia": "MSCI India Small-Cap",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SOLH11",
@@ -3941,7 +4942,14 @@
    "nome": "ETF Hashdex Nasdaq Solana Fundo de Índice",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq Solana Reference Price Index"
+   "indice_referencia": "Nasdaq Solana Reference Price Index",
+   "cotacao_alternativa": {
+    "preco": 8.66,
+    "variacao_pct": -2.7,
+    "fechamento_anterior": 8.9,
+    "atualizado_em": "2026-12-18T13:54:01+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "SOLN39",
@@ -3949,7 +4957,8 @@
    "nome": "21Shares Solana Staking ETP",
    "classe_ativo": "Cripto",
    "gestor": "21 Shares",
-   "indice_referencia": "21Shares Solana Staking ETP"
+   "indice_referencia": "21Shares Solana Staking ETP",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPBB11",
@@ -3957,7 +4966,8 @@
    "nome_curto": "BB ETF SP",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPBZ11",
@@ -3965,7 +4975,8 @@
    "nome_curto": "BTG SPHEDGE",
    "classe_ativo": "Ações",
    "gestor": "BTG PACTUAL SERVIÇOS FINANCEIROS S.A. DTVM",
-   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index (BRL)"
+   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index (BRL)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPUB11",
@@ -3973,7 +4984,8 @@
    "nome_curto": "SAFRAIBOVEST",
    "classe_ativo": "Ações",
    "gestor": "SAFRA ASSET",
-   "indice_referencia": "Ibovespa B3 Empresas Estatais"
+   "indice_referencia": "Ibovespa B3 Empresas Estatais",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPVT11",
@@ -3981,7 +4993,8 @@
    "nome_curto": "SAFRAIBOVPVT",
    "classe_ativo": "Ações",
    "gestor": "SAFRA ASSET",
-   "indice_referencia": "Ibovespa B3 Empresas Privadas"
+   "indice_referencia": "Ibovespa B3 Empresas Privadas",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPXB11",
@@ -3989,7 +5002,8 @@
    "nome_curto": "BTG S&P 500",
    "classe_ativo": "Ações",
    "gestor": "BTG Pactual Asset Management",
-   "indice_referencia": "S&P 500"
+   "indice_referencia": "S&P 500",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPXH11",
@@ -3997,7 +5011,8 @@
    "nome_curto": "TREND SP BRL",
    "classe_ativo": "Ações",
    "gestor": "XP ALLOCATION ASSET MANAGEMENT LTDA",
-   "indice_referencia": "S&P500 Futures Quanto USD-BRL Currency Adjusted Index"
+   "indice_referencia": "S&P500 Futures Quanto USD-BRL Currency Adjusted Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPXI11",
@@ -4005,7 +5020,8 @@
    "nome_curto": "IT NOW SPXI",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "S&P 500"
+   "indice_referencia": "S&P 500",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPXR11",
@@ -4013,7 +5029,8 @@
    "nome_curto": "IT NOW SP BR",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index"
+   "indice_referencia": "S&P 500 Futures Quanto USD-BRL Currency Adjusted Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPXU11",
@@ -4021,7 +5038,14 @@
    "nome_curto": "TRD SPX USD",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "S&P500 Futures USD-BRL Currency Exposure Index"
+   "indice_referencia": "S&P500 Futures USD-BRL Currency Exposure Index",
+   "cotacao_alternativa": {
+    "preco": 17.56,
+    "variacao_pct": 0.34,
+    "fechamento_anterior": 17.5,
+    "atualizado_em": "2026-12-18T13:54:01+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "SPYI11",
@@ -4029,7 +5053,8 @@
    "nome_curto": "ETF BV SPYI",
    "classe_ativo": "Opções",
    "gestor": "Buena Vista",
-   "indice_referencia": "Índice NEOSSPYI"
+   "indice_referencia": "Índice NEOSSPYI",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SPYR11",
@@ -4037,7 +5062,8 @@
    "nome_curto": "B INDEX SPYR",
    "classe_ativo": "Ações",
    "gestor": "Bradesco",
-   "indice_referencia": "500 FUTURES QUANTO USD-BRL CURRENCY ADJUSTED INDEX (BRL)"
+   "indice_referencia": "500 FUTURES QUANTO USD-BRL CURRENCY ADJUSTED INDEX (BRL)",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "STRH11",
@@ -4045,7 +5071,8 @@
    "nome_curto": "STRC HASH",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": null
   },
   {
    "ticker": "SVAL11",
@@ -4053,7 +5080,8 @@
    "nome_curto": "INVESTO SVAL",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "S&P SmallCap 600 Value"
+   "indice_referencia": "S&P SmallCap 600 Value",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "T10R11",
@@ -4061,7 +5089,14 @@
    "nome": "IT NOW S&P TESOURO AMERICANO 10 ANOS BRL FUNDO DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "S&P 10-Year US Treasury Futures Quanto USD-BRL Currency Adjusted Index (BRL)"
+   "indice_referencia": "S&P 10-Year US Treasury Futures Quanto USD-BRL Currency Adjusted Index (BRL)",
+   "cotacao_alternativa": {
+    "preco": 57.0,
+    "variacao_pct": 0.64,
+    "fechamento_anterior": 56.64,
+    "atualizado_em": "2026-12-18T13:54:02+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "TBIL39",
@@ -4069,7 +5104,8 @@
    "nome": "Global X 1-3 Month T-Bill ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "Global X",
-   "indice_referencia": "Solactive 1-3 month US T-Bill Index"
+   "indice_referencia": "Solactive 1-3 month US T-Bill Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TECK11",
@@ -4077,7 +5113,8 @@
    "nome_curto": "IT NOW TECK",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "NYSE FANG+"
+   "indice_referencia": "NYSE FANG+",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TECX11",
@@ -4085,7 +5122,8 @@
    "nome_curto": "B INDEX TECX",
    "classe_ativo": "Ações",
    "gestor": "Bradesco Asset Management",
-   "indice_referencia": "CHINEXT"
+   "indice_referencia": "CHINEXT",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TIRB11",
@@ -4093,7 +5131,8 @@
    "nome": "BTG Pactual Teva Dividendos Ativos Reais Listados Fundo de Índice",
    "classe_ativo": "Ações",
    "gestor": "BTG ASSET",
-   "indice_referencia": "Teva Dividendos Ativos Reais"
+   "indice_referencia": "Teva Dividendos Ativos Reais",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TOPB39",
@@ -4101,7 +5140,8 @@
    "nome": "iShares Top 20 US Stocks ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "Top 20 US Stocks"
+   "indice_referencia": "Top 20 US Stocks",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TOPY11",
@@ -4109,7 +5149,14 @@
    "nome_curto": "ETF BV TOPY",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "BDEXTOPY"
+   "indice_referencia": "BDEXTOPY",
+   "cotacao_alternativa": {
+    "preco": 117.47,
+    "variacao_pct": 2.14,
+    "fechamento_anterior": 115.01,
+    "atualizado_em": "2026-12-18T13:54:02+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "TRIG11",
@@ -4117,7 +5164,8 @@
    "nome_curto": "TRG SMIC CAP",
    "classe_ativo": "Ações",
    "gestor": "Trígono",
-   "indice_referencia": "Teva Ações Micro Cap / Small Cap Index"
+   "indice_referencia": "Teva Ações Micro Cap / Small Cap Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "TUDO11",
@@ -4125,7 +5173,14 @@
    "nome_curto": "ITNOWGLOBAL",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 48.1,
+    "variacao_pct": -0.21,
+    "fechamento_anterior": 48.2,
+    "atualizado_em": "2026-12-18T13:54:03+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "TURK39",
@@ -4133,7 +5188,8 @@
    "nome": "iShares MSCI Turkey ETF",
    "classe_ativo": "Ações",
    "gestor": "BlackRock",
-   "indice_referencia": "MSCI Turkey"
+   "indice_referencia": "MSCI Turkey",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "URET11",
@@ -4141,7 +5197,8 @@
    "nome": "Trend ETF FTSE US REITS Fundo de Investimento de Índice",
    "classe_ativo": "Imobiliário",
    "gestor": "XP Asset",
-   "indice_referencia": "FTSE Nareit Equity REITS"
+   "indice_referencia": "FTSE Nareit Equity REITS",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "USDB11",
@@ -4149,7 +5206,14 @@
    "nome": "Investo Bloomberg US Bond ETF Fundo de Investimento de Índice - Investimento no Exterior",
    "classe_ativo": "Renda Fixa",
    "gestor": "Investo",
-   "indice_referencia": "Bloomberg US Aggregate Bond Float Adjusted Index"
+   "indice_referencia": "Bloomberg US Aggregate Bond Float Adjusted Index",
+   "cotacao_alternativa": {
+    "preco": 108.38,
+    "variacao_pct": -1.57,
+    "fechamento_anterior": 110.11,
+    "atualizado_em": "2026-12-18T13:54:04+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "USIG39",
@@ -4157,7 +5221,8 @@
    "nome": "ISHARES BROAD USD INVESTMENT GRADE CORP BOND ETF",
    "classe_ativo": "Renda Fixa",
    "gestor": "BlackRock",
-   "indice_referencia": "ICE BofA US Corporate Index"
+   "indice_referencia": "ICE BofA US Corporate Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "USTK11",
@@ -4165,7 +5230,8 @@
    "nome_curto": "INVESTO USTK",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "MSCI US Investable Market Information Technology 25/50"
+   "indice_referencia": "MSCI US Investable Market Information Technology 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "UTEC11",
@@ -4173,7 +5239,8 @@
    "nome_curto": "XPETFUSTECH",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI US Investable Market Information Technology 25/50"
+   "indice_referencia": "MSCI US Investable Market Information Technology 25/50",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "UTLI11",
@@ -4181,7 +5248,8 @@
    "nome_curto": "IT NOW UTIL",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": null
   },
   {
    "ticker": "UTLL11",
@@ -4189,7 +5257,8 @@
    "nome_curto": "INVESTOUTIL",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "Utilidade Pública BM&FBOVESPA"
+   "indice_referencia": "Utilidade Pública BM&FBOVESPA",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "VSOL39",
@@ -4197,7 +5266,8 @@
    "nome": "Valour Solana (SOL) SEK",
    "classe_ativo": "Cripto",
    "gestor": "Valour Inc",
-   "indice_referencia": "Valour Solana (SOL) SEK"
+   "indice_referencia": "Valour Solana (SOL) SEK",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "VSUI39",
@@ -4205,7 +5275,8 @@
    "nome": "Valour SUI (SUI) SEK",
    "classe_ativo": "Cripto",
    "gestor": "Valour Inc",
-   "indice_referencia": "Valour SUI (SUI) SEK"
+   "indice_referencia": "Valour SUI (SUI) SEK",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "VTBR11",
@@ -4213,7 +5284,14 @@
    "nome_curto": "NUVTGLOBALBR",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 96.64,
+    "variacao_pct": 2.37,
+    "fechamento_anterior": 94.4,
+    "atualizado_em": "2026-12-18T13:54:04+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "VTUS11",
@@ -4221,7 +5299,14 @@
    "nome_curto": "NUVTGLOBALUS",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 99.31,
+    "variacao_pct": 0.75,
+    "fechamento_anterior": 98.57,
+    "atualizado_em": "2026-12-18T13:54:05+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "VWRA11",
@@ -4229,7 +5314,8 @@
    "nome_curto": "INVESTOVWRA",
    "classe_ativo": "Ações",
    "gestor": "INVESTO GESTÃO DE RECURSOS LTDA.",
-   "indice_referencia": "FTSE Global All Cap Index"
+   "indice_referencia": "FTSE Global All Cap Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "WEB311",
@@ -4237,7 +5323,14 @@
    "nome": "HASHDEX SMART CONTRACT PLATFORMS INDEX ETF",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "CF Smart Contract Platforms Index"
+   "indice_referencia": "CF Smart Contract Platforms Index",
+   "cotacao_alternativa": {
+    "preco": 11.78,
+    "variacao_pct": 1.64,
+    "fechamento_anterior": 11.59,
+    "atualizado_em": "2026-12-18T13:54:05+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "WEJR11",
@@ -4245,7 +5338,14 @@
    "nome": "BTG PACTUAL TEVA ITBR IPCA FUNDO DE ÍNDICE",
    "classe_ativo": "Renda Fixa",
    "gestor": "BTG ASSET",
-   "indice_referencia": "ITBR IPCA 5 Anos"
+   "indice_referencia": "ITBR IPCA 5 Anos",
+   "cotacao_alternativa": {
+    "preco": 116.57,
+    "variacao_pct": 0.71,
+    "fechamento_anterior": 115.75,
+    "atualizado_em": "2026-12-18T13:54:05+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "WRLD11",
@@ -4253,7 +5353,8 @@
    "nome_curto": "INVESTO WRLD",
    "classe_ativo": "Ações",
    "gestor": "Investo",
-   "indice_referencia": "FTSE Global All Cap Index"
+   "indice_referencia": "FTSE Global All Cap Index",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XB3011",
@@ -4261,7 +5362,14 @@
    "nome": "TREND ETF IDEX B30 CLASSE DE INDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP",
-   "indice_referencia": "Idex NTN-B 30"
+   "indice_referencia": "Idex NTN-B 30",
+   "cotacao_alternativa": {
+    "preco": 57.57,
+    "variacao_pct": 3.47,
+    "fechamento_anterior": 55.64,
+    "atualizado_em": "2026-12-18T13:54:05+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XB3511",
@@ -4269,7 +5377,14 @@
    "nome": "TREND ETF IDEX B35 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP Asset",
-   "indice_referencia": "Idex NTN-B 35"
+   "indice_referencia": "Idex NTN-B 35",
+   "cotacao_alternativa": {
+    "preco": 56.5,
+    "variacao_pct": 0.82,
+    "fechamento_anterior": 56.04,
+    "atualizado_em": "2026-12-18T13:54:06+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XB4511",
@@ -4277,7 +5392,14 @@
    "nome": "TREND ETF IDEX B45 CLASSE DE INDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP",
-   "indice_referencia": "Idex NTN-B 45"
+   "indice_referencia": "Idex NTN-B 45",
+   "cotacao_alternativa": {
+    "preco": 54.87,
+    "variacao_pct": 0.66,
+    "fechamento_anterior": 54.51,
+    "atualizado_em": "2026-12-18T13:54:06+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XB5011",
@@ -4285,7 +5407,14 @@
    "nome": "TREND ETF IDEX B50 CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Renda Fixa",
    "gestor": "XP Asset",
-   "indice_referencia": "Idex-NTN-B 50"
+   "indice_referencia": "Idex-NTN-B 50",
+   "cotacao_alternativa": {
+    "preco": 56.01,
+    "variacao_pct": 1.01,
+    "fechamento_anterior": 55.45,
+    "atualizado_em": "2026-12-18T13:54:06+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XBCI11",
@@ -4293,7 +5422,14 @@
    "nome_curto": "ETF BV XBCI",
    "classe_ativo": "Cripto",
    "gestor": "Buena Vista",
-   "indice_referencia": "DEX VETTAFI NEOS BOOSTED BITCOIN HIGH INCOME INDEX"
+   "indice_referencia": "DEX VETTAFI NEOS BOOSTED BITCOIN HIGH INCOME INDEX",
+   "cotacao_alternativa": {
+    "preco": 39.28,
+    "variacao_pct": -9.49,
+    "fechamento_anterior": 43.4,
+    "atualizado_em": "2026-12-18T13:54:06+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XBIT11",
@@ -4301,7 +5437,14 @@
    "nome": "Trend ETF Bloomberg Bitcoin",
    "classe_ativo": "Cripto",
    "gestor": "XP",
-   "indice_referencia": "TREND ETF BLOOMBERG BITCOIN INDEX METHODOLOGY"
+   "indice_referencia": "TREND ETF BLOOMBERG BITCOIN INDEX METHODOLOGY",
+   "cotacao_alternativa": {
+    "preco": 24.9,
+    "variacao_pct": -3.68,
+    "fechamento_anterior": 25.85,
+    "atualizado_em": "2026-12-18T13:54:07+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XBOV11",
@@ -4309,7 +5452,8 @@
    "nome_curto": "CAIXAETFXBOV",
    "classe_ativo": "Ações",
    "gestor": "Caixa Econômica Federal",
-   "indice_referencia": "Ibovespa B3"
+   "indice_referencia": "Ibovespa B3",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XCAP11",
@@ -4317,7 +5461,14 @@
    "nome_curto": "TREND SMALL",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 46.84,
+    "variacao_pct": 1.12,
+    "fechamento_anterior": 46.32,
+    "atualizado_em": "2026-12-18T13:54:07+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XDIV11",
@@ -4325,7 +5476,14 @@
    "nome_curto": "TREND IDIV",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 49.65,
+    "variacao_pct": 0.63,
+    "fechamento_anterior": 49.34,
+    "atualizado_em": "2026-12-18T13:54:07+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XETH11",
@@ -4333,7 +5491,14 @@
    "nome": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE",
    "classe_ativo": "Cripto",
    "gestor": "XP",
-   "indice_referencia": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE"
+   "indice_referencia": "TREND ETF BLOOMBERG ETHEREUM FUNDO DE ÍNDICE",
+   "cotacao_alternativa": {
+    "preco": 22.56,
+    "variacao_pct": 2.08,
+    "fechamento_anterior": 22.1,
+    "atualizado_em": "2026-12-18T13:54:08+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XFIX11",
@@ -4341,7 +5506,8 @@
    "nome": "TREND ETF IFIX-L FUNDO DE ÍNDICE",
    "classe_ativo": "Imobiliário",
    "gestor": "XP Asset",
-   "indice_referencia": "IFIX L B3 Fundos de Investimentos Imobiliários de Alta Liquidez"
+   "indice_referencia": "IFIX L B3 Fundos de Investimentos Imobiliários de Alta Liquidez",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XINA11",
@@ -4349,7 +5515,8 @@
    "nome_curto": "XPETFCHINA",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "MSCI China"
+   "indice_referencia": "MSCI China",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XMAL11",
@@ -4357,7 +5524,8 @@
    "nome": "TREND ETF SMALL CAPS FUNDO DE ÍNDICE",
    "classe_ativo": "Ações",
    "gestor": "XP Asset",
-   "indice_referencia": "SMLL B3 Small Cap"
+   "indice_referencia": "SMLL B3 Small Cap",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XRPH11",
@@ -4365,7 +5533,14 @@
    "nome": "HASHDEX NASDAQ XRP FI - RESPONSABILIDADE LIMITADA",
    "classe_ativo": "Cripto",
    "gestor": "Hashdex",
-   "indice_referencia": "Nasdaq XRP Reference Price Index"
+   "indice_referencia": "Nasdaq XRP Reference Price Index",
+   "cotacao_alternativa": {
+    "preco": 6.61,
+    "variacao_pct": -4.06,
+    "fechamento_anterior": 6.89,
+    "atualizado_em": "2026-12-18T13:54:08+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XRPV39",
@@ -4373,7 +5548,8 @@
    "nome": "Valour Ripple (XRP) SEK",
    "classe_ativo": "Cripto",
    "gestor": "Valour Inc",
-   "indice_referencia": "Valour Ripple (XRP) SEK"
+   "indice_referencia": "Valour Ripple (XRP) SEK",
+   "cotacao_alternativa": null
   },
   {
    "ticker": "XSPI11",
@@ -4381,7 +5557,14 @@
    "nome_curto": "ETF BV XSPI",
    "classe_ativo": "Ações",
    "gestor": "Buena Vista",
-   "indice_referencia": "NEOS Boosted S&P 500 High Income ETF"
+   "indice_referencia": "NEOS Boosted S&P 500 High Income ETF",
+   "cotacao_alternativa": {
+    "preco": 104.44,
+    "variacao_pct": 1.2,
+    "fechamento_anterior": 103.2,
+    "atualizado_em": "2026-12-18T13:54:08+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "XVAL11",
@@ -4389,7 +5572,14 @@
    "nome_curto": "TREND VALOR",
    "classe_ativo": null,
    "gestor": null,
-   "indice_referencia": null
+   "indice_referencia": null,
+   "cotacao_alternativa": {
+    "preco": 41.0,
+    "variacao_pct": 0.54,
+    "fechamento_anterior": 40.78,
+    "atualizado_em": "2026-12-18T13:54:09+00:00",
+    "fonte": "Yahoo Finance"
+   }
   },
   {
    "ticker": "YDRO11",
@@ -4397,7 +5587,14 @@
    "nome": "IT NOW S&P KENSHO HYDROGEN FUNDO DE ÍNDICE",
    "classe_ativo": "Ações",
    "gestor": "ITAÚ ASSET",
-   "indice_referencia": "S&P Kensho Hydrogen Economy Index"
+   "indice_referencia": "S&P Kensho Hydrogen Economy Index",
+   "cotacao_alternativa": {
+    "preco": 0.0,
+    "variacao_pct": null,
+    "fechamento_anterior": null,
+    "atualizado_em": "2026-12-18T13:54:09+00:00",
+    "fonte": "Yahoo Finance"
+   }
   }
  ]
 }
