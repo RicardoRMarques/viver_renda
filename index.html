@@ -33050,9 +33050,17 @@
           </tr>`).join('');
 
         const linhasTabela = produtos.map(p => {
-          const rotulo = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
+          // Tesouro Prefixado não tem campo dedicado (como CDB/LCI): a taxa
+          // usada na comparação, quando ele não é o tipo selecionado, é só
+          // uma estimativa atrelada à Selic do momento (ver
+          // produtosComparaveis()) — deixa isso explícito na tabela, em vez
+          // de um número "mágico" sem explicação.
+          const rotuloBase = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
+            : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p. (estimado)'
             : null;
+          const rotuloIR = p.tributado ? 'Tributado 22,5% a 15%, regressivo' : 'Isento de IR';
+          const rotulo = [rotuloBase, rotuloIR].filter(Boolean).join(' · ');
           return `
           <tr class="${p.id === tipo ? 'calc-linha-selecionada' : ''}">
             <td>${p.nome}${p.id === tipo ? ' ✓' : ''}${rotulo ? `<br><small style="color:var(--muted); font-weight:400;">${rotulo}</small>` : ''}</td>
@@ -33249,6 +33257,7 @@
             nome: p.nome, escolhido: p.id === tipo, valorLiquido: p.valorLiquido, rendimentoLiquido: p.rendimentoLiquido,
             rotuloTaxa: p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaInformadaPdf, cdbIndexadorPdf)
               : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaInformadaPdf, lciIndexadorPdf)
+              : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p., estimado'
               : null,
           })),
           cdbTaxaInformada: cdbTaxaInformadaPdf,
