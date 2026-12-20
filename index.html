@@ -33019,12 +33019,22 @@
         // assim a tabela nunca diverge do que está preenchido nos campos.
         // Os demais produtos usam a taxa que o usuário informou quando são
         // o tipo escolhido, ou a taxa padrão estimada quando não são.
-        const produtos = produtosComparaveis().map(p => {
+        const produtosBase = produtosComparaveis().map(p => {
           const ehPrincipalNaoCdbLci = p.id === tipo && p.id !== 'cdb' && p.id !== 'lci';
           const taxaUsada = ehPrincipalNaoCdbLci ? taxaAnual : p.taxaAnual;
           const r = simularProduto({ taxaAnualPct: taxaUsada, tributado: p.tributado, custodia: p.custodia, ehSelic: p.ehSelic }, valorInicial, aporteMensal, prazoMeses);
           return { ...p, ...r };
-        }).sort((a, b) => b.valorLiquido - a.valorLiquido);
+        });
+        // LC/LH/CRI/CRA/LCD não fazem parte da lista fixa de
+        // produtosComparaveis() (não têm campos dedicados sempre visíveis
+        // como CDB/LCI) — sem isso, escolher um deles como "Tipo de
+        // investimento" fazia ele sumir da própria tabela/gráfico de
+        // comparação, mesmo sendo o produto calculado no card principal.
+        const ehTipoGenerico = Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo);
+        if (ehTipoGenerico) {
+          produtosBase.push({ id: tipo, nome: tipoInfo.nome, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ...resultadoPrincipal });
+        }
+        const produtos = produtosBase.sort((a, b) => b.valorLiquido - a.valorLiquido);
 
         const cdbTaxaTela = parseFloat(document.getElementById('calcCdbTaxaCompara')?.value) || 0;
         const cdbIndexadorTela = document.getElementById('calcCdbIndexadorCompara')?.value || 'cdi';
@@ -33058,6 +33068,7 @@
           const rotuloBase = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
             : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p. (estimado)'
+            : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
           const rotuloIR = p.tributado ? 'Tributado 22,5% a 15%, regressivo' : 'Isento de IR';
           const rotulo = [rotuloBase, rotuloIR].filter(Boolean).join(' · ');
@@ -33258,6 +33269,7 @@
             rotuloTaxa: p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaInformadaPdf, cdbIndexadorPdf)
               : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaInformadaPdf, lciIndexadorPdf)
               : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p., estimado'
+              : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
               : null,
           })),
           cdbTaxaInformada: cdbTaxaInformadaPdf,
