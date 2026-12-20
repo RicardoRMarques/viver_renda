@@ -6659,6 +6659,11 @@
               <select id="calcTipo">
                 <option value="cdb">CDB</option>
                 <option value="lci">LCI/LCA (isento de IR)</option>
+                <option value="lc">LC — Letra de Câmbio (tributada como CDB)</option>
+                <option value="lh">LH — Letra Hipotecária (isenta de IR)</option>
+                <option value="cri">CRI — Cert. de Recebíveis Imobiliários (isento de IR)</option>
+                <option value="cra">CRA — Cert. de Recebíveis do Agronegócio (isento de IR)</option>
+                <option value="lcd">LCD — Letra de Crédito do Desenvolvimento (isenta de IR)</option>
                 <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
                 <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
                 <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
@@ -6794,6 +6799,10 @@
               <div class="calc-educativo-item">
                 <strong>Tesouro Direto</strong>
                 <p>Título público — você empresta dinheiro pro governo federal, considerado o investimento de menor risco do país. Existe nas três modalidades: Selic (pós-fixado, ótimo pra reserva de emergência), Prefixado e IPCA+. Tem Imposto de Renda na mesma tabela regressiva do CDB, além de uma pequena taxa de custódia cobrada pela B3. No Prefixado e no IPCA+, vender antes do vencimento segue a <strong style="color:var(--gold);">marcação a mercado</strong>: quando a taxa de juros sobe, o preço do título cai (e vice-versa) — segurando até o fim, você recebe exatamente a taxa combinada na compra.</p>
+              </div>
+              <div class="calc-educativo-item">
+                <strong>LC, LH, CRI, CRA e LCD</strong>
+                <p>"Primos" do CDB e da LCI/LCA, com a mesma lógica de indexador (CDI, prefixado ou IPCA+): a <strong>LC (Letra de Câmbio)</strong> é tributada exatamente como o CDB (tabela regressiva de IR); já a <strong>LH (Letra Hipotecária)</strong>, o <strong>CRI</strong> (recebíveis imobiliários), o <strong>CRA</strong> (recebíveis do agronegócio) e a <strong>LCD (Letra de Crédito do Desenvolvimento)</strong> são isentos de IR pra pessoa física, igual a LCI/LCA. CRI e CRA não têm a garantia do FGC (diferente de LC/LH, que têm).</p>
               </div>
               <p class="calc-ajuda" style="margin:10px 0 0;">
                 Os três contam com a proteção do <strong>FGC (Fundo Garantidor de Créditos)</strong> — exceto o Tesouro Direto, que não precisa dessa garantia por já ser dívida do próprio governo federal — cobrindo até R$ 250 mil por CPF e por instituição financeira, em caso de o banco emissor quebrar.
@@ -32683,20 +32692,53 @@
       }
       document.querySelectorAll('input[name="calcModoSelic"]').forEach(r => r.addEventListener('change', aplicarModoSelic));
 
+      // LC tem a mesma tributação do CDB (tabela regressiva); LH, CRI, CRA
+      // e LCD são isentos de IR igual LCI/LCA — mas, ao contrário de
+      // CDB/LCI, não ganham campos dedicados sempre visíveis (ficariam 5
+      // blocos a mais na tela pra produtos que a pessoa normalmente só
+      // quer comparar um de cada vez). Em vez disso, reaproveitam o campo
+      // "Indexador" (já existia no HTML, só nunca tinha sido ligado) + o
+      // campo "Taxa" único, igual Tesouro Prefixado/IPCA+ fazem.
+      const NOME_TIPO_GENERICO = { lc: 'LC', lh: 'LH', cri: 'CRI', cra: 'CRA', lcd: 'LCD' };
+
+      function aplicarIndexadorGenerico() {
+        const idx = selIndexador.value;
+        if (idx === 'pre') {
+          labelTaxa.textContent = 'Taxa prefixada (% ao ano)';
+          inTaxa.value = selicAnualPct().toFixed(2);
+          ajudaTaxa.textContent = 'Taxa fixa contratada no momento da compra do título.';
+        } else if (idx === 'ipca') {
+          labelTaxa.textContent = 'Taxa real (% ao ano, acima da inflação)';
+          inTaxa.value = TAXA_REAL_IPCA_PADRAO.toFixed(2);
+          ajudaTaxa.textContent = `Rende essa taxa real + a inflação (IPCA). Estimamos IPCA em ${ipcaAnualPct().toFixed(2)}% a.a.`;
+        } else {
+          labelTaxa.textContent = '% do CDI';
+          inTaxa.value = '100';
+          ajudaTaxa.textContent = `Percentual do CDI anunciado na oferta. CDI atual estimado: ${cdiAnualPct().toFixed(2)}% a.a.`;
+        }
+      }
+
       function atualizarCampoTaxa() {
         const tipo = selTipo.value;
         const ehCdbOuLci = tipo === 'cdb' || tipo === 'lci';
+        const ehGenerico = Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo);
         const campoTaxaWrap = document.getElementById('calcCampoTaxaWrap');
 
         // CDB e LCI/LCA agora usam só os campos dedicados (sempre
         // visíveis, mais abaixo) — tanto pro resultado principal quanto
         // pra tabela de comparação, pra nunca haver dois números
         // diferentes pro mesmo produto na mesma tela.
-        campoIndexadorWrap.hidden = true;
+        campoIndexadorWrap.hidden = !ehGenerico;
         campoTaxaWrap.hidden = ehCdbOuLci;
         if (ehCdbOuLci) return;
 
-        const indexador = null;
+        if (ehGenerico) {
+          labelIndexador.textContent = `Como a oferta de ${NOME_TIPO_GENERICO[tipo]} rende`;
+          modoSelicWrap.hidden = true;
+          inTaxa.disabled = false;
+          aplicarIndexadorGenerico();
+          return;
+        }
 
         modoSelicWrap.hidden = tipo !== 'tesouro_selic';
         if (tipo === 'tesouro_selic') {
@@ -32750,6 +32792,9 @@
         if (tipo === 'tesouro_ipca') {
           return taxaInformada + ipcaAnualPct();
         }
+        if (Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo)) {
+          return taxaEfetivaPorIndexador(taxaInformada, selIndexador.value);
+        }
         // poupança: já vem calculada
         return taxaInformada;
       }
@@ -32758,6 +32803,11 @@
         return {
           cdb: { nome: 'CDB', tributado: true, custodia: false },
           lci: { nome: 'LCI/LCA', tributado: false, custodia: false },
+          lc: { nome: 'LC', tributado: true, custodia: false },
+          lh: { nome: 'LH', tributado: false, custodia: false },
+          cri: { nome: 'CRI', tributado: false, custodia: false },
+          cra: { nome: 'CRA', tributado: false, custodia: false },
+          lcd: { nome: 'LCD', tributado: false, custodia: false },
           tesouro_selic: { nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true },
           tesouro_pre: { nome: 'Tesouro Prefixado', tributado: true, custodia: true },
           tesouro_ipca: { nome: 'Tesouro IPCA+', tributado: true, custodia: true },
@@ -32940,7 +32990,7 @@
         const ehTaxaReal = labelTaxa.textContent.indexOf('Taxa real') === 0;
         const taxaRealInformada = ehTaxaReal ? parseFloat(inTaxa.value) || 0 : null;
         const ehPctCdi = labelTaxa.textContent.indexOf('% do CDI') === 0;
-        const pctCdiInformado = ((tipo === 'cdb' || tipo === 'lci') && ehPctCdi) ? parseFloat(inTaxa.value) || 0 : null;
+        const pctCdiInformado = ((tipo === 'cdb' || tipo === 'lci' || Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo)) && ehPctCdi) ? parseFloat(inTaxa.value) || 0 : null;
         // Tesouro Selic tem dois jeitos de informar a oferta (ver
         // aplicarModoSelic) — reportado em 27/10/2026 que o relatório em
         // PDF não dizia qual dos dois foi usado nem o spread digitado,
