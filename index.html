@@ -5048,6 +5048,7 @@
           <div class="nav-dropdown-menu" id="navEducacaoMenu">
             <a class="nav-dropdown-item" href="#educacao">🎓 Aprenda a investir</a>
             <button type="button" class="nav-dropdown-item" id="sfnBtnAbrirMenu">🏛️ Quem regula o mercado financeiro?</button>
+            <button type="button" class="nav-dropdown-item" id="camBtnAbrirMenu">💱 Taxa de câmbio e seus investimentos</button>
           </div>
         </div>
         <div class="nav-dropdown" id="navSimuladoresDropdown">
@@ -5137,6 +5138,7 @@
     <a href="#simuladorVisual" class="mobile-menu-item">📈 Veja o poder dos juros compostos</a>
     <a href="#educacao" class="mobile-menu-item">🎓 Educação</a>
     <button type="button" class="mobile-menu-item" data-mobile-alvo="sfnBtnAbrirMenu">🏛️ Quem regula o mercado financeiro?</button>
+    <button type="button" class="mobile-menu-item" data-mobile-alvo="camBtnAbrirMenu">💱 Taxa de câmbio e seus investimentos</button>
     <div class="mobile-menu-separador">Mercado</div>
     <a href="#consulta-rapida" class="mobile-menu-item">🔎 Consulta Ações, FIIs, Stocks e ETFs</a>
     <a href="#consulta-rapida" class="mobile-menu-item">📊 Análise Fundamentalista</a>
@@ -7800,6 +7802,9 @@
         <div class="card">
           <h3>Renda Variável</h3>
           <p>Como lucrar com Ações, receber aluguéis mensais com FIIs e dolarizar com ETFs/BDRs.</p>
+          <button type="button" class="hg-btn-secundario-pequeno" id="camBtnAbrir" style="margin-top:12px;">
+            💱 Taxa de câmbio e seus investimentos
+          </button>
         </div>
         <div class="card">
           <h3>Estratégia</h3>
@@ -8212,6 +8217,119 @@
             Banco Central (risco de liquidação, Lei do SPB) quanto à CVM, além de se autorregular.
           </span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Taxa de câmbio e os investimentos — explicador da seção Educação (card Renda Variável) -->
+  <div id="camOverlay" class="calc-overlay" role="dialog" aria-modal="true" aria-labelledby="camTitulo" hidden>
+    <div class="calc-modal tdg-modal">
+      <div class="calc-modal-topo">
+        <h3 id="camTitulo">💱 Taxa de câmbio e os investimentos</h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="camCompartilharLink" class="modal-link-btn"
+                  aria-label="Compartilhar o link desta ferramenta"
+                  title="Compartilhar o link desta ferramenta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span class="hg-btn-compartilhar-texto">Compartilhar</span>
+          </button>
+          <button id="camFechar" class="calc-fechar" aria-label="Fechar" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="calc-corpo">
+        <p class="calc-ajuda" style="margin-top:0;">
+          Taxa de câmbio é o preço, em reais, de uma moeda estrangeira. No Brasil, falar em "câmbio" costuma ser
+          falar do <strong>dólar</strong>, usado como referência nas transações internacionais — inclusive para medir
+          se outras moedas fortes (euro, libra, iene) estão se valorizando ou não.
+        </p>
+
+        <div class="hg-status atencao-fixa">
+          <span>📊</span>
+          <span>
+            <strong>Como o preço do dólar é definido:</strong> pela lei da oferta e da procura, entre instituições
+            autorizadas pelo Banco Central e seus clientes. O principal fator é o <strong>fluxo cambial</strong> —
+            quanto dinheiro estrangeiro entra e sai do país, pelo lado financeiro (investimentos, remessa de lucros
+            de multinacionais) e pelo lado comercial (exportações x importações). Em crises, investidores buscam
+            segurança nos EUA, o que tende a desvalorizar o real.
+          </span>
+        </div>
+
+        <table class="ir-tabela-regras">
+          <thead><tr><th>Regime cambial</th><th>O que significa</th></tr></thead>
+          <tbody>
+            <tr><td>Fixo</td><td>A autoridade monetária define o valor da moeda e usa reservas internacionais para sustentá-lo.</td></tr>
+            <tr><td>Flutuante</td><td>O preço oscila livremente pela oferta e demanda — é o regime oficial do Brasil.</td></tr>
+            <tr><td>Flutuante sujo <span style="color:var(--muted); font-weight:400;">(na prática)</span></td><td>O câmbio flutua, mas o Banco Central pode intervir (swap cambial, leilões de linha) pra conter oscilações bruscas.</td></tr>
+          </tbody>
+        </table>
+
+        <table class="ir-tabela-regras" style="margin-top:10px;">
+          <thead><tr><th>Tipo de câmbio</th><th>Pra que serve</th></tr></thead>
+          <tbody>
+            <tr><td>Dólar comercial</td><td>Operações entre bancos/empresas (exportação, importação, remessas) — grandes volumes, por isso mais barato.</td></tr>
+            <tr><td>Dólar turismo</td><td>Compra/venda em espécie pra viagens — parte do comercial + spread (custo de transporte, guarda e lucro de quem vende).</td></tr>
+            <tr><td>Taxa Ptax</td><td>Média calculada pelo Banco Central ao longo do pregão — referência pra contratos e investimentos em moeda estrangeira.</td></tr>
+            <tr><td>Câmbio paralelo</td><td>Mercado informal, sem registro no BC e sem garantia legal — evite.</td></tr>
+          </tbody>
+        </table>
+
+        <p class="calc-ajuda">
+          <strong>Valor Efetivo Total (VET):</strong> o que você realmente paga ao comprar moeda estrangeira não é só
+          a cotação do dia — é a cotação somada ao <em>spread</em> da instituição, ao IOF e a eventuais tarifas.
+          Bancos e casas de câmbio diferentes cobram VETs diferentes pela mesma cotação; o Banco Central publica um
+          <strong>Ranking do VET</strong> pra comparar.
+        </p>
+
+        <div class="ap-colar" style="display:block;">
+          <strong style="font-size:0.95rem;">🧮 Simule o custo real de comprar dólares (VET)</strong>
+          <div class="cupom-grid">
+            <label><span class="cupom-label-texto">Quero comprar (US$)</span>
+              <input type="number" id="camValor" min="0" step="10" value="1000" />
+            </label>
+            <label><span class="cupom-label-texto">Cotação do dólar hoje (R$)</span>
+              <input type="number" id="camCotacao" min="0.01" step="0.01" />
+            </label>
+            <label><span class="cupom-label-texto">Spread da instituição (%)</span>
+              <input type="number" id="camSpread" min="0" step="0.1" value="2" />
+            </label>
+            <label><span class="cupom-label-texto">IOF (%)</span>
+              <input type="number" id="camIof" min="0" step="0.01" value="1.1" />
+            </label>
+          </div>
+          <div class="cmp-acoes-linha">
+            <button type="button" class="hg-btn" id="camBtnCalcular">Calcular</button>
+          </div>
+          <div id="camResultado"></div>
+          <p class="calc-ajuda" style="margin:8px 0 0; font-size:0.82rem;">
+            Cotação pré-preenchida com a Ptax mais recente coletada pelo site; spread e IOF acima são só exemplos —
+            confirme sempre os valores reais com a sua instituição antes de fechar o câmbio.
+          </p>
+        </div>
+
+        <p class="calc-ajuda" style="margin-top:14px;"><strong>Como isso afeta seus investimentos e o seu bolso:</strong></p>
+        <ul style="margin:0 0 14px 20px; padding:0; color:var(--text);">
+          <li style="margin-bottom:6px;">Combustíveis, fertilizantes, trigo e boa parte das commodities (soja, milho, minério, petróleo) são cotados ou dependem de insumos em dólar — dólar alto pressiona a inflação.</li>
+          <li style="margin-bottom:6px;">Empresas <strong>exportadoras</strong> tendem a ganhar com o dólar alto (recebem mais reais pelo mesmo preço em dólar); empresas que dependem de <strong>importação</strong> ganham com o dólar baixo.</li>
+          <li style="margin-bottom:6px;">Fundos cambiais e ativos internacionais servem mais como <em>hedge</em> (proteção) do que como especulação — o dólar oscila demais pra ser previsível no curto prazo.</li>
+          <li>Ao investir em fundos internacionais, verifique se são <strong>hedgeados</strong> (protegidos da variação cambial) ou não — isso muda bastante o risco da posição.</li>
+        </ul>
+
+        <div class="hg-status atencao-fixa">
+          <span>🛡️</span>
+          <span>
+            <strong>Investir no exterior e o FGC:</strong> dá pra investir direto em ativos americanos (ações, renda
+            fixa em dólar) por bancos e corretoras, mas isso expõe você ao risco cambial. Pra quem está começando,
+            vale lembrar que CDB, RDB, LCI, LCA, LC, LH, conta corrente e poupança já contam com a garantia do
+            <strong>FGC</strong> (até R$ 250 mil por CPF, por instituição) — sem precisar sair do Brasil.
+          </span>
+        </div>
+
+        <p class="calc-ajuda" style="margin-top:14px; font-size:0.82rem;">
+          Conteúdo educativo adaptado do guia <em>"O que é taxa de câmbio e como ela afeta os investimentos"</em>,
+          publicado originalmente pelo InfoMoney em 05/04/2023. Exemplos de cotação e alíquotas de IOF citados no
+          material original refletem o cenário da data de publicação e podem ter mudado — confira sempre a
+          regulamentação vigente no Banco Central e na Receita Federal antes de operar.
+        </p>
       </div>
     </div>
   </div>
@@ -16642,6 +16760,85 @@
           texto: 'A estrutura do Sistema Financeiro Nacional: órgãos normativos, supervisores e autorreguladores.',
         }));
       hgAbrirPorLinkDeFerramenta('sfn', abrirModal);
+    })();
+
+    // ============================================================
+    // "TAXA DE CÂMBIO E OS INVESTIMENTOS" — explicador estático da seção
+    // Educação (card Renda Variável), com uma mini calculadora de VET
+    // (Valor Efetivo Total) que não precisa de dado dinâmico pra existir,
+    // mas pré-preenche a cotação do dólar com a Ptax já coletada pelo robô.
+    // ============================================================
+    (function () {
+      const btnAbrir = document.getElementById('camBtnAbrir');
+      const btnAbrirMenu = document.getElementById('camBtnAbrirMenu');
+      const overlay = document.getElementById('camOverlay');
+      const btnFechar = document.getElementById('camFechar');
+      if (!btnAbrir || !overlay) return;
+
+      const inValor = document.getElementById('camValor');
+      const inCotacao = document.getElementById('camCotacao');
+      const inSpread = document.getElementById('camSpread');
+      const inIof = document.getElementById('camIof');
+      const btnCalcular = document.getElementById('camBtnCalcular');
+      const resultadoEl = document.getElementById('camResultado');
+
+      function cotacaoDolarAtual() {
+        const indices = window.hgIndicesCache;
+        if (!Array.isArray(indices)) return null;
+        const item = indices.find(i => (i.label || '').trim().toUpperCase() === 'DÓLAR');
+        return (item && typeof item.valor === 'number') ? item.valor : null;
+      }
+
+      function abrirModal() {
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (!inCotacao.value) {
+          const cotacao = cotacaoDolarAtual();
+          inCotacao.value = (cotacao || 5.30).toFixed(2);
+        }
+      }
+      function fecharModal() {
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      btnAbrir.addEventListener('click', abrirModal);
+      btnAbrirMenu?.addEventListener('click', () => { fecharMenusNav(); abrirModal(); });
+      btnFechar.addEventListener('click', fecharModal);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) fecharModal(); });
+
+      btnCalcular?.addEventListener('click', () => {
+        const valorUsd = parseFloat(inValor.value) || 0;
+        const cotacao = parseFloat(inCotacao.value) || 0;
+        const spread = Math.max(0, parseFloat(inSpread.value) || 0) / 100;
+        const iof = Math.max(0, parseFloat(inIof.value) || 0) / 100;
+
+        if (!(valorUsd > 0) || !(cotacao > 0)) {
+          resultadoEl.className = 'hg-status erro';
+          resultadoEl.textContent = 'Preencha quanto quer comprar e a cotação (os dois maiores que zero).';
+          return;
+        }
+
+        const vet = cotacao * (1 + spread) * (1 + iof);
+        const totalPagar = valorUsd * vet;
+        const custoExtra = totalPagar - (valorUsd * cotacao);
+
+        resultadoEl.className = 'hg-status';
+        resultadoEl.innerHTML = `
+          <div class="cupom-resultado">
+            <div><span>Taxa efetiva (VET)</span><strong>${hgFormatMoeda(vet)} por US$ 1,00</strong></div>
+            <div><span>Custo extra sobre a cotação pura (spread + IOF)</span><strong>${hgFormatMoeda(custoExtra)}</strong></div>
+            <div class="cupom-resultado-destaque"><span>Total a pagar</span><strong>${hgFormatMoeda(totalPagar)}</strong></div>
+          </div>`;
+      });
+
+      document.getElementById('camCompartilharLink')?.addEventListener('click', (e) =>
+        hgCompartilharLinkFerramenta(e.currentTarget, {
+          view: 'cam',
+          titulo: 'Taxa de câmbio e os investimentos — Viver de Renda',
+          texto: 'Como funciona a taxa de câmbio, o VET, regimes cambiais e o impacto do dólar nos seus investimentos.',
+        }));
+      hgAbrirPorLinkDeFerramenta('cam', abrirModal);
     })();
 
     // ============================================================
