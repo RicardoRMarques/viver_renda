@@ -33235,12 +33235,35 @@
         const lciTaxaInformada = parseFloat(document.getElementById('calcLciTaxaCompara')?.value) || 0;
         const lciIndexador = document.getElementById('calcLciIndexadorCompara')?.value || 'cdi';
 
+        // ETF de renda fixa (ex.: LFTB11, LFTS11) — fundo de índice que
+        // compra uma cesta de LFTs (Tesouro Selic). Não tem taxa de
+        // custódia da B3 (diferente do Tesouro Direto): o único custo
+        // recorrente é a taxa de administração do próprio fundo, já
+        // embutida na cota — por isso aqui ela entra descontada da Selic,
+        // em vez de via custodiaPctAnual(). 0,19% a.a. é a taxa cobrada
+        // tanto pelo LFTS11 quanto pelo LFTB11 (os dois maiores/mais
+        // líquidos desse grupo de ETFs — confirmada na lâmina de cada
+        // fundo em 2026); outros tickers do mesmo segmento (LFTX11,
+        // GLFT11, LLFT11, SELI11, BLFT11...) cobram taxas um pouco
+        // diferentes. Tributação: NÃO é a tabela regressiva comum
+        // (22,5% a 15% conforme o prazo que VOCÊ fica com o papel) — a
+        // Lei 13.043/2014 criou uma tabela própria pra ETF de renda fixa,
+        // que depende do prazo médio da CARTEIRA DO FUNDO (25% até 180
+        // dias, 20% de 181 a 720, 15% acima de 720), sem come-cotas. O
+        // LFTB11 e o LFTS11 foram estruturados com prazo médio alvo de
+        // 760 dias justamente pra mirar a faixa de 15% — por isso é a
+        // alíquota usada aqui, mas vale lembrar que ETFs de prazo mais
+        // curto desse mesmo grupo podem pagar 20% ou 25%.
+        const etfRfTaxaAdministracao = 0.19;
+        const etfRfAliquotaIR = 0.15;
+
         return [
           { id: 'cdb', nome: 'CDB', tributado: true, custodia: false, taxaAnual: taxaEfetivaPorIndexador(cdbTaxaInformada, cdbIndexador) },
           { id: 'lci', nome: 'LCI/LCA', tributado: false, custodia: false, taxaAnual: taxaEfetivaPorIndexador(lciTaxaInformada, lciIndexador) },
           { id: 'tesouro_selic', nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true, taxaAnual: selic * 1.00 },
           { id: 'tesouro_pre', nome: 'Tesouro Prefixado', tributado: true, custodia: true, taxaAnual: selic + 0.5 },
           { id: 'tesouro_ipca', nome: 'Tesouro IPCA+', tributado: true, custodia: true, taxaAnual: TAXA_REAL_IPCA_PADRAO + ipca },
+          { id: 'etf_rf', nome: 'ETF Renda Fixa (ex.: LFTB11/LFTS11)', tributado: true, custodia: false, aliquotaFixa: etfRfAliquotaIR, taxaAnual: Math.max(0, selic - etfRfTaxaAdministracao) },
           { id: 'poupanca', nome: 'Poupança', tributado: false, custodia: false, taxaAnual: selic > 8.5 ? 6.17 : selic * 0.70 },
         ];
       }
@@ -33311,7 +33334,15 @@
       }
 
       // Simula um produto: retorna { totalInvestido, valorBruto, ir, custodia, valorLiquido }
-      function simularProduto({ taxaAnualPct, tributado, custodia, ehSelic }, valorInicial, aporteMensal, prazoMeses) {
+      //
+      // `aliquotaFixa`, quando informada, substitui a tabela regressiva
+      // comum (aliquotaIR(dias), que olha o PRAZO QUE O INVESTIDOR FICOU
+      // com o título). É o caso dos ETFs de renda fixa (ex.: LFTB11,
+      // LFTS11): a Lei 13.043/2014 define uma tabela própria (25% / 20% /
+      // 15%) que depende do prazo médio da CARTEIRA DO FUNDO, não de
+      // quando a pessoa resgata a cota — por isso aqui é uma alíquota
+      // fixa pro produto, não uma função do prazo escolhido na tela.
+      function simularProduto({ taxaAnualPct, tributado, custodia, ehSelic, aliquotaFixa }, valorInicial, aporteMensal, prazoMeses) {
         const taxaMensal = Math.pow(1 + taxaAnualPct / 100, 1 / 12) - 1;
         let saldo = valorInicial;
         for (let m = 0; m < prazoMeses; m++) {
@@ -33329,11 +33360,12 @@
         }
 
         const dias = Math.round(prazoMeses * 30.44);
-        const ir = tributado && rendimentoBruto > 0 ? rendimentoBruto * aliquotaIR(dias) : 0;
+        const aliquota = tributado ? (typeof aliquotaFixa === 'number' ? aliquotaFixa : aliquotaIR(dias)) : 0;
+        const ir = tributado && rendimentoBruto > 0 ? rendimentoBruto * aliquota : 0;
         const rendimentoLiquido = rendimentoBruto - ir;
         const valorLiquido = totalInvestido + rendimentoLiquido;
 
-        return { totalInvestido, valorBruto, rendimentoBruto, custodiaValor, ir, rendimentoLiquido, valorLiquido, aliquota: tributado ? aliquotaIR(dias) : 0 };
+        return { totalInvestido, valorBruto, rendimentoBruto, custodiaValor, ir, rendimentoLiquido, valorLiquido, aliquota };
       }
 
       // Mesma simulação de simularProduto, mas devolvendo uma linha por MÊS
@@ -33768,7 +33800,7 @@
         const produtosBase = produtosComparaveis().map(p => {
           const ehPrincipalNaoCdbLci = p.id === tipo && p.id !== 'cdb' && p.id !== 'lci';
           const taxaUsada = ehPrincipalNaoCdbLci ? taxaAnual : p.taxaAnual;
-          const r = simularProduto({ taxaAnualPct: taxaUsada, tributado: p.tributado, custodia: p.custodia, ehSelic: p.ehSelic }, valorInicial, aporteMensal, prazoMeses);
+          const r = simularProduto({ taxaAnualPct: taxaUsada, tributado: p.tributado, custodia: p.custodia, ehSelic: p.ehSelic, aliquotaFixa: p.aliquotaFixa }, valorInicial, aporteMensal, prazoMeses);
           return { ...p, ...r };
         });
         // LC/LH/CRI/CRA/LCD não fazem parte da lista fixa de
@@ -33814,9 +33846,11 @@
           const rotuloBase = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
             : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p. (estimado)'
+            : p.id === 'etf_rf' ? 'Selic líquida da taxa de administração do fundo (~0,19% a.a.)'
             : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
-          const rotuloIR = p.tributado ? 'Tributado 22,5% a 15%, regressivo' : 'Isento de IR';
+          const rotuloIR = typeof p.aliquotaFixa === 'number' ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (tabela própria de ETF de renda fixa)`
+            : p.tributado ? 'Tributado 22,5% a 15%, regressivo' : 'Isento de IR';
           const rotulo = [rotuloBase, rotuloIR].filter(Boolean).join(' · ');
           return `
           <tr class="${p.id === tipo ? 'calc-linha-selecionada' : ''}">
@@ -33919,6 +33953,15 @@
                 <tbody>${linhasTabela}</tbody>
               </table>
             </div>
+            <p class="calc-ajuda" style="margin-top:6px;">
+              O "ETF Renda Fixa" é um fundo de índice negociado em bolsa (como LFTB11 ou LFTS11) que compra uma cesta
+              de LFTs (Tesouro Selic) — por isso rende perto da Selic, menos a taxa de administração do fundo (não
+              tem a taxa de custódia da B3 do Tesouro Direto). A tributação também é diferente: a Lei 13.043/2014 usa
+              uma tabela própria (25%/20%/15%) baseada no prazo médio da carteira do FUNDO, não no prazo que você
+              fica com a cota — sem come-cotas. LFTB11 e LFTS11 miram a faixa de 15% (prazo médio acima de 2 anos);
+              outros ETFs do mesmo grupo (ex.: LFTX11, GLFT11, LLFT11, SELI11, BLFT11), com carteiras mais curtas,
+              podem pagar 20% ou 25%. Confira sempre a lâmina do fundo e consulte um contador antes de declarar.
+            </p>
 
             <div class="hg-grafico-bloco" id="calcGraficoEvolucaoBloco" style="margin-top:14px;">
               <div class="hg-grafico-titulo" style="margin-top:0;">Evolução patrimonial — ${tipoInfo.nome}</div>
