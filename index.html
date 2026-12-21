@@ -33159,6 +33159,37 @@
 
       if (!overlay || !btnAbrir) return; // seção não presente nesta página
 
+      // Taxas REAIS do Tesouro Direto (data/tesouro.json), pro comparativo
+      // usar o título público de verdade mais próximo do prazo escolhido
+      // (ex.: "Tesouro Selic 2031, Selic + 0,11% a.a.") em vez de uma
+      // estimativa (Selic "pura" ou "Selic + 0,50 p.p."). Reaproveita o
+      // mesmo `window.vrRendaFixa` que a calculadora "Vale a Pena"/"Qual é
+      // uma taxa justa hoje?" já usa — mesma fonte, mesma conta, pra nunca
+      // divergir entre as telas. Carregado assim que o modal abre; se
+      // ainda não tiver chegado (ou falhar) quando a pessoa clicar em
+      // "Calcular", produtosComparaveis() cai de volta na estimativa.
+      let tesouroCache = null;
+      async function carregarTesouroParaComparar() {
+        if (tesouroCache || !window.vrRendaFixa) return;
+        try {
+          tesouroCache = await window.vrRendaFixa.carregarTesouro();
+        } catch (e) {
+          console.warn('Calculadora de Renda Fixa: não consegui carregar data/tesouro.json', e);
+        }
+      }
+
+      function tituloTesouroMaisProximo(indexadorChave, dias) {
+        const RF = window.vrRendaFixa;
+        if (!RF || !tesouroCache?.titulos?.length) return null;
+        return RF.escolherTesouro(indexadorChave, dias);
+      }
+
+      function dataBr(iso) {
+        if (!iso) return '';
+        const d = new Date(iso + 'T00:00:00');
+        return isNaN(d) ? '' : d.toLocaleDateString('pt-BR');
+      }
+
       hgAplicarMascaraMoeda(inValorInicial, 1000);
       hgAplicarMascaraMoeda(inAporte, 0);
 
@@ -33239,10 +33270,24 @@
 
       // Definição dos produtos comparáveis, cada um com sua regra de taxa
       // padrão (usada na tabela de comparação) e se é tributado/tem custódia.
-      function produtosComparaveis() {
+      // Tesouro Selic/Prefixado/IPCA+: usa o título REAL de vencimento
+      // mais próximo do prazo escolhido (data/tesouro.json, mesma fonte
+      // da calculadora "Vale a Pena") quando já carregado — ex.: "Tesouro
+      // Selic 2031, Selic + 0,11% a.a." — em vez de uma estimativa
+      // genérica. Sem isso (antes do fetch terminar, ou se ele falhar),
+      // cai de volta na estimativa de sempre.
+      function tesouroRealOuEstimado(indexadorChave, dias, taxaEstimada, rotuloEstimado, formatarRotuloReal) {
+        const titulo = tituloTesouroMaisProximo(indexadorChave, dias);
+        if (!titulo) return { taxaAnual: taxaEstimada, rotuloTaxa: rotuloEstimado };
+        const taxaAnual = window.vrRendaFixa.taxaDoTesouro(titulo);
+        return { taxaAnual, rotuloTaxa: formatarRotuloReal(titulo) };
+      }
+
+      function produtosComparaveis(prazoMeses) {
         const selic = selicAnualPct();
         const cdi = cdiAnualPct();
         const ipca = ipcaAnualPct();
+        const dias = Math.round((prazoMeses || 12) * 30.44);
 
         // CDB e LCI/LCA usam as taxas realmente informadas nos campos
         // dedicados (sempre visíveis), para a comparação ficar realista
@@ -33252,6 +33297,13 @@
         const cdbIndexador = document.getElementById('calcCdbIndexadorCompara')?.value || 'cdi';
         const lciTaxaInformada = parseFloat(document.getElementById('calcLciTaxaCompara')?.value) || 0;
         const lciIndexador = document.getElementById('calcLciIndexadorCompara')?.value || 'cdi';
+
+        const tSelic = tesouroRealOuEstimado('selic', dias, selic * 1.00, null,
+          (t) => `Selic + ${hgFormatNumero(t.taxa_compra || 0)}% a.a. (Tesouro Selic ${t.vencimento?.slice(0, 4) || ''}, Tesouro Direto hoje)`);
+        const tPre = tesouroRealOuEstimado('pre', dias, selic + 0.5, 'Selic + 0,50 p.p. (estimado)',
+          (t) => `${hgFormatNumero(t.taxa_compra || 0)}% a.a., prefixado (venc. ${dataBr(t.vencimento)}, Tesouro Direto hoje)`);
+        const tIpca = tesouroRealOuEstimado('ipca', dias, TAXA_REAL_IPCA_PADRAO + ipca, null,
+          (t) => `IPCA + ${hgFormatNumero(t.taxa_compra || 0)}% a.a. (venc. ${dataBr(t.vencimento)}, Tesouro Direto hoje)`);
 
         // ETF de renda fixa (ex.: LFTB11, LFTS11) — fundo de índice que
         // compra uma cesta de LFTs (Tesouro Selic). Não tem taxa de
@@ -33274,9 +33326,9 @@
         return [
           { id: 'cdb', nome: 'CDB', tributado: true, custodia: false, taxaAnual: taxaEfetivaPorIndexador(cdbTaxaInformada, cdbIndexador) },
           { id: 'lci', nome: 'LCI/LCA', tributado: false, custodia: false, taxaAnual: taxaEfetivaPorIndexador(lciTaxaInformada, lciIndexador) },
-          { id: 'tesouro_selic', nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true, taxaAnual: selic * 1.00 },
-          { id: 'tesouro_pre', nome: 'Tesouro Prefixado', tributado: true, custodia: true, taxaAnual: selic + 0.5 },
-          { id: 'tesouro_ipca', nome: 'Tesouro IPCA+', tributado: true, custodia: true, taxaAnual: TAXA_REAL_IPCA_PADRAO + ipca },
+          { id: 'tesouro_selic', nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true, taxaAnual: tSelic.taxaAnual, rotuloTaxa: tSelic.rotuloTaxa },
+          { id: 'tesouro_pre', nome: 'Tesouro Prefixado', tributado: true, custodia: true, taxaAnual: tPre.taxaAnual, rotuloTaxa: tPre.rotuloTaxa },
+          { id: 'tesouro_ipca', nome: 'Tesouro IPCA+', tributado: true, custodia: true, taxaAnual: tIpca.taxaAnual, rotuloTaxa: tIpca.rotuloTaxa },
           { id: 'etf_rf', nome: 'ETF Renda Fixa (ex.: LFTB11/LFTS11)', tributado: true, custodia: false, aliquotaFixa: etfRfAliquotaIR, taxaAnual: Math.max(0, selic - etfRfTaxaAdministracao) },
           { id: 'poupanca', nome: 'Poupança', tributado: false, custodia: false, taxaAnual: selic > 8.5 ? 6.17 : selic * 0.70 },
         ];
@@ -33811,7 +33863,7 @@
         // assim a tabela nunca diverge do que está preenchido nos campos.
         // Os demais produtos usam a taxa que o usuário informou quando são
         // o tipo escolhido, ou a taxa padrão estimada quando não são.
-        const produtosBase = produtosComparaveis().map(p => {
+        const produtosBase = produtosComparaveis(prazoMeses).map(p => {
           const ehPrincipalNaoCdbLci = p.id === tipo && p.id !== 'cdb' && p.id !== 'lci';
           const taxaUsada = ehPrincipalNaoCdbLci ? taxaAnual : p.taxaAnual;
           const r = simularProduto({ taxaAnualPct: taxaUsada, tributado: p.tributado, custodia: p.custodia, ehSelic: p.ehSelic, aliquotaFixa: p.aliquotaFixa }, valorInicial, aporteMensal, prazoMeses);
@@ -33853,14 +33905,14 @@
           </tr>`).join('');
 
         const linhasTabela = produtos.map(p => {
-          // Tesouro Prefixado não tem campo dedicado (como CDB/LCI): a taxa
-          // usada na comparação, quando ele não é o tipo selecionado, é só
-          // uma estimativa atrelada à Selic do momento (ver
-          // produtosComparaveis()) — deixa isso explícito na tabela, em vez
-          // de um número "mágico" sem explicação.
+          // Tesouro Selic/Prefixado/IPCA+ não têm campo dedicado (como
+          // CDB/LCI): quando não são o tipo selecionado, a taxa usada vem
+          // do título real mais próximo do prazo (ou de uma estimativa, se
+          // o Tesouro ainda não carregou — ver produtosComparaveis()) —
+          // deixa isso explícito na tabela, em vez de um número "mágico".
           const rotuloBase = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
-            : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p. (estimado)'
+            : (['tesouro_selic', 'tesouro_pre', 'tesouro_ipca'].includes(p.id) && p.id !== tipo) ? p.rotuloTaxa
             : p.id === 'etf_rf' ? `Selic líquida da taxa de administração informada (${hgFormatNumero(etfTaxaAdmTela)}% a.a.)`
             : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
@@ -34073,7 +34125,7 @@
             nome: p.nome, escolhido: p.id === tipo, valorLiquido: p.valorLiquido, rendimentoLiquido: p.rendimentoLiquido,
             rotuloTaxa: p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaInformadaPdf, cdbIndexadorPdf)
               : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaInformadaPdf, lciIndexadorPdf)
-              : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p., estimado'
+              : (['tesouro_selic', 'tesouro_pre', 'tesouro_ipca'].includes(p.id) && p.id !== tipo) ? p.rotuloTaxa
               : p.id === 'etf_rf' ? `Taxa de administração informada: ${hgFormatNumero(etfTaxaAdmInformadaPdf)}% a.a.`
               : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
               : null,
@@ -34408,6 +34460,7 @@
         atualizarCampoTaxa();
         resetarAcoes();
         resultadoEl.innerHTML = '';
+        carregarTesouroParaComparar();
       }
       function fecharModal() {
         overlay.hidden = true;
