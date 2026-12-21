@@ -7034,6 +7034,24 @@
                 </select>
               </div>
             </div>
+
+            <div class="calc-campo calc-campo-combo">
+              <label for="calcEtfTaxaAdmCompara">ETF Renda Fixa — taxa de administração (% a.a.)</label>
+              <div class="calc-input-combo">
+                <input type="number" id="calcEtfTaxaAdmCompara" min="0" step="0.01" value="0.19" />
+                <select id="calcEtfAliquotaCompara">
+                  <option value="15">IR 15% (carteira longa)</option>
+                  <option value="20">IR 20% (carteira média)</option>
+                  <option value="25">IR 25% (carteira curta)</option>
+                </select>
+              </div>
+              <p class="calc-ajuda" style="margin-top:4px;">
+                ETFs que compram Tesouro Selic (LFTs), como LFTB11 e LFTS11, cobram essa taxa embutida na cota —
+                diferente do Tesouro Direto, não há taxa de custódia da B3 separada. O IR segue uma tabela própria
+                (Lei 13.043/2014) pelo prazo médio da carteira do fundo, não pelo seu prazo de resgate, sem
+                come-cotas: ajuste a faixa conforme o ETF que você está comparando.
+              </p>
+            </div>
           </div>
 
           <details class="calc-educativo">
@@ -33240,22 +33258,18 @@
         // custódia da B3 (diferente do Tesouro Direto): o único custo
         // recorrente é a taxa de administração do próprio fundo, já
         // embutida na cota — por isso aqui ela entra descontada da Selic,
-        // em vez de via custodiaPctAnual(). 0,19% a.a. é a taxa cobrada
-        // tanto pelo LFTS11 quanto pelo LFTB11 (os dois maiores/mais
-        // líquidos desse grupo de ETFs — confirmada na lâmina de cada
-        // fundo em 2026); outros tickers do mesmo segmento (LFTX11,
-        // GLFT11, LLFT11, SELI11, BLFT11...) cobram taxas um pouco
-        // diferentes. Tributação: NÃO é a tabela regressiva comum
-        // (22,5% a 15% conforme o prazo que VOCÊ fica com o papel) — a
-        // Lei 13.043/2014 criou uma tabela própria pra ETF de renda fixa,
-        // que depende do prazo médio da CARTEIRA DO FUNDO (25% até 180
-        // dias, 20% de 181 a 720, 15% acima de 720), sem come-cotas. O
-        // LFTB11 e o LFTS11 foram estruturados com prazo médio alvo de
-        // 760 dias justamente pra mirar a faixa de 15% — por isso é a
-        // alíquota usada aqui, mas vale lembrar que ETFs de prazo mais
-        // curto desse mesmo grupo podem pagar 20% ou 25%.
-        const etfRfTaxaAdministracao = 0.19;
-        const etfRfAliquotaIR = 0.15;
+        // em vez de via custodiaPctAnual(). Campo dedicado (sempre
+        // visível, igual CDB/LCI), porque cada ticker cobra uma taxa
+        // diferente (LFTB11/LFTS11 ~0,19% a.a.; LLFT11 ~0,15%; BLFT11
+        // ~0,10%...). Tributação: NÃO é a tabela regressiva comum (22,5%
+        // a 15% conforme o prazo que VOCÊ fica com o papel) — a Lei
+        // 13.043/2014 criou uma tabela própria pra ETF de renda fixa, que
+        // depende do prazo médio da CARTEIRA DO FUNDO (25% até 180 dias,
+        // 20% de 181 a 720, 15% acima de 720), sem come-cotas — por isso
+        // também é um campo à parte (faixa de IR), não a tabela regressiva
+        // usada pelos demais produtos tributados desta lista.
+        const etfRfTaxaAdministracao = parseFloat(document.getElementById('calcEtfTaxaAdmCompara')?.value) || 0;
+        const etfRfAliquotaIR = (parseFloat(document.getElementById('calcEtfAliquotaCompara')?.value) || 15) / 100;
 
         return [
           { id: 'cdb', nome: 'CDB', tributado: true, custodia: false, taxaAnual: taxaEfetivaPorIndexador(cdbTaxaInformada, cdbIndexador) },
@@ -33818,6 +33832,7 @@
         const cdbIndexadorTela = document.getElementById('calcCdbIndexadorCompara')?.value || 'cdi';
         const lciTaxaTela = parseFloat(document.getElementById('calcLciTaxaCompara')?.value) || 0;
         const lciIndexadorTela = document.getElementById('calcLciIndexadorCompara')?.value || 'cdi';
+        const etfTaxaAdmTela = parseFloat(document.getElementById('calcEtfTaxaAdmCompara')?.value) || 0;
 
         // Aba "Mês a mês": evolução mês a mês do CDB e da LCI/LCA
         // informados nos campos dedicados da comparação (mesmos de sempre),
@@ -33846,7 +33861,7 @@
           const rotuloBase = p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaTela, cdbIndexadorTela)
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
             : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p. (estimado)'
-            : p.id === 'etf_rf' ? 'Selic líquida da taxa de administração do fundo (~0,19% a.a.)'
+            : p.id === 'etf_rf' ? `Selic líquida da taxa de administração informada (${hgFormatNumero(etfTaxaAdmTela)}% a.a.)`
             : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
           const rotuloIR = typeof p.aliquotaFixa === 'number' ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (tabela própria de ETF de renda fixa)`
@@ -34037,6 +34052,7 @@
         const cdbIndexadorPdf = document.getElementById('calcCdbIndexadorCompara')?.value || 'cdi';
         const lciTaxaInformadaPdf = parseFloat(document.getElementById('calcLciTaxaCompara')?.value) || 0;
         const lciIndexadorPdf = document.getElementById('calcLciIndexadorCompara')?.value || 'cdi';
+        const etfTaxaAdmInformadaPdf = parseFloat(document.getElementById('calcEtfTaxaAdmCompara')?.value) || 0;
 
         ultimoCalculo = {
           tipoNome: tipoInfo.nome,
@@ -34058,6 +34074,7 @@
             rotuloTaxa: p.id === 'cdb' ? rotuloTaxaIndexador(cdbTaxaInformadaPdf, cdbIndexadorPdf)
               : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaInformadaPdf, lciIndexadorPdf)
               : (p.id === 'tesouro_pre' && p.id !== tipo) ? 'Selic + 0,50 p.p., estimado'
+              : p.id === 'etf_rf' ? `Taxa de administração informada: ${hgFormatNumero(etfTaxaAdmInformadaPdf)}% a.a.`
               : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
               : null,
           })),
@@ -34417,7 +34434,7 @@
       hgAbrirPorLinkDeFerramenta('rendafixa', abrirModal);
       selTipo.addEventListener('change', () => { atualizarCampoTaxa(); resetarAcoes(); });
       selIndexador.addEventListener('change', () => { atualizarCampoTaxa(); resetarAcoes(); });
-      ['calcCdbTaxaCompara', 'calcCdbIndexadorCompara', 'calcLciTaxaCompara', 'calcLciIndexadorCompara'].forEach(id => {
+      ['calcCdbTaxaCompara', 'calcCdbIndexadorCompara', 'calcLciTaxaCompara', 'calcLciIndexadorCompara', 'calcEtfTaxaAdmCompara', 'calcEtfAliquotaCompara'].forEach(id => {
         document.getElementById(id)?.addEventListener('change', () => resetarAcoes());
       });
       btnCalcular.addEventListener('click', calcular);
