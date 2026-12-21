@@ -4974,58 +4974,19 @@
     }
 
     /* ============================================================
-       Explicador "Taxa de câmbio e os investimentos" — reproduz o
-       design do guia original (hero, TOC, cards, tabelas, simulador)
-       com tokens --cd-* escopados em .cam-doc, isolados do tema do
-       site (não vazam nem são afetados por --primary/--text globais).
+       Explicador "Taxa de câmbio e os investimentos" — reproduz a
+       estrutura do guia original (hero, TOC, cards, tabelas,
+       simulador), mas com as CORES do próprio site (var(--bg),
+       var(--card), var(--text), var(--muted), var(--border),
+       var(--primary), var(--accent)…), pra acompanhar automaticamente
+       o tema que a pessoa já escolheu (escuro, claro, amoled, sépia).
+       Só o hero (banner de capa) mantém um gradiente fixo, como no
+       guia original — o resto segue o tema do site.
        ============================================================ */
-    .cam-doc {
-      --cd-bg: #f4f6f9;
-      --cd-surface: #ffffff;
-      --cd-surface-alt: #eef2f7;
-      --cd-text: #1c2430;
-      --cd-text-muted: #526071;
-      --cd-primary: #0f2f4f;
-      --cd-primary-light: #1c4e7a;
-      --cd-accent: #0f766e;
-      --cd-accent-soft: #e6f6f4;
-      --cd-amber: #b45309;
-      --cd-amber-bg: #fff8eb;
-      --cd-amber-border: #f5c26b;
-      --cd-danger: #9f1239;
-      --cd-danger-bg: #fff1f2;
-      --cd-border: #dce3ec;
-      --cd-shadow: 0 6px 24px rgba(15, 47, 79, 0.08);
-      --cd-radius: 14px;
-      --cd-font-scale: 1;
-      background: var(--cd-bg);
-      color: var(--cd-text);
-      font-size: calc(16px * var(--cd-font-scale));
-      line-height: 1.7;
-      border-radius: 12px;
-      padding-bottom: 4px;
-    }
-    .cam-doc[data-theme="dark"] {
-      --cd-bg: #0b1220;
-      --cd-surface: #131c2e;
-      --cd-surface-alt: #1b273d;
-      --cd-text: #e6edf6;
-      --cd-text-muted: #9fb0c7;
-      --cd-primary: #7cc0ff;
-      --cd-primary-light: #9fd0ff;
-      --cd-accent: #2dd4bf;
-      --cd-accent-soft: rgba(45, 212, 191, 0.12);
-      --cd-amber: #fbbf24;
-      --cd-amber-bg: rgba(251, 191, 36, 0.1);
-      --cd-amber-border: rgba(251, 191, 36, 0.35);
-      --cd-danger: #fb7185;
-      --cd-danger-bg: rgba(251, 113, 133, 0.1);
-      --cd-border: #25334d;
-      --cd-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
+    .cam-doc { font-size: calc(16px * var(--cam-doc-font-scale, 1)); line-height: 1.7; }
     .cam-doc-toolbar {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--cd-border);
+      background: var(--card);
+      border: 1px solid var(--border);
       padding: 10px 14px;
       margin: 0 0 16px;
       display: flex;
@@ -5035,35 +4996,34 @@
       flex-wrap: wrap;
       border-radius: 12px;
     }
-    .cam-doc[data-theme="dark"] .cam-doc-toolbar { background: rgba(19, 28, 46, 0.92); }
-    .cam-doc-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: var(--cd-primary); }
-    .cam-doc-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cd-accent); display: inline-block; flex: none; }
+    .cam-doc-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: var(--primary); }
+    .cam-doc-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
     .cam-doc-toolbar-actions { display: flex; align-items: center; gap: 6px; }
     .cam-doc-btn-tool {
-      border: 1px solid var(--cd-border);
-      background: var(--cd-surface);
-      color: var(--cd-text);
+      border: 1px solid var(--border);
+      background: var(--deep);
+      color: var(--text);
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .cam-doc-btn-tool:hover { border-color: var(--cd-accent); color: var(--cd-accent); }
-    .cam-doc-progress-wrap { height: 4px; margin: 0 0 16px; border-radius: 2px; overflow: hidden; background: var(--cd-surface-alt); }
+    .cam-doc-btn-tool:hover { border-color: var(--accent); color: var(--accent); }
+    .cam-doc-progress-wrap { height: 4px; margin: 0 0 16px; border-radius: 2px; overflow: hidden; background: var(--border); }
     .cam-doc-progress-bar {
       height: 4px;
       width: 0%;
       border-radius: 0 2px 2px 0;
-      background: linear-gradient(90deg, #0f766e, #2dd4bf, #38bdf8);
+      background: linear-gradient(90deg, var(--primary), var(--accent));
       transition: width 0.08s linear;
     }
     .cam-doc-hero {
       background: linear-gradient(135deg, #0c2640 0%, #15436b 58%, #0f766e 100%);
       color: #fff;
-      border-radius: var(--cd-radius);
+      border-radius: 14px;
       padding: 26px 22px;
-      box-shadow: var(--cd-shadow);
+      box-shadow: var(--shadow);
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
@@ -5102,23 +5062,13 @@
       border-top: 1px solid rgba(255, 255, 255, 0.18);
       padding-top: 12px;
     }
-    .cam-doc-notice {
-      background: var(--cd-amber-bg);
-      border: 1px solid var(--cd-amber-border);
-      border-left: 5px solid var(--cd-amber);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: 0.85rem;
-      color: var(--cd-text);
-    }
-    .cam-doc-notice strong { color: var(--cd-amber); }
     .cam-doc-toc {
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
-      border-radius: var(--cd-radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
     .cam-doc-toc-header {
       display: flex;
@@ -5126,7 +5076,7 @@
       justify-content: space-between;
       cursor: pointer;
       font-weight: 700;
-      color: var(--cd-primary);
+      color: var(--primary);
       font-size: 0.9rem;
       user-select: none;
     }
@@ -5141,50 +5091,52 @@
     .cam-doc-toc-list a {
       display: block;
       text-decoration: none;
-      color: var(--cd-text-muted);
+      color: var(--muted);
       font-size: 0.82rem;
       padding: 6px 9px;
       border-radius: 8px;
-      background: var(--cd-surface-alt);
+      background: var(--deep);
+      border: 1px solid var(--border);
     }
-    .cam-doc-toc-list a:hover { background: var(--cd-accent-soft); color: var(--cd-accent); }
+    .cam-doc-toc-list a:hover { color: var(--accent); border-color: var(--accent); }
     .cam-doc-article {
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
-      border-radius: var(--cd-radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 20px 18px;
-      box-shadow: var(--cd-shadow);
-      color: var(--cd-text);
+      box-shadow: var(--shadow);
+      color: var(--text);
     }
     .cam-doc-article p { margin-bottom: 14px; }
     .cam-doc-article h2 {
       font-size: 1.2rem;
-      color: var(--cd-primary);
+      color: var(--primary);
       margin-top: 28px;
       margin-bottom: 12px;
       padding-bottom: 6px;
-      border-bottom: 2px solid var(--cd-surface-alt);
+      border-bottom: 2px solid var(--border);
       line-height: 1.3;
+      scroll-margin-top: 90px;
     }
     .cam-doc-article h2:first-of-type { margin-top: 6px; }
-    .cam-doc-article h3 { font-size: 1.02rem; color: var(--cd-primary-light); margin-top: 18px; margin-bottom: 8px; }
+    .cam-doc-article h3 { font-size: 1.02rem; color: var(--primary); margin-top: 18px; margin-bottom: 8px; scroll-margin-top: 90px; }
     .cam-doc-quote {
       margin: 16px 0;
       padding: 14px 18px;
-      border-left: 4px solid var(--cd-accent);
-      background: var(--cd-accent-soft);
+      border-left: 4px solid var(--accent);
+      background: var(--deep);
       border-radius: 0 12px 12px 0;
       font-style: italic;
-      color: var(--cd-text);
+      color: var(--text);
     }
-    .cam-doc-quote cite { display: block; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 0.8rem; color: var(--cd-accent); }
+    .cam-doc-quote cite { display: block; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 0.8rem; color: var(--accent); }
     .cam-doc-key-list { margin: 12px 0 16px; padding-left: 20px; }
     .cam-doc-key-list li { margin-bottom: 9px; }
-    .cam-doc-visual { background: var(--cd-surface-alt); border: 1px solid var(--cd-border); border-radius: 12px; padding: 16px; margin: 18px 0; }
+    .cam-doc-visual { background: var(--deep); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 18px 0; }
     .cam-doc-visual-title {
       font-size: 0.85rem;
       font-weight: 800;
-      color: var(--cd-primary);
+      color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       margin-bottom: 10px;
@@ -5195,49 +5147,43 @@
     .cam-doc-dxy-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin-bottom: 8px; font-size: 0.76rem; font-weight: 700; color: #fff; }
     .cam-doc-dxy-euro { width: 57.6%; background: linear-gradient(90deg, #0f2f4f, #1d4ed8); display: flex; align-items: center; justify-content: center; padding: 0 6px; }
     .cam-doc-dxy-others { width: 42.4%; background: linear-gradient(90deg, #0f766e, #14b8a6); display: flex; align-items: center; justify-content: center; padding: 0 6px; }
-    .cam-doc-dxy-legend { font-size: 0.8rem; color: var(--cd-text-muted); }
+    .cam-doc-dxy-legend { font-size: 0.8rem; color: var(--muted); }
     .cam-doc-vet-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
     .cam-doc-vet-chip {
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
+      background: var(--card);
+      border: 1px solid var(--border);
       padding: 7px 11px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.82rem;
-      color: var(--cd-primary);
+      color: var(--primary);
       text-align: center;
     }
-    .cam-doc-vet-chip.cam-doc-total { background: var(--cd-accent); color: #fff; border-color: var(--cd-accent); }
-    .cam-doc-vet-op { font-weight: 800; color: var(--cd-text-muted); font-size: 1.05rem; }
+    .cam-doc-vet-chip.cam-doc-total { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cam-doc-vet-op { font-weight: 800; color: var(--muted); font-size: 1.05rem; }
     .cam-doc-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
-    .cam-doc-card { background: var(--cd-surface-alt); border: 1px solid var(--cd-border); border-radius: 12px; padding: 14px; }
-    .cam-doc-card.cam-doc-warn { background: var(--cd-danger-bg); border-color: rgba(159, 18, 57, 0.25); }
-    .cam-doc-card h4 { font-size: 0.9rem; color: var(--cd-primary); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .cam-doc-card.cam-doc-warn h4 { color: var(--cd-danger); }
-    .cam-doc-card p { font-size: 0.84rem; color: var(--cd-text-muted); margin-bottom: 0 !important; line-height: 1.5; }
+    .cam-doc-card { background: var(--deep); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .cam-doc-card.cam-doc-warn { border-color: var(--danger); }
+    .cam-doc-card h4 { font-size: 0.9rem; color: var(--primary); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cam-doc-card.cam-doc-warn h4 { color: var(--danger); }
+    .cam-doc-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 0 !important; line-height: 1.5; }
     .cam-doc-tagpill {
       font-size: 0.64rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
-      color: var(--cd-text-muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
       text-transform: uppercase;
     }
-    .cam-doc-table-wrap { overflow-x: auto; margin: 14px 0 18px; border-radius: 12px; border: 1px solid var(--cd-border); }
-    .cam-doc-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 420px; }
-    .cam-doc-table th { background: var(--cd-primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; }
-    .cam-doc[data-theme="dark"] .cam-doc-table th { background: #1d3557; }
-    .cam-doc-table td { padding: 9px 12px; border-top: 1px solid var(--cd-border); color: var(--cd-text); }
-    .cam-doc-table tr:nth-child(even) td { background: var(--cd-surface-alt); }
-    .cam-doc-calcbox { background: linear-gradient(180deg, var(--cd-surface-alt), var(--cd-surface)); border: 2px solid var(--cd-accent); border-radius: 14px; padding: 18px; margin: 18px 0; }
+    .cam-doc-calcbox { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 18px 0; }
     .cam-doc-calcgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
     .cam-doc-field label {
       display: block;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--cd-text-muted);
+      color: var(--muted);
       margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -5245,42 +5191,42 @@
     .cam-doc-field input, .cam-doc-field select {
       width: 100%;
       padding: 9px 10px;
-      border: 1px solid var(--cd-border);
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.92rem;
-      background: var(--cd-surface);
-      color: var(--cd-text);
+      background: var(--deep);
+      color: var(--text);
       font-weight: 600;
     }
-    .cam-doc-field input:focus, .cam-doc-field select:focus { outline: 2px solid var(--cd-accent); border-color: transparent; }
+    .cam-doc-field input:focus, .cam-doc-field select:focus { outline: 2px solid var(--accent); border-color: transparent; }
     .cam-doc-calc-result {
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--cd-accent-soft);
-      border: 1px solid rgba(15, 118, 110, 0.25);
+      background: var(--deep);
+      border: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .cam-doc-calc-result-main { font-size: 1.18rem; font-weight: 800; color: var(--cd-accent); }
-    .cam-doc-calc-result-sub { font-size: 0.78rem; color: var(--cd-text-muted); }
-    .cam-doc-impact-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
-    .cam-doc-pill-up { background: rgba(15, 118, 110, 0.14); color: var(--cd-accent); }
-    .cam-doc-pill-down { background: rgba(159, 18, 57, 0.12); color: var(--cd-danger); }
+    .cam-doc-calc-result-main { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+    .cam-doc-calc-result-sub { font-size: 0.78rem; color: var(--muted); }
+    .cam-doc-impact-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; border: 1px solid currentColor; }
+    .cam-doc-pill-up { color: var(--accent); }
+    .cam-doc-pill-down { color: var(--danger); }
     .cam-doc-footer {
       margin-top: 20px;
       padding: 16px;
       border-radius: 14px;
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
+      background: var(--card);
+      border: 1px solid var(--border);
       font-size: 0.8rem;
-      color: var(--cd-text-muted);
+      color: var(--muted);
       line-height: 1.6;
     }
-    .cam-doc-footer a { color: var(--cd-accent); font-weight: 600; text-decoration: none; }
+    .cam-doc-footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .cam-doc-footer a:hover { text-decoration: underline; }
     .cam-doc-footer-brand {
       display: flex;
@@ -5290,7 +5236,7 @@
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--cd-border);
+      border-top: 1px solid var(--border);
     }
     @media (max-width: 600px) {
       .cam-doc-hero { padding: 20px 16px; }
@@ -8567,7 +8513,6 @@
             <div class="cam-doc-toolbar-actions">
               <button type="button" class="cam-doc-btn-tool" id="camDocFontDec" title="Diminuir fonte">A-</button>
               <button type="button" class="cam-doc-btn-tool" id="camDocFontInc" title="Aumentar fonte">A+</button>
-              <button type="button" class="cam-doc-btn-tool" id="camDocThemeToggle" title="Alternar modo escuro/claro">🌙</button>
             </div>
           </div>
           <div class="cam-doc-progress-wrap"><div class="cam-doc-progress-bar" id="camDocProgress"></div></div>
@@ -8587,8 +8532,11 @@
             </div>
           </section>
 
-          <div class="cam-doc-notice">
-            <strong>Nota de contexto temporal:</strong> Este material reproduz o conteúdo educativo do guia publicado originalmente pelo InfoMoney em <strong>05/04/2023</strong>. As cotações exemplificativas citadas no texto (como R$ 5,25 em 14/03/2023) e regras tributárias — especialmente as alíquotas de <strong>IOF</strong> em operações de câmbio — refletem o cenário da data de publicação original e podem ter sofrido alterações legais posteriores. Consulte sempre a regulamentação vigente do Banco Central e da Receita Federal antes de operar.
+          <div class="hg-status atencao-fixa" style="margin-bottom:18px;">
+            <span>📅</span>
+            <span>
+              <strong>Nota de contexto temporal:</strong> Este material reproduz o conteúdo educativo do guia publicado originalmente pelo InfoMoney em 05/04/2023. As cotações exemplificativas citadas no texto (como R$ 5,25 em 14/03/2023) e regras tributárias — especialmente as alíquotas de IOF em operações de câmbio — refletem o cenário da data de publicação original e podem ter sofrido alterações legais posteriores. Consulte sempre a regulamentação vigente do Banco Central e da Receita Federal antes de operar.
+            </span>
           </div>
 
           <nav class="cam-doc-toc" aria-label="Sumário">
@@ -8676,19 +8624,17 @@
             <h3>Alíquotas de IOF citadas no guia original (abril/2023)</h3>
             <p>A alíquota do IOF varia dependendo do objetivo da operação, podendo até haver isenção. Na publicação original de abril de 2023, eram informadas as seguintes referências:</p>
 
-            <div class="cam-doc-table-wrap">
-              <table class="cam-doc-table">
-                <thead><tr><th>Tipo de Operação</th><th>Alíquota citada em abr/2023*</th></tr></thead>
-                <tbody>
-                  <tr><td>Compra de moeda estrangeira em espécie</td><td><strong>1,1%</strong></td></tr>
-                  <tr><td>Compras internacionais com cartão de crédito</td><td><strong>5,38%</strong> (reduzida de 6,38% em 02/01/2023, com previsão original de zerar em 2028)</td></tr>
-                  <tr><td>Remessas ao exterior (mesma titularidade)</td><td><strong>1,1%</strong></td></tr>
-                  <tr><td>Remessas ao exterior (titularidades diferentes)</td><td><strong>0,38%</strong></td></tr>
-                  <tr><td>Remessas do exterior para o Brasil</td><td><strong>0,38%</strong></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p style="font-size:0.82rem; color:var(--cd-text-muted); margin-top:-10px;"><em>*Valores históricos do artigo original de 05/04/2023, sujeitos a alterações por decretos governamentais posteriores.</em></p>
+            <table class="ir-tabela-regras">
+              <thead><tr><th>Tipo de Operação</th><th>Alíquota citada em abr/2023*</th></tr></thead>
+              <tbody>
+                <tr><td>Compra de moeda estrangeira em espécie</td><td>1,1%</td></tr>
+                <tr><td>Compras internacionais com cartão de crédito</td><td>5,38% (reduzida de 6,38% em 02/01/2023, com previsão original de zerar em 2028)</td></tr>
+                <tr><td>Remessas ao exterior (mesma titularidade)</td><td>1,1%</td></tr>
+                <tr><td>Remessas ao exterior (titularidades diferentes)</td><td>0,38%</td></tr>
+                <tr><td>Remessas do exterior para o Brasil</td><td>0,38%</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;"><em>*Valores históricos do artigo original de 05/04/2023, sujeitos a alterações por decretos governamentais posteriores.</em></p>
 
             <p>O site do Banco Central disponibiliza o <strong>Ranking do VET</strong>, que permite pesquisar quanto você vai pagar no total em diferentes instituições em operações de câmbio.</p>
 
@@ -8795,7 +8741,7 @@
 
             <div class="cam-doc-calcbox">
               <div class="cam-doc-visual-title" style="margin-bottom:4px;">🧮 Simulador Educativo de Conversão &amp; VET</div>
-              <p style="font-size:0.82rem; color:var(--cd-text-muted); margin-bottom:8px;">Teste a lógica de cálculo do artigo (valores digitados manualmente — não utiliza cotação ao vivo).</p>
+              <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Teste a lógica de cálculo do artigo (valores digitados manualmente — não utiliza cotação ao vivo).</p>
               <div class="cam-doc-calcgrid">
                 <div class="cam-doc-field">
                   <label for="camDocCalcDir">Operação</label>
@@ -17362,40 +17308,22 @@
         }));
       hgAbrirPorLinkDeFerramenta('cam', abrirModal);
 
-      // --- Réplica do guia original: toolbar (fonte/tema), barra de
-      // progresso, TOC colapsável e simulador manual de conversão/VET ---
+      // --- Réplica do guia original: toolbar (tamanho de fonte), barra
+      // de progresso, TOC colapsável e simulador manual de conversão/VET.
+      // As cores seguem o tema que a pessoa já escolheu no site (não tem
+      // tema claro/escuro próprio aqui, por design). ---
       const doc = document.getElementById('camDoc');
       if (!doc) return;
-
-      // Tema claro/escuro próprio do explicador (independente do tema do site)
-      const themeToggle = document.getElementById('camDocThemeToggle');
-      const CAM_THEME_KEY = 'cam-doc-theme';
-      if (localStorage.getItem(CAM_THEME_KEY) === 'dark') {
-        doc.setAttribute('data-theme', 'dark');
-        if (themeToggle) themeToggle.textContent = '☀️';
-      }
-      themeToggle?.addEventListener('click', () => {
-        const isDark = doc.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          doc.removeAttribute('data-theme');
-          themeToggle.textContent = '🌙';
-          localStorage.setItem(CAM_THEME_KEY, 'light');
-        } else {
-          doc.setAttribute('data-theme', 'dark');
-          themeToggle.textContent = '☀️';
-          localStorage.setItem(CAM_THEME_KEY, 'dark');
-        }
-      });
 
       // Tamanho da fonte
       let camFontScale = 1;
       document.getElementById('camDocFontInc')?.addEventListener('click', () => {
         camFontScale = Math.min(1.25, +(camFontScale + 0.06).toFixed(2));
-        doc.style.setProperty('--cd-font-scale', camFontScale);
+        doc.style.setProperty('--cam-doc-font-scale', camFontScale);
       });
       document.getElementById('camDocFontDec')?.addEventListener('click', () => {
         camFontScale = Math.max(0.86, +(camFontScale - 0.06).toFixed(2));
-        doc.style.setProperty('--cd-font-scale', camFontScale);
+        doc.style.setProperty('--cam-doc-font-scale', camFontScale);
       });
 
       // Barra de progresso de leitura (acompanha o scroll do modal, que
