@@ -4972,6 +4972,330 @@
       border-top: 1px solid var(--border);
       white-space: nowrap;
     }
+
+    /* ============================================================
+       Explicador "Taxa de câmbio e os investimentos" — reproduz o
+       design do guia original (hero, TOC, cards, tabelas, simulador)
+       com tokens --cd-* escopados em .cam-doc, isolados do tema do
+       site (não vazam nem são afetados por --primary/--text globais).
+       ============================================================ */
+    .cam-doc {
+      --cd-bg: #f4f6f9;
+      --cd-surface: #ffffff;
+      --cd-surface-alt: #eef2f7;
+      --cd-text: #1c2430;
+      --cd-text-muted: #526071;
+      --cd-primary: #0f2f4f;
+      --cd-primary-light: #1c4e7a;
+      --cd-accent: #0f766e;
+      --cd-accent-soft: #e6f6f4;
+      --cd-amber: #b45309;
+      --cd-amber-bg: #fff8eb;
+      --cd-amber-border: #f5c26b;
+      --cd-danger: #9f1239;
+      --cd-danger-bg: #fff1f2;
+      --cd-border: #dce3ec;
+      --cd-shadow: 0 6px 24px rgba(15, 47, 79, 0.08);
+      --cd-radius: 14px;
+      --cd-font-scale: 1;
+      background: var(--cd-bg);
+      color: var(--cd-text);
+      font-size: calc(16px * var(--cd-font-scale));
+      line-height: 1.7;
+      border-radius: 12px;
+      padding-bottom: 4px;
+    }
+    .cam-doc[data-theme="dark"] {
+      --cd-bg: #0b1220;
+      --cd-surface: #131c2e;
+      --cd-surface-alt: #1b273d;
+      --cd-text: #e6edf6;
+      --cd-text-muted: #9fb0c7;
+      --cd-primary: #7cc0ff;
+      --cd-primary-light: #9fd0ff;
+      --cd-accent: #2dd4bf;
+      --cd-accent-soft: rgba(45, 212, 191, 0.12);
+      --cd-amber: #fbbf24;
+      --cd-amber-bg: rgba(251, 191, 36, 0.1);
+      --cd-amber-border: rgba(251, 191, 36, 0.35);
+      --cd-danger: #fb7185;
+      --cd-danger-bg: rgba(251, 113, 133, 0.1);
+      --cd-border: #25334d;
+      --cd-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .cam-doc-toolbar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--cd-border);
+      padding: 10px 14px;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-radius: 12px;
+    }
+    .cam-doc[data-theme="dark"] .cam-doc-toolbar { background: rgba(19, 28, 46, 0.92); }
+    .cam-doc-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: var(--cd-primary); }
+    .cam-doc-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cd-accent); display: inline-block; flex: none; }
+    .cam-doc-toolbar-actions { display: flex; align-items: center; gap: 6px; }
+    .cam-doc-btn-tool {
+      border: 1px solid var(--cd-border);
+      background: var(--cd-surface);
+      color: var(--cd-text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cam-doc-btn-tool:hover { border-color: var(--cd-accent); color: var(--cd-accent); }
+    .cam-doc-progress-wrap { height: 4px; margin: 0 0 16px; border-radius: 2px; overflow: hidden; background: var(--cd-surface-alt); }
+    .cam-doc-progress-bar {
+      height: 4px;
+      width: 0%;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(90deg, #0f766e, #2dd4bf, #38bdf8);
+      transition: width 0.08s linear;
+    }
+    .cam-doc-hero {
+      background: linear-gradient(135deg, #0c2640 0%, #15436b 58%, #0f766e 100%);
+      color: #fff;
+      border-radius: var(--cd-radius);
+      padding: 26px 22px;
+      box-shadow: var(--cd-shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cam-doc-hero::after {
+      content: "$";
+      position: absolute;
+      right: 12px;
+      bottom: -28px;
+      font-size: 8rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .cam-doc-hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .cam-doc-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .cam-doc-badge-accent { background: rgba(45, 212, 191, 0.25); border: 1px solid rgba(45, 212, 191, 0.45); }
+    .cam-doc-hero h1 { font-size: clamp(1.3rem, 4vw, 1.75rem); line-height: 1.25; font-weight: 800; margin-bottom: 10px; }
+    .cam-doc-hero-subtitle { font-size: 0.95rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 14px; line-height: 1.55; }
+    .cam-doc-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 12px;
+    }
+    .cam-doc-notice {
+      background: var(--cd-amber-bg);
+      border: 1px solid var(--cd-amber-border);
+      border-left: 5px solid var(--cd-amber);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: var(--cd-text);
+    }
+    .cam-doc-notice strong { color: var(--cd-amber); }
+    .cam-doc-toc {
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      border-radius: var(--cd-radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .cam-doc-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--cd-primary);
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    .cam-doc-toc-list {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px;
+      list-style: none;
+    }
+    .cam-doc-toc-list.is-collapsed { display: none; }
+    .cam-doc-toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--cd-text-muted);
+      font-size: 0.82rem;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--cd-surface-alt);
+    }
+    .cam-doc-toc-list a:hover { background: var(--cd-accent-soft); color: var(--cd-accent); }
+    .cam-doc-article {
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      border-radius: var(--cd-radius);
+      padding: 20px 18px;
+      box-shadow: var(--cd-shadow);
+      color: var(--cd-text);
+    }
+    .cam-doc-article p { margin-bottom: 14px; }
+    .cam-doc-article h2 {
+      font-size: 1.2rem;
+      color: var(--cd-primary);
+      margin-top: 28px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--cd-surface-alt);
+      line-height: 1.3;
+    }
+    .cam-doc-article h2:first-of-type { margin-top: 6px; }
+    .cam-doc-article h3 { font-size: 1.02rem; color: var(--cd-primary-light); margin-top: 18px; margin-bottom: 8px; }
+    .cam-doc-quote {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--cd-accent);
+      background: var(--cd-accent-soft);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--cd-text);
+    }
+    .cam-doc-quote cite { display: block; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 0.8rem; color: var(--cd-accent); }
+    .cam-doc-key-list { margin: 12px 0 16px; padding-left: 20px; }
+    .cam-doc-key-list li { margin-bottom: 9px; }
+    .cam-doc-visual { background: var(--cd-surface-alt); border: 1px solid var(--cd-border); border-radius: 12px; padding: 16px; margin: 18px 0; }
+    .cam-doc-visual-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--cd-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cam-doc-dxy-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin-bottom: 8px; font-size: 0.76rem; font-weight: 700; color: #fff; }
+    .cam-doc-dxy-euro { width: 57.6%; background: linear-gradient(90deg, #0f2f4f, #1d4ed8); display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+    .cam-doc-dxy-others { width: 42.4%; background: linear-gradient(90deg, #0f766e, #14b8a6); display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+    .cam-doc-dxy-legend { font-size: 0.8rem; color: var(--cd-text-muted); }
+    .cam-doc-vet-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+    .cam-doc-vet-chip {
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--cd-primary);
+      text-align: center;
+    }
+    .cam-doc-vet-chip.cam-doc-total { background: var(--cd-accent); color: #fff; border-color: var(--cd-accent); }
+    .cam-doc-vet-op { font-weight: 800; color: var(--cd-text-muted); font-size: 1.05rem; }
+    .cam-doc-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
+    .cam-doc-card { background: var(--cd-surface-alt); border: 1px solid var(--cd-border); border-radius: 12px; padding: 14px; }
+    .cam-doc-card.cam-doc-warn { background: var(--cd-danger-bg); border-color: rgba(159, 18, 57, 0.25); }
+    .cam-doc-card h4 { font-size: 0.9rem; color: var(--cd-primary); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cam-doc-card.cam-doc-warn h4 { color: var(--cd-danger); }
+    .cam-doc-card p { font-size: 0.84rem; color: var(--cd-text-muted); margin-bottom: 0 !important; line-height: 1.5; }
+    .cam-doc-tagpill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      color: var(--cd-text-muted);
+      text-transform: uppercase;
+    }
+    .cam-doc-table-wrap { overflow-x: auto; margin: 14px 0 18px; border-radius: 12px; border: 1px solid var(--cd-border); }
+    .cam-doc-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 420px; }
+    .cam-doc-table th { background: var(--cd-primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; }
+    .cam-doc[data-theme="dark"] .cam-doc-table th { background: #1d3557; }
+    .cam-doc-table td { padding: 9px 12px; border-top: 1px solid var(--cd-border); color: var(--cd-text); }
+    .cam-doc-table tr:nth-child(even) td { background: var(--cd-surface-alt); }
+    .cam-doc-calcbox { background: linear-gradient(180deg, var(--cd-surface-alt), var(--cd-surface)); border: 2px solid var(--cd-accent); border-radius: 14px; padding: 18px; margin: 18px 0; }
+    .cam-doc-calcgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+    .cam-doc-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cd-text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .cam-doc-field input, .cam-doc-field select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--cd-border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--cd-surface);
+      color: var(--cd-text);
+      font-weight: 600;
+    }
+    .cam-doc-field input:focus, .cam-doc-field select:focus { outline: 2px solid var(--cd-accent); border-color: transparent; }
+    .cam-doc-calc-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--cd-accent-soft);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cam-doc-calc-result-main { font-size: 1.18rem; font-weight: 800; color: var(--cd-accent); }
+    .cam-doc-calc-result-sub { font-size: 0.78rem; color: var(--cd-text-muted); }
+    .cam-doc-impact-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .cam-doc-pill-up { background: rgba(15, 118, 110, 0.14); color: var(--cd-accent); }
+    .cam-doc-pill-down { background: rgba(159, 18, 57, 0.12); color: var(--cd-danger); }
+    .cam-doc-footer {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      font-size: 0.8rem;
+      color: var(--cd-text-muted);
+      line-height: 1.6;
+    }
+    .cam-doc-footer a { color: var(--cd-accent); font-weight: 600; text-decoration: none; }
+    .cam-doc-footer a:hover { text-decoration: underline; }
+    .cam-doc-footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--cd-border);
+    }
+    @media (max-width: 600px) {
+      .cam-doc-hero { padding: 20px 16px; }
+      .cam-doc-article { padding: 16px 14px; }
+    }
   </style>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b158123a9a6c4ea1bf77f4ccc20cfffa"}'></script>
@@ -8237,173 +8561,340 @@
         </div>
       </div>
       <div class="calc-corpo">
-        <p class="calc-ajuda" style="margin-top:0;">
-          Taxa de câmbio é o preço, em reais, de uma moeda estrangeira. No Brasil, falar em "câmbio" costuma ser
-          falar do <strong>dólar</strong>, usado como referência nas transações internacionais — inclusive para medir
-          se outras moedas fortes (euro, libra, iene) estão se valorizando ou não.
-        </p>
-
-        <p class="calc-ajuda">
-          Existe até um índice só pra isso: o <strong>US Dollar Index (DXY)</strong>, que mede o dólar frente a uma
-          cesta de 6 moedas de países desenvolvidos — usado por operadores do mundo todo como termômetro do mercado.
-          Se o DXY sobe, o dólar está se valorizando frente a essas moedas; se cai, está se desvalorizando.
-        </p>
-        <table class="ir-tabela-regras">
-          <thead><tr><th>Composição do DXY</th><th>Peso</th></tr></thead>
-          <tbody>
-            <tr><td>Euro</td><td>57,6%</td></tr>
-            <tr><td>Iene japonês, libra esterlina, dólar canadense, coroa sueca e franco suíço</td><td>42,4% (somados)</td></tr>
-          </tbody>
-        </table>
-
-        <div class="hg-status atencao-fixa">
-          <span>📊</span>
-          <span>
-            <strong>Como o preço do dólar é definido:</strong> pela lei da oferta e da procura, entre instituições
-            autorizadas pelo Banco Central e seus clientes. Eventos de grande impacto — eleições, guerras (ex.:
-            Ucrânia), pandemias — fazem investidores buscarem segurança nos títulos do governo americano
-            (<em>Treasuries</em>), tirando recursos do Brasil e desvalorizando o real.
-          </span>
-        </div>
-
-        <p class="calc-ajuda" style="margin-bottom:6px;">
-          O fator mais direto, porém, é o <strong>fluxo cambial</strong> — quanto dinheiro estrangeiro entra e sai do
-          país:
-        </p>
-        <table class="ir-tabela-regras">
-          <thead><tr><th>Fluxo</th><th>O que inclui</th></tr></thead>
-          <tbody>
-            <tr><td>Financeiro</td><td>Investimentos em títulos e na bolsa brasileira, investimento estrangeiro direto, e remessas de lucros/dividendos de multinacionais às matrizes — costumam aumentar no fim do ano.</td></tr>
-            <tr><td>Comercial</td><td>Exportações e importações de produtos e serviços. Grandes exportadores (países europeus, China) atraem mais moeda estrangeira do que enviam ao exterior.</td></tr>
-          </tbody>
-        </table>
-        <p class="calc-ajuda">
-          Se entra mais moeda estrangeira do que sai, o fluxo é <strong>positivo</strong> e tende a favorecer o real;
-          se sai mais do que entra, é <strong>negativo</strong>, e o real tende a se desvalorizar.
-        </p>
-
-        <div style="border-left:3px solid var(--primary); background:var(--deep); padding:12px 16px; margin:14px 0; border-radius:0 10px 10px 0; font-style:italic; color:var(--text);">
-          "Os grandes investidores tiram recursos do Brasil e levam para os Estados Unidos, por exemplo, o que faz
-          com que o mercado local perca liquidez."
-          <div style="margin-top:6px; font-style:normal; font-weight:700; font-size:0.82rem; color:var(--primary);">— Acílio Marinello, coordenador de Digital Banking da Trevisan Escola de Negócios</div>
-        </div>
-
-        <table class="ir-tabela-regras">
-          <thead><tr><th>Regime cambial</th><th>O que significa</th></tr></thead>
-          <tbody>
-            <tr><td>Fixo</td><td>A autoridade monetária define o valor da moeda e usa reservas internacionais para sustentá-lo.</td></tr>
-            <tr><td>Flutuante</td><td>O preço oscila livremente pela oferta e demanda — é o regime oficial do Brasil.</td></tr>
-            <tr><td>Flutuante sujo <span style="color:var(--muted); font-weight:400;">(na prática)</span></td><td>O câmbio flutua, mas o Banco Central pode intervir pra conter oscilações bruscas.</td></tr>
-          </tbody>
-        </table>
-        <p class="calc-ajuda" style="font-size:0.88rem;">
-          O Banco Central intervém de forma indireta por dois caminhos: o <strong>swap cambial</strong> (derivativo em
-          que o BC paga a variação do dólar e recebe a remuneração da Selic — funciona como uma injeção de dólares no
-          mercado futuro) e <strong>leilões de linha/venda direta</strong> (venda de dólares com ou sem compromisso de
-          recompra, usando as reservas internacionais, por isso não pode ser feito sempre).
-        </p>
-
-        <table class="ir-tabela-regras" style="margin-top:10px;">
-          <thead><tr><th>Tipo de câmbio</th><th>Pra que serve</th></tr></thead>
-          <tbody>
-            <tr><td>Dólar comercial</td><td>Operações entre bancos/empresas (exportação, importação, remessas) — grandes volumes, por isso mais barato.</td></tr>
-            <tr><td>Dólar turismo</td><td>Compra/venda em espécie pra viagens — parte do comercial + spread (custo de transporte, guarda e lucro de quem vende).</td></tr>
-            <tr><td>Taxa Ptax</td><td>Média calculada pelo Banco Central ao longo do pregão — referência pra contratos e investimentos em moeda estrangeira.</td></tr>
-            <tr><td>Câmbio paralelo</td><td>Mercado informal, sem registro no BC e sem garantia legal — evite.</td></tr>
-          </tbody>
-        </table>
-        <p class="calc-ajuda" style="font-size:0.88rem;">
-          Repare que existem taxas distintas pra <strong>compra</strong> e <strong>venda</strong>, sempre do ponto de
-          vista do banco/casa de câmbio: a taxa de venda é quanto a instituição cobra pra te vender dólar; a de
-          compra é quanto ela paga pra comprar os seus dólares.
-        </p>
-
-        <p class="calc-ajuda">
-          <strong>Valor Efetivo Total (VET):</strong> o que você realmente paga ao comprar moeda estrangeira não é só
-          a cotação do dia — é a cotação somada ao <em>spread</em> da instituição, ao IOF e a eventuais tarifas.
-          Bancos e casas de câmbio diferentes cobram VETs diferentes pela mesma cotação; o Banco Central publica um
-          <strong>Ranking do VET</strong> pra comparar.
-        </p>
-
-        <table class="ir-tabela-regras">
-          <thead><tr><th>Tipo de operação</th><th>Alíquota de IOF citada em abr/2023*</th></tr></thead>
-          <tbody>
-            <tr><td>Compra de moeda estrangeira em espécie</td><td>1,1%</td></tr>
-            <tr><td>Compras internacionais com cartão de crédito</td><td>5,38%</td></tr>
-            <tr><td>Remessas ao exterior (mesma titularidade)</td><td>1,1%</td></tr>
-            <tr><td>Remessas ao exterior (titularidades diferentes)</td><td>0,38%</td></tr>
-            <tr><td>Remessas do exterior para o Brasil</td><td>0,38%</td></tr>
-          </tbody>
-        </table>
-        <p class="calc-ajuda" style="font-size:0.8rem; margin-top:-4px;">
-          *Valores históricos do artigo original (05/04/2023) — o IOF sobre cartão de crédito, por exemplo, já vinha
-          caindo por decreto (de 6,38% pra 5,38% em 02/01/2023, com previsão de zerar em 2028). Confira sempre a
-          alíquota vigente antes de operar.
-        </p>
-
-        <div class="ap-colar" style="display:block;">
-          <strong style="font-size:0.95rem;">🧮 Simule o custo real de comprar dólares (VET)</strong>
-          <div class="cupom-grid">
-            <label><span class="cupom-label-texto">Quero comprar (US$)</span>
-              <input type="number" id="camValor" min="0" step="10" value="1000" />
-            </label>
-            <label><span class="cupom-label-texto">Cotação do dólar hoje (R$)</span>
-              <input type="number" id="camCotacao" min="0.01" step="0.01" />
-            </label>
-            <label><span class="cupom-label-texto">Spread da instituição (%)</span>
-              <input type="number" id="camSpread" min="0" step="0.1" value="2" />
-            </label>
-            <label><span class="cupom-label-texto">IOF (%)</span>
-              <input type="number" id="camIof" min="0" step="0.01" value="1.1" />
-            </label>
+        <div class="cam-doc" id="camDoc">
+          <div class="cam-doc-toolbar">
+            <div class="cam-doc-brand"><span class="cam-doc-brand-dot"></span><span>Guia Educativo • Câmbio &amp; Investimentos</span></div>
+            <div class="cam-doc-toolbar-actions">
+              <button type="button" class="cam-doc-btn-tool" id="camDocFontDec" title="Diminuir fonte">A-</button>
+              <button type="button" class="cam-doc-btn-tool" id="camDocFontInc" title="Aumentar fonte">A+</button>
+              <button type="button" class="cam-doc-btn-tool" id="camDocThemeToggle" title="Alternar modo escuro/claro">🌙</button>
+            </div>
           </div>
-          <div class="cmp-acoes-linha">
-            <button type="button" class="hg-btn" id="camBtnCalcular">Calcular</button>
+          <div class="cam-doc-progress-wrap"><div class="cam-doc-progress-bar" id="camDocProgress"></div></div>
+
+          <section class="cam-doc-hero">
+            <div class="cam-doc-hero-badges">
+              <span class="cam-doc-badge">Guias</span>
+              <span class="cam-doc-badge">Investimentos</span>
+              <span class="cam-doc-badge cam-doc-badge-accent">Dólar &amp; Câmbio</span>
+            </div>
+            <h1>O que é taxa de câmbio e como ela afeta os investimentos</h1>
+            <p class="cam-doc-hero-subtitle">Neste guia completo você vai descobrir como a taxa de câmbio impacta a economia e os investimentos no Brasil.</p>
+            <div class="cam-doc-hero-meta">
+              <span>📅 Publicação original: 05/04/2023 às 14h00</span>
+              <span>📰 Fonte: InfoMoney</span>
+              <span>⏱️ Leitura estimada: ~8 min</span>
+            </div>
+          </section>
+
+          <div class="cam-doc-notice">
+            <strong>Nota de contexto temporal:</strong> Este material reproduz o conteúdo educativo do guia publicado originalmente pelo InfoMoney em <strong>05/04/2023</strong>. As cotações exemplificativas citadas no texto (como R$ 5,25 em 14/03/2023) e regras tributárias — especialmente as alíquotas de <strong>IOF</strong> em operações de câmbio — refletem o cenário da data de publicação original e podem ter sofrido alterações legais posteriores. Consulte sempre a regulamentação vigente do Banco Central e da Receita Federal antes de operar.
           </div>
-          <div id="camResultado"></div>
-          <p class="calc-ajuda" style="margin:8px 0 0; font-size:0.82rem;">
-            Cotação pré-preenchida com a Ptax mais recente coletada pelo site; spread e IOF acima são só exemplos —
-            confirme sempre os valores reais com a sua instituição antes de fechar o câmbio.
-          </p>
+
+          <nav class="cam-doc-toc" aria-label="Sumário">
+            <div class="cam-doc-toc-header" id="camDocTocToggle">
+              <span>📑 Índice do Guia</span>
+              <span id="camDocTocArrow">▾</span>
+            </div>
+            <ul class="cam-doc-toc-list" id="camDocTocList">
+              <li><a href="#camDocSecOqueE">1. O que é taxa de câmbio?</a></li>
+              <li><a href="#camDocSecComoFunciona">2. Como funciona a taxa de câmbio?</a></li>
+              <li><a href="#camDocSecComoDefinida">3. Como é definido o valor do dólar?</a></li>
+              <li><a href="#camDocSecRegimes">4. Regimes cambiais</a></li>
+              <li><a href="#camDocSecComercialTurismo">5. Comercial, turismo e Ptax</a></li>
+              <li><a href="#camDocSecCalculo">6. Como calcular (com simulador)</a></li>
+              <li><a href="#camDocSecInvestimentos">7. Influência nos investimentos</a></li>
+              <li><a href="#camDocSecExterior">8. Investimento no exterior e FGC</a></li>
+            </ul>
+          </nav>
+
+          <article class="cam-doc-article">
+            <p>A taxa de câmbio é o preço em moeda nacional de uma divisa estrangeira. No caso do Brasil, é o valor em reais do dólar, do euro ou de qualquer outra moeda. O dólar norte-americano é utilizado como padrão monetário nas transações internacionais e serve como referência para outras divisas.</p>
+
+            <p>É geralmente frente ao dólar que se monitoram as oscilações de uma moeda — se ela está valorizada ou não —, mesmo entre as divisas mais fortes, como o euro, a libra esterlina e o iene japonês.</p>
+
+            <p>Há, por exemplo, um índice norte-americano que mede o dólar frente a uma cesta de seis outras divisas de países desenvolvidos, o <strong>US Dollar Index (DXY)</strong>. Ele é utilizado por operadores de câmbio do mundo todo como termômetro do mercado.</p>
+
+            <p>Se o DXY avança, significa que o dólar está se valorizando frente a outras moedas fortes; se desce, está se desvalorizando. Fazem parte da cesta o euro, o iene, a libra, o dólar canadense, a coroa sueca e o franco suíço, com diferentes pesos cada. A divisa da União Europeia tem participação de <strong>57,6%</strong>.</p>
+
+            <div class="cam-doc-visual">
+              <div class="cam-doc-visual-title">📊 Composição do US Dollar Index (DXY)</div>
+              <div class="cam-doc-dxy-bar" role="img" aria-label="Euro representa 57,6% e demais 5 moedas representam 42,4% do índice DXY">
+                <div class="cam-doc-dxy-euro">Euro (EUR) • 57,6%</div>
+                <div class="cam-doc-dxy-others">Outras 5 • 42,4%</div>
+              </div>
+              <p class="cam-doc-dxy-legend">Demais moedas da cesta: <strong>Iene japonês</strong>, <strong>Libra esterlina</strong>, <strong>Dólar canadense</strong>, <strong>Coroa sueca</strong> e <strong>Franco suíço</strong>.</p>
+            </div>
+
+            <p>No Brasil, taxa de câmbio é praticamente sinônimo de preço do dólar em reais. Neste guia, ao falar em câmbio, referimo-nos majoritariamente às trocas entre estas duas moedas — mas a lógica das explicações vale para intercâmbios do real com quaisquer divisas.</p>
+
+            <p>O câmbio não influencia apenas os investimentos, mas a economia como um todo. Várias cadeias produtivas dependem de insumos importados, negociados em dólar. Portanto, a formação dos preços das mercadorias no mercado doméstico é afetada pelas oscilações cambiais, e isso tem grande impacto na inflação.</p>
+
+            <p>Mesmo itens produzidos internamente, como commodities agrícolas e metálicas, têm cotações fixadas em dólar; logo, as variações do câmbio influenciam no valor desses produtos em reais. Todos os negócios do Brasil com o exterior — financeiros ou comerciais — exigem uma operação cambial, e muitas aplicações financeiras têm exposição direta ou indireta ao câmbio.</p>
+
+            <h2 id="camDocSecOqueE">1. O que é taxa de câmbio?</h2>
+
+            <p>O câmbio é a troca da moeda de um país pela de outro. A taxa de câmbio é o preço em moeda nacional de uma divisa estrangeira. Quando você compra dólares para viajar aos Estados Unidos, por exemplo, está fazendo câmbio. O valor em reais de cada dólar é a taxa de câmbio.</p>
+
+            <p>Considerando a cotação do dólar em 14 de março de 2023 (exemplo do artigo original), a taxa de câmbio era de <strong>R$ 5,25 por US$ 1,00</strong>.</p>
+
+            <p>No Brasil, o mercado de câmbio é regulado pelo Conselho Monetário Nacional (CMN) e pelo Banco Central (BC). As instituições autorizadas a operar no mercado de câmbio pelo BC são bancos, casas de câmbio, corretoras e distribuidoras de títulos e valores mobiliários, financeiras e agências de fomento. O mercado é formado ainda por pessoas físicas e empresas que compram e vendem moeda estrangeira, como turistas e companhias que fazem negócios com outros países.</p>
+
+            <p>Para a compra de moeda estrangeira, além da taxa de câmbio, o interessado deve levar em conta o <strong>Valor Efetivo Total (VET)</strong>. Além do preço da divisa, o VET inclui os custos em reais do Imposto sobre Operações Financeiras (IOF) e tarifas e/ou comissões eventualmente cobradas pela instituição que vende. Ao comprar dólar em um banco ou casa de câmbio, você pagará o VET, e não somente a cotação da moeda naquele dia.</p>
+
+            <div class="cam-doc-visual">
+              <div class="cam-doc-visual-title">🧾 O que compõe o Valor Efetivo Total (VET)</div>
+              <div class="cam-doc-vet-flow">
+                <div class="cam-doc-vet-chip">Cotação da Moeda</div>
+                <span class="cam-doc-vet-op">+</span>
+                <div class="cam-doc-vet-chip">Spread</div>
+                <span class="cam-doc-vet-op">+</span>
+                <div class="cam-doc-vet-chip">IOF</div>
+                <span class="cam-doc-vet-op">+</span>
+                <div class="cam-doc-vet-chip">Tarifas / Comissões</div>
+                <span class="cam-doc-vet-op">=</span>
+                <div class="cam-doc-vet-chip cam-doc-total">VET (Custo Final)</div>
+              </div>
+            </div>
+
+            <p>Como tarifas e comissões podem variar de uma instituição para outra, não basta olhar apenas a taxa de câmbio. É fundamental verificar o VET e comparar os valores praticados por diferentes operadores para encontrar as melhores condições. A casa que exibe a melhor taxa pode não oferecer o VET mais baixo.</p>
+
+            <blockquote class="cam-doc-quote">
+              "No câmbio turismo, por exemplo, quando as pessoas compram dólares nas casas de câmbio, há um 'spread'."
+              <cite>— Acílio Marinello, coordenador de Digital Banking da Trevisan Escola de Negócios</cite>
+            </blockquote>
+
+            <p>Esse "spread" inclui a remuneração que a empresa recebe para realizar o câmbio.</p>
+
+            <blockquote class="cam-doc-quote">
+              "Em transações de até US$ 100 mil, a instituição é obrigada pelo Banco Central a mostrar o VET."
+              <cite>— Evandro Cassiano, head de Câmbio da fintech Trace Finance</cite>
+            </blockquote>
+
+            <p>Isso ocorre porque as tarifas pesam mais em operações menores, ao passo que são diluídas em grandes volumes.</p>
+
+            <h3>Alíquotas de IOF citadas no guia original (abril/2023)</h3>
+            <p>A alíquota do IOF varia dependendo do objetivo da operação, podendo até haver isenção. Na publicação original de abril de 2023, eram informadas as seguintes referências:</p>
+
+            <div class="cam-doc-table-wrap">
+              <table class="cam-doc-table">
+                <thead><tr><th>Tipo de Operação</th><th>Alíquota citada em abr/2023*</th></tr></thead>
+                <tbody>
+                  <tr><td>Compra de moeda estrangeira em espécie</td><td><strong>1,1%</strong></td></tr>
+                  <tr><td>Compras internacionais com cartão de crédito</td><td><strong>5,38%</strong> (reduzida de 6,38% em 02/01/2023, com previsão original de zerar em 2028)</td></tr>
+                  <tr><td>Remessas ao exterior (mesma titularidade)</td><td><strong>1,1%</strong></td></tr>
+                  <tr><td>Remessas ao exterior (titularidades diferentes)</td><td><strong>0,38%</strong></td></tr>
+                  <tr><td>Remessas do exterior para o Brasil</td><td><strong>0,38%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.82rem; color:var(--cd-text-muted); margin-top:-10px;"><em>*Valores históricos do artigo original de 05/04/2023, sujeitos a alterações por decretos governamentais posteriores.</em></p>
+
+            <p>O site do Banco Central disponibiliza o <strong>Ranking do VET</strong>, que permite pesquisar quanto você vai pagar no total em diferentes instituições em operações de câmbio.</p>
+
+            <h2 id="camDocSecComoFunciona">2. Como funciona a taxa de câmbio?</h2>
+
+            <p>A taxa de câmbio é definida pelo mercado, ou seja, pactuada entre as instituições autorizadas pelo Banco Central a operar e seus clientes. Diferentes fatores internos e externos influenciam a formação da taxa, mas via de regra impera a <strong>lei da oferta e da procura</strong>.</p>
+
+            <p>A quantidade de moeda estrangeira disponível no mercado importa. Se há muita demanda e pouca moeda disponível, o preço sobe; caso contrário, a tendência é cair. Divisas pouco procuradas no mercado doméstico costumam carecer de liquidez e, por isso, podem custar mais caro do que no país de origem. Em viagens internacionais, pode ser mais vantajoso comprar moedas fortes e de grande aceitação, como dólar e euro, e trocá-las pela moeda local ao chegar no destino.</p>
+
+            <p>Acontecimentos de grande impacto — políticos, econômicos, internacionais ou naturais — afetam o câmbio (exemplos: eleições presidenciais no Brasil, guerra na Ucrânia e pandemia de Covid-19). Momentos de incerteza induzem busca por segurança, aumentando a procura por divisas fortes em detrimento das mais fracas. É por isso que o real tende a se desvalorizar frente ao dólar em períodos de crise.</p>
+
+            <p>Os Estados Unidos são a maior economia do mundo, o dólar é a moeda mais aceita e os títulos do Tesouro dos EUA (<strong>Treasuries</strong>) são considerados os investimentos mais seguros. De forma geral, países desenvolvidos são tidos como mais seguros que emergentes como o Brasil, fazendo com que grandes investidores busquem refúgio em mercados maduros em momentos de turbulência.</p>
+
+            <blockquote class="cam-doc-quote">
+              "Os grandes investidores tiram recursos do Brasil e levam para os Estados Unidos, por exemplo, o que faz com que o mercado local perca liquidez."
+              <cite>— Acílio Marinello (em tal cenário, o dólar sobe)</cite>
+            </blockquote>
+
+            <h3>Fluxo Cambial e Balança Comercial</h3>
+            <p>O <strong>fluxo cambial</strong> — volume de moeda estrangeira que entra e sai do País em determinado período — é fator central na formação da taxa. Ele ocorre em duas frentes:</p>
+
+            <div class="cam-doc-row2">
+              <div class="cam-doc-card">
+                <h4>Fluxo Financeiro <span class="cam-doc-tagpill">Capitais</span></h4>
+                <p>Inclui investimentos em títulos, recursos aplicados por estrangeiros na bolsa brasileira, investimentos estrangeiros diretos e remessas de lucros e dividendos de multinacionais às suas matrizes.</p>
+              </div>
+              <div class="cam-doc-card">
+                <h4>Fluxo Comercial <span class="cam-doc-tagpill">Comércio</span></h4>
+                <p>Reúne as operações ligadas a exportações e importações de produtos e serviços. Quando exportações superam importações, a balança comercial é superavitária e entram mais divisas.</p>
+              </div>
+            </div>
+
+            <p>Se entra mais moeda estrangeira no país do que sai, o fluxo é <strong>positivo</strong>, tendendo a favorecer o real. Se sai mais do que entra, o fluxo é <strong>negativo</strong>, e a tendência é de desvalorização do real.</p>
+
+            <blockquote class="cam-doc-quote">
+              "Muitas das grandes multinacionais costumam remeter lucros para as matrizes no final do ano, então há nesta época uma tendência de aumento do dólar, por exemplo."
+              <cite>— Acílio Marinello</cite>
+            </blockquote>
+
+            <blockquote class="cam-doc-quote">
+              "Grandes exportadores como os países europeus e a China atraem mais moeda estrangeira do que enviam ao exterior."
+              <cite>— Acílio Marinello</cite>
+            </blockquote>
+
+            <h2 id="camDocSecComoDefinida">3. Como é definida a taxa de câmbio e o valor do dólar?</h2>
+
+            <p>O valor do dólar no Brasil é definido pelo mercado com base na lei da oferta e da procura — influenciada por todos os fatores macroeconômicos, políticos e comerciais descritos acima. Ao checar a cotação do dólar em um site de notícias, você visualiza o dado de negociação do dia até aquele momento; já em um jornal impresso, vê a cotação do fechamento do dia anterior.</p>
+
+            <h2 id="camDocSecRegimes">4. O que são regimes cambiais e quais os principais?</h2>
+
+            <p>Regimes cambiais são as diferentes formas de fixação do valor de moedas estrangeiras adotadas pelos países. O regime pode ser <strong>fixo</strong>, <strong>flutuante</strong> ou <strong>híbrido</strong> (a terminologia varia conforme a fonte).</p>
+
+            <ul class="cam-doc-key-list">
+              <li><strong>Regime fixo:</strong> a taxa de câmbio é definida pela autoridade monetária. Para mantê-la, o banco central compra e vende dólares usando as reservas internacionais.</li>
+              <li><strong>Regime flutuante:</strong> as cotações oscilam livremente conforme a oferta e a demanda. Oficialmente, esse é o regime adotado no Brasil.</li>
+              <li><strong>Flutuante sujo (ou híbrido):</strong> expressão usada por especialistas para qualificar o modelo brasileiro na prática — o câmbio flutua livremente, mas o Banco Central pode intervir para "manter a funcionalidade do mercado de câmbio" e dar estabilidade em grandes oscilações.</li>
+            </ul>
+
+            <p>O Banco Central atua de forma indireta por meio de:</p>
+
+            <div class="cam-doc-row2">
+              <div class="cam-doc-card">
+                <h4>Swap Cambial</h4>
+                <p>Derivativo em que o BC paga a variação do dólar no período e recebe em troca a remuneração da Selic. Serve para <em>hedge</em> (proteção) e atua como uma injeção de dólares no mercado futuro (liquidação acima de dois dias; até dois dias é dólar à vista).</p>
+              </div>
+              <div class="cam-doc-card">
+                <h4>Leilões de Linha e Venda Direta</h4>
+                <p>Leilões de linha consistem na venda de dólares com compromisso de recompra; há também a venda direta à vista. Segundo Evandro Cassiano, por mexerem nas reservas internacionais, não podem ser feitas sempre.</p>
+              </div>
+            </div>
+
+            <h2 id="camDocSecComercialTurismo">5. Comercial, turismo, Ptax e câmbio paralelo</h2>
+
+            <p>Não se deve confundir o conceito de regime cambial com as diferentes designações de taxas praticadas no mercado:</p>
+
+            <div class="cam-doc-row2">
+              <div class="cam-doc-card">
+                <h4>Dólar Comercial <span class="cam-doc-tagpill">Empresas</span></h4>
+                <p>Operações entre instituições financeiras e empresas para exportações, importações e remessas financeiras. Feito em meio eletrônico e em grandes volumes — por isso costuma ser mais barato.</p>
+              </div>
+              <div class="cam-doc-card">
+                <h4>Dólar Turismo <span class="cam-doc-tagpill">Viagens</span></h4>
+                <p>Compra e venda para viagens internacionais, geralmente em espécie. Tem o comercial como base, acrescido de <em>spread</em> (custos de transporte, guarda, operação e lucro de quem vende).</p>
+              </div>
+              <div class="cam-doc-card">
+                <h4>Taxa Ptax <span class="cam-doc-tagpill">Referência</span></h4>
+                <p>Calculada pelo BC com consultas ao longo do pregão a grandes bancos. Não é oficial nem obrigatória, mas serve como termômetro e referência contratual para investimentos e rendimentos em moeda estrangeira.</p>
+              </div>
+              <div class="cam-doc-card cam-doc-warn">
+                <h4>Câmbio Paralelo <span class="cam-doc-tagpill">Ilegal</span></h4>
+                <p>Comum antes do Plano Real e ainda existente nas ruas. É o câmbio informal, sem registro, sem autorização do BC e sem nenhuma garantia legal.</p>
+              </div>
+            </div>
+
+            <p>Existem ainda taxas distintas para <strong>compra</strong> e <strong>venda</strong>, sempre sob a perspectiva do banco ou casa de câmbio: a <em>taxa de venda</em> é quanto a instituição cobra para vender dólar a você; a <em>taxa de compra</em> é quanto ela paga para comprar seus dólares.</p>
+
+            <h2 id="camDocSecCalculo">6. Como a taxa de câmbio é calculada?</h2>
+
+            <p>Considerando a cotação exemplificativa de <strong>R$ 5,25</strong>:</p>
+            <ul class="cam-doc-key-list">
+              <li>Para comprar <strong>US$ 1.000</strong>: multiplique 1.000 × 5,25 = <strong>R$ 5.250,00</strong>.</li>
+              <li>Para saber quanto <strong>R$ 1.000</strong> representam em dólares: divida 1.000 ÷ 5,25 = <strong>US$ 190,48</strong>.</li>
+            </ul>
+
+            <div class="cam-doc-calcbox">
+              <div class="cam-doc-visual-title" style="margin-bottom:4px;">🧮 Simulador Educativo de Conversão &amp; VET</div>
+              <p style="font-size:0.82rem; color:var(--cd-text-muted); margin-bottom:8px;">Teste a lógica de cálculo do artigo (valores digitados manualmente — não utiliza cotação ao vivo).</p>
+              <div class="cam-doc-calcgrid">
+                <div class="cam-doc-field">
+                  <label for="camDocCalcDir">Operação</label>
+                  <select id="camDocCalcDir">
+                    <option value="usd-to-brl">US$ → R$ (Comprar dólares)</option>
+                    <option value="brl-to-usd">R$ → US$ (Converter reais)</option>
+                  </select>
+                </div>
+                <div class="cam-doc-field">
+                  <label for="camDocCalcAmount">Valor</label>
+                  <input type="number" id="camDocCalcAmount" value="1000" min="0" step="10">
+                </div>
+                <div class="cam-doc-field">
+                  <label for="camDocCalcRate">Cotação (R$ por US$ 1)</label>
+                  <input type="number" id="camDocCalcRate" value="5.25" min="0.01" step="0.01">
+                </div>
+                <div class="cam-doc-field">
+                  <label for="camDocCalcSpread">Spread (%)</label>
+                  <input type="number" id="camDocCalcSpread" value="0" min="0" max="50" step="0.1">
+                </div>
+                <div class="cam-doc-field">
+                  <label for="camDocCalcIof">IOF (%)</label>
+                  <input type="number" id="camDocCalcIof" value="0" min="0" max="20" step="0.01">
+                </div>
+              </div>
+              <div class="cam-doc-calc-result">
+                <div>
+                  <div class="cam-doc-calc-result-main" id="camDocCalcOutput">R$ 5.250,00</div>
+                  <div class="cam-doc-calc-result-sub" id="camDocCalcVet">Taxa efetiva (VET): R$ 5,2500 por US$ 1,00</div>
+                </div>
+                <div class="cam-doc-calc-result-sub" id="camDocCalcFormula">1.000 × 5,25</div>
+              </div>
+            </div>
+
+            <h2 id="camDocSecInvestimentos">7. Como a taxa de câmbio influencia nos investimentos?</h2>
+
+            <p>Segundo Evandro Cassiano, "todo mundo está exposto ao câmbio de alguma forma". Produtos consumidos no dia a dia sofrem impacto direto ou indireto do dólar, pressionando a inflação:</p>
+
+            <ul class="cam-doc-key-list">
+              <li><strong>Combustíveis:</strong> gasolina, diesel e gás de cozinha são parcialmente importados e o petróleo é cotado em dólar. Alta da moeda americana pressiona preços em reais.</li>
+              <li><strong>Fertilizantes e agronegócio:</strong> embora o Brasil seja grande produtor agrícola, os fertilizantes são majoritariamente importados, elevando custos da produção rural quando o dólar sobe.</li>
+              <li><strong>Trigo:</strong> boa parte é importada, impactando a farinha de trigo e, consequentemente, o pãozinho francês.</li>
+              <li><strong>Commodities:</strong> soja, açúcar, milho, café, minério de ferro, cobre, ouro, petróleo e madeira são cotados em dólar no mercado internacional.</li>
+              <li><strong>Dívidas externas:</strong> empresas brasileiras com empréstimos em moeda estrangeira sentem impacto direto nas dívidas quando o real se desvaloriza.</li>
+            </ul>
+
+            <div class="cam-doc-row2">
+              <div class="cam-doc-card">
+                <span class="cam-doc-impact-pill cam-doc-pill-up">▲ Dólar alto favorece</span>
+                <h4>Exportadoras</h4>
+                <p>Ganham mais em reais pelo mesmo preço cobrado em dólar, e produtos brasileiros ficam mais baratos lá fora — caso citado pelo guia para a indústria calçadista.</p>
+              </div>
+              <div class="cam-doc-card">
+                <span class="cam-doc-impact-pill cam-doc-pill-down">▼ Dólar baixo favorece</span>
+                <h4>Dependentes de importação</h4>
+                <p>Empresas que compram muitos insumos importados, como as do setor de medicamentos, reduzem custos e podem ampliar margens quando o dólar cai.</p>
+              </div>
+            </div>
+
+            <h3>Câmbio na prática para investidores</h3>
+            <p>Evandro Cassiano alerta que o dólar não deve ser encarado como investimento para especulação, pois oscila muito: deve ser comprado por necessidade (viagem, negócios, investimentos) ou para proteção e segurança em crises.</p>
+
+            <ul class="cam-doc-key-list">
+              <li><strong>Fundos cambiais:</strong> têm patrimônio composto majoritariamente por ativos expostos a moedas estrangeiras (moedas, títulos, derivativos). Servem especialmente para <em>hedge</em> — tentar "congelar" o valor do dólar de hoje para uso futuro (por exemplo, o equivalente a US$ 1 mil).</li>
+              <li><strong>Compra gradual para viagens:</strong> como prever o câmbio é praticamente impossível, educadores financeiros recomendam comprar dólar aos poucos ao longo do tempo para pagar uma <em>taxa média</em> (nem a máxima, nem a mínima).</li>
+              <li><strong>Boletim Focus (BC):</strong> pesquisa semanal com instituições financeiras contendo projeções de câmbio para o fim do ano e dos três anos seguintes. Não é "bola de cristal", mas indica a tendência esperada pelo mercado naquele momento.</li>
+              <li><strong>Fundos internacionais (hedgeado vs. não hedgeado):</strong> verifique sempre se o fundo que investe em ações ou renda fixa lá fora possui proteção cambial (<em>hedge</em>) ou fica exposto às oscilações da moeda estrangeira.</li>
+              <li><strong>Fundos multimercados e ações:</strong> o impacto depende do tamanho da exposição cambial do fundo ou da receita/custo em dólar de cada empresa listada.</li>
+            </ul>
+
+            <h2 id="camDocSecExterior">8. Investimento no exterior e alternativas com FGC</h2>
+
+            <p>Bancos e corretoras permitem investir diretamente em ativos estrangeiros por plataformas digitais, como títulos de renda fixa dos EUA e ações. Como é necessário fazer uma operação cambial prévia, Acílio Marinello recomenda que o investidor "abstraia" o risco cambial: o foco não deve ser acertar a alta do dólar, mas sim diversificar parte do patrimônio em moeda forte para se proteger de choques internos.</p>
+
+            <p>Para pequenos investidores que ainda estão começando, Marinello ressalta que existem alternativas locais mais simples, rentáveis e protegidas pelo <strong>Fundo Garantidor de Créditos (FGC)</strong>, que garante até <strong>R$ 250 mil por CPF ou CNPJ</strong> em caso de calote da instituição emissora:</p>
+
+            <div class="cam-doc-visual">
+              <div class="cam-doc-visual-title">🛡️ Aplicações cobertas pelo FGC (até R$ 250 mil por CPF/CNPJ)</div>
+              <div class="cam-doc-vet-flow" style="justify-content:flex-start;">
+                <span class="cam-doc-vet-chip">Depósitos à vista</span>
+                <span class="cam-doc-vet-chip">Poupança</span>
+                <span class="cam-doc-vet-chip">CDB</span>
+                <span class="cam-doc-vet-chip">RDB</span>
+                <span class="cam-doc-vet-chip">LCI</span>
+                <span class="cam-doc-vet-chip">LCA</span>
+                <span class="cam-doc-vet-chip">LC</span>
+                <span class="cam-doc-vet-chip">LH</span>
+              </div>
+            </div>
+          </article>
+
+          <footer class="cam-doc-footer">
+            <p><strong>Fonte original:</strong> Guia <em>"O que é taxa de câmbio e como ela afeta os investimentos"</em> — <a href="https://www.infomoney.com.br/guias/taxa-de-cambio/" target="_blank" rel="noopener noreferrer">InfoMoney (infomoney.com.br)</a>. Publicado em 05/04/2023 às 14h00.</p>
+            <p style="margin-top:8px;"><strong>Aviso importante:</strong> Conteúdo organizado para fins educativos e de consulta. Não constitui recomendação de investimento, compra ou venda de ativos ou moedas estrangeiras.</p>
+            <div class="cam-doc-footer-brand">
+              <span>Edição para o site • <a href="https://viverderenda.dev.br" target="_blank" rel="noopener noreferrer">viverderenda.dev.br</a></span>
+            </div>
+          </footer>
         </div>
-
-        <div style="border-left:3px solid var(--primary); background:var(--deep); padding:12px 16px; margin:14px 0; border-radius:0 10px 10px 0; font-style:italic; color:var(--text);">
-          "Todo mundo está exposto ao câmbio de alguma forma."
-          <div style="margin-top:6px; font-style:normal; font-weight:700; font-size:0.82rem; color:var(--primary);">— Evandro Cassiano, head de Câmbio da fintech Trace Finance</div>
-        </div>
-
-        <p class="calc-ajuda" style="margin-top:14px;"><strong>Como isso afeta seus investimentos e o seu bolso:</strong></p>
-        <ul style="margin:0 0 14px 20px; padding:0; color:var(--text);">
-          <li style="margin-bottom:6px;">Combustíveis, fertilizantes, trigo e boa parte das commodities (soja, milho, minério, petróleo) são cotados ou dependem de insumos em dólar — dólar alto pressiona a inflação, mesmo em produtos feitos aqui dentro.</li>
-          <li style="margin-bottom:6px;">Empresas brasileiras com <strong>dívidas em moeda estrangeira</strong> sentem o peso diretamente: dólar alto encarece o pagamento dessas dívidas em reais.</li>
-          <li style="margin-bottom:6px;">Empresas <strong>exportadoras</strong> (ex.: indústria calçadista) tendem a ganhar com o dólar alto — recebem mais reais pelo mesmo preço cobrado em dólar, e o produto fica mais competitivo lá fora. Já empresas dependentes de <strong>importação</strong> (ex.: setor de medicamentos) ganham com o dólar baixo, reduzindo custos.</li>
-          <li>Fundos cambiais e ativos internacionais servem mais como <em>hedge</em> (proteção) do que como especulação — o dólar oscila demais pra ser previsível no curto prazo.</li>
-        </ul>
-
-        <p class="calc-ajuda" style="margin-top:14px;"><strong>Câmbio na prática, pra quem investe:</strong></p>
-        <ul style="margin:0 0 14px 20px; padding:0; color:var(--text);">
-          <li style="margin-bottom:6px;"><strong>Comprar dólar pra viagem:</strong> como prever o câmbio é praticamente impossível, vale comprar aos poucos ao longo do tempo, pra pagar uma taxa média (nem a máxima, nem a mínima) em vez de apostar tudo num único dia.</li>
-          <li style="margin-bottom:6px;"><strong>Boletim Focus:</strong> pesquisa semanal do Banco Central com projeções de câmbio pro fim do ano e pros três anos seguintes — não é "bola de cristal", mas mostra a tendência que o mercado está precificando.</li>
-          <li style="margin-bottom:6px;"><strong>Fundos internacionais:</strong> sempre confira se o fundo que investe em ações/renda fixa lá fora tem proteção cambial (<em>hedgeado</em>) ou fica exposto à variação da moeda — isso muda bastante o risco da posição.</li>
-          <li>Em <strong>fundos multimercado e ações</strong>, o impacto do câmbio depende do tamanho da exposição cambial do fundo, ou de quanto da receita/custo de cada empresa listada está em dólar.</li>
-        </ul>
-
-        <div class="hg-status atencao-fixa">
-          <span>🛡️</span>
-          <span>
-            <strong>Investir no exterior e o FGC:</strong> dá pra investir direto em ativos americanos (ações, renda
-            fixa em dólar) por bancos e corretoras, mas isso expõe você ao risco cambial. Pra quem está começando,
-            vale lembrar que CDB, RDB, LCI, LCA, LC, LH, conta corrente e poupança já contam com a garantia do
-            <strong>FGC</strong> (até R$ 250 mil por CPF, por instituição) — sem precisar sair do Brasil.
-          </span>
-        </div>
-
-        <p class="calc-ajuda" style="margin-top:14px; font-size:0.82rem;">
-          Conteúdo educativo adaptado do guia <em>"O que é taxa de câmbio e como ela afeta os investimentos"</em>,
-          publicado originalmente pelo InfoMoney em 05/04/2023. Exemplos de cotação e alíquotas de IOF citados no
-          material original refletem o cenário da data de publicação e podem ter mudado — confira sempre a
-          regulamentação vigente no Banco Central e na Receita Federal antes de operar.
-        </p>
       </div>
     </div>
   </div>
@@ -16849,27 +17340,9 @@
       const btnFechar = document.getElementById('camFechar');
       if (!btnAbrir || !overlay) return;
 
-      const inValor = document.getElementById('camValor');
-      const inCotacao = document.getElementById('camCotacao');
-      const inSpread = document.getElementById('camSpread');
-      const inIof = document.getElementById('camIof');
-      const btnCalcular = document.getElementById('camBtnCalcular');
-      const resultadoEl = document.getElementById('camResultado');
-
-      function cotacaoDolarAtual() {
-        const indices = window.hgIndicesCache;
-        if (!Array.isArray(indices)) return null;
-        const item = indices.find(i => (i.label || '').trim().toUpperCase() === 'DÓLAR');
-        return (item && typeof item.valor === 'number') ? item.valor : null;
-      }
-
       function abrirModal() {
         overlay.hidden = false;
         document.body.style.overflow = 'hidden';
-        if (!inCotacao.value) {
-          const cotacao = cotacaoDolarAtual();
-          inCotacao.value = (cotacao || 5.30).toFixed(2);
-        }
       }
       function fecharModal() {
         overlay.hidden = true;
@@ -16881,31 +17354,6 @@
       btnFechar.addEventListener('click', fecharModal);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) fecharModal(); });
 
-      btnCalcular?.addEventListener('click', () => {
-        const valorUsd = parseFloat(inValor.value) || 0;
-        const cotacao = parseFloat(inCotacao.value) || 0;
-        const spread = Math.max(0, parseFloat(inSpread.value) || 0) / 100;
-        const iof = Math.max(0, parseFloat(inIof.value) || 0) / 100;
-
-        if (!(valorUsd > 0) || !(cotacao > 0)) {
-          resultadoEl.className = 'hg-status erro';
-          resultadoEl.textContent = 'Preencha quanto quer comprar e a cotação (os dois maiores que zero).';
-          return;
-        }
-
-        const vet = cotacao * (1 + spread) * (1 + iof);
-        const totalPagar = valorUsd * vet;
-        const custoExtra = totalPagar - (valorUsd * cotacao);
-
-        resultadoEl.className = 'hg-status';
-        resultadoEl.innerHTML = `
-          <div class="cupom-resultado">
-            <div><span>Taxa efetiva (VET)</span><strong>${hgFormatMoeda(vet)} por US$ 1,00</strong></div>
-            <div><span>Custo extra sobre a cotação pura (spread + IOF)</span><strong>${hgFormatMoeda(custoExtra)}</strong></div>
-            <div class="cupom-resultado-destaque"><span>Total a pagar</span><strong>${hgFormatMoeda(totalPagar)}</strong></div>
-          </div>`;
-      });
-
       document.getElementById('camCompartilharLink')?.addEventListener('click', (e) =>
         hgCompartilharLinkFerramenta(e.currentTarget, {
           view: 'cam',
@@ -16913,6 +17361,105 @@
           texto: 'Como funciona a taxa de câmbio, o VET, regimes cambiais e o impacto do dólar nos seus investimentos.',
         }));
       hgAbrirPorLinkDeFerramenta('cam', abrirModal);
+
+      // --- Réplica do guia original: toolbar (fonte/tema), barra de
+      // progresso, TOC colapsável e simulador manual de conversão/VET ---
+      const doc = document.getElementById('camDoc');
+      if (!doc) return;
+
+      // Tema claro/escuro próprio do explicador (independente do tema do site)
+      const themeToggle = document.getElementById('camDocThemeToggle');
+      const CAM_THEME_KEY = 'cam-doc-theme';
+      if (localStorage.getItem(CAM_THEME_KEY) === 'dark') {
+        doc.setAttribute('data-theme', 'dark');
+        if (themeToggle) themeToggle.textContent = '☀️';
+      }
+      themeToggle?.addEventListener('click', () => {
+        const isDark = doc.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          doc.removeAttribute('data-theme');
+          themeToggle.textContent = '🌙';
+          localStorage.setItem(CAM_THEME_KEY, 'light');
+        } else {
+          doc.setAttribute('data-theme', 'dark');
+          themeToggle.textContent = '☀️';
+          localStorage.setItem(CAM_THEME_KEY, 'dark');
+        }
+      });
+
+      // Tamanho da fonte
+      let camFontScale = 1;
+      document.getElementById('camDocFontInc')?.addEventListener('click', () => {
+        camFontScale = Math.min(1.25, +(camFontScale + 0.06).toFixed(2));
+        doc.style.setProperty('--cd-font-scale', camFontScale);
+      });
+      document.getElementById('camDocFontDec')?.addEventListener('click', () => {
+        camFontScale = Math.max(0.86, +(camFontScale - 0.06).toFixed(2));
+        doc.style.setProperty('--cd-font-scale', camFontScale);
+      });
+
+      // Barra de progresso de leitura (acompanha o scroll do modal, que
+      // rola em #camOverlay — .calc-corpo cresce com o conteúdo)
+      const progressBar = document.getElementById('camDocProgress');
+      overlay.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const scrollTop = overlay.scrollTop;
+        const docHeight = overlay.scrollHeight - overlay.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      // Sumário colapsável
+      const tocToggle = document.getElementById('camDocTocToggle');
+      const tocList = document.getElementById('camDocTocList');
+      const tocArrow = document.getElementById('camDocTocArrow');
+      tocToggle?.addEventListener('click', () => {
+        const collapsed = tocList.classList.toggle('is-collapsed');
+        tocArrow.textContent = collapsed ? '▸' : '▾';
+      });
+      tocList?.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const alvo = doc.querySelector(link.getAttribute('href'));
+          alvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Simulador educativo de conversão & VET (réplica fiel do guia original:
+      // valores digitados manualmente, sem cotação ao vivo)
+      const dirEl = document.getElementById('camDocCalcDir');
+      const amtEl = document.getElementById('camDocCalcAmount');
+      const rateEl = document.getElementById('camDocCalcRate');
+      const spreadEl = document.getElementById('camDocCalcSpread');
+      const iofEl = document.getElementById('camDocCalcIof');
+      const outEl = document.getElementById('camDocCalcOutput');
+      const vetEl = document.getElementById('camDocCalcVet');
+      const formulaEl = document.getElementById('camDocCalcFormula');
+
+      function formatUSD(v) {
+        return 'US$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function atualizarCalcDoc() {
+        if (!dirEl || !amtEl || !rateEl || !spreadEl || !iofEl || !outEl || !vetEl || !formulaEl) return;
+        const dir = dirEl.value;
+        const amt = Math.max(0, parseFloat(amtEl.value) || 0);
+        const rate = Math.max(0.0001, parseFloat(rateEl.value) || 0.0001);
+        const spread = Math.max(0, parseFloat(spreadEl.value) || 0) / 100;
+        const iof = Math.max(0, parseFloat(iofEl.value) || 0) / 100;
+        const vetRate = rate * (1 + spread) * (1 + iof);
+
+        if (dir === 'usd-to-brl') {
+          outEl.textContent = hgFormatMoeda(amt * vetRate);
+          formulaEl.textContent = `${amt.toLocaleString('pt-BR')} × ${vetRate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;
+        } else {
+          outEl.textContent = formatUSD(amt / vetRate);
+          formulaEl.textContent = `${amt.toLocaleString('pt-BR')} ÷ ${vetRate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;
+        }
+        vetEl.textContent = `Taxa efetiva (VET): R$ ${vetRate.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} por US$ 1,00`;
+      }
+      [dirEl, amtEl, rateEl, spreadEl, iofEl].forEach((el) => el?.addEventListener('input', atualizarCalcDoc));
+      atualizarCalcDoc();
     })();
 
     // ============================================================
