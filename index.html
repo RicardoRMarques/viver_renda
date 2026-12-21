@@ -7036,7 +7036,7 @@
             </div>
 
             <div class="calc-campo calc-campo-combo">
-              <label for="calcEtfTaxaAdmCompara">ETF Renda Fixa — taxa de administração (% a.a.)</label>
+              <label for="calcEtfTaxaAdmCompara">ETF Renda Fixa (LFTB11/LFTS11) — taxa de administração (% a.a.)</label>
               <div class="calc-input-combo">
                 <input type="number" id="calcEtfTaxaAdmCompara" min="0" step="0.01" value="0.19" />
                 <select id="calcEtfAliquotaCompara">
@@ -7046,10 +7046,11 @@
                 </select>
               </div>
               <p class="calc-ajuda" style="margin-top:4px;">
-                ETFs que compram Tesouro Selic (LFTs), como LFTB11 e LFTS11, cobram essa taxa embutida na cota —
-                diferente do Tesouro Direto, não há taxa de custódia da B3 separada. O IR segue uma tabela própria
-                (Lei 13.043/2014) pelo prazo médio da carteira do fundo, não pelo seu prazo de resgate, sem
-                come-cotas: ajuste a faixa conforme o ETF que você está comparando.
+                ETFs que compram Tesouro Selic (LFTs) cobram essa taxa embutida na cota — diferente do Tesouro
+                Direto, não há taxa de custódia da B3 separada. O IR segue uma tabela própria (Lei 13.043/2014) pelo
+                prazo médio da carteira do fundo, não pelo seu prazo de resgate, sem come-cotas. A faixa escolhida
+                aqui vale, por simplificação, pra todos os ETFs de renda fixa do comparativo abaixo (LFTB11, LFTS11,
+                LLFT11, SELI11, GLFT11, BLFT11) — ajuste conforme o que você está de fato avaliando.
               </p>
             </div>
           </div>
@@ -33323,13 +33324,32 @@
         const etfRfTaxaAdministracao = parseFloat(document.getElementById('calcEtfTaxaAdmCompara')?.value) || 0;
         const etfRfAliquotaIR = (parseFloat(document.getElementById('calcEtfAliquotaCompara')?.value) || 15) / 100;
 
+        // Outros ETFs do mesmo grupo (também compram LFTs/Tesouro Selic),
+        // com taxa de administração pesquisada e confirmada em pelo menos
+        // uma fonte (lâmina do fundo ou comparador ETFs Brasil) — mas sem
+        // confirmação oficial de qual faixa de IR cada um se enquadra (a
+        // Lei 13.043/2014 olha o prazo médio da carteira de CADA fundo,
+        // informação que as gestoras não publicam com a mesma clareza da
+        // taxa de administração). Por simplificação, usam a MESMA faixa
+        // escolhida no seletor acima — ver a ressalva no rodapé da tabela,
+        // especialmente para o BLFT11 (índice de curto prazo). Ficaram de
+        // fora LFTX11 (liquidez muito baixa, ~R$ 640 mil/dia) e LTBX11
+        // (não é 100% Tesouro Selic — mistura ~8% de NTN-B).
+        const ETF_RF_OUTROS = [
+          { id: 'etf_rf_llft11', nome: 'ETF Renda Fixa — LLFT11 (BTG)', taxaAdm: 0.15 },
+          { id: 'etf_rf_seli11', nome: 'ETF Renda Fixa — SELI11 (BB)', taxaAdm: 0.19 },
+          { id: 'etf_rf_glft11', nome: 'ETF Renda Fixa — GLFT11 (Galapagos/BTG)', taxaAdm: 0.19 },
+          { id: 'etf_rf_blft11', nome: 'ETF Renda Fixa — BLFT11 (Bradesco)', taxaAdm: 0.10 },
+        ];
+
         return [
           { id: 'cdb', nome: 'CDB', tributado: true, custodia: false, taxaAnual: taxaEfetivaPorIndexador(cdbTaxaInformada, cdbIndexador) },
           { id: 'lci', nome: 'LCI/LCA', tributado: false, custodia: false, taxaAnual: taxaEfetivaPorIndexador(lciTaxaInformada, lciIndexador) },
           { id: 'tesouro_selic', nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true, taxaAnual: tSelic.taxaAnual, rotuloTaxa: tSelic.rotuloTaxa },
           { id: 'tesouro_pre', nome: 'Tesouro Prefixado', tributado: true, custodia: true, taxaAnual: tPre.taxaAnual, rotuloTaxa: tPre.rotuloTaxa },
           { id: 'tesouro_ipca', nome: 'Tesouro IPCA+', tributado: true, custodia: true, taxaAnual: tIpca.taxaAnual, rotuloTaxa: tIpca.rotuloTaxa },
-          { id: 'etf_rf', nome: 'ETF Renda Fixa (ex.: LFTB11/LFTS11)', tributado: true, custodia: false, aliquotaFixa: etfRfAliquotaIR, taxaAnual: Math.max(0, selic - etfRfTaxaAdministracao) },
+          { id: 'etf_rf', nome: 'ETF Renda Fixa (ex.: LFTB11/LFTS11)', tributado: true, custodia: false, aliquotaFixa: etfRfAliquotaIR, taxaAnual: Math.max(0, selic - etfRfTaxaAdministracao), taxaAdmPct: etfRfTaxaAdministracao },
+          ...ETF_RF_OUTROS.map(e => ({ id: e.id, nome: e.nome, tributado: true, custodia: false, aliquotaFixa: etfRfAliquotaIR, taxaAnual: Math.max(0, selic - e.taxaAdm), taxaAdmPct: e.taxaAdm })),
           { id: 'poupanca', nome: 'Poupança', tributado: false, custodia: false, taxaAnual: selic > 8.5 ? 6.17 : selic * 0.70 },
         ];
       }
@@ -33914,6 +33934,7 @@
             : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaTela, lciIndexadorTela)
             : (['tesouro_selic', 'tesouro_pre', 'tesouro_ipca'].includes(p.id) && p.id !== tipo) ? p.rotuloTaxa
             : p.id === 'etf_rf' ? `Selic líquida da taxa de administração informada (${hgFormatNumero(etfTaxaAdmTela)}% a.a.)`
+            : typeof p.taxaAdmPct === 'number' ? `Selic líquida de ${hgFormatNumero(p.taxaAdmPct)}% a.a. de administração`
             : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
           const rotuloIR = typeof p.aliquotaFixa === 'number' ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (tabela própria de ETF de renda fixa)`
@@ -34021,13 +34042,16 @@
               </table>
             </div>
             <p class="calc-ajuda" style="margin-top:6px;">
-              O "ETF Renda Fixa" é um fundo de índice negociado em bolsa (como LFTB11 ou LFTS11) que compra uma cesta
-              de LFTs (Tesouro Selic) — por isso rende perto da Selic, menos a taxa de administração do fundo (não
-              tem a taxa de custódia da B3 do Tesouro Direto). A tributação também é diferente: a Lei 13.043/2014 usa
-              uma tabela própria (25%/20%/15%) baseada no prazo médio da carteira do FUNDO, não no prazo que você
-              fica com a cota — sem come-cotas. LFTB11 e LFTS11 miram a faixa de 15% (prazo médio acima de 2 anos);
-              outros ETFs do mesmo grupo (ex.: LFTX11, GLFT11, LLFT11, SELI11, BLFT11), com carteiras mais curtas,
-              podem pagar 20% ou 25%. Confira sempre a lâmina do fundo e consulte um contador antes de declarar.
+              "ETF Renda Fixa" é um fundo de índice negociado em bolsa que compra uma cesta de LFTs (Tesouro Selic)
+              — por isso rende perto da Selic, menos a taxa de administração do fundo (não tem a taxa de custódia da
+              B3 do Tesouro Direto). A tributação também é diferente: a Lei 13.043/2014 usa uma tabela própria
+              (25%/20%/15%) baseada no prazo médio da carteira do FUNDO, não no prazo que você fica com a cota —
+              sem come-cotas. Incluímos outros ETFs do mesmo grupo pra comparar as taxas de administração (LFTB11 e
+              LFTS11 0,19% a.a.; LLFT11 0,15%; SELI11 e GLFT11 0,19%; BLFT11 0,10%), mas todos usam a MESMA faixa de
+              IR escolhida acima, por simplificação — LFTB11 e LFTS11 têm carteira desenhada para mirar a faixa de
+              15% (prazo médio acima de 2 anos); o BLFT11, de índice "curto prazo", é o mais provável de pagar 20%
+              ou 25% em vez de 15%. Ficaram de fora LFTX11 (liquidez muito baixa) e LTBX11 (mistura ~8% de NTN-B,
+              não é 100% Tesouro Selic). Confira sempre a lâmina do fundo e consulte um contador antes de declarar.
             </p>
 
             <div class="hg-grafico-bloco" id="calcGraficoEvolucaoBloco" style="margin-top:14px;">
@@ -34127,6 +34151,7 @@
               : p.id === 'lci' ? rotuloTaxaIndexador(lciTaxaInformadaPdf, lciIndexadorPdf)
               : (['tesouro_selic', 'tesouro_pre', 'tesouro_ipca'].includes(p.id) && p.id !== tipo) ? p.rotuloTaxa
               : p.id === 'etf_rf' ? `Taxa de administração informada: ${hgFormatNumero(etfTaxaAdmInformadaPdf)}% a.a.`
+              : typeof p.taxaAdmPct === 'number' ? `Taxa de administração: ${hgFormatNumero(p.taxaAdmPct)}% a.a.`
               : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
               : null,
           })),
