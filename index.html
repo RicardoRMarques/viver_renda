@@ -9426,6 +9426,37 @@
           </div>
         </div>
 
+        <details class="calc-educativo">
+          <summary>⚙️ Parâmetros avançados (taxas e reinvestimento da economia de IR)</summary>
+          <div class="calc-educativo-corpo">
+            <div class="calc-campo">
+              <label for="pgblTaxaAdm">Taxa de administração anual do plano (%) <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <input type="number" id="pgblTaxaAdm" min="0" step="0.01" placeholder="0" />
+              <p class="calc-ajuda" style="margin:4px 0 0;">
+                Descontada direto da rentabilidade informada acima (ex.: 8% de rentabilidade com 1% de taxa de
+                administração rende, na prática, 7% líquido). Vale tanto para o PGBL quanto para o VGBL — é um custo
+                do fundo, não do tipo de plano.
+              </p>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblReinvestir">Vai reinvestir a economia de IR do PGBL, ano a ano, até o resgate?</label>
+              <select id="pgblReinvestir">
+                <option value="nao">Não — só somar o valor nominal (padrão)</option>
+                <option value="sim">Sim — reinvestir e deixar render até lá</option>
+              </select>
+            </div>
+            <div class="calc-campo" id="pgblReinvestRentabilidadeWrap" hidden>
+              <label for="pgblReinvestRentabilidade">Rentabilidade do reinvestimento (% a.a., já líquida de IR)</label>
+              <input type="number" id="pgblReinvestRentabilidade" min="0" step="0.1" placeholder="8" />
+              <p class="calc-ajuda" style="margin:4px 0 0;">
+                Se você for guardar a economia de IR do PGBL num CDB, Tesouro ou ETF de renda fixa (em vez de deixar
+                parado), informe aqui a rentabilidade já líquida de IR desse investimento. Deixe em branco pra usar a
+                mesma rentabilidade do plano, acima.
+              </p>
+            </div>
+          </div>
+        </details>
+
         <div class="cmp-acoes-linha" style="margin-top:14px;">
           <button type="button" class="hg-btn" id="pgblBtnCalcular">Simular</button>
           <button type="button" class="cmp-btn-secundario" id="pgblBtnLimpar">Limpar</button>
@@ -9436,13 +9467,13 @@
         <div class="hg-grafico-bloco" id="pgblGraficoBloco" hidden>
           <div class="hg-grafico-titulo" style="margin-top:0;">Valor líquido final por cenário</div>
           <div class="hg-grafico-wrap">
-            <canvas id="pgblChartRanking" role="img" aria-label="Gráfico de barras horizontais comparando o valor líquido final dos 4 cenários (PGBL/VGBL x regressiva/progressiva)">Gráfico comparando o valor líquido final dos 4 cenários.</canvas>
+            <canvas id="pgblChartRanking" role="img" aria-label="Gráfico de barras horizontais comparando o valor líquido final de cada cenário (PGBL/VGBL x regressiva/progressiva, e a estratégia híbrida quando se aplicar)">Gráfico comparando o valor líquido final de cada cenário.</canvas>
           </div>
         </div>
 
         <div id="pgblAcoes" hidden>
           <p class="calc-ajuda" style="margin:14px 0 6px;">
-            O PDF leva os dados que você informou e os 4 cenários simulados (PGBL/VGBL × regressiva/progressiva).
+            O PDF leva os dados que você informou e todos os cenários simulados (PGBL/VGBL × regressiva/progressiva, e a estratégia híbrida quando se aplicar).
           </p>
           <div class="cmp-acoes-linha">
             <button type="button" class="cmp-btn-secundario" id="pgblBtnPdf">
@@ -9470,14 +9501,33 @@
               </p>
             </div>
             <div class="calc-educativo-item">
-              <strong>Imposto no resgate</strong>
+              <strong>Imposto no resgate — e a regra PEPS na tabela regressiva</strong>
               <p>
                 Na tabela regressiva, a alíquota (35% a 10%, conforme os anos) incide sobre o saldo total no PGBL e
-                só sobre o rendimento no VGBL, de forma definitiva (Lei 11.053/2004). Na tabela progressiva, 15% é
-                retido na fonte, mas o valor que entra na conta aqui é o IR recalculado na declaração anual: a
-                diferença entre o imposto sobre (outras rendas + resgate) e o imposto só sobre as outras rendas —
-                ou seja, o resgate "empilhado" em cima do que você já ganha naquele ano. Desde a Lei 14.803/2024, a
-                escolha entre progressiva e regressiva pode ser feita no momento do resgate, não só na adesão.
+                só sobre o rendimento no VGBL, de forma definitiva (Lei 11.053/2004) — mas cada APORTE tem a sua
+                própria idade (regra PEPS, primeiro que entra, primeiro que sai): o dinheiro que entrou há 10 anos já
+                pode estar na faixa de 10%, enquanto o aporte do mês passado ainda está em 35%, mesmo resgatando tudo
+                junto no mesmo dia. Por isso calculamos o imposto aporte a aporte (não saldo × uma única alíquota) e
+                mostramos o resultado como uma "alíquota efetiva" — a média ponderada real do seu caso, que tende a
+                ficar mais perto de 35% no começo e só se aproximar de 10% com muitos anos de aportes antigos. Na
+                tabela progressiva, 15% é retido na fonte, mas o valor que entra na conta aqui é o IR recalculado na
+                declaração anual: a diferença entre o imposto sobre (outras rendas + resgate) e o imposto só sobre as
+                outras rendas — ou seja, o resgate "empilhado" em cima do que você já ganha naquele ano. Desde a Lei
+                14.803/2024, a escolha entre progressiva e regressiva pode ser feita no momento do resgate, não só na
+                adesão.
+              </p>
+            </div>
+            <div class="calc-educativo-item">
+              <strong>Estratégia híbrida e reinvestimento da economia de IR</strong>
+              <p>
+                Se o seu aporte anual passa do limite dedutível de 12%, além dos 4 cenários "puros" simulamos uma
+                <strong>estratégia híbrida</strong>: só o que cabe no limite vai pro PGBL (deduzindo o máximo
+                possível), e o resto vai pro VGBL — em vez de travar tudo no PGBL, onde o excedente não deduz nada e
+                ainda paga IR sobre o valor total no resgate. Também dá pra escolher, nos parâmetros avançados, se a
+                economia de IR gerada todo ano vai ser <strong>reinvestida</strong> (rendendo até a data do resgate,
+                a uma rentabilidade líquida que você informa) ou só somada pelo valor nominal — sem reinvestir, uma
+                economia de 20 anos atrás vale, nesta conta, o mesmo que uma de ontem, o que subestima o benefício de
+                quem usa a dedução desde cedo.
               </p>
             </div>
             <div class="calc-educativo-item">
@@ -9503,9 +9553,13 @@
             <div class="calc-educativo-item">
               <strong>O que esta simulação não cobre</strong>
               <p>
-                Taxas de administração e carregamento do plano, portabilidade entre fundos, resgate parcial ou em
-                renda mensal (só simula resgate único), mudanças futuras na legislação e a hipótese de reinvestir a
-                economia de IR do PGBL em outro ativo (aqui ela aparece separada, não soma ao saldo acumulado).
+                Taxa de carregamento (entrada/saída) do plano e portabilidade entre fundos — a taxa de administração
+                já pode ser informada nos parâmetros avançados. Resgate parcial ou em renda mensal (só simula resgate
+                único), mudanças futuras na legislação, e se a declaração completa realmente compensa a simplificada
+                no seu caso (aqui você diz diretamente qual delas faz — não comparamos despesas médicas, de educação
+                ou por dependente contra o desconto simplificado). Também não calculamos ITCMD: o VGBL costuma ser
+                usado como ferramenta de planejamento sucessório (não entra em inventário), mas a alíquota e as
+                regras variam de estado para estado.
               </p>
             </div>
           </div>
@@ -20334,6 +20388,10 @@
       const inMetaVaiAportar = document.getElementById('pgblMetaVaiAportar');
       const metaResultadoEl = document.getElementById('pgblMetaResultado');
       const graficoBlocoEl = document.getElementById('pgblGraficoBloco');
+      const inTaxaAdm = document.getElementById('pgblTaxaAdm');
+      const selReinvestir = document.getElementById('pgblReinvestir');
+      const reinvestRentabilidadeWrap = document.getElementById('pgblReinvestRentabilidadeWrap');
+      const inReinvestRentabilidade = document.getElementById('pgblReinvestRentabilidade');
 
       if (!overlay || !btnAbrirMenu) return;
 
@@ -20348,6 +20406,10 @@
       hgAplicarMascaraMoeda(inMetaRendaBruta);
       hgAplicarMascaraMoeda(inMetaJaAportado);
       hgAplicarMascaraMoeda(inMetaVaiAportar);
+
+      selReinvestir?.addEventListener('change', () => {
+        reinvestRentabilidadeWrap.hidden = selReinvestir.value !== 'sim';
+      });
 
       // "Quanto ainda posso aportar no PGBL este ano?" — mini-calculadora
       // independente do simulador de longo prazo abaixo: aqui o objetivo é
@@ -20432,6 +20494,45 @@
         return 0.10;
       }
 
+      // PEPS (primeiro que entra, primeiro que sai): num resgate único,
+      // cada aporte mensal tem sua PRÓPRIA idade — o de 15 anos atrás paga
+      // 10%, mas o do mês passado ainda paga 35%, mesmo saindo tudo junto
+      // no mesmo resgate. Aplicar uma única alíquota (pelo prazo total)
+      // sobre o saldo inteiro superestima a vantagem da regressiva pra
+      // quem aporta todo mês — por isso o imposto é somado aporte a
+      // aporte, não saldo × alíquota.
+      function acumularEImposto(aporteMensalConta, taxaMensal, meses) {
+        let saldo = 0;
+        for (let m = 0; m < meses; m++) saldo = saldo * (1 + taxaMensal) + aporteMensalConta;
+
+        let impostoPgblReg = 0, impostoVgblReg = 0;
+        for (let m = 0; m < meses; m++) {
+          const periodosRestantes = meses - m - 1;
+          const valorFuturo = aporteMensalConta * Math.pow(1 + taxaMensal, periodosRestantes);
+          const idadeAnosDesseAporte = (meses - m) / 12;
+          const aliquota = aliquotaRegressivaPrevidencia(idadeAnosDesseAporte);
+          const rendimentoContrib = Math.max(0, valorFuturo - aporteMensalConta);
+          impostoPgblReg += valorFuturo * aliquota;
+          impostoVgblReg += rendimentoContrib * aliquota;
+        }
+
+        const totalAportado = aporteMensalConta * meses;
+        const rendimento = Math.max(0, saldo - totalAportado);
+        return { saldo, totalAportado, rendimento, impostoPgblReg, impostoVgblReg };
+      }
+
+      // Reinveste a economia de IR do PGBL ano a ano até a data do
+      // resgate, em vez de só somar o valor nominal (como se tivesse
+      // ficado parado, sem render nada da economia do ano 1 até hoje).
+      function valorFuturoReinvestimentoAnual(economiaAnual, anos, taxaAnualReinvestimento) {
+        let total = 0;
+        for (let ano = 1; ano <= anos; ano++) {
+          const anosRestantes = anos - ano;
+          total += economiaAnual * Math.pow(1 + taxaAnualReinvestimento / 100, anosRestantes);
+        }
+        return total;
+      }
+
       function moeda(v) { return hgFormatMoeda(v); }
       function pct(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'; }
 
@@ -20443,7 +20544,7 @@
       function calcular() {
         const aporteMensal = hgValorMascarado(inAporte);
         const anos = parseInt(inPrazo.value, 10);
-        const rentabilidade = parseFloat((inRentabilidade.value || '').replace(',', '.'));
+        const rentabilidadeInformada = parseFloat((inRentabilidade.value || '').replace(',', '.'));
         const rendaAnual = hgValorMascarado(inRendaAnual);
         const outrasRendasInput = hgValorMascarado(inOutrasRendas);
         const outrasRendas = outrasRendasInput > 0 ? outrasRendasInput : rendaAnual;
@@ -20451,22 +20552,33 @@
         const contribuiInss = selInss.value === 'sim';
         const idade65Mais = selIdade65.value === 'sim';
         const pensaoOficialInput = hgValorMascarado(inPensaoOficial) || 0;
+        const taxaAdministracao = Math.max(0, parseFloat((inTaxaAdm.value || '').replace(',', '.')) || 0);
+        const reinvestir = selReinvestir.value === 'sim';
+        const reinvestRentabilidadeInformada = parseFloat((inReinvestRentabilidade.value || '').replace(',', '.'));
 
-        if (!(aporteMensal > 0) || !(anos > 0) || !(rentabilidade >= 0) || !(rendaAnual > 0)) {
+        if (!(aporteMensal > 0) || !(anos > 0) || !(rentabilidadeInformada >= 0) || !(rendaAnual > 0)) {
           erro('Preencha o aporte mensal, o prazo, a rentabilidade esperada e sua renda tributável anual pra simular.');
           ultimoCalculoPgbl = null;
           acoesEl.hidden = true;
           return;
         }
 
+        // Taxa de administração descontada direto da rentabilidade bruta
+        // informada — custo do FUNDO, igual nos dois planos, não entra
+        // como um imposto à parte.
+        const rentabilidade = Math.max(0, rentabilidadeInformada - taxaAdministracao);
+        const reinvestRentabilidade = reinvestir
+          ? (reinvestRentabilidadeInformada >= 0 ? reinvestRentabilidadeInformada : rentabilidade)
+          : 0;
+
         // ---- Acúmulo (igual nos dois planos: mesmo aporte, mesma
-        // rentabilidade — a diferença entre PGBL e VGBL está só no IR) ----
+        // rentabilidade — a diferença entre PGBL e VGBL está só no IR).
+        // O imposto regressivo já sai calculado aporte a aporte, pela
+        // regra PEPS (ver acumularEImposto) ----
         const taxaMensal = Math.pow(1 + rentabilidade / 100, 1 / 12) - 1;
-        let saldo = 0;
         const meses = anos * 12;
-        for (let m = 0; m < meses; m++) saldo = saldo * (1 + taxaMensal) + aporteMensal;
-        const totalAportado = aporteMensal * 12 * anos;
-        const rendimento = Math.max(0, saldo - totalAportado);
+        const pura = acumularEImposto(aporteMensal, taxaMensal, meses);
+        const { saldo, totalAportado, rendimento } = pura;
 
         // ---- Fase de contribuição: dedução do PGBL ----
         const elegivelDeducao = declaracaoCompleta && contribuiInss;
@@ -20475,13 +20587,15 @@
         const dedutivelAnual = elegivelDeducao ? Math.min(aporteAnual, limiteDedutivel) : 0;
         const aliquotaMarginalHoje = aliquotaMarginalAnual(rendaAnual);
         const economiaAnual = dedutivelAnual * aliquotaMarginalHoje;
-        const economiaTotal = economiaAnual * anos;
+        const economiaTotal = reinvestir
+          ? valorFuturoReinvestimentoAnual(economiaAnual, anos, reinvestRentabilidade)
+          : economiaAnual * anos;
         const aporteExcedeLimite = elegivelDeducao && aporteAnual > limiteDedutivel;
 
-        // ---- Fase de resgate: 4 cenários ----
-        const aliqRegressiva = aliquotaRegressivaPrevidencia(anos);
-        const impostoPgblRegressiva = saldo * aliqRegressiva;
-        const impostoVgblRegressiva = rendimento * aliqRegressiva;
+        // ---- Fase de resgate: regressiva (PEPS) e progressiva ----
+        const impostoPgblRegressiva = pura.impostoPgblReg;
+        const impostoVgblRegressiva = pura.impostoVgblReg;
+        const aliqRegressivaEfetivaPgbl = saldo > 0 ? impostoPgblRegressiva / saldo : 0;
 
         // Isenção adicional 65+ (ver TETO_ANUAL_ISENCAO_65 acima): reduz só
         // a base de "outras rendas" usada pra empilhar o IR progressivo do
@@ -20496,13 +20610,33 @@
         const impostoVgblProgressiva = Math.max(0, impostoAnualTradicional(outrasRendasAjustada + rendimento) - impostoAnualTradicional(outrasRendasAjustada));
 
         const cenarios = [
-          { chave: 'pgbl-reg', titulo: 'PGBL — Regressiva', imposto: impostoPgblRegressiva, pgbl: true },
-          { chave: 'pgbl-prog', titulo: 'PGBL — Progressiva', imposto: impostoPgblProgressiva, pgbl: true },
-          { chave: 'vgbl-reg', titulo: 'VGBL — Regressiva', imposto: impostoVgblRegressiva, pgbl: false },
-          { chave: 'vgbl-prog', titulo: 'VGBL — Progressiva', imposto: impostoVgblProgressiva, pgbl: false },
+          { chave: 'pgbl-reg', titulo: 'PGBL — Regressiva', imposto: impostoPgblRegressiva, pgbl: true, saldo },
+          { chave: 'pgbl-prog', titulo: 'PGBL — Progressiva', imposto: impostoPgblProgressiva, pgbl: true, saldo },
+          { chave: 'vgbl-reg', titulo: 'VGBL — Regressiva', imposto: impostoVgblRegressiva, pgbl: false, saldo },
+          { chave: 'vgbl-prog', titulo: 'VGBL — Progressiva', imposto: impostoVgblProgressiva, pgbl: false, saldo },
         ];
+
+        // ---- Estratégia híbrida: só o que cabe nos 12% vai pro PGBL; o
+        // excedente vai pro VGBL, em vez de travar no PGBL sem benefício
+        // (e ainda pagar IR sobre o valor todo desse excedente) ----
+        let aportePgblMensalHibrido = null, aporteVgblMensalHibrido = null;
+        if (aporteExcedeLimite) {
+          aportePgblMensalHibrido = limiteDedutivel / 12;
+          aporteVgblMensalHibrido = aporteMensal - aportePgblMensalHibrido;
+          const subPgbl = acumularEImposto(aportePgblMensalHibrido, taxaMensal, meses);
+          const subVgbl = acumularEImposto(aporteVgblMensalHibrido, taxaMensal, meses);
+          const saldoHibrido = subPgbl.saldo + subVgbl.saldo;
+          const impostoHibridoReg = subPgbl.impostoPgblReg + subVgbl.impostoVgblReg;
+          const baseProgressivaHibrida = subPgbl.saldo + subVgbl.rendimento;
+          const impostoHibridoProg = Math.max(0, impostoAnualTradicional(outrasRendasAjustada + baseProgressivaHibrida) - impostoAnualTradicional(outrasRendasAjustada));
+          cenarios.push(
+            { chave: 'hibrido-reg', titulo: 'Híbrido (PGBL até 12% + VGBL) — Regressiva', imposto: impostoHibridoReg, pgbl: true, saldo: saldoHibrido, hibrido: true },
+            { chave: 'hibrido-prog', titulo: 'Híbrido (PGBL até 12% + VGBL) — Progressiva', imposto: impostoHibridoProg, pgbl: true, saldo: saldoHibrido, hibrido: true },
+          );
+        }
+
         cenarios.forEach(c => {
-          c.liquido = saldo - c.imposto;
+          c.liquido = c.saldo - c.imposto;
           c.liquidoAjustado = c.liquido + (c.pgbl ? economiaTotal : 0);
         });
         const melhor = cenarios.reduce((a, b) => (b.liquidoAjustado > a.liquidoAjustado ? b : a));
@@ -20510,9 +20644,10 @@
         const cardsHtml = cenarios.map(c => `
           <div class="pgbl-cenario-card${c === melhor ? ' pgbl-cenario-melhor' : ''}">
             <div class="pgbl-cenario-titulo">${c === melhor ? '🏆 ' : ''}${c.titulo}</div>
+            ${c.saldo !== saldo ? `<div class="pgbl-cenario-linha"><span>Saldo bruto</span><strong>${moeda(c.saldo)}</strong></div>` : ''}
             <div class="pgbl-cenario-linha"><span>IR no resgate</span><strong>${moeda(c.imposto)}</strong></div>
             <div class="pgbl-cenario-linha"><span>Líquido no resgate</span><strong>${moeda(c.liquido)}</strong></div>
-            ${c.pgbl ? `<div class="pgbl-cenario-linha"><span>+ economia de IR acumulada</span><strong>${moeda(economiaTotal)}</strong></div>` : ''}
+            ${c.pgbl ? `<div class="pgbl-cenario-linha"><span>+ economia de IR${reinvestir ? ' (reinvestida)' : ''}</span><strong>${moeda(economiaTotal)}</strong></div>` : ''}
             <div class="pgbl-cenario-liquido">${moeda(c.liquidoAjustado)}</div>
           </div>`).join('');
 
@@ -20527,7 +20662,7 @@
           avisoElegibilidade = `
             <div class="hg-status atencao-fixa" style="margin-top:12px;">
               <span>ℹ️</span>
-              <span>Seu aporte anual (${moeda(aporteAnual)}) passa do limite dedutível de 12% da renda informada (${moeda(limiteDedutivel)}). Só a parte até o limite entra na dedução — o excedente, se for pro PGBL, não deduz nada e ainda paga IR sobre o valor todo no resgate.</span>
+              <span>Seu aporte anual (${moeda(aporteAnual)}) passa do limite dedutível de 12% da renda informada (${moeda(limiteDedutivel)}). Só a parte até o limite entra na dedução — o excedente, se for pro PGBL, não deduz nada e ainda paga IR sobre o valor todo no resgate. Por isso simulamos também a <strong>estratégia híbrida</strong> abaixo: ${moeda(aportePgblMensalHibrido)}/mês no PGBL + ${moeda(aporteVgblMensalHibrido)}/mês no VGBL.</span>
             </div>`;
         }
 
@@ -20556,30 +20691,33 @@
               <strong>${moeda(rendimento)}</strong>
             </div>
           </div>
+          ${taxaAdministracao > 0 ? `<p class="calc-ajuda" style="margin-top:8px;">Rentabilidade já líquida da taxa de administração: ${pct(rentabilidade)} a.a. (${pct(rentabilidadeInformada)} bruta − ${pct(taxaAdministracao)} de taxa).</p>` : ''}
 
           <p class="calc-ajuda" style="margin-top:14px;">
             <strong>Na contribuição:</strong> ${elegivelDeducao
-              ? `você pode deduzir até ${moeda(dedutivelAnual)}/ano no PGBL, economizando por volta de ${moeda(economiaAnual)}/ano de IR (alíquota marginal de ${pct(aliquotaMarginalHoje * 100)}) — ${moeda(economiaTotal)} ao longo dos ${anos} anos, se você usar a dedução todo ano. No VGBL, essa economia não existe.`
+              ? `você pode deduzir até ${moeda(dedutivelAnual)}/ano no PGBL, economizando por volta de ${moeda(economiaAnual)}/ano de IR (alíquota marginal de ${pct(aliquotaMarginalHoje * 100)})${reinvestir ? `, reinvestidos a ${pct(reinvestRentabilidade)} a.a. até o resgate` : ''} — ${moeda(economiaTotal)} ${reinvestir ? 'no total, já com o reinvestimento' : `ao longo dos ${anos} anos, se você usar a dedução todo ano`}. No VGBL, essa economia não existe.`
               : `nem PGBL nem VGBL deduzem nada da sua renda tributável, no seu caso.`}
           </p>
           ${avisoElegibilidade}
 
           <p class="calc-ajuda" style="margin-top:14px; margin-bottom:0;">
-            <strong>No resgate</strong> (saldo bruto de ${moeda(saldo)}, após ${anos} ano${anos > 1 ? 's' : ''} — alíquota regressiva de ${pct(aliqRegressiva * 100)}):
+            <strong>No resgate</strong> (saldo bruto de ${moeda(saldo)}, após ${anos} ano${anos > 1 ? 's' : ''} — alíquota regressiva <em>efetiva</em> de ${pct(aliqRegressivaEfetivaPgbl * 100)} no PGBL, calculada aporte a aporte pela regra PEPS, não um número fixo pro prazo todo):
           </p>
           ${avisoIsencao65}
           <div class="pgbl-cenarios-grid">${cardsHtml}</div>
           <p class="calc-ajuda" style="margin-top:10px;">
-            O valor em destaque de cada cenário já soma a economia de IR da contribuição (quando for PGBL), pra comparar os quatro de forma justa. 🏆 marca o de maior valor final, com os dados que você informou.
+            O valor em destaque de cada cenário já soma a economia de IR da contribuição (quando for PGBL), pra comparar todos de forma justa. 🏆 marca o de maior valor final, com os dados que você informou.
           </p>`;
 
         ultimoCalculoPgbl = {
-          aporteMensal, anos, rentabilidade, rendaAnual, outrasRendas,
+          aporteMensal, anos, rentabilidadeInformada, rentabilidade, taxaAdministracao, rendaAnual, outrasRendas,
           declaracaoCompleta, contribuiInss, elegivelDeducao, aporteExcedeLimite,
+          aportePgblMensalHibrido, aporteVgblMensalHibrido,
+          reinvestir, reinvestRentabilidade,
           idade65Mais, pensaoOficialInput, pensaoOficialConsiderada, outrasRendasAjustada,
           totalAportado, saldo, rendimento,
           dedutivelAnual, aliquotaMarginalHoje, economiaAnual, economiaTotal,
-          aliqRegressiva, cenarios, melhor,
+          aliqRegressivaEfetivaPgbl, cenarios, melhor,
         };
         acoesEl.hidden = false;
         montarGraficoPgbl(cenarios, melhor);
@@ -20628,6 +20766,10 @@
         selIdade65.value = 'nao';
         inPensaoOficial.value = '';
         inPensaoOficial.dataset.centavos = '0';
+        inTaxaAdm.value = '';
+        selReinvestir.value = 'nao';
+        reinvestRentabilidadeWrap.hidden = true;
+        inReinvestRentabilidade.value = '';
         resultadoEl.innerHTML = '';
         ultimoCalculoPgbl = null;
         acoesEl.hidden = true;
@@ -20679,7 +20821,11 @@
           body: [
             ['Aporte mensal', moeda(c.aporteMensal)],
             ['Prazo até o resgate', `${c.anos} ano${c.anos > 1 ? 's' : ''}`],
-            ['Rentabilidade anual esperada', pct(c.rentabilidade)],
+            ['Rentabilidade anual esperada (bruta)', pct(c.rentabilidadeInformada)],
+            ...(c.taxaAdministracao > 0 ? [
+              ['Taxa de administração do plano', pct(c.taxaAdministracao)],
+              ['Rentabilidade líquida usada na simulação', pct(c.rentabilidade)],
+            ] : []),
             ['Renda tributável anual (hoje)', moeda(c.rendaAnual)],
             ['Declaração de IR', c.declaracaoCompleta ? 'Completa' : 'Simplificada (ou não declara)'],
             ['Contribui para INSS/RPPS', c.contribuiInss ? 'Sim' : 'Não'],
@@ -20704,8 +20850,12 @@
         if (c.elegivelDeducao) {
           linhasContribuicao.push(
             ['Dedutível no PGBL (até 12% da renda)', `${moeda(c.dedutivelAnual)}/ano`],
-            ['Economia de IR na contribuição', `${moeda(c.economiaAnual)}/ano · ${moeda(c.economiaTotal)} no período`],
+            ['Economia de IR na contribuição', `${moeda(c.economiaAnual)}/ano`],
+            [c.reinvestir ? `Economia reinvestida a ${pct(c.reinvestRentabilidade)} a.a. até o resgate` : 'Economia somada (sem reinvestir)', moeda(c.economiaTotal)],
           );
+          if (c.aporteExcedeLimite) {
+            linhasContribuicao.push(['Estratégia híbrida testada', `${moeda(c.aportePgblMensalHibrido)}/mês PGBL + ${moeda(c.aporteVgblMensalHibrido)}/mês VGBL`]);
+          }
         } else {
           linhasContribuicao.push(['Dedução do PGBL', 'Não elegível (precisa de declaração completa + INSS/RPPS)']);
         }
@@ -20740,10 +20890,11 @@
           startY: doc.lastAutoTable.finalY + 18,
           head: [['O que esta simulação NÃO cobre']],
           body: [
-            ['Taxas de administração e de carregamento do plano, e portabilidade entre fundos.'],
+            ['Taxa de carregamento (entrada/saída) do plano e portabilidade entre fundos — a taxa de administração já é considerada, se informada.'],
             ['Resgate parcial ou em renda mensal — aqui simulamos só o resgate único.'],
             ['O redutor adicional de IR da reforma de 2026 no cálculo da tabela progressiva (a base dele depende de outras deduções, como INSS e dependentes).'],
-            ['Reinvestir a economia de IR do PGBL em outro ativo — ela aparece separada, não soma ao saldo acumulado.'],
+            ['Se a declaração completa realmente compensa a simplificada no seu caso (despesas médicas, educação, dependentes) — aqui você informa diretamente qual declaração faz.'],
+            ['ITCMD na sucessão: o VGBL costuma ser usado como ferramenta de planejamento sucessório (não entra no inventário), mas a alíquota e as regras variam por estado.'],
           ],
           theme: 'grid',
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
