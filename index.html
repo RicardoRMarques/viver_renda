@@ -9533,11 +9533,12 @@
             <div class="calc-educativo-item">
               <strong>Tabela usada no cálculo da progressiva</strong>
               <p>
-                Usamos a tabela anual tradicional do IR (inalterada pela reforma — confirmado pela Receita Federal),
-                sem o redutor adicional criado para 2026. Esse redutor pode reduzir ainda mais o imposto de quem tem
-                renda mais baixa no ano do resgate; como suas regras de cálculo dependem de outras deduções (INSS,
-                dependentes), não entram aqui — o valor mostrado tende a ser, no máximo, uma estimativa um pouco
-                CONSERVADORA (igual ou maior que o imposto real) para esse cenário.
+                Usamos a tabela anual tradicional do IR vigente desde maio de 2025 (as faixas e alíquotas em si não
+                mudaram com a reforma — confirmado pela Receita Federal), e já incluímos o redutor da
+                <strong>Lei 15.270/2025</strong>: desde o ano-calendário 2026, quem tem até R$ 60.000/ano de renda
+                tributável no ajuste anual não paga IR, e o desconto cai de forma decrescente até zerar em
+                R$ 88.200/ano. Esse redutor entra automaticamente sempre que a renda tributável do ano do resgate
+                (outras rendas + o que entra do PGBL/VGBL) cai nessa faixa.
               </p>
             </div>
             <div class="calc-educativo-item">
@@ -20391,9 +20392,10 @@
     // (2) imposto no resgate, tabela regressiva (específica de
     // previdência, Lei 11.053/2004) x tabela progressiva (resgate
     // empilhado sobre as outras rendas do ano, tabela anual tradicional
-    // do IR — valores confirmados direto na Receita Federal via
-    // Agência Gov, 06/01/2026; sem o redutor de 2026 porque a base de
-    // cálculo dele depende de outras deduções que não pedimos aqui).
+    // do IR, vigente desde maio/2025 — valores corrigidos em 22/12/2026,
+    // ver comentário na IR_ANUAL_FAIXAS — JÁ COM o redutor da Lei
+    // 15.270/2025, que zera o IR até R$60.000/ano de renda tributável e
+    // reduz parcialmente até R$88.200 — ver redutorLei15270).
     // ============================================================
     (function () {
       const overlay = document.getElementById('pgblOverlay');
@@ -20481,27 +20483,57 @@
         document.body.style.overflow = '';
       }
 
-      // Tabela anual tradicional do IR — inalterada pela reforma de
-      // 2026 (confirmado pela Receita Federal). Não inclui o redutor
-      // adicional de 2026: ver aviso no bloco educativo do modal.
+      // Tabela anual tradicional do IR, vigente desde maio/2025 e
+      // inalterada pelas faixas/alíquotas em si pela reforma de 2026
+      // (confirmado pela Receita Federal) — corrigido em 22/12/2026: os
+      // valores antigos aqui (isenção até R$28.467,20) estavam
+      // desatualizados, de uma tabela anterior a maio/2025. O valor
+      // certo de isenção é R$29.145,60/ano (R$2.428,80/mês × 12).
       const IR_ANUAL_FAIXAS = [
-        { limite: 28467.20, aliquota: 0, deducao: 0 },
-        { limite: 33919.80, aliquota: 0.075, deducao: 2135.04 },
-        { limite: 45012.60, aliquota: 0.15, deducao: 4679.03 },
-        { limite: 55976.16, aliquota: 0.225, deducao: 8054.97 },
-        { limite: Infinity, aliquota: 0.275, deducao: 10853.78 },
+        { limite: 29145.60, aliquota: 0, deducao: 0 },
+        { limite: 33919.80, aliquota: 0.075, deducao: 2185.92 },
+        { limite: 45012.60, aliquota: 0.15, deducao: 4729.92 },
+        { limite: 55976.16, aliquota: 0.225, deducao: 8105.88 },
+        { limite: Infinity, aliquota: 0.275, deducao: 10904.76 },
       ];
 
       function faixaAnual(renda) {
         return IR_ANUAL_FAIXAS.find(f => renda <= f.limite) || IR_ANUAL_FAIXAS[IR_ANUAL_FAIXAS.length - 1];
+      }
+
+      // Lei 15.270/2025 (sancionada 26/11/2025, vigente desde o
+      // ano-calendário 2026 — primeiro aparece na declaração de 2027):
+      // cria um redutor que ZERA o IR de quem tem até R$60.000/ano de
+      // renda tributável sujeita ao ajuste anual, e reduz parcialmente
+      // até zerar em R$88.200/ano. Fórmula oficial (texto da lei):
+      // redutor = R$8.429,73 − 0,095575 × renda tributável anual, nunca
+      // negativo, aplicado DEPOIS do imposto calculado pela tabela
+      // tradicional acima (reduz o resultado, não substitui as faixas).
+      const TETO_REDUTOR_LEI_15270 = 88200;
+      function redutorLei15270(renda) {
+        if (!(renda > 0) || renda > TETO_REDUTOR_LEI_15270) return 0;
+        return Math.max(0, 8429.73 - 0.095575 * renda);
       }
       function impostoAnualTradicional(renda) {
         if (!(renda > 0)) return 0;
         const f = faixaAnual(renda);
         return Math.max(0, renda * f.aliquota - f.deducao);
       }
-      function aliquotaMarginalAnual(renda) {
-        return faixaAnual(Math.max(renda, 0)).aliquota;
+      // Imposto pela tabela já COM o redutor da Lei 15.270/2025 aplicado
+      // — usar esta função (não a de cima) sempre que o resultado for
+      // pra mostrar pro usuário como "o IR que ele vai pagar de verdade".
+      function impostoAnualComRedutor(renda) {
+        return Math.max(0, impostoAnualTradicional(renda) - redutorLei15270(renda));
+      }
+      // Alíquota marginal "de verdade" considerando o redutor: dentro da
+      // faixa R$60.000–R$88.200/ano o redutor também cai conforme a
+      // renda sobe (9,5575% por real), então um real a mais de renda
+      // tributável (ou a menos, por uma dedução) pesa mais do que só a
+      // alíquota da tabela sugere nessa faixa. Calculada numericamente
+      // (derivada discreta) em vez de replicar a lógica da faixa na mão.
+      function aliquotaMarginalEfetivaAnual(renda) {
+        const base = Math.max(renda, 0);
+        return impostoAnualComRedutor(base + 1) - impostoAnualComRedutor(base);
       }
 
       // Isenção adicional de IR pra quem tem 65+ anos (Lei 9.250/1995, art.
@@ -20615,7 +20647,7 @@
         const aporteAnual = aporteMensal * 12;
         const limiteDedutivel = rendaAnual * 0.12;
         const dedutivelAnual = elegivelDeducao ? Math.min(aporteAnual, limiteDedutivel) : 0;
-        const aliquotaMarginalHoje = aliquotaMarginalAnual(rendaAnual);
+        const aliquotaMarginalHoje = aliquotaMarginalEfetivaAnual(rendaAnual);
         const economiaAnual = dedutivelAnual * aliquotaMarginalHoje;
         const economiaTotal = reinvestir
           ? valorFuturoReinvestimentoAnual(economiaAnual, anos, reinvestRentabilidade)
@@ -20636,8 +20668,8 @@
           : 0;
         const outrasRendasAjustada = Math.max(0, outrasRendas - pensaoOficialConsiderada);
 
-        const impostoPgblProgressiva = Math.max(0, impostoAnualTradicional(outrasRendasAjustada + saldo) - impostoAnualTradicional(outrasRendasAjustada));
-        const impostoVgblProgressiva = Math.max(0, impostoAnualTradicional(outrasRendasAjustada + rendimento) - impostoAnualTradicional(outrasRendasAjustada));
+        const impostoPgblProgressiva = Math.max(0, impostoAnualComRedutor(outrasRendasAjustada + saldo) - impostoAnualComRedutor(outrasRendasAjustada));
+        const impostoVgblProgressiva = Math.max(0, impostoAnualComRedutor(outrasRendasAjustada + rendimento) - impostoAnualComRedutor(outrasRendasAjustada));
 
         const cenarios = [
           { chave: 'pgbl-reg', titulo: 'PGBL — Regressiva', imposto: impostoPgblRegressiva, pgbl: true, saldo },
@@ -20658,7 +20690,7 @@
           const saldoHibrido = subPgbl.saldo + subVgbl.saldo;
           const impostoHibridoReg = subPgbl.impostoPgblReg + subVgbl.impostoVgblReg;
           const baseProgressivaHibrida = subPgbl.saldo + subVgbl.rendimento;
-          const impostoHibridoProg = Math.max(0, impostoAnualTradicional(outrasRendasAjustada + baseProgressivaHibrida) - impostoAnualTradicional(outrasRendasAjustada));
+          const impostoHibridoProg = Math.max(0, impostoAnualComRedutor(outrasRendasAjustada + baseProgressivaHibrida) - impostoAnualComRedutor(outrasRendasAjustada));
           cenarios.push(
             { chave: 'hibrido-reg', titulo: 'Híbrido (PGBL até 12% + VGBL) — Regressiva', imposto: impostoHibridoReg, pgbl: true, saldo: saldoHibrido, hibrido: true },
             { chave: 'hibrido-prog', titulo: 'Híbrido (PGBL até 12% + VGBL) — Progressiva', imposto: impostoHibridoProg, pgbl: true, saldo: saldoHibrido, hibrido: true },
@@ -20839,7 +20871,7 @@
         doc.text(`Dividendos | Viver de Renda — viverderenda.dev.br  ·  Gerado em ${dataHora}`, 40, deslocamento + 58);
         doc.setFontSize(8);
         doc.text(
-          'Conteúdo educativo, não é recomendação de produto. Usa a tabela anual tradicional do IR (sem o redutor de 2026); valores aproximados.',
+          'Conteúdo educativo, não é recomendação de produto. Usa a tabela anual tradicional do IR com o redutor da Lei 15.270/2025; valores aproximados.',
           40, deslocamento + 70
         );
         doc.setTextColor(0);
@@ -20922,7 +20954,6 @@
           body: [
             ['Taxa de carregamento (entrada/saída) do plano e portabilidade entre fundos — a taxa de administração já é considerada, se informada.'],
             ['Resgate parcial ou em renda mensal — aqui simulamos só o resgate único.'],
-            ['O redutor adicional de IR da reforma de 2026 no cálculo da tabela progressiva (a base dele depende de outras deduções, como INSS e dependentes).'],
             ['Se a declaração completa realmente compensa a simplificada no seu caso (despesas médicas, educação, dependentes) — aqui você informa diretamente qual declaração faz.'],
             ['ITCMD na sucessão: o VGBL costuma ser usado como ferramenta de planejamento sucessório (não entra no inventário), mas a alíquota e as regras variam por estado.'],
           ],
