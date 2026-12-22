@@ -12363,6 +12363,32 @@
       // o filtro), igual o comportamento original de antes do filtro
       // existir — pior achar o relatório no meio da lista do que a pessoa
       // achar que o fundo não publica nada.
+      //
+      // Reportado em 22/12/2026 com o CDII11 (Sparta Infra CDI FIC
+      // FI-Infra): mesmo SEM filtro, o Fundos.NET devolve "Não há dados
+      // disponíveis" — zero documentos, não é um problema de filtro
+      // errado. Investigado e confirmado a causa raiz: o dropdown "Tipo de
+      // Fundo" do próprio Fundos.NET nem lista "FI-Infra" como opção (só
+      // ETF, ETF RF, FIAGRO, FIDC, FIP, Fundo Imobiliário, Fundo Setorial),
+      // e o CNPJ do CDII11 (48.973.783/0001-16) não aparece no cadastro
+      // clássico da CVM (cad_fi.csv) — só no cadastro novo, de fundos
+      // multiclasse da Resolução CVM 175 (registro_fundo_classe.zip,
+      // registrado em 26/06/2025). Ou seja: fundos registrados nesse regime
+      // novo simplesmente não têm documentos no Fundos.NET, que é
+      // infraestrutura legada anterior à Resolução 175 — não é um CNPJ
+      // errado nem um filtro pra ajustar.
+      //
+      // A B3 tem um portal novo pra isso (documentos-fundos.b3.com.br, que
+      // é de onde vem o PDF que aparece no Investidor10 pro CDII11), mas
+      // ele exige login (conta gratuita) pra buscar — visitar
+      // /search?q=TICKER sem estar logado só mostra a caixa de busca vazia
+      // (confirmado também que abrir a busca com navegador automatizado
+      // cai no bloqueio anti-robô da Cloudflare, igual o FNET trava os
+      // servidores do GitHub Actions — nenhum link direto pro PDF dá pra
+      // montar sem repetir o login a cada consulta). Por isso ele entra
+      // como um SEGUNDO botão, não como substituto do Fundos.NET: a pessoa
+      // decide se vale criar a conta, em vez do site fingir que achou algo
+      // que não existe no FNET.
       // ------------------------------------------------------------
       const HG_ICONE_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>';
       function hgBotaoRelatorioGerencial(a) {
@@ -12395,11 +12421,24 @@
           ? 'Lista oficial de documentos do fundo no Fundos.NET (B3/CVM) — procure por Relatório Gerencial ou Informe Mensal na lista'
           : 'Lista oficial no Fundos.NET (B3/CVM) só com os relatórios gerenciais do fundo — o mais recente fica no topo';
         const rotulo = ehFiInfra ? 'Documentos do fundo (B3/CVM)' : 'Relatórios gerenciais (B3/CVM)';
+        // Só pra FI-Infra: muitos desses fundos são registrados no regime
+        // novo da Resolução CVM 175 e por isso o Fundos.NET (acima) não tem
+        // nenhum documento deles — ver o comentário grande logo acima desta
+        // função. Esse botão extra manda pro portal novo da B3, que tem
+        // esses documentos mas pede login gratuito pra buscar.
+        const ticker = (a.symbol || '').replace('B3:', '').toUpperCase();
+        const botaoPortalNovo = ehFiInfra && ticker
+          ? `
+                <a class="hg-btn-secundario-pequeno hg-btn-relatorio" href="https://documentos-fundos.b3.com.br/search?q=${encodeURIComponent(ticker)}" target="_blank" rel="noopener noreferrer"
+                   title="Portal novo de documentos de fundos da B3 — tem o relatório de fundos (como os registrados na Resolução CVM 175) que não aparecem no Fundos.NET acima, mas pede login gratuito pra buscar">
+                  ${HG_ICONE_DOC}<span>Novo portal de documentos (B3)</span>
+                </a>`
+          : '';
         return `
                 <a class="hg-btn-secundario-pequeno hg-btn-relatorio" id="hgBtnRelatorio" href="${url}" target="_blank" rel="noopener"
                    title="${titulo}">
                   ${HG_ICONE_DOC}<span>${rotulo}</span>
-                </a>`;
+                </a>${botaoPortalNovo}`;
       }
 
       // Delegado em resultadoEl (não no botão direto): o card inteiro é
