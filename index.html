@@ -9536,6 +9536,61 @@
           </div>
         </details>
 
+        <div class="hg-card" style="margin-bottom:18px;">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">📅 Já tenho aportes feitos — calcular o IR com as datas reais</strong>
+          <p class="calc-ajuda" style="margin:0 0 10px;">
+            Em vez de supor um aporte mensal fixo o tempo todo (como no simulador acima), lance os aportes como estão
+            no seu extrato — cada um guarda sua própria data, pela regra <strong>PEPS</strong>
+            <button type="button" class="hg-info-btn" data-glossario="pgbl-vgbl-peps" aria-label="O que é PEPS?" title="">?</button>.
+            Pra comparar PGBL com VGBL, faça essa conta duas vezes, mudando o plano abaixo.
+          </p>
+          <div class="calc-campo">
+            <label for="pgblArPlano">Plano</label>
+            <select id="pgblArPlano">
+              <option value="pgbl">PGBL</option>
+              <option value="vgbl">VGBL</option>
+            </select>
+          </div>
+          <div id="pgblArLista"></div>
+          <button type="button" class="cmp-btn-secundario" id="pgblArAdicionar" style="margin-top:8px;">+ Adicionar aporte</button>
+
+          <div class="calc-grid-2" style="margin-top:16px;">
+            <div class="calc-campo">
+              <label for="pgblArSaldoHoje">Saldo hoje <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblArSaldoHoje" placeholder="0,00" />
+              </div>
+              <p class="calc-ajuda" style="margin:4px 0 0;">Do extrato, só pra conferir — a conta do IR usa as datas dos aportes acima, não este valor.</p>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblArRentabilidade">Rentabilidade líquida esperada (% a.a.)</label>
+              <input type="number" id="pgblArRentabilidade" min="0" step="0.1" placeholder="8" />
+            </div>
+          </div>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblArMesResgate">Mês do resgate</label>
+              <input type="month" id="pgblArMesResgate" />
+            </div>
+            <div class="calc-campo">
+              <label for="pgblArValorResgate">Valor a resgatar <span style="color:var(--muted); font-weight:400;">(0 = resgatar tudo)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblArValorResgate" placeholder="0,00" />
+              </div>
+            </div>
+          </div>
+          <div class="calc-campo">
+            <label for="pgblArOutrasRendas">Outras rendas tributáveis no ano do resgate <span style="color:var(--muted); font-weight:400;">(pra comparar com a progressiva)</span></label>
+            <div class="calc-input-prefixado">
+              <span class="calc-prefixo">R$</span>
+              <input type="text" inputmode="numeric" id="pgblArOutrasRendas" placeholder="0,00" />
+            </div>
+          </div>
+          <div id="pgblArResultado"></div>
+        </div>
+
         <div class="cmp-acoes-linha" style="margin-top:14px;">
           <button type="button" class="hg-btn" id="pgblBtnCalcular">Simular</button>
           <button type="button" class="cmp-btn-secundario" id="pgblBtnLimpar">Limpar</button>
@@ -20512,6 +20567,15 @@
       const inCsEducacao = document.getElementById('pgblCsEducacao');
       const inCsPensao = document.getElementById('pgblCsPensao');
       const csResultadoEl = document.getElementById('pgblCsResultado');
+      const selArPlano = document.getElementById('pgblArPlano');
+      const arListaEl = document.getElementById('pgblArLista');
+      const btnArAdicionar = document.getElementById('pgblArAdicionar');
+      const inArSaldoHoje = document.getElementById('pgblArSaldoHoje');
+      const inArRentabilidade = document.getElementById('pgblArRentabilidade');
+      const inArMesResgate = document.getElementById('pgblArMesResgate');
+      const inArValorResgate = document.getElementById('pgblArValorResgate');
+      const inArOutrasRendas = document.getElementById('pgblArOutrasRendas');
+      const arResultadoEl = document.getElementById('pgblArResultado');
       const graficoBlocoEl = document.getElementById('pgblGraficoBloco');
       const inTaxaAdm = document.getElementById('pgblTaxaAdm');
       const selReinvestir = document.getElementById('pgblReinvestir');
@@ -20537,6 +20601,9 @@
       hgAplicarMascaraMoeda(inCsSaude);
       hgAplicarMascaraMoeda(inCsEducacao);
       hgAplicarMascaraMoeda(inCsPensao);
+      hgAplicarMascaraMoeda(inArSaldoHoje);
+      hgAplicarMascaraMoeda(inArValorResgate);
+      hgAplicarMascaraMoeda(inArOutrasRendas);
 
       selReinvestir?.addEventListener('change', () => {
         reinvestRentabilidadeWrap.hidden = selReinvestir.value !== 'sim';
@@ -20668,6 +20735,207 @@
         }
         calcularCompletaSimplificada();
       });
+
+      // "Já tenho aportes feitos — calcular o IR com as datas reais" —
+      // mini-calculadora independente do simulador principal (que supõe
+      // um aporte mensal fixo o prazo todo). Aqui a pessoa lança os
+      // aportes como realmente aconteceram (um valor único, ou recorrente
+      // todo mês/todo ano, cada tipo com seu próprio intervalo de datas),
+      // e cada um é tributado pela regra PEPS conforme a idade DELE até o
+      // mês do resgate — sem supor um fluxo uniforme.
+      function arMesParaIndice(mesAno) {
+        const m = /^(\d{4})-(\d{2})$/.exec(mesAno || '');
+        if (!m) return null;
+        return parseInt(m[1], 10) * 12 + (parseInt(m[2], 10) - 1);
+      }
+
+      let arProximoId = 1;
+      function pgblArCriarLinha() {
+        const id = arProximoId++;
+        const div = document.createElement('div');
+        div.className = 'pgbl-ar-linha';
+        div.dataset.id = String(id);
+        div.style.cssText = 'border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:10px; margin-bottom:10px;';
+        div.innerHTML = `
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label>Tipo</label>
+              <select class="ar-tipo">
+                <option value="unico">Aporte único</option>
+                <option value="mensal">Todo mês</option>
+                <option value="anual">Todo ano</option>
+              </select>
+            </div>
+            <div class="calc-campo">
+              <label class="ar-label-valor">Valor</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" class="ar-valor" placeholder="0,00" />
+              </div>
+            </div>
+          </div>
+          <div class="calc-grid-2 ar-campo-unico">
+            <div class="calc-campo">
+              <label>Mês do aporte</label>
+              <input type="month" class="ar-mes-unico" />
+            </div>
+          </div>
+          <div class="calc-grid-2 ar-campo-periodo" style="display:none;">
+            <div class="calc-campo">
+              <label>De</label>
+              <input type="month" class="ar-de" />
+            </div>
+            <div class="calc-campo">
+              <label>Até</label>
+              <input type="month" class="ar-ate" />
+            </div>
+          </div>
+          <button type="button" class="cmp-btn-secundario ar-remover" style="font-size:0.78rem; padding:4px 10px;">✕ Remover este aporte</button>
+        `;
+        arListaEl.appendChild(div);
+        hgAplicarMascaraMoeda(div.querySelector('.ar-valor'));
+        return div;
+      }
+      btnArAdicionar?.addEventListener('click', () => { pgblArCriarLinha(); calcularAportesReais(); });
+      pgblArCriarLinha();
+
+      arListaEl.addEventListener('change', (e) => {
+        if (e.target.classList.contains('ar-tipo')) {
+          const linha = e.target.closest('.pgbl-ar-linha');
+          const ehUnico = e.target.value === 'unico';
+          // Usa style.display (não o atributo "hidden") porque esses dois
+          // blocos também têm a classe calc-grid-2, que define display:grid
+          // — com a mesma especificidade do [hidden] do navegador, quem
+          // ganha é a ordem de declaração no CSS, não o atributo. Testado
+          // e confirmado: com hidden, os dois blocos apareciam juntos.
+          linha.querySelector('.ar-campo-unico').style.display = ehUnico ? '' : 'none';
+          linha.querySelector('.ar-campo-periodo').style.display = ehUnico ? 'none' : '';
+          linha.querySelector('.ar-label-valor').textContent = ehUnico ? 'Valor' : (e.target.value === 'mensal' ? 'Valor por mês' : 'Valor por ano');
+        }
+        calcularAportesReais();
+      });
+      arListaEl.addEventListener('click', (e) => {
+        if (e.target.classList.contains('ar-remover')) {
+          e.target.closest('.pgbl-ar-linha').remove();
+          calcularAportesReais();
+        }
+      });
+      arListaEl.addEventListener('input', calcularAportesReais);
+
+      // Lê as linhas lançadas e devolve uma lista de eventos individuais
+      // {mesIndex, valor} ordenada por data — "todo mês"/"todo ano" vira
+      // um evento por ocorrência dentro do intervalo De/Até.
+      function pgblArExpandirEventos() {
+        const linhas = [...arListaEl.querySelectorAll('.pgbl-ar-linha')];
+        const eventos = [];
+        for (const linha of linhas) {
+          const tipo = linha.querySelector('.ar-tipo').value;
+          const valor = hgValorMascarado(linha.querySelector('.ar-valor'));
+          if (!(valor > 0)) continue;
+          if (tipo === 'unico') {
+            const idx = arMesParaIndice(linha.querySelector('.ar-mes-unico').value);
+            if (idx === null) continue;
+            eventos.push({ mesIndex: idx, valor });
+          } else {
+            const de = arMesParaIndice(linha.querySelector('.ar-de').value);
+            const ate = arMesParaIndice(linha.querySelector('.ar-ate').value);
+            if (de === null || ate === null || ate < de) continue;
+            const passo = tipo === 'mensal' ? 1 : 12;
+            for (let m = de; m <= ate; m += passo) eventos.push({ mesIndex: m, valor });
+          }
+        }
+        eventos.sort((a, b) => a.mesIndex - b.mesIndex);
+        return eventos;
+      }
+
+      function calcularAportesReais() {
+        const mesResgateIndex = arMesParaIndice(inArMesResgate.value);
+        const rentabilidadeAnual = parseFloat((inArRentabilidade.value || '').replace(',', '.'));
+        if (mesResgateIndex === null || !(rentabilidadeAnual >= 0)) {
+          arResultadoEl.innerHTML = '';
+          return;
+        }
+        const eventos = pgblArExpandirEventos();
+        if (!eventos.length) {
+          arResultadoEl.innerHTML = '<p class="calc-ajuda" style="margin-top:8px;">Adicione ao menos um aporte com valor e data pra calcular.</p>';
+          return;
+        }
+
+        const taxaMensal = Math.pow(1 + rentabilidadeAnual / 100, 1 / 12) - 1;
+        const ehPgbl = selArPlano.value === 'pgbl';
+
+        const chunks = [];
+        let eventosFuturos = 0;
+        for (const ev of eventos) {
+          const meses = mesResgateIndex - ev.mesIndex;
+          if (meses < 0) { eventosFuturos++; continue; }
+          const valorFuturo = ev.valor * Math.pow(1 + taxaMensal, meses);
+          const idadeAnos = meses / 12;
+          chunks.push({ ...ev, meses, valorFuturo, aliquota: aliquotaRegressivaPrevidencia(idadeAnos) });
+        }
+        if (!chunks.length) {
+          arResultadoEl.innerHTML = '<p class="calc-ajuda" style="color:#ff5a5a; margin-top:8px;">Todos os aportes lançados são depois do mês do resgate — confira as datas.</p>';
+          return;
+        }
+
+        const saldoTotal = chunks.reduce((s, c) => s + c.valorFuturo, 0);
+        const valorResgatarInformado = hgValorMascarado(inArValorResgate) || 0;
+        const alvoResgate = valorResgatarInformado > 0 ? Math.min(valorResgatarInformado, saldoTotal) : saldoTotal;
+        const ehParcial = alvoResgate < saldoTotal - 0.005;
+
+        // PEPS: consome os aportes do MAIS ANTIGO pro mais novo (chunks já
+        // vem ordenado por mesIndex) até bater o valor a resgatar — o
+        // último aporte consumido pode entrar só parcialmente.
+        let restante = alvoResgate;
+        let impostoRegressiva = 0, totalAportadoResgatado = 0, saldoResgatado = 0;
+        for (const c of chunks) {
+          if (restante <= 0) break;
+          const fracao = Math.min(1, restante / c.valorFuturo);
+          const valorFuturoConsumido = c.valorFuturo * fracao;
+          const aporteConsumido = c.valor * fracao;
+          const rendimentoConsumido = Math.max(0, valorFuturoConsumido - aporteConsumido);
+          impostoRegressiva += (ehPgbl ? valorFuturoConsumido : rendimentoConsumido) * c.aliquota;
+          totalAportadoResgatado += aporteConsumido;
+          saldoResgatado += valorFuturoConsumido;
+          restante -= valorFuturoConsumido;
+        }
+        const rendimentoResgatado = Math.max(0, saldoResgatado - totalAportadoResgatado);
+        const aliqEfetiva = saldoResgatado > 0 ? impostoRegressiva / saldoResgatado : 0;
+
+        const outrasRendas = hgValorMascarado(inArOutrasRendas) || 0;
+        const baseProgressiva = ehPgbl ? saldoResgatado : rendimentoResgatado;
+        const impostoProgressiva = Math.max(0, impostoAnualComRedutor(outrasRendas + baseProgressiva) - impostoAnualComRedutor(outrasRendas));
+
+        const liquidoRegressiva = saldoResgatado - impostoRegressiva;
+        const liquidoProgressiva = saldoResgatado - impostoProgressiva;
+        const melhor = liquidoRegressiva >= liquidoProgressiva ? 'regressiva' : 'progressiva';
+
+        const saldoHoje = hgValorMascarado(inArSaldoHoje) || 0;
+        const diferencaSaldoHoje = saldoHoje > 0 ? saldoTotal - saldoHoje : null;
+
+        arResultadoEl.innerHTML = `
+          <div class="calc-resultado-card" style="margin-top:12px;">
+            <div class="calc-resultado-linha"><span>Aportes considerados</span><strong>${chunks.length}</strong></div>
+            <div class="calc-resultado-linha"><span>Saldo projetado no mês do resgate</span><strong>${hgFormatMoeda(saldoTotal)}</strong></div>
+            ${ehParcial ? `<div class="calc-resultado-linha"><span>Valor resgatado (parcial)</span><strong>${hgFormatMoeda(saldoResgatado)}</strong></div>` : ''}
+            <div class="calc-resultado-linha"><span>Total aportado${ehParcial ? ' (na parte resgatada)' : ''}</span><strong>${hgFormatMoeda(totalAportadoResgatado)}</strong></div>
+            <div class="calc-resultado-linha"><span>Rendimento${ehParcial ? ' (na parte resgatada)' : ''}</span><strong>${hgFormatMoeda(rendimentoResgatado)}</strong></div>
+            <div class="calc-resultado-linha"><span>Alíquota regressiva efetiva (PEPS, aporte a aporte)</span><strong>${pct(aliqEfetiva * 100)}</strong></div>
+            <div class="calc-resultado-linha${melhor === 'regressiva' ? ' calc-destaque' : ''}"><span>${melhor === 'regressiva' ? '🏆 ' : ''}IR pela regressiva</span><strong>${hgFormatMoeda(impostoRegressiva)}</strong></div>
+            <div class="calc-resultado-linha"><span>Líquido pela regressiva</span><strong>${hgFormatMoeda(liquidoRegressiva)}</strong></div>
+            <div class="calc-resultado-linha${melhor === 'progressiva' ? ' calc-destaque' : ''}"><span>${melhor === 'progressiva' ? '🏆 ' : ''}IR pela progressiva</span><strong>${hgFormatMoeda(impostoProgressiva)}</strong></div>
+            <div class="calc-resultado-linha"><span>Líquido pela progressiva</span><strong>${hgFormatMoeda(liquidoProgressiva)}</strong></div>
+          </div>
+          ${eventosFuturos > 0 ? `<p class="calc-ajuda" style="color:#ff5a5a; margin-top:8px;">⚠️ ${eventosFuturos} aporte(s) lançado(s) depois do mês do resgate foi(ram) ignorado(s).</p>` : ''}
+          ${diferencaSaldoHoje !== null && Math.abs(diferencaSaldoHoje) > 1 ? `<p class="calc-ajuda" style="margin-top:8px;">O saldo do extrato (${hgFormatMoeda(saldoHoje)}) é ${diferencaSaldoHoje > 0 ? 'menor' : 'maior'} que o projetado aqui (${hgFormatMoeda(saldoTotal)}) — a rentabilidade de verdade varia mês a mês; essa conta usa uma taxa fixa.</p>` : ''}
+          <p class="calc-ajuda" style="margin-top:8px;">Conta aproximada, com rentabilidade fixa — na vida real ela varia mês a mês.</p>
+        `;
+      }
+      [inArSaldoHoje, inArRentabilidade, inArMesResgate, inArValorResgate, inArOutrasRendas].forEach(el => {
+        el?.addEventListener('input', calcularAportesReais);
+        el?.addEventListener('change', calcularAportesReais);
+      });
+      selArPlano?.addEventListener('change', calcularAportesReais);
 
       // "Quanto ainda posso aportar no PGBL este ano?" — mini-calculadora
       // independente do simulador de longo prazo abaixo: aqui o objetivo é
@@ -29274,6 +29542,7 @@
         'pgbl-teto-aporte': 'Renda bruta tributável aqui é a soma de salários, pró-labore e aluguéis recebidos no ano — NÃO entram 13º salário, férias nem PLR (que têm tributação exclusiva, separada da declaração anual).\n\nO limite de 12% é sobre essa renda do ANO em que você aporta, não do ano do resgate. E o aporte só conta pra dedução se cair dentro do mesmo ano-calendário — quem deposita em janeiro do ano seguinte está contribuindo pra abater no IR do ano seguinte, não no atual.',
         'pgbl-vgbl-vgbl': 'Plano de previdência privada sem dedução na contribuição — não abate o IR em nenhum tipo de declaração. Em compensação, no resgate o IR incide só sobre o RENDIMENTO (o que a aplicação rendeu), nunca sobre o valor que você aportou.',
         'pgbl-vgbl-regressiva': 'Alíquota de IR que cai conforme o tempo no plano, criada pela Lei 11.053/2004: até 2 anos 35%; 2 a 4 anos 30%; 4 a 6 anos 25%; 6 a 8 anos 20%; 8 a 10 anos 15%; acima de 10 anos 10%.\n\nÉ definitiva (não entra na declaração anual). Incide sobre o valor TOTAL no PGBL, só sobre o RENDIMENTO no VGBL.\n\nNão confundir com a tabela regressiva de CDB/Tesouro Direto (22,5% a 15%, outra escala, outros prazos).',
+        'pgbl-vgbl-peps': '"Primeiro que entra, primeiro que sai" — na tabela regressiva, cada aporte tem seu próprio relógio: o prazo conta a partir DAQUELE aporte específico, não do primeiro aporte do plano. Num resgate único depois de anos aportando todo mês, os aportes mais antigos (que já passaram de 10 anos) pagam só 10%, mas os mais recentes (dos últimos 2 anos) ainda pagam 35% — tudo saindo junto, no mesmo resgate.\n\nAplicar uma única alíquota (pelo prazo total do plano) sobre o saldo inteiro ignora isso e costuma subestimar o imposto de quem aporta com frequência, em vez de só um aporte único há muito tempo.',
         'pgbl-vgbl-progressiva': 'No resgate, 15% de IR é retido na fonte como antecipação; na declaração anual, esse valor entra na soma com os outros rendimentos tributáveis do ano e o imposto é recalculado pela tabela progressiva normal (a mesma dos salários, até 27,5%).\n\nCostuma compensar mais pra prazos curtos ou renda baixa/moderada no ano do resgate. Desde a Lei 14.803/2024, dá pra escolher entre progressiva e regressiva no momento do resgate, não só na adesão ao plano.',
         'pgbl-vgbl-declaracao': 'Simplificada: troca todas as deduções (saúde, educação, dependentes, PGBL...) por um desconto único de 20% da renda tributável, até um teto.\n\nCompleta: deduz item por item, com comprovante — inclusive os 12% de renda tributável anual que podem ir pro PGBL. A dedução do PGBL só existe pra quem usa a declaração completa.',
         'pgbl-vgbl-isencao65': 'A Lei 9.250/1995 dá a quem tem 65 anos ou mais uma parcela extra isenta de IR sobre APOSENTADORIA OU PENSÃO paga pelo INSS, por RPPS ou por fundo de pensão (R$ 1.903,98/mês, até R$ 24.751,74/ano somando o 13º) — mas essa isenção é só sobre esse tipo específico de renda. Ela NÃO vale pra salário de quem continua trabalhando, nem pro próprio resgate do PGBL/VGBL (que tem sua tributação própria, regressiva ou progressiva).\n\nSe parte das "outras rendas" que você informou é aposentadoria/pensão oficial e você já tem (ou terá) 65+, informe o valor pra essa isenção reduzir a base de cálculo do IR progressivo do resgate — ela não muda a alíquota regressiva nem o IR sobre o PGBL/VGBL em si.',
