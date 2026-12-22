@@ -9362,6 +9362,20 @@
             <div class="calc-campo">
               <label for="pgblPrazoAnos">Prazo até o resgate (anos)</label>
               <input type="number" id="pgblPrazoAnos" min="1" max="60" step="1" placeholder="15" />
+              <p class="calc-ajuda" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+                Prefere informar por idade? Preencha os dois campos abaixo e o prazo é calculado sozinho.
+              </p>
+            </div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblIdadeAtual">Sua idade hoje <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <input type="number" id="pgblIdadeAtual" min="0" max="120" step="1" placeholder="35" />
+            </div>
+            <div class="calc-campo">
+              <label for="pgblIdadeAposentadoria">Idade em que pretende se aposentar <span style="color:var(--muted); font-weight:400;">(opcional)</span></label>
+              <input type="number" id="pgblIdadeAposentadoria" min="0" max="120" step="1" placeholder="60" />
             </div>
           </div>
 
@@ -9560,7 +9574,10 @@
                 no seu caso (aqui você diz diretamente qual delas faz — não comparamos despesas médicas, de educação
                 ou por dependente contra o desconto simplificado). Também não calculamos ITCMD: o VGBL costuma ser
                 usado como ferramenta de planejamento sucessório (não entra em inventário), mas a alíquota e as
-                regras variam de estado para estado.
+                regras variam de estado para estado. E, pra quem aporta valores bem altos: o
+                <strong>Decreto 12.499/2025</strong> criou um IOF de 5% sobre o que exceder R$ 600.000/ano de aportes
+                em VGBL, somando todos os contratos e seguradoras — não entra nessa conta, já que só afeta quem aporta
+                mais de ~R$ 50 mil/mês.
               </p>
             </div>
           </div>
@@ -20403,6 +20420,8 @@
       const btnFechar = document.getElementById('pgblFechar');
       const inAporte = document.getElementById('pgblAporteMensal');
       const inPrazo = document.getElementById('pgblPrazoAnos');
+      const inIdadeAtual = document.getElementById('pgblIdadeAtual');
+      const inIdadeAposentadoria = document.getElementById('pgblIdadeAposentadoria');
       const inRentabilidade = document.getElementById('pgblRentabilidade');
       const inRendaAnual = document.getElementById('pgblRendaAnual');
       const selDeclaracao = document.getElementById('pgblDeclaracao');
@@ -20442,6 +20461,23 @@
       selReinvestir?.addEventListener('change', () => {
         reinvestRentabilidadeWrap.hidden = selReinvestir.value !== 'sim';
       });
+
+      // Idade hoje + idade pra se aposentar são só um jeito alternativo de
+      // preencher o prazo (em vez de digitar "anos" direto) — não mexe em
+      // nada do cálculo, só calcula a diferença e escreve no campo de
+      // prazo de sempre. Preencher os dois de novo depois de digitar o
+      // prazo na mão sobrescreve o prazo (o último que a pessoa mexeu
+      // vale), e zerar qualquer um dos dois campos de idade simplesmente
+      // para de mexer no prazo, sem apagar o valor que já estava lá.
+      function hgSincronizarPrazoPelaIdade() {
+        const idadeAtual = parseInt(inIdadeAtual.value, 10);
+        const idadeAposentadoria = parseInt(inIdadeAposentadoria.value, 10);
+        if (Number.isFinite(idadeAtual) && Number.isFinite(idadeAposentadoria) && idadeAposentadoria > idadeAtual) {
+          inPrazo.value = idadeAposentadoria - idadeAtual;
+        }
+      }
+      inIdadeAtual?.addEventListener('input', hgSincronizarPrazoPelaIdade);
+      inIdadeAposentadoria?.addEventListener('input', hgSincronizarPrazoPelaIdade);
 
       // "Quanto ainda posso aportar no PGBL este ano?" — mini-calculadora
       // independente do simulador de longo prazo abaixo: aqui o objetivo é
@@ -20818,6 +20854,8 @@
         inAporte.value = '';
         inAporte.dataset.centavos = '0';
         inPrazo.value = '';
+        inIdadeAtual.value = '';
+        inIdadeAposentadoria.value = '';
         inRentabilidade.value = '';
         inRendaAnual.value = '';
         inRendaAnual.dataset.centavos = '0';
@@ -20956,6 +20994,7 @@
             ['Resgate parcial ou em renda mensal — aqui simulamos só o resgate único.'],
             ['Se a declaração completa realmente compensa a simplificada no seu caso (despesas médicas, educação, dependentes) — aqui você informa diretamente qual declaração faz.'],
             ['ITCMD na sucessão: o VGBL costuma ser usado como ferramenta de planejamento sucessório (não entra no inventário), mas a alíquota e as regras variam por estado.'],
+            ['IOF de 5% do Decreto 12.499/2025 sobre o que exceder R$ 600.000/ano em aportes de VGBL (somando todos os contratos) — só afeta quem aporta mais de ~R$ 50 mil/mês.'],
           ],
           theme: 'grid',
           styles: { fontSize: 8, cellPadding: 6, textColor: 60 },
