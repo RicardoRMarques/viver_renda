@@ -9314,6 +9314,71 @@
         </p>
 
         <div class="hg-card" style="margin-bottom:18px;">
+          <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">💡 A declaração completa compensa pra você este ano?</strong>
+          <p class="calc-ajuda" style="margin:0 0 10px;">
+            Compara o imposto de verdade pela <strong>completa</strong> (somando INSS, dependentes, saúde, educação,
+            pensão e o PGBL) contra o <strong>desconto simplificado</strong> de 20% da renda (limitado a
+            R$ 17.640,00/ano) — pra você não escolher no escuro o que marcar no campo "Declaração de IR" abaixo.
+          </p>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblCsRendaBruta">Renda bruta tributável do ano</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblCsRendaBruta" placeholder="180.000,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblCsDependentes">Dependentes</label>
+              <input type="number" id="pgblCsDependentes" min="0" step="1" placeholder="0" />
+            </div>
+          </div>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblCsInss">INSS ou regime próprio no ano</label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblCsInss" placeholder="11.857,08" />
+              </div>
+              <label style="display:flex; align-items:center; gap:6px; margin-top:6px; font-weight:400; font-size:0.8rem; color:var(--muted);">
+                <input type="checkbox" id="pgblCsInssAuto" /> Calcular pela renda (tabela de 2026, teto R$ 988,09/mês)
+              </label>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblCsPgbl">PGBL que você já aporta no ano <span style="color:var(--muted); font-weight:400;">(ou vai aportar)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblCsPgbl" placeholder="0,00" />
+              </div>
+            </div>
+          </div>
+          <div class="calc-grid-2">
+            <div class="calc-campo">
+              <label for="pgblCsSaude">Despesas médicas <span style="color:var(--muted); font-weight:400;">(sem limite na completa)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblCsSaude" placeholder="0,00" />
+              </div>
+            </div>
+            <div class="calc-campo">
+              <label for="pgblCsEducacao">Educação <span style="color:var(--muted); font-weight:400;">(você + dependentes, até R$ 3.561,50/pessoa)</span></label>
+              <div class="calc-input-prefixado">
+                <span class="calc-prefixo">R$</span>
+                <input type="text" inputmode="numeric" id="pgblCsEducacao" placeholder="0,00" />
+              </div>
+            </div>
+          </div>
+          <div class="calc-campo">
+            <label for="pgblCsPensao">Pensão alimentícia <span style="color:var(--muted); font-weight:400;">(por decisão judicial ou escritura)</span></label>
+            <div class="calc-input-prefixado">
+              <span class="calc-prefixo">R$</span>
+              <input type="text" inputmode="numeric" id="pgblCsPensao" placeholder="0,00" />
+            </div>
+          </div>
+          <div id="pgblCsResultado"></div>
+        </div>
+
+        <div class="hg-card" style="margin-bottom:18px;">
           <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">📐 Quanto ainda posso aportar no PGBL este ano?</strong>
           <p class="calc-ajuda" style="margin:0 0 10px;">
             O teto de dedução é <strong>12% da sua renda bruta tributável do ano</strong> (soma de salários,
@@ -20438,6 +20503,15 @@
       const inMetaJaAportado = document.getElementById('pgblMetaJaAportado');
       const inMetaVaiAportar = document.getElementById('pgblMetaVaiAportar');
       const metaResultadoEl = document.getElementById('pgblMetaResultado');
+      const inCsRendaBruta = document.getElementById('pgblCsRendaBruta');
+      const inCsDependentes = document.getElementById('pgblCsDependentes');
+      const inCsInss = document.getElementById('pgblCsInss');
+      const chkCsInssAuto = document.getElementById('pgblCsInssAuto');
+      const inCsPgbl = document.getElementById('pgblCsPgbl');
+      const inCsSaude = document.getElementById('pgblCsSaude');
+      const inCsEducacao = document.getElementById('pgblCsEducacao');
+      const inCsPensao = document.getElementById('pgblCsPensao');
+      const csResultadoEl = document.getElementById('pgblCsResultado');
       const graficoBlocoEl = document.getElementById('pgblGraficoBloco');
       const inTaxaAdm = document.getElementById('pgblTaxaAdm');
       const selReinvestir = document.getElementById('pgblReinvestir');
@@ -20457,6 +20531,12 @@
       hgAplicarMascaraMoeda(inMetaRendaBruta);
       hgAplicarMascaraMoeda(inMetaJaAportado);
       hgAplicarMascaraMoeda(inMetaVaiAportar);
+      hgAplicarMascaraMoeda(inCsRendaBruta);
+      hgAplicarMascaraMoeda(inCsInss);
+      hgAplicarMascaraMoeda(inCsPgbl);
+      hgAplicarMascaraMoeda(inCsSaude);
+      hgAplicarMascaraMoeda(inCsEducacao);
+      hgAplicarMascaraMoeda(inCsPensao);
 
       selReinvestir?.addEventListener('change', () => {
         reinvestRentabilidadeWrap.hidden = selReinvestir.value !== 'sim';
@@ -20478,6 +20558,116 @@
       }
       inIdadeAtual?.addEventListener('input', hgSincronizarPrazoPelaIdade);
       inIdadeAposentadoria?.addEventListener('input', hgSincronizarPrazoPelaIdade);
+
+      // Tabela do INSS de 2026 (empregados/domésticos/avulsos), Portaria
+      // Interministerial MPS/MF nº 13, de 09/01/2026 — teto de
+      // R$8.475,55/mês, contribuição máxima R$988,09/mês (confirmado:
+      // 8475,55 × 14% − 198,49 = 988,09). Alíquota progressiva por
+      // faixa, igual a tabela do IR (parcela a deduzir pra não ter que
+      // somar faixa a faixa).
+      const INSS_FAIXAS_2026 = [
+        { limite: 1621.00, aliquota: 0.075, deducao: 0 },
+        { limite: 2902.84, aliquota: 0.09, deducao: 24.32 },
+        { limite: 4354.27, aliquota: 0.12, deducao: 111.40 },
+        { limite: 8475.55, aliquota: 0.14, deducao: 198.49 },
+      ];
+      const INSS_TETO_MENSAL = 988.09;
+      function inssMensal(salario) {
+        if (!(salario > 0)) return 0;
+        if (salario >= 8475.55) return INSS_TETO_MENSAL;
+        const f = INSS_FAIXAS_2026.find(x => salario <= x.limite);
+        return Math.max(0, salario * f.aliquota - f.deducao);
+      }
+      // Estimativa simples: trata a renda anual informada como 12 salários
+      // iguais (sem 13º/férias à parte) — serve pra achar uma ordem de
+      // grandeza do INSS do ano quando a pessoa não sabe o valor exato do
+      // contracheque; quem sabe o valor certo pode digitar direto.
+      function inssAnualEstimado(rendaAnual) {
+        return inssMensal(rendaAnual / 12) * 12;
+      }
+
+      const TETO_EDUCACAO_POR_PESSOA = 3561.50;
+      const DEDUCAO_POR_DEPENDENTE_ANUAL = 2275.08;
+      const PERC_DESCONTO_SIMPLIFICADO = 0.20;
+      const TETO_DESCONTO_SIMPLIFICADO = 17640;
+
+      // "A declaração completa compensa pra você este ano?" —
+      // mini-calculadora independente do simulador de longo prazo abaixo
+      // (mesmo padrão da de "Quanto ainda posso aportar"): só ajuda a
+      // decidir o que marcar no campo "Declaração de IR" dali, comparando
+      // o imposto de verdade nos dois regimes.
+      //
+      // IMPORTANTE: o INSS é excluído da base ANTES de qualquer dedução,
+      // nos dois regimes (não é "dedução", é exclusão de rendimento não
+      // tributável) — já o desconto simplificado de 20% SUBSTITUI todas
+      // as deduções individuais (INSS incluso), não se soma a elas: por
+      // isso a base da simplificada não subtrai o INSS de novo por cima
+      // do desconto, senão contaria a mesma coisa duas vezes.
+      function calcularCompletaSimplificada() {
+        const rendaBruta = hgValorMascarado(inCsRendaBruta);
+        if (!(rendaBruta > 0)) {
+          csResultadoEl.innerHTML = '';
+          return;
+        }
+        // Com o "calcular pela renda" marcado, o campo de INSS é só uma
+        // exibição somada ao resto da conta — reescreve o valor a cada
+        // chamada, inclusive quando é a renda bruta que mudou.
+        if (chkCsInssAuto?.checked) {
+          hgEscreverValorMascarado(inCsInss, inssAnualEstimado(rendaBruta));
+        }
+        const dependentes = Math.max(0, parseInt(inCsDependentes.value, 10) || 0);
+        const inss = hgValorMascarado(inCsInss) || 0;
+        const pgbl = hgValorMascarado(inCsPgbl) || 0;
+        const saude = hgValorMascarado(inCsSaude) || 0;
+        const educacaoInformada = hgValorMascarado(inCsEducacao) || 0;
+        const tetoEducacao = (1 + dependentes) * TETO_EDUCACAO_POR_PESSOA;
+        const educacao = Math.min(educacaoInformada, tetoEducacao);
+        const pensao = hgValorMascarado(inCsPensao) || 0;
+        const limiteDedutivelPgbl = rendaBruta * 0.12;
+        const pgblDedutivel = Math.min(pgbl, limiteDedutivelPgbl);
+
+        const rendaAposInss = Math.max(0, rendaBruta - inss);
+        const baseCompleta = Math.max(0, rendaAposInss - dependentes * DEDUCAO_POR_DEPENDENTE_ANUAL - saude - educacao - pensao - pgblDedutivel);
+        const impostoCompleta = impostoAnualComRedutor(baseCompleta);
+
+        const descontoSimplificado = Math.min(rendaBruta * PERC_DESCONTO_SIMPLIFICADO, TETO_DESCONTO_SIMPLIFICADO);
+        const baseSimplificada = Math.max(0, rendaAposInss - descontoSimplificado);
+        const impostoSimplificada = impostoAnualComRedutor(baseSimplificada);
+
+        const completaCompensa = impostoCompleta <= impostoSimplificada;
+        const diferenca = Math.abs(impostoCompleta - impostoSimplificada);
+
+        csResultadoEl.innerHTML = `
+          <div class="calc-resultado-card" style="margin-top:4px;">
+            <div class="calc-resultado-linha"><span>Renda após excluir o INSS</span><strong>${hgFormatMoeda(rendaAposInss)}</strong></div>
+            <div class="calc-resultado-linha"><span>Completa: base de cálculo (após deduções e PGBL)</span><strong>${hgFormatMoeda(baseCompleta)}</strong></div>
+            <div class="calc-resultado-linha"><span>Imposto estimado na completa</span><strong>${hgFormatMoeda(impostoCompleta)}</strong></div>
+            <div class="calc-resultado-linha"><span>Simplificada: desconto padrão (20%, até R$ 17.640,00)</span><strong>${hgFormatMoeda(descontoSimplificado)}</strong></div>
+            <div class="calc-resultado-linha"><span>Imposto estimado na simplificada</span><strong>${hgFormatMoeda(impostoSimplificada)}</strong></div>
+            <div class="calc-resultado-linha calc-destaque"><span>${completaCompensa ? 'A completa compensa — economiza' : 'A simplificada compensa — economiza'}</span><strong>${hgFormatMoeda(diferenca)}</strong></div>
+          </div>
+          ${pgblDedutivel < pgbl ? `<p class="calc-ajuda" style="margin-top:8px;">⚠️ Do PGBL informado (${hgFormatMoeda(pgbl)}), só ${hgFormatMoeda(pgblDedutivel)} entra na dedução — o resto passa do teto de 12% da renda bruta.</p>` : ''}
+          ${educacaoInformada > tetoEducacao ? `<p class="calc-ajuda" style="margin-top:8px;">⚠️ Da educação informada (${hgFormatMoeda(educacaoInformada)}), só ${hgFormatMoeda(educacao)} entra na dedução — o limite é R$ 3.561,50 por pessoa (você + dependentes).</p>` : ''}
+          <p class="calc-ajuda" style="margin-top:8px;">Conta aproximada, pra te ajudar a decidir — não substitui o cálculo oficial no programa da Receita Federal, que considera outras rendas e deduções que não pedimos aqui.</p>
+        `;
+      }
+      [inCsRendaBruta, inCsDependentes, inCsInss, inCsPgbl, inCsSaude, inCsEducacao, inCsPensao].forEach(el => el.addEventListener('input', calcularCompletaSimplificada));
+      // Escreve direto no valor/centavos do campo (sem chamar
+      // hgAplicarMascaraMoeda de novo) — essa função já registrou o
+      // listener de 'input' na primeira vez; chamá-la de novo duplicaria
+      // esse listener.
+      function hgEscreverValorMascarado(input, valorReais) {
+        input.dataset.centavos = String(Math.round((valorReais || 0) * 100));
+        input.value = (valorReais || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      chkCsInssAuto?.addEventListener('change', () => {
+        inCsInss.readOnly = chkCsInssAuto.checked;
+        if (chkCsInssAuto.checked) {
+          const rendaBruta = hgValorMascarado(inCsRendaBruta);
+          hgEscreverValorMascarado(inCsInss, inssAnualEstimado(rendaBruta));
+        }
+        calcularCompletaSimplificada();
+      });
 
       // "Quanto ainda posso aportar no PGBL este ano?" — mini-calculadora
       // independente do simulador de longo prazo abaixo: aqui o objetivo é
