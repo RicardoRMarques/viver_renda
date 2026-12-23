@@ -34785,6 +34785,16 @@
         const produtoCdb = produtos.find(p => p.id === 'cdb');
         let blocoEquivalencia = '';
         let equivalenciaPdf = null;
+        // Faixas do IR regressivo (Lei 11.312/2006), usadas tanto na
+        // leitura de prazo exato abaixo quanto na tabela de referência
+        // fixa mais abaixo — hoisted aqui pra não ficar presa ao escopo
+        // do "if" de nenhuma das duas.
+        const faixasIR = [
+          { rotulo: 'Até 180 dias', aliquota: 0.225 },
+          { rotulo: '181 a 360 dias', aliquota: 0.20 },
+          { rotulo: '361 a 720 dias', aliquota: 0.175 },
+          { rotulo: 'Acima de 720 dias', aliquota: 0.15 },
+        ];
         if (produtoLci && lciTaxaTela > 0 && lciIndexadorTela === 'cdi') {
           const pctEquivalente = pctCdiEquivalente(produtoLci.valorLiquido, valorInicial, aporteMensal, prazoMeses);
           if (pctEquivalente) {
@@ -34810,6 +34820,37 @@
                 </div>
               </div>`;
           }
+        }
+
+        // ---- Tabela de referência: equivalência LCI x CDB nas 4 faixas
+        // do IR de uma vez só — complementa a leitura acima, que vale só
+        // pro prazo exato digitado. Gross-up simples (taxa isenta ÷
+        // (1 − alíquota), igual o glossário "Gross Up" já explica), sem
+        // simular aportes mensais — é uma referência rápida de FORMATO
+        // da curva, não uma repetição mais precisa da leitura acima.
+        let tabelaEquivalenciaFaixas = '';
+        if (produtoLci && lciTaxaTela > 0 && lciIndexadorTela === 'cdi') {
+          const linhasFaixasIR = faixasIR.map(f => `
+            <tr>
+              <td>${f.rotulo}</td>
+              <td>${hgFormatNumero(f.aliquota * 100)}%</td>
+              <td>${hgFormatNumero(lciTaxaTela / (1 - f.aliquota))}% do CDI</td>
+            </tr>`).join('');
+          tabelaEquivalenciaFaixas = `
+            <div class="calc-leitura">
+              <div class="calc-leitura-titulo">Equivalência por faixa de prazo (referência rápida)</div>
+              <p class="calc-ajuda" style="margin:0 0 8px;">
+                Pra uma LCI de <strong>${hgFormatNumero(lciTaxaTela)}% do CDI</strong>, o CDB precisaria pagar isto em
+                cada faixa de prazo pra render o mesmo líquido — conta simples de gross-up, sem considerar aportes
+                mensais (pra isso, a leitura logo acima já calcula pro prazo exato que você informou).
+              </p>
+              <div class="calc-tabela-comp-wrap">
+                <table class="calc-tabela-comp">
+                  <thead><tr><th>Prazo de permanência</th><th>IR do CDB</th><th>CDB equivalente</th></tr></thead>
+                  <tbody>${linhasFaixasIR}</tbody>
+                </table>
+              </div>
+            </div>`;
         }
 
         // ---- Leitura 2: quanto sobra depois da inflação ----
@@ -34901,6 +34942,7 @@
               </div>
             </div>
             ${blocoEquivalencia}
+            ${tabelaEquivalenciaFaixas}
             ${blocoGanhoReal}
 
             <p class="calc-ajuda" style="margin-top:10px;">
@@ -35000,6 +35042,9 @@
           ganhoRealAnual: taxaLiquidaAnual === null ? null
             : ((1 + taxaLiquidaAnual / 100) / (1 + ipcaAnualPct() / 100) - 1) * 100,
           equivalencia: equivalenciaPdf,
+          faixasEquivalencia: tabelaEquivalenciaFaixas ? faixasIR.map(f => ({
+            rotulo: f.rotulo, aliquota: f.aliquota * 100, cdbEquivalente: lciTaxaTela / (1 - f.aliquota),
+          })) : null,
           // Aba "Mês a mês" da tela — vai pro PDF também (pedido do
           // usuário: o relatório baixado não trazia essa tabela ainda).
           mesAMes: linhasCdbMes.map((lc, i) => ({
@@ -35197,6 +35242,27 @@
               0: { fontStyle: 'bold', fillColor: [119, 119, 119], textColor: 255, cellWidth: 150 },
               1: { cellWidth: 'auto' },
             },
+          });
+        }
+
+        // Tabela de referência rápida: equivalência LCI x CDB nas 4
+        // faixas do IR de uma vez (gross-up simples, sem aportes) — pra
+        // quem baixa o PDF levar a "forma" da curva, não só o ponto do
+        // prazo exato simulado (que já está na leitura acima).
+        if (c.faixasEquivalencia) {
+          const yFaixas = doc.lastAutoTable.finalY + 24;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(0);
+          doc.text('Equivalência LCI x CDB por faixa de prazo', 40, yFaixas);
+          doc.autoTable({
+            startY: yFaixas + 10,
+            head: [['Prazo de permanência', 'IR do CDB', 'CDB equivalente']],
+            body: c.faixasEquivalencia.map(f => [f.rotulo, `${hgFormatNumero(f.aliquota)}%`, `${hgFormatNumero(f.cdbEquivalente)}% do CDI`]),
+            theme: 'grid',
+            styles: { fontSize: 8.5, cellPadding: 6, halign: 'center' },
+            headStyles: { fillColor: [119, 119, 119], textColor: 255, halign: 'center' },
+            columnStyles: { 0: { halign: 'left', fontStyle: 'bold' } },
           });
         }
 
