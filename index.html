@@ -3888,10 +3888,21 @@
     /* PGBL x VGBL: mesma largura do Cap Rate — 4 cenários lado a lado
        no resultado (regressiva/progressiva x PGBL/VGBL) não cabem no
        padrão estreito. */
-    .calc-modal.pgbl-modal { max-width: 960px; }
+    .calc-modal.pgbl-modal { max-width: 1100px; }
     @media (min-width: 1024px) {
-      .calc-modal.pgbl-modal { max-width: 1040px; }
+      .calc-modal.pgbl-modal { max-width: 1200px; }
     }
+    .pgbl-abas-nav {
+      display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-bottom: 1px solid var(--border); margin: 4px 0 18px;
+    }
+    .pgbl-aba {
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 0.86rem; font-weight: 600; padding: 10px 14px; cursor: pointer;
+      border-bottom: 2px solid transparent; white-space: nowrap; flex-shrink: 0;
+    }
+    .pgbl-aba.ativa { color: var(--primary); border-bottom-color: var(--primary); }
+    .pgbl-aba:hover:not(.ativa) { color: var(--text); }
     .pgbl-cenarios-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     @media (max-width: 560px) {
       .pgbl-cenarios-grid { grid-template-columns: 1fr; }
@@ -9313,6 +9324,14 @@
           progressiva — tanto no abatimento do IR ao contribuir quanto no imposto ao resgatar.
         </p>
 
+        <div class="pgbl-abas-nav" role="tablist">
+          <button type="button" class="pgbl-aba" data-aba="como-funciona" role="tab" aria-selected="false">📘 Como funciona</button>
+          <button type="button" class="pgbl-aba" data-aba="beneficio-fiscal" role="tab" aria-selected="false">📄 Benefício fiscal</button>
+          <button type="button" class="pgbl-aba ativa" data-aba="pgbl-vgbl" role="tab" aria-selected="true">📈 PGBL x VGBL</button>
+          <button type="button" class="pgbl-aba" data-aba="ir-aporte" role="tab" aria-selected="false">📅 IR por aporte</button>
+        </div>
+
+        <div class="pgbl-aba-painel" data-painel="beneficio-fiscal" hidden>
         <div class="hg-card" style="margin-bottom:18px;">
           <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">💡 A declaração completa compensa pra você este ano?</strong>
           <p class="calc-ajuda" style="margin:0 0 10px;">
@@ -9413,7 +9432,9 @@
           </div>
           <div id="pgblMetaResultado"></div>
         </div>
+        </div>
 
+        <div class="pgbl-aba-painel" data-painel="pgbl-vgbl">
         <div class="hg-card">
           <strong style="font-size:1.02rem; display:block; margin-bottom:12px;">📊 Dados da simulação</strong>
           <div class="calc-grid-2">
@@ -9535,7 +9556,9 @@
             </div>
           </div>
         </details>
+        </div>
 
+        <div class="pgbl-aba-painel" data-painel="ir-aporte" hidden>
         <div class="hg-card" style="margin-bottom:18px;">
           <strong style="font-size:1.02rem; display:block; margin-bottom:8px;">📅 Já tenho aportes feitos — calcular o IR com as datas reais</strong>
           <p class="calc-ajuda" style="margin:0 0 10px;">
@@ -9590,7 +9613,9 @@
           </div>
           <div id="pgblArResultado"></div>
         </div>
+        </div>
 
+        <div class="pgbl-aba-painel" data-painel="pgbl-vgbl">
         <div class="cmp-acoes-linha" style="margin-top:14px;">
           <button type="button" class="hg-btn" id="pgblBtnCalcular">Simular</button>
           <button type="button" class="cmp-btn-secundario" id="pgblBtnLimpar">Limpar</button>
@@ -9620,10 +9645,73 @@
             </button>
           </div>
         </div>
+        </div>
 
-        <details class="calc-educativo">
+        <div class="pgbl-aba-painel" data-painel="como-funciona" hidden>
+        <details class="calc-educativo" open>
           <summary>📋 Como esta simulação calcula (e o que ela não cobre)</summary>
           <div class="calc-educativo-corpo">
+            <div class="calc-educativo-item">
+              <strong>Tabela regressiva x tabela progressiva</strong>
+              <div class="calc-grid-2" style="align-items:start;">
+                <div>
+                  <p style="margin:0 0 8px;">
+                    <strong>Regressiva (Lei 11.053/2004)</strong><br />
+                    A alíquota depende de quanto tempo cada aporte ficou aplicado. O IR é retido na fonte e é
+                    definitivo: não entra no ajuste anual.
+                  </p>
+                  <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+                    <thead>
+                      <tr style="text-align:left; color:var(--muted);">
+                        <th style="padding:6px 8px; border-bottom:1px solid var(--border);">Prazo de cada aporte</th>
+                        <th style="padding:6px 8px; border-bottom:1px solid var(--border);">Alíquota</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">Até 2 anos</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">35%</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De 2 a 4 anos</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">30%</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De 4 a 6 anos</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">25%</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De 6 a 8 anos</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">20%</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De 8 a 10 anos</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">15%</td></tr>
+                      <tr><td style="padding:6px 8px;">Acima de 10 anos</td><td style="padding:6px 8px; font-weight:700;">10%</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="calc-ajuda" style="margin:8px 0 0;">
+                    O resgate sai primeiro dos aportes mais antigos (PEPS). Por isso um plano de 15 anos com aportes
+                    mensais tem dinheiro em todas as faixas: os aportes dos últimos 2 anos ainda pagam 35%.
+                  </p>
+                </div>
+                <div>
+                  <p style="margin:0 0 8px;">
+                    <strong>Progressiva</strong><br />
+                    A mesma tabela do salário. No resgate, a seguradora retém 15% na fonte como antecipação; na
+                    declaração, o valor (PGBL: tudo; VGBL: o rendimento) soma às outras rendas do ano e o IR é
+                    recalculado.
+                  </p>
+                  <table style="width:100%; border-collapse:collapse; font-size:0.78rem;">
+                    <thead>
+                      <tr style="text-align:left; color:var(--muted);">
+                        <th style="padding:6px 8px; border-bottom:1px solid var(--border);">Base anual (2026)</th>
+                        <th style="padding:6px 8px; border-bottom:1px solid var(--border);">Alíquota</th>
+                        <th style="padding:6px 8px; border-bottom:1px solid var(--border);">Deduzir</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">Até R$ 29.145,60</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">Isento</td><td style="padding:6px 8px; border-bottom:1px solid var(--border);">R$ 0,00</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De R$ 29.145,61 até R$ 33.919,80</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">7,5%</td><td style="padding:6px 8px; border-bottom:1px solid var(--border);">R$ 2.185,92</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De R$ 33.919,81 até R$ 45.012,60</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">15,0%</td><td style="padding:6px 8px; border-bottom:1px solid var(--border);">R$ 4.729,92</td></tr>
+                      <tr><td style="padding:6px 8px; border-bottom:1px solid var(--border);">De R$ 45.012,61 até R$ 55.976,16</td><td style="padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700;">22,5%</td><td style="padding:6px 8px; border-bottom:1px solid var(--border);">R$ 8.105,88</td></tr>
+                      <tr><td style="padding:6px 8px;">Acima de R$ 55.976,16</td><td style="padding:6px 8px; font-weight:700;">27,5%</td><td style="padding:6px 8px;">R$ 10.904,76</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="calc-ajuda" style="margin:8px 0 0;">
+                    Desde 2026 (Lei 15.270/2025), quem tem até R$ 60 mil de rendimentos tributáveis no ano não paga
+                    IR, e o desconto cai em linha reta até R$ 88.200. Com 65 anos ou mais, R$ 24.751,74/ano de
+                    aposentadoria são isentos.
+                  </p>
+                </div>
+              </div>
+            </div>
             <div class="calc-educativo-item">
               <strong>Dedução do PGBL na contribuição</strong>
               <p>
@@ -9702,6 +9790,7 @@
             </div>
           </div>
         </details>
+        </div>
       </div>
     </div>
   </div>
@@ -20968,9 +21057,37 @@
       }
       [inMetaRendaBruta, inMetaJaAportado, inMetaVaiAportar].forEach(el => el.addEventListener('input', calcularMetaAporte));
 
+      // Abas do modal (Como funciona / Benefício fiscal / PGBL x VGBL / IR
+      // por aporte) — cada aba é um ou mais <div class="pgbl-aba-painel">
+      // com o mesmo data-painel (a "PGBL x VGBL" tem dois pedaços no HTML,
+      // intercalados com as outras abas, por isso querySelectorAll em vez
+      // de getElementById). Troca só o que fica visível; nenhum cálculo
+      // muda de lugar nem perde estado ao trocar de aba.
+      function pgblTrocarAba(aba) {
+        let botaoAtivo = null;
+        document.querySelectorAll('#pgblOverlay .pgbl-aba').forEach(botao => {
+          const ativa = botao.dataset.aba === aba;
+          botao.classList.toggle('ativa', ativa);
+          botao.setAttribute('aria-selected', String(ativa));
+          if (ativa) botaoAtivo = botao;
+        });
+        document.querySelectorAll('#pgblOverlay .pgbl-aba-painel').forEach(painel => {
+          painel.hidden = painel.dataset.painel !== aba;
+        });
+        // No celular as 4 abas não cabem na largura da tela — sem isso, a
+        // aba ativa (inclusive a de abertura, "PGBL x VGBL") podia ficar
+        // cortada fora da área visível, com nada indicando que dava pra
+        // arrastar a barra pro lado.
+        botaoAtivo?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+      document.querySelectorAll('#pgblOverlay .pgbl-aba').forEach(botao => {
+        botao.addEventListener('click', () => pgblTrocarAba(botao.dataset.aba));
+      });
+
       function abrirModal() {
         overlay.hidden = false;
         document.body.style.overflow = 'hidden';
+        pgblTrocarAba(document.querySelector('#pgblOverlay .pgbl-aba.ativa')?.dataset.aba || 'pgbl-vgbl');
       }
       function fecharModal() {
         overlay.hidden = true;
