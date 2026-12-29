@@ -6941,11 +6941,11 @@
               <label for="calcTipo">Tipo de investimento</label>
               <select id="calcTipo">
                 <option value="cdb">CDB</option>
-                <option value="lci">LCI/LCA (isento de IR)</option>
+                <option value="lci">LCI/LCA (isento ou 5% — ver abaixo)</option>
                 <option value="lc">LC — Letra de Câmbio (tributada como CDB)</option>
                 <option value="lh">LH — Letra Hipotecária (isenta de IR)</option>
-                <option value="cri">CRI — Cert. de Recebíveis Imobiliários (isento de IR)</option>
-                <option value="cra">CRA — Cert. de Recebíveis do Agronegócio (isento de IR)</option>
+                <option value="cri">CRI — Cert. de Recebíveis Imobiliários (isento ou 5% — ver abaixo)</option>
+                <option value="cra">CRA — Cert. de Recebíveis do Agronegócio (isento ou 5% — ver abaixo)</option>
                 <option value="lcd">LCD — Letra de Crédito do Desenvolvimento (isenta de IR)</option>
                 <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
                 <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
@@ -7005,6 +7005,14 @@
               </select>
             </div>
 
+            <div class="calc-campo" id="calcCampoNovoRegimeGenericoWrap" hidden>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:400;">
+                <input type="checkbox" id="calcGenericoNovoRegime" style="width:16px; height:16px;" />
+                Emitido a partir de 2027 (perde a isenção — IR de 5% fixo)
+                <button type="button" class="hg-info-btn" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>
+              </label>
+            </div>
+
             <div class="calc-campo" id="calcCampoTaxaWrap">
               <label id="calcLabelTaxa" for="calcTaxa">% do CDI</label>
               <div id="calcModoSelicWrap" hidden style="margin:4px 0 8px;">
@@ -7044,6 +7052,11 @@
                   <option value="ipca">IPCA+ (a.a.)</option>
                 </select>
               </div>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:400; font-size:0.82rem; margin-top:6px;">
+                <input type="checkbox" id="calcLciNovoRegime" style="width:16px; height:16px;" />
+                Emitida a partir de 2027 (perde a isenção — IR de 5% fixo)
+                <button type="button" class="hg-info-btn" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>
+              </label>
             </div>
 
             <div class="calc-campo calc-campo-combo">
@@ -7096,7 +7109,7 @@
               </div>
               <div class="calc-educativo-item">
                 <strong>LCI/LCA (Letra de Crédito Imobiliário/do Agronegócio)</strong>
-                <p>Parecidas com o CDB, mas o dinheiro capta recursos especificamente pros setores imobiliário (LCI) ou agropecuário (LCA). A grande vantagem: são <strong>isentas de Imposto de Renda</strong> pra pessoa física — por isso costumam pagar uma taxa nominal um pouco menor que o CDB e ainda assim renderem mais líquido.</p>
+                <p>Parecidas com o CDB, mas o dinheiro capta recursos especificamente pros setores imobiliário (LCI) ou agropecuário (LCA). Até 31/12/2026, são <strong>isentas de Imposto de Renda</strong> pra pessoa física — por isso costumam pagar uma taxa nominal um pouco menor que o CDB e ainda assim renderem mais líquido. A <strong>Lei 15.588/2026</strong> acaba com essa isenção nos papéis emitidos a partir de 2027: esses passam a ter <strong>5% de IR fixo</strong> sobre o rendimento, retido na fonte, qualquer que seja o prazo. Papéis emitidos e integralizados até 2026 continuam isentos, mesmo revendidos depois. Marque o campo "Emitida a partir de 2027" nesta calculadora pra simular o novo regime.</p>
               </div>
               <div class="calc-educativo-item">
                 <strong>Tesouro Direto</strong>
@@ -7104,7 +7117,7 @@
               </div>
               <div class="calc-educativo-item">
                 <strong>LC, LH, CRI, CRA e LCD</strong>
-                <p>"Primos" do CDB e da LCI/LCA, com a mesma lógica de indexador (CDI, prefixado ou IPCA+): a <strong>LC (Letra de Câmbio)</strong> é tributada exatamente como o CDB (tabela regressiva de IR); já a <strong>LH (Letra Hipotecária)</strong>, o <strong>CRI</strong> (recebíveis imobiliários), o <strong>CRA</strong> (recebíveis do agronegócio) e a <strong>LCD (Letra de Crédito do Desenvolvimento)</strong> são isentos de IR pra pessoa física, igual a LCI/LCA. CRI e CRA não têm a garantia do FGC (diferente de LC/LH, que têm).</p>
+                <p>"Primos" do CDB e da LCI/LCA, com a mesma lógica de indexador (CDI, prefixado ou IPCA+): a <strong>LC (Letra de Câmbio)</strong> é tributada exatamente como o CDB (tabela regressiva de IR); a <strong>LH (Letra Hipotecária)</strong> e a <strong>LCD (Letra de Crédito do Desenvolvimento)</strong> continuam isentas de IR pra pessoa física, sem mudança da Lei 15.588/2026. Já o <strong>CRI</strong> (recebíveis imobiliários) e o <strong>CRA</strong> (recebíveis do agronegócio) seguem a mesma regra nova da LCI/LCA: isentos se emitidos e integralizados até 2026, 5% de IR fixo se emitidos a partir de 2027. CRI e CRA não têm a garantia do FGC (diferente de LC/LH, que têm).</p>
               </div>
               <p class="calc-ajuda" style="margin:10px 0 0;">
                 Os três contam com a proteção do <strong>FGC (Fundo Garantidor de Créditos)</strong> — exceto o Tesouro Direto, que não precisa dessa garantia por já ser dívida do próprio governo federal — cobrindo até R$ 250 mil por CPF e por instituição financeira, em caso de o banco emissor quebrar.
@@ -29654,6 +29667,9 @@
         'tj-cdb-mais-que': 'A taxa mínima que um CDB de prazo parecido precisa pagar pra empatar com este título público — abaixo disso, está cobrando o risco de crédito de uma empresa/banco sem remunerar por isso.',
         'tj-lci-cri-cra-mais-que': 'A taxa mínima que um título isento de Imposto de Renda (LCI, LCA, CRI ou CRA) de prazo parecido precisa pagar — já descontando o imposto que o título público paga e que esses isentos não pagam.',
 
+        // --- Lei 15.588/2026 (fim da isenção de LCI/LCA/CRI/CRA/LIG) ---
+        'lei-15588-novo-regime': 'A Lei 15.588/2026 (sancionada em 15/12/2026) acaba com a isenção de Imposto de Renda de LCI, LCA, CRI, CRA e LIG para pessoa física — mas só nos papéis EMITIDOS a partir de 1º/1/2027.\n\nEsses passam a ter 5% de IR fixo sobre o rendimento, retido na fonte, qualquer que seja o prazo (ao contrário do CDB, não há tabela regressiva).\n\nPapéis emitidos e integralizados até 31/12/2026 continuam isentos, mesmo revendidos depois no mercado secundário — a isenção acompanha o título, não a data da operação. Por isso marque esta opção só se a oferta que você está avaliando for, de fato, de um papel novo (emitido em 2027 ou depois).',
+
         // --- PGBL x VGBL ---
         'pgbl-vgbl-pgbl': 'Plano de previdência privada em que as contribuições podem ser deduzidas da base de cálculo do IR, até 12% da sua renda bruta tributável anual — mas só pra quem faz a declaração COMPLETA e contribui para o INSS ou um regime próprio (RPPS).\n\nEm troca dessa vantagem na contribuição, no resgate o IR incide sobre o valor TOTAL retirado (aportes + rendimento), não só sobre o lucro.',
         'pgbl-teto-aporte': 'Renda bruta tributável aqui é a soma de salários, pró-labore e aluguéis recebidos no ano — NÃO entram 13º salário, férias nem PLR (que têm tributação exclusiva, separada da declaração anual).\n\nO limite de 12% é sobre essa renda do ANO em que você aporta, não do ano do resgate. E o aporte só conta pra dedução se cair dentro do mesmo ano-calendário — quem deposita em janeiro do ano seguinte está contribuindo pra abater no IR do ano seguinte, não no atual.',
@@ -34098,6 +34114,26 @@
         return taxaInformada;
       }
 
+      // Lei 15.588/2026: LCI, LCA, CRI e CRA deixam de ser isentas de IR
+      // pra pessoa física nas emissões a partir de 2027 — 5% retido na
+      // fonte, alíquota única, independente do prazo (ao contrário da
+      // tabela regressiva do CDB). Papéis emitidos e integralizados até
+      // 31/12/2026 continuam isentos, mesmo revendidos depois no
+      // secundário — a isenção acompanha o TÍTULO, não a data da venda.
+      // Por isso é um checkbox por produto (o usuário sabe se a oferta
+      // concreta na mão dele é de antes ou depois do corte), não uma
+      // mudança automática de regra. aliquotaFixa reaproveita o mesmo
+      // mecanismo já usado pelo ETF de renda fixa (Lei 13.043/2014) em
+      // simularProduto(): uma alíquota que NÃO depende do prazo que o
+      // investidor fica com o papel.
+      const ALIQUOTA_ISENTOS_LEI_15588 = 0.05;
+      function lciEmNovoRegime() {
+        return !!document.getElementById('calcLciNovoRegime')?.checked;
+      }
+      function genericoEmNovoRegime() {
+        return !!document.getElementById('calcGenericoNovoRegime')?.checked;
+      }
+
       // Definição dos produtos comparáveis, cada um com sua regra de taxa
       // padrão (usada na tabela de comparação) e se é tributado/tem custódia.
       // Tesouro Selic/Prefixado/IPCA+: usa o título REAL de vencimento
@@ -34173,7 +34209,9 @@
 
         return [
           { id: 'cdb', nome: 'CDB', tributado: true, custodia: false, taxaAnual: taxaEfetivaPorIndexador(cdbTaxaInformada, cdbIndexador) },
-          { id: 'lci', nome: 'LCI/LCA', tributado: false, custodia: false, taxaAnual: taxaEfetivaPorIndexador(lciTaxaInformada, lciIndexador) },
+          { id: 'lci', nome: 'LCI/LCA', tributado: lciEmNovoRegime(), custodia: false,
+            aliquotaFixa: lciEmNovoRegime() ? ALIQUOTA_ISENTOS_LEI_15588 : undefined, novoRegime2027: lciEmNovoRegime(),
+            taxaAnual: taxaEfetivaPorIndexador(lciTaxaInformada, lciIndexador) },
           { id: 'tesouro_selic', nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true, taxaAnual: tSelic.taxaAnual, rotuloTaxa: tSelic.rotuloTaxa },
           { id: 'tesouro_pre', nome: 'Tesouro Prefixado', tributado: true, custodia: true, taxaAnual: tPre.taxaAnual, rotuloTaxa: tPre.rotuloTaxa },
           { id: 'tesouro_ipca', nome: 'Tesouro IPCA+', tributado: true, custodia: true, taxaAnual: tIpca.taxaAnual, rotuloTaxa: tIpca.rotuloTaxa },
@@ -34287,7 +34325,7 @@
       // (não só o total final) — usada na aba "Mês a mês". O loop é
       // idêntico de propósito: a última linha precisa bater exatamente com
       // o resultado final que simularProduto() calcularia pro mesmo prazo.
-      function simularProdutoMesAMes({ taxaAnualPct, tributado, custodia, ehSelic }, valorInicial, aporteMensal, prazoMeses) {
+      function simularProdutoMesAMes({ taxaAnualPct, tributado, custodia, ehSelic, aliquotaFixa }, valorInicial, aporteMensal, prazoMeses) {
         const taxaMensal = Math.pow(1 + taxaAnualPct / 100, 1 / 12) - 1;
         let saldo = valorInicial;
         const linhas = [];
@@ -34306,7 +34344,7 @@
           }
 
           const dias = Math.round(mes * 30.44);
-          const aliquota = tributado ? aliquotaIR(dias) : 0;
+          const aliquota = tributado ? (typeof aliquotaFixa === 'number' ? aliquotaFixa : aliquotaIR(dias)) : 0;
           const ir = tributado && rendimentoBruto > 0 ? rendimentoBruto * aliquota : 0;
           const rendimentoLiquido = rendimentoBruto - ir;
           const valorLiquido = totalInvestido + rendimentoLiquido;
@@ -34323,7 +34361,7 @@
       // tempo desde a aplicação, cupons mais distantes no tempo pagam
       // menos imposto — por isso o valor líquido mensal pode aumentar ao
       // longo do prazo mesmo com taxa bruta constante (faixas abaixo).
-      function simularRendaMensal({ taxaAnualPct, tributado, custodia, ehSelic }, valorInicial, prazoMeses) {
+      function simularRendaMensal({ taxaAnualPct, tributado, custodia, ehSelic, aliquotaFixa }, valorInicial, prazoMeses) {
         const taxaMensal = Math.pow(1 + taxaAnualPct / 100, 1 / 12) - 1;
         // Nesse modo o principal não muda mês a mês (os juros caem como
         // renda, não se reinvestem) — então a isenção do Tesouro Selic
@@ -34337,7 +34375,7 @@
         const faixas = [];
         for (let m = 1; m <= prazoMeses; m++) {
           const dias = Math.round(m * 30.44);
-          const aliq = tributado ? aliquotaIR(dias) : 0;
+          const aliq = tributado ? (typeof aliquotaFixa === 'number' ? aliquotaFixa : aliquotaIR(dias)) : 0;
           const ir = tributado && jurosAposCustodia > 0 ? jurosAposCustodia * aliq : 0;
           const jurosLiquido = jurosAposCustodia - ir;
 
@@ -34417,6 +34455,12 @@
         const ehGenerico = Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo);
         const campoTaxaWrap = document.getElementById('calcCampoTaxaWrap');
 
+        // Lei 15.588/2026: só CRI e CRA (dentro do grupo genérico) viraram
+        // condicionais — LC é sempre tributado (tabela regressiva), LH e
+        // LCD continuam sempre isentos, sem mudança da lei nova.
+        const campoNovoRegimeGenericoWrap = document.getElementById('calcCampoNovoRegimeGenericoWrap');
+        if (campoNovoRegimeGenericoWrap) campoNovoRegimeGenericoWrap.hidden = tipo !== 'cri' && tipo !== 'cra';
+
         // CDB e LCI/LCA agora usam só os campos dedicados (sempre
         // visíveis, mais abaixo) — tanto pro resultado principal quanto
         // pra tabela de comparação, pra nunca haver dois números
@@ -34493,13 +34537,21 @@
       }
 
       function infoTipo(tipo) {
+        const lciNovo = lciEmNovoRegime();
+        const genericoNovo = genericoEmNovoRegime();
         return {
           cdb: { nome: 'CDB', tributado: true, custodia: false },
-          lci: { nome: 'LCI/LCA', tributado: false, custodia: false },
+          lci: lciNovo
+            ? { nome: 'LCI/LCA', tributado: true, custodia: false, aliquotaFixa: ALIQUOTA_ISENTOS_LEI_15588, novoRegime2027: true }
+            : { nome: 'LCI/LCA', tributado: false, custodia: false },
           lc: { nome: 'LC', tributado: true, custodia: false },
           lh: { nome: 'LH', tributado: false, custodia: false },
-          cri: { nome: 'CRI', tributado: false, custodia: false },
-          cra: { nome: 'CRA', tributado: false, custodia: false },
+          cri: genericoNovo
+            ? { nome: 'CRI', tributado: true, custodia: false, aliquotaFixa: ALIQUOTA_ISENTOS_LEI_15588, novoRegime2027: true }
+            : { nome: 'CRI', tributado: false, custodia: false },
+          cra: genericoNovo
+            ? { nome: 'CRA', tributado: true, custodia: false, aliquotaFixa: ALIQUOTA_ISENTOS_LEI_15588, novoRegime2027: true }
+            : { nome: 'CRA', tributado: false, custodia: false },
           lcd: { nome: 'LCD', tributado: false, custodia: false },
           tesouro_selic: { nome: 'Tesouro Selic', tributado: true, custodia: true, ehSelic: true },
           tesouro_pre: { nome: 'Tesouro Prefixado', tributado: true, custodia: true },
@@ -34602,7 +34654,7 @@
         const taxaAnual = obterTaxaAnualEfetiva();
 
         const r = simularRendaMensal(
-          { taxaAnualPct: taxaAnual, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ehSelic: tipoInfo.ehSelic },
+          { taxaAnualPct: taxaAnual, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ehSelic: tipoInfo.ehSelic, aliquotaFixa: tipoInfo.aliquotaFixa },
           valorInicial, prazoMeses
         );
 
@@ -34610,7 +34662,7 @@
           ? `<div class="calc-resultado-linha"><span>Taxa de custódia B3 (${tipoInfo.ehSelic ? 'isenta até R$ 10.000; 0,20% a.a. sobre o excedente' : 'aprox. 0,20% a.a.'}, total no período)</span><strong>- ${hgFormatMoeda(r.totalCustodia)}</strong></div>`
           : '';
         const irTexto = tipoInfo.tributado
-          ? `<div class="calc-resultado-linha"><span>IR total sobre os cupons (regressivo, por faixa)</span><strong>- ${hgFormatMoeda(r.totalIR)}</strong></div>`
+          ? `<div class="calc-resultado-linha"><span>IR total sobre os cupons (${typeof tipoInfo.aliquotaFixa === 'number' ? hgFormatNumero(tipoInfo.aliquotaFixa * 100) + '% fixo' : 'regressivo, por faixa'})</span><strong>- ${hgFormatMoeda(r.totalIR)}</strong></div>`
           : `<div class="calc-resultado-linha"><span>Imposto de Renda</span><strong>Isento</strong></div>`;
 
         const linhasFaixas = r.faixas.map(f => {
@@ -34645,7 +34697,8 @@
           <p class="calc-ajuda" style="margin-top:10px;">
             Simulação aproximada: título com pagamento mensal dos juros, sem reinvestir — o capital informado fica
             parado e só retorna no vencimento. Taxa anual efetiva de ${hgFormatNumero(taxaAnual)}% a.a.
-            ${tipoInfo.tributado ? 'O valor líquido mensal pode crescer ao longo do prazo porque o IR regressivo cai conforme passa o tempo desde a aplicação.' : ''}
+            ${tipoInfo.tributado && typeof tipoInfo.aliquotaFixa !== 'number' ? 'O valor líquido mensal pode crescer ao longo do prazo porque o IR regressivo cai conforme passa o tempo desde a aplicação.' : ''}
+            ${tipoInfo.novoRegime2027 ? ' IR de 5% fixo (Lei 15.588/2026), igual em todos os meses, independente do prazo.' : ''}
             A tabela comparativa entre produtos e as leituras de equivalência/inflação consideram reinvestimento
             dos juros, então não se aplicam nesse modo. Não substitui o cálculo oficial da sua corretora/banco.
           </p>`;
@@ -34694,7 +34747,7 @@
               : `${hgFormatNumero(parseFloat(inTaxa.value) || 0)}% da Selic`)
           : null;
         const resultadoPrincipal = simularProduto(
-          { taxaAnualPct: taxaAnual, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ehSelic: tipoInfo.ehSelic },
+          { taxaAnualPct: taxaAnual, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ehSelic: tipoInfo.ehSelic, aliquotaFixa: tipoInfo.aliquotaFixa },
           valorInicial, aporteMensal, prazoMeses
         );
 
@@ -34725,7 +34778,7 @@
         // comparação, mesmo sendo o produto calculado no card principal.
         const ehTipoGenerico = Object.prototype.hasOwnProperty.call(NOME_TIPO_GENERICO, tipo);
         if (ehTipoGenerico) {
-          produtosBase.push({ id: tipo, nome: tipoInfo.nome, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, ...resultadoPrincipal });
+          produtosBase.push({ id: tipo, nome: tipoInfo.nome, tributado: tipoInfo.tributado, custodia: tipoInfo.custodia, aliquotaFixa: tipoInfo.aliquotaFixa, novoRegime2027: tipoInfo.novoRegime2027, ...resultadoPrincipal });
         }
         const produtos = produtosBase.sort((a, b) => b.valorLiquido - a.valorLiquido);
 
@@ -34741,8 +34794,9 @@
         // resultado final que a aba "Resultado" já mostra.
         const cdbTaxaEfetivaMes = taxaEfetivaPorIndexador(cdbTaxaTela, cdbIndexadorTela);
         const lciTaxaEfetivaMes = taxaEfetivaPorIndexador(lciTaxaTela, lciIndexadorTela);
+        const lciNovoRegime = lciEmNovoRegime();
         const linhasCdbMes = simularProdutoMesAMes({ taxaAnualPct: cdbTaxaEfetivaMes, tributado: true, custodia: false }, valorInicial, aporteMensal, prazoMeses);
-        const linhasLciMes = simularProdutoMesAMes({ taxaAnualPct: lciTaxaEfetivaMes, tributado: false, custodia: false }, valorInicial, aporteMensal, prazoMeses);
+        const linhasLciMes = simularProdutoMesAMes({ taxaAnualPct: lciTaxaEfetivaMes, tributado: lciNovoRegime, custodia: false, aliquotaFixa: lciNovoRegime ? ALIQUOTA_ISENTOS_LEI_15588 : undefined }, valorInicial, aporteMensal, prazoMeses);
         const linhasMesAMesHtml = linhasCdbMes.map((lc, i) => `
           <tr>
             <td>${lc.mes}</td>
@@ -34766,7 +34820,8 @@
             : typeof p.taxaAdmPct === 'number' ? `Selic líquida de ${hgFormatNumero(p.taxaAdmPct)}% a.a. de administração`
             : (ehTipoGenerico && p.id === tipo) ? rotuloTaxaIndexador(parseFloat(inTaxa.value) || 0, selIndexador.value)
             : null;
-          const rotuloIR = typeof p.aliquotaFixa === 'number' ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (tabela própria de ETF de renda fixa)`
+          const rotuloIR = p.novoRegime2027 ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (Lei 15.588/2026 — emitido a partir de 2027)`
+            : typeof p.aliquotaFixa === 'number' ? `Tributado ${hgFormatNumero(p.aliquotaFixa * 100)}% fixo (tabela própria de ETF de renda fixa)`
             : p.tributado ? 'Tributado 22,5% a 15%, regressivo' : 'Isento de IR';
           const rotulo = [rotuloBase, rotuloIR].filter(Boolean).join(' · ');
           return `
@@ -34800,6 +34855,7 @@
           if (pctEquivalente) {
             const aliq = aliquotaIR(Math.round(prazoMeses * 30.44)) * 100;
             equivalenciaPdf = { lci: lciTaxaTela, cdbEquivalente: pctEquivalente, aliquota: aliq,
+                                novoRegime2027: lciNovoRegime,
                                 cdbInformado: (cdbTaxaTela > 0 && cdbIndexadorTela === 'cdi') ? cdbTaxaTela : null };
             const comparacao = (cdbTaxaTela > 0 && cdbIndexadorTela === 'cdi')
               ? (cdbTaxaTela >= pctEquivalente
@@ -34810,7 +34866,7 @@
               <div class="calc-leitura">
                 <div class="calc-leitura-titulo">Quanto a LCI vale em CDB</div>
                 <div class="calc-leitura-frase">
-                  Uma LCI de <strong>${hgFormatNumero(lciTaxaTela)}% do CDI</strong> (isenta de IR) rende o mesmo, no líquido,
+                  Uma LCI de <strong>${hgFormatNumero(lciTaxaTela)}% do CDI</strong> ${lciNovoRegime ? `(tributada a ${hgFormatNumero(ALIQUOTA_ISENTOS_LEI_15588 * 100)}% fixo — Lei 15.588/2026)` : '(isenta de IR)'} rende o mesmo, no líquido,
                   que um CDB de <strong class="calc-leitura-destaque">${hgFormatNumero(pctEquivalente)}% do CDI</strong> neste prazo.
                 </div>
                 ${comparacao}
@@ -34824,23 +34880,27 @@
 
         // ---- Tabela de referência: equivalência LCI x CDB nas 4 faixas
         // do IR de uma vez só — complementa a leitura acima, que vale só
-        // pro prazo exato digitado. Gross-up simples (taxa isenta ÷
-        // (1 − alíquota), igual o glossário "Gross Up" já explica), sem
-        // simular aportes mensais — é uma referência rápida de FORMATO
-        // da curva, não uma repetição mais precisa da leitura acima.
+        // pro prazo exato digitado. Gross-up simples (taxa líquida da LCI
+        // ÷ (1 − alíquota do CDB), igual o glossário "Gross Up" já
+        // explica), sem simular aportes mensais — é uma referência rápida
+        // de FORMATO da curva, não uma repetição mais precisa da leitura
+        // acima. Quando a LCI está no regime novo (Lei 15.588/2026), a
+        // taxa líquida já desconta o IR fixo de 5% antes do gross-up —
+        // deixou de ser isenta, mas a conta continua válida.
         let tabelaEquivalenciaFaixas = '';
         if (produtoLci && lciTaxaTela > 0 && lciIndexadorTela === 'cdi') {
+          const lciTaxaLiquidaPct = lciNovoRegime ? lciTaxaTela * (1 - ALIQUOTA_ISENTOS_LEI_15588) : lciTaxaTela;
           const linhasFaixasIR = faixasIR.map(f => `
             <tr>
               <td>${f.rotulo}</td>
               <td>${hgFormatNumero(f.aliquota * 100)}%</td>
-              <td>${hgFormatNumero(lciTaxaTela / (1 - f.aliquota))}% do CDI</td>
+              <td>${hgFormatNumero(lciTaxaLiquidaPct / (1 - f.aliquota))}% do CDI</td>
             </tr>`).join('');
           tabelaEquivalenciaFaixas = `
             <div class="calc-leitura">
               <div class="calc-leitura-titulo">Equivalência por faixa de prazo (referência rápida)</div>
               <p class="calc-ajuda" style="margin:0 0 8px;">
-                Pra uma LCI de <strong>${hgFormatNumero(lciTaxaTela)}% do CDI</strong>, o CDB precisaria pagar isto em
+                Pra uma LCI de <strong>${hgFormatNumero(lciTaxaTela)}% do CDI</strong>${lciNovoRegime ? `, já tributada a ${hgFormatNumero(ALIQUOTA_ISENTOS_LEI_15588 * 100)}% fixo (Lei 15.588/2026 — emitida a partir de 2027)` : ''}, o CDB precisaria pagar isto em
                 cada faixa de prazo pra render o mesmo líquido — conta simples de gross-up, sem considerar aportes
                 mensais (pra isso, a leitura logo acima já calcula pro prazo exato que você informou).
               </p>
@@ -35043,7 +35103,8 @@
             : ((1 + taxaLiquidaAnual / 100) / (1 + ipcaAnualPct() / 100) - 1) * 100,
           equivalencia: equivalenciaPdf,
           faixasEquivalencia: tabelaEquivalenciaFaixas ? faixasIR.map(f => ({
-            rotulo: f.rotulo, aliquota: f.aliquota * 100, cdbEquivalente: lciTaxaTela / (1 - f.aliquota),
+            rotulo: f.rotulo, aliquota: f.aliquota * 100,
+            cdbEquivalente: (lciNovoRegime ? lciTaxaTela * (1 - ALIQUOTA_ISENTOS_LEI_15588) : lciTaxaTela) / (1 - f.aliquota),
           })) : null,
           // Aba "Mês a mês" da tela — vai pro PDF também (pedido do
           // usuário: o relatório baixado não trazia essa tabela ainda).
@@ -35207,7 +35268,7 @@
         if (c.equivalencia) {
           linhasLeitura.push([
             'Quanto a LCI vale em CDB',
-            `LCI de ${hgFormatNumero(c.equivalencia.lci)}% do CDI (isenta) equivale a um CDB de ` +
+            `LCI de ${hgFormatNumero(c.equivalencia.lci)}% do CDI ${c.equivalencia.novoRegime2027 ? '(tributada a 5% fixo, Lei 15.588/2026)' : '(isenta)'} equivale a um CDB de ` +
             `${hgFormatNumero(c.equivalencia.cdbEquivalente)}% do CDI neste prazo ` +
             `(IR de ${hgFormatNumero(c.equivalencia.aliquota)}%)` +
             (c.equivalencia.cdbInformado === null ? ''
@@ -35407,7 +35468,7 @@
       hgAbrirPorLinkDeFerramenta('rendafixa', abrirModal);
       selTipo.addEventListener('change', () => { atualizarCampoTaxa(); resetarAcoes(); });
       selIndexador.addEventListener('change', () => { atualizarCampoTaxa(); resetarAcoes(); });
-      ['calcCdbTaxaCompara', 'calcCdbIndexadorCompara', 'calcLciTaxaCompara', 'calcLciIndexadorCompara', 'calcEtfTaxaAdmCompara', 'calcEtfAliquotaCompara'].forEach(id => {
+      ['calcCdbTaxaCompara', 'calcCdbIndexadorCompara', 'calcLciTaxaCompara', 'calcLciIndexadorCompara', 'calcEtfTaxaAdmCompara', 'calcEtfAliquotaCompara', 'calcLciNovoRegime', 'calcGenericoNovoRegime'].forEach(id => {
         document.getElementById(id)?.addEventListener('change', () => resetarAcoes());
       });
       btnCalcular.addEventListener('click', calcular);
