@@ -6178,7 +6178,7 @@
       <div class="deb-avisos">
         <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Não é uma oferta.</strong> É o cadastro da B3, não uma lista do que sua corretora tem disponível para comprar agora — e o investimento mínimo costuma ser alto (na casa de R$ 10 a 20 mil), o que este cadastro não informa por papel.</span></div>
         <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Remuneração é a de emissão, não de mercado.</strong> Diferente da tela de Debêntures, a B3 não publica uma taxa de CRI negociada no secundário todo dia — "Remuneração" é o que foi contratado quando o papel foi lançado. Para pós-fixado (DI/IPCA/IGP-M + spread) isso ainda vale hoje, porque só o indexador-base muda; para Prefixado não há garantia nenhuma.</span></div>
-        <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Isento de IR para pessoa física</strong>, por lei — ao contrário da debênture incentivada, essa isenção vale para qualquer CRI, sem precisar checar papel por papel. Não tem FGC: quem garante é a securitizadora e os recebíveis por trás, não um fundo garantidor.</span></div>
+        <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Isento de IR para pessoa física se emitido até 31/12/2026</strong> — ao contrário da debênture incentivada, essa isenção vale para qualquer CRI daquela data, sem precisar checar papel por papel. A partir de 1º/1/2027, a <strong>Lei 15.588/2026</strong> cobra 5% de IR fixo sobre os novos emitidos (este cadastro não informa a data de emissão de cada série, então confirme na ficha do papel na ANBIMA ou no prospecto antes de assumir isenção). Não tem FGC: quem garante é a securitizadora e os recebíveis por trás, não um fundo garantidor. <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></span></div>
       </div>
 
       <div class="deb-controles">
@@ -6271,7 +6271,7 @@
       <div class="deb-avisos">
         <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Não é uma oferta.</strong> É a taxa que a ANBIMA registra entre instituições, não uma lista do que sua corretora tem disponível para comprar agora — e o investimento mínimo costuma ser alto (na casa de R$ 10 a 20 mil).</span></div>
         <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Universo pequeno, de propósito.</strong> A ANBIMA não precifica todo CRA que existe — só os que têm negociação relevante no secundário. Esta tela mostra só esses; não é a lista completa de CRAs emitidos (que o site não tem como saber, sem um cadastro público como o da B3 para CRI).</span></div>
-        <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Isento de IR para pessoa física</strong>, por lei — mesma regra do CRI. Não tem FGC: quem garante é a securitizadora e os recebíveis por trás, não um fundo garantidor.</span></div>
+        <div class="vp-aviso"><span aria-hidden="true">•</span><span><strong>Isento de IR para pessoa física se emitido até 31/12/2026</strong> — mesma regra do CRI. A partir de 1º/1/2027, a <strong>Lei 15.588/2026</strong> cobra 5% de IR fixo sobre os novos emitidos (confirme a data de emissão na ficha do papel antes de assumir isenção). Não tem FGC: quem garante é a securitizadora e os recebíveis por trás, não um fundo garantidor. <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></span></div>
       </div>
 
       <div class="deb-controles">
@@ -9064,9 +9064,10 @@
               <label for="vpTipo">Tipo do título</label>
               <select id="vpTipo">
                 <option value="cdb">CDB / RDB / LC</option>
-                <option value="lci">LCI / LCA / LIG (isento de IR)</option>
+                <option value="lci">LCI / LCA / LIG (isento ou 5% — ver abaixo)</option>
                 <option value="deb">Debênture comum</option>
-                <option value="inc">Debênture incentivada / CRI / CRA (isento de IR)</option>
+                <option value="deb_inc">Debênture incentivada (infraestrutura, isenta de IR)</option>
+                <option value="cri_cra">CRI / CRA (isento ou 5% — ver abaixo)</option>
                 <option value="tesouro_selic">Tesouro Selic (pós-fixado)</option>
                 <option value="tesouro_pre">Tesouro Prefixado (taxa fixa ao ano)</option>
                 <option value="tesouro_ipca">Tesouro IPCA+ (taxa real + inflação)</option>
@@ -9077,6 +9078,14 @@
               <input type="text" id="vpEmissor" list="vpSugestoes" placeholder="Ex: Itaú, ABC, Bradesco..." autocomplete="off" />
               <datalist id="vpSugestoes"></datalist>
             </div>
+          </div>
+
+          <div class="calc-campo" id="vpCampoNovoRegimeWrap" hidden>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:400;">
+              <input type="checkbox" id="vpNovoRegime" style="width:16px; height:16px;" />
+              Emitido a partir de 2027 (perde a isenção — IR de 5% fixo)
+              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>
+            </label>
           </div>
 
           <div class="calc-grid-2">
@@ -19487,6 +19496,8 @@
       const inEmissor = document.getElementById('vpEmissor');
       const sugestoesEl = document.getElementById('vpSugestoes');
       const selIndexador = document.getElementById('vpIndexador');
+      const campoNovoRegimeWrap = document.getElementById('vpCampoNovoRegimeWrap');
+      const inNovoRegime = document.getElementById('vpNovoRegime');
       const inTaxa = document.getElementById('vpTaxa');
       const lblTaxa = document.getElementById('vpTaxaLabel');
       const inPrazo = document.getElementById('vpPrazo');
@@ -19522,11 +19533,20 @@
       // reaproveitar o aviso/cartão de FGC pensado pra risco de crédito
       // privado (ver render(): sem FGC aqui não é risco, é o contrário —
       // o Tesouro Nacional nem precisa do fundo garantidor).
+      // Lei 15.588/2026: LCI, LCA, LIG, CRI e CRA perdem a isenção de IR nos
+      // papéis emitidos a partir de 1º/1/2027 (5% fixo, retido na fonte,
+      // qualquer que seja o prazo — sem tabela regressiva). Papéis emitidos
+      // e integralizados até 31/12/2026 continuam isentos, mesmo revendidos
+      // depois no secundário. Debênture incentivada (Lei 12.431) NÃO muda —
+      // por isso ela saiu do grupo "inc" (que antes misturava os dois) e
+      // virou sua própria opção, sempre isenta.
+      const ALIQUOTA_FIXA_LEI_15588_VP = 5;
       const TIPOS = {
         cdb: { rotulo: 'CDB / RDB / LC', tributado: true, fgc: true },
-        lci: { rotulo: 'LCI / LCA / LIG', tributado: false, fgc: true },
+        lci: { rotulo: 'LCI / LCA / LIG', tributado: false, fgc: true, afetadoLei15588: true },
         deb: { rotulo: 'Debênture comum', tributado: true, fgc: false },
-        inc: { rotulo: 'Debênture incentivada / CRI / CRA', tributado: false, fgc: false },
+        deb_inc: { rotulo: 'Debênture incentivada (infraestrutura)', tributado: false, fgc: false },
+        cri_cra: { rotulo: 'CRI / CRA', tributado: false, fgc: false, afetadoLei15588: true },
         tesouro_selic: { rotulo: 'Tesouro Selic (pós-fixado)', tributado: true, fgc: false, tesouro: true },
         tesouro_pre: { rotulo: 'Tesouro Prefixado (taxa fixa ao ano)', tributado: true, fgc: false, tesouro: true },
         tesouro_ipca: { rotulo: 'Tesouro IPCA+ (taxa real + inflação)', tributado: true, fgc: false, tesouro: true },
@@ -19611,10 +19631,10 @@
         return ((1 + ipcaAnual() / 100) * (1 + taxa / 100) - 1) * 100;
       }
 
-      function simular(valor, taxaAnualPct, dias, tributado) {
+      function simular(valor, taxaAnualPct, dias, tributado, aliquotaFixaPct) {
         const bruto = valor * Math.pow(1 + taxaAnualPct / 100, dias / 365);
         const rendimento = bruto - valor;
-        const aliquota = tributado ? aliquotaIrRegressiva(dias) : 0;
+        const aliquota = tributado ? (typeof aliquotaFixaPct === 'number' ? aliquotaFixaPct : aliquotaIrRegressiva(dias)) : 0;
         const ir = rendimento * aliquota / 100;
         const liquido = bruto - ir;
         const rentLiquidaAnual = (Math.pow(liquido / valor, 365 / dias) - 1) * 100;
@@ -19673,7 +19693,15 @@
       const pct = (v) => hgFormatNumero(v) + '%';
 
       function analisar() {
-        const tipo = TIPOS[selTipo.value];
+        const tipoBase = TIPOS[selTipo.value];
+        // Lei 15.588/2026: só pra LCI/LCA/LIG e CRI/CRA, só quando o
+        // checkbox está marcado — o usuário sabe se o papel que tem na mão
+        // é de antes ou depois do corte (não dá pra inferir isso de nenhum
+        // outro campo desta tela).
+        const novoRegime = !!tipoBase.afetadoLei15588 && !!inNovoRegime?.checked;
+        const tipo = novoRegime
+          ? { ...tipoBase, tributado: true, novoRegime2027: true, rotulo: tipoBase.rotulo + ' · 5% IR fixo (Lei 15.588/2026)' }
+          : tipoBase;
         const indexador = selIndexador.value;
         const taxa = parseFloat(inTaxa.value);
         const prazoNum = parseInt(inPrazo.value, 10);
@@ -19688,7 +19716,7 @@
         const dias = Math.round(meses * 30.44);
 
         const taxaOferta = taxaAnualDe(indexador, taxa);
-        const oferta = simular(valor, taxaOferta, dias, tipo.tributado);
+        const oferta = simular(valor, taxaOferta, dias, tipo.tributado, novoRegime ? ALIQUOTA_FIXA_LEI_15588_VP : undefined);
 
         const titulo = escolherTesouro(indexador, dias);
         let referencia = null;
@@ -19868,6 +19896,9 @@
         // dos 30 dias corridos ainda pega imposto.
         if (meses <= 1) {
           avisos.push('Em aplicações de cerca de um mês, resgatar antes de 30 dias corridos ainda paga IOF, que come parte do rendimento e não entra nesta conta.');
+        }
+        if (tipo.novoRegime2027) {
+          avisos.push('Esta conta já aplica o IR fixo de 5% da Lei 15.588/2026, que vale só para papéis emitidos a partir de 1º/1/2027. Se o seu for de antes disso, desmarque "Emitido a partir de 2027" — ele continua isento, mesmo comprado agora no mercado secundário.');
         }
         if (selLiquidez.value === 'diaria') {
           avisos.push('A conta assume que você fica até o vencimento. Com liquidez diária, resgatar antes cai numa alíquota de IR maior — e no Tesouro ainda muda o preço pela marcação a mercado.');
@@ -20228,6 +20259,7 @@
           atualizarRotuloTaxa();
           inTaxa.value = valorPadraoParaIndexador(indexadorFixo);
         }
+        if (campoNovoRegimeWrap) campoNovoRegimeWrap.hidden = !TIPOS[selTipo.value]?.afetadoLei15588;
       });
 
       btnAbrir.addEventListener('click', () => { fecharMenusNav(); abrirModal(); });
@@ -24707,7 +24739,9 @@
             <div class="tj-bloco-sub">
               Abaixo desses números, o título privado rende menos que o Tesouro Selic e ainda carrega risco de
               crédito. O CDI de hoje é ${pct(cdi)} ao ano. Repare que o piso do LCI/LCA é bem menor: ele é
-              isento de imposto, então precisa de menos taxa bruta para entregar o mesmo dinheiro.
+              isento de imposto, então precisa de menos taxa bruta para entregar o mesmo dinheiro — isso vale
+              pro estoque emitido até 2026; a Lei 15.588/2026 cobra 5% fixo nos emitidos a partir de 2027
+              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>.
             </div>
             <div class="tj-scroll">
               <table class="tj-tabela">
@@ -24770,7 +24804,9 @@
             <div class="tj-bloco-sub">
               Um CDB prefixado de 3 anos compete com o Tesouro Prefixado de vencimento próximo, não com o CDI.
               As duas últimas colunas já descontam a custódia da B3 e, no caso do isento, o imposto que o
-              título público paga e o LCI não.
+              título público paga e o LCI não — a coluna de isento vale pro estoque emitido até 2026; a Lei
+              15.588/2026 cobra 5% fixo nos emitidos a partir de 2027
+              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>.
             </div>
             <div class="tj-scroll">
               <table class="tj-tabela">
@@ -28156,11 +28192,12 @@
         { termo: 'Renda Fixa', cat: 'rf', definicao: 'Investimentos em que a regra de remuneração é conhecida desde o começo — você sabe se vai render uma taxa fixa, o CDI ou a inflação mais um juro. "Fixa" é a REGRA, não o valor: se vender antes do vencimento, o preço oscila e pode dar prejuízo. Na prática, você empresta dinheiro (a um banco, ao governo ou a uma empresa) e recebe de volta com juros.' },
         { termo: 'CDB (Certificado de Depósito Bancário)', cat: 'rf', definicao: 'Você empresta dinheiro ao banco e ele devolve com juros. É o título de renda fixa mais comum do varejo.\n\nCoberto pelo FGC até R$ 250 mil por CPF por instituição. Paga IR pela tabela regressiva (22,5% a 15%, conforme o prazo). Costuma render mais em bancos médios e pequenos — que é onde vale olhar o Índice de Basileia antes.' },
         { termo: 'RDB (Recibo de Depósito Bancário)', cat: 'rf', definicao: 'Primo do CDB: mesma lógica de emprestar ao banco, mesma cobertura do FGC, mesma tributação. A diferença é que o RDB NÃO pode ser transferido nem negociado — em geral você fica com ele até o vencimento, sem resgate antecipado.' },
-        { termo: 'LCI (Letra de Crédito Imobiliário)', cat: 'rf', definicao: 'Título emitido por banco, lastreado em empréstimos do setor imobiliário.\n\nIsenta de Imposto de Renda para pessoa física — por isso um LCI a 90% do CDI pode render mais, no bolso, que um CDB a 105%. Coberta pelo FGC até R$ 250 mil por CPF por instituição.\n\nPrazo mínimo de vencimento: 6 meses para as atreladas ao CDI ou prefixadas; 36 meses quando corrigidas pelo IPCA.' },
-        { termo: 'LCA (Letra de Crédito do Agronegócio)', cat: 'rf', definicao: 'Igual à LCI na mecânica e nos benefícios — isenta de IR para pessoa física e coberta pelo FGC até R$ 250 mil por CPF por instituição —, mas o lastro são operações do agronegócio.\n\nPrazo mínimo: 6 meses para CDI/prefixada; 12 meses quando corrigida pelo IPCA.' },
-        { termo: 'LC (Letra de Câmbio)', cat: 'rf', definicao: 'Apesar do nome, não tem nada a ver com moeda estrangeira. É o equivalente ao CDB, só que emitido por FINANCEIRAS em vez de bancos. Tem cobertura do FGC e segue a tabela regressiva de IR. Como as financeiras costumam ser menores, as taxas tendem a ser mais altas — e o risco de crédito também.' },
-        { termo: 'LIG (Letra Imobiliária Garantida)', cat: 'rf', definicao: 'Título imobiliário isento de IR para pessoa física, com prazo mínimo de 24 meses.\n\nAtenção à diferença que mais importa: a LIG NÃO tem FGC. No lugar da garantia do Fundo, ela é lastreada numa carteira de créditos imobiliários segregada do banco — se o emissor quebrar, essa carteira responde pelo pagamento.' },
-        { termo: 'CRA (Certificado de Recebíveis do Agronegócio)', cat: 'rf', definicao: 'Título lastreado em recebíveis do agronegócio, emitido por securitizadoras. Isento de IR para pessoa física.\n\nNÃO tem cobertura do FGC — quem paga é a empresa devedora lá na ponta. Por isso exige olhar quem é o devedor e qual a garantia, não só a taxa.' },
+        { termo: 'LCI (Letra de Crédito Imobiliário)', cat: 'rf', definicao: 'Título emitido por banco, lastreado em empréstimos do setor imobiliário.\n\nIsenta de Imposto de Renda para pessoa física se emitida e integralizada até 31/12/2026 — por isso um LCI a 90% do CDI pode render mais, no bolso, que um CDB a 105%. A partir de 1º/1/2027, a Lei 15.588/2026 acaba com essa isenção: papéis emitidos a partir dessa data têm 5% de IR fixo (veja "O que mudou com a Lei 15.588/2026?"). Coberta pelo FGC até R$ 250 mil por CPF por instituição.\n\nPrazo mínimo de vencimento: 6 meses para as atreladas ao CDI ou prefixadas; 36 meses quando corrigidas pelo IPCA.' },
+        { termo: 'LCA (Letra de Crédito do Agronegócio)', cat: 'rf', definicao: 'Igual à LCI na mecânica e nos benefícios — isenta de IR para pessoa física se emitida até 31/12/2026 (a partir de 2027, 5% fixo pela Lei 15.588/2026 — veja "O que mudou com a Lei 15.588/2026?") e coberta pelo FGC até R$ 250 mil por CPF por instituição —, mas o lastro são operações do agronegócio.\n\nPrazo mínimo: 6 meses para CDI/prefixada; 12 meses quando corrigida pelo IPCA.' },
+        { termo: 'LC (Letra de Câmbio)', cat: 'rf', definicao: 'Apesar do nome, não tem nada a ver com moeda estrangeira. É o equivalente ao CDB, só que emitido por FINANCEIRAS em vez de bancos. Tem cobertura do FGC e segue a tabela regressiva de IR — sem mudança da Lei 15.588/2026, que não afeta a LC. Como as financeiras costumam ser menores, as taxas tendem a ser mais altas — e o risco de crédito também.' },
+        { termo: 'LIG (Letra Imobiliária Garantida)', cat: 'rf', definicao: 'Título imobiliário isento de IR para pessoa física se emitido até 31/12/2026, com prazo mínimo de 24 meses. A partir de 1º/1/2027, a Lei 15.588/2026 acaba com essa isenção: papéis emitidos a partir dessa data têm 5% de IR fixo (veja "O que mudou com a Lei 15.588/2026?").\n\nAtenção à diferença que mais importa: a LIG NÃO tem FGC. No lugar da garantia do Fundo, ela é lastreada numa carteira de créditos imobiliários segregada do banco — se o emissor quebrar, essa carteira responde pelo pagamento.' },
+        { termo: 'CRA (Certificado de Recebíveis do Agronegócio)', cat: 'rf', definicao: 'Título lastreado em recebíveis do agronegócio, emitido por securitizadoras. Isento de IR para pessoa física se emitido e integralizado até 31/12/2026 — a partir de 1º/1/2027, a Lei 15.588/2026 cobra 5% de IR fixo (veja "O que mudou com a Lei 15.588/2026?").\n\nNÃO tem cobertura do FGC — quem paga é a empresa devedora lá na ponta. Por isso exige olhar quem é o devedor e qual a garantia, não só a taxa.' },
+        { termo: 'O que mudou com a Lei 15.588/2026?', cat: 'rf', definicao: 'A Lei 15.588/2026 (sancionada em 15/12/2026) acaba com a isenção de Imposto de Renda de LCI, LCA, CRI, CRA e LIG para pessoa física — mas só nos papéis EMITIDOS a partir de 1º/1/2027.\n\nEsses passam a ter 5% de IR fixo sobre o rendimento, retido na fonte, qualquer que seja o prazo (ao contrário do CDB, não há tabela regressiva).\n\nPapéis emitidos e integralizados até 31/12/2026 continuam isentos, mesmo revendidos depois no mercado secundário — a isenção acompanha o título, não a data da operação.\n\nNão muda para: Letra Hipotecária (LH), CDCA, CDA, WA, CPR, LCD e debêntures incentivadas (Lei 12.431) — todos continuam isentos. Também não muda para CDB, LC, debêntures comuns e títulos públicos, que já eram tributados pela tabela regressiva.' },
         { termo: 'Lastro Corporativo', cat: 'rf', definicao: 'Quando um CRI ou CRA é garantido pela dívida de UM devedor específico (ou grupo econômico), em vez de uma carteira pulverizada com centenas de créditos pequenos.\n\nConcentra o risco nesse nome só — se ele não pagar, não tem diversificação pra diluir o prejuízo —, mas em compensação costuma ser mais fácil de analisar: dá pra estudar o balanço daquela empresa, igual numa debênture.' },
         { termo: 'Cessão Fiduciária da Carteira de Recebíveis', cat: 'rf', definicao: 'A incorporadora (ou outro originador) transfere a TITULARIDADE dos créditos — por exemplo, as parcelas que compradores de imóveis ainda devem — pra securitizadora, em caráter fiduciário.\n\nOs recebíveis saem do patrimônio de quem originou a dívida e passam a ser controlados por um banco custodiante, só pra garantir que o dinheiro dos pagamentos chegue até quem investiu no CRI.' },
         { termo: 'Alienação Fiduciária das Cotas da SPE', cat: 'rf', definicao: 'Garantia em que as cotas da SPE (Sociedade de Propósito Específico — normalmente dona do imóvel ou do projeto) ficam penhoradas em favor da securitizadora.\n\nSe o devedor não pagar, a securitizadora pode assumir o controle da própria SPE — e, por tabela, do ativo que ela possui — sem precisar de uma execução judicial demorada contra o imóvel diretamente.' },
@@ -28173,7 +28210,7 @@
         { termo: 'Cotas Subordinadas', cat: 'rf', definicao: 'A última classe a receber numa operação com cotas em camadas — só é paga depois que Sênior e Mezanino (se houver) já receberam o que tinham direito naquele período.\n\nAbsorve o primeiro impacto de qualquer inadimplência na carteira, funcionando como "colchão" pras outras classes. Em troca do risco maior, costuma ficar com o estruturador/originador da operação, não com o investidor de varejo.' },
         { termo: 'LTV (Loan to Value)', cat: 'rf', definicao: 'Mede o quanto da garantia de um CRI já está "comprometido" pela dívida: saldo devedor da operação dividido pelo valor do imóvel (ou outra garantia) que lastreia ela.\n\nLTV de 60% significa que, se a garantia fosse vendida hoje, sobraria uma margem de 40% acima do que ainda falta pagar. Quanto MENOR o LTV, mais colchão de segurança o investidor tem se o devedor não pagar e a garantia precisar ser executada.' },
         { termo: 'PMT (Payment)', cat: 'rf', definicao: 'O valor de cada parcela periódica que você recebe num título que paga juros (ou juros + amortização) ao longo do tempo, em vez de tudo de uma vez no vencimento — como o cupom semestral de uma NTN-B ou de um CRI/CRA.\n\nNo Simulador de Cupom (dentro de CRA, no site), é exatamente isso que a conta calcula: quanto cai na sua conta no próximo pagamento, a partir do saldo e da taxa do seu extrato.' },
-        { termo: 'Gross Up', cat: 'rf', definicao: 'Cálculo pra comparar investimentos com tributação diferente em pé de igualdade: converte a taxa de um título ISENTO de IR (LCI, LCA, CRI, CRA, LIG) numa taxa "equivalente" de um título TRIBUTADO (CDB, Tesouro), ajustando pela diferença de imposto.\n\nFórmula: taxa equivalente = taxa isenta ÷ (1 − alíquota do IR). Uma LCI de 10% ao ano, contra a alíquota de 15% (prazo acima de 720 dias), equivale a um CDB de 10% ÷ 0,85 ≈ 11,76% ao ano — é esse o número que compara de verdade os dois.' },
+        { termo: 'Gross Up', cat: 'rf', definicao: 'Cálculo pra comparar investimentos com tributação diferente em pé de igualdade: converte a taxa de um título ISENTO de IR (LCI, LCA, CRI, CRA, LIG — desde que emitidos até 31/12/2026; veja "O que mudou com a Lei 15.588/2026?") numa taxa "equivalente" de um título TRIBUTADO (CDB, Tesouro), ajustando pela diferença de imposto.\n\nFórmula: taxa equivalente = taxa isenta ÷ (1 − alíquota do IR). Uma LCI de 10% ao ano, contra a alíquota de 15% (prazo acima de 720 dias), equivale a um CDB de 10% ÷ 0,85 ≈ 11,76% ao ano — é esse o número que compara de verdade os dois.' },
         { termo: 'Debênture', cat: 'rf', definicao: 'Dívida emitida por uma empresa não financeira para financiar suas operações. Você vira credor da empresa.\n\nSem FGC: a garantia é a saúde da empresa emissora. Paga IR pela tabela regressiva. Como o risco é maior que o de um banco grande, a taxa costuma vir acima do CDI.\n\nAs taxas negociadas no mercado secundário estão no menu Renda Fixa → Debêntures.' },
         { termo: 'Debênture Incentivada', cat: 'rf', definicao: 'Debênture emitida para financiar projetos de infraestrutura (energia, saneamento, transporte). É ISENTA de Imposto de Renda para pessoa física, por incentivo da Lei 12.431.\n\nContinua sem FGC, e costuma ter prazo longo — o que a torna sensível à marcação a mercado se você precisar vender antes.' },
         { termo: 'Tesouro Direto', cat: 'rf', definicao: 'Programa do Tesouro Nacional que vende títulos públicos a pessoas físicas pela internet, a partir de cerca de R$ 30.\n\nÉ o investimento de menor risco de crédito do país: quem deve é o governo federal. Não tem FGC porque não precisa — o FGC protege contra quebra de banco, e aqui o devedor é o Tesouro.\n\nTaxa de custódia da B3: 0,20% ao ano, com isenção para os primeiros R$ 10 mil em Tesouro Selic.' },
@@ -28192,7 +28229,7 @@
         { termo: 'Liquidez Diária', cat: 'rf', definicao: 'O título permite resgate a qualquer dia útil, com o dinheiro na conta no mesmo dia ou no dia seguinte.\n\nA liquidez tem preço: CDBs com liquidez diária costumam pagar menos que os de prazo travado. Para reserva de emergência ela é indispensável; para dinheiro que você não vai usar, abrir mão dela rende mais.' },
         { termo: 'Marcação a Mercado', cat: 'rf', definicao: 'Quanto o seu título valeria HOJE se você o vendesse antes do vencimento.\n\nSe os juros do mercado subiram desde a sua compra, títulos prefixados e IPCA+ passam a valer menos — porque existem títulos novos pagando mais. Se caíram, valem mais. Isso só afeta quem vende antes: levando até o vencimento, você recebe exatamente o contratado.' },
         { termo: 'Marcação na Curva', cat: 'rf', definicao: 'O oposto da marcação a mercado: o título é avaliado pela taxa que você contratou, subindo um pouquinho todo dia até o vencimento, sem sustos.\n\nCDBs e outros títulos bancários costumam aparecer assim no extrato — o que esconde o fato de que, se você pedir resgate antecipado, o preço praticado pode ser outro.' },
-        { termo: 'Tabela Regressiva de IR', cat: 'rf', definicao: 'O imposto sobre o lucro da renda fixa cai conforme o tempo que você deixa o dinheiro aplicado:\n\n• até 180 dias: 22,5%\n• 181 a 360 dias: 20%\n• 361 a 720 dias: 17,5%\n• acima de 720 dias: 15%\n\nVale para CDB, RDB, LC, Tesouro Direto, debêntures comuns e fundos de renda fixa. O IR incide só sobre o RENDIMENTO, nunca sobre o valor investido, e é retido automaticamente no resgate. LCI, LCA, CRI, CRA, LIG e debêntures incentivadas são isentos para pessoa física.\n\nNão confundir com a tabela regressiva de previdência privada (PGBL/VGBL), que usa outra escala (35% a 10%) e outros prazos — veja "Tabela Regressiva da Previdência Privada".' },
+        { termo: 'Tabela Regressiva de IR', cat: 'rf', definicao: 'O imposto sobre o lucro da renda fixa cai conforme o tempo que você deixa o dinheiro aplicado:\n\n• até 180 dias: 22,5%\n• 181 a 360 dias: 20%\n• 361 a 720 dias: 17,5%\n• acima de 720 dias: 15%\n\nVale para CDB, RDB, LC, Tesouro Direto, debêntures comuns e fundos de renda fixa. O IR incide só sobre o RENDIMENTO, nunca sobre o valor investido, e é retido automaticamente no resgate. Debêntures incentivadas continuam isentas para pessoa física, sem mudança. LCI, LCA, CRI, CRA e LIG são isentos só se emitidos e integralizados até 31/12/2026 — a partir de 1º/1/2027, a Lei 15.588/2026 cobra 5% de IR fixo sobre eles, numa alíquota única (não regressiva — veja "O que mudou com a Lei 15.588/2026?").\n\nNão confundir com a tabela regressiva de previdência privada (PGBL/VGBL), que usa outra escala (35% a 10%) e outros prazos — veja "Tabela Regressiva da Previdência Privada".' },
         { termo: 'Come-cotas', cat: 'rf', definicao: 'Antecipação semestral do Imposto de Renda que atinge FUNDOS de investimento — no último dia útil de maio e de novembro, a Receita recolhe o imposto devido reduzindo a quantidade de cotas.\n\nAlíquota: 15% em fundos de longo prazo, 20% nos de curto prazo; o restante é ajustado no resgate.\n\nNÃO existe em CDB, LCI, LCA nem Tesouro Direto — nesses, o imposto só é cobrado quando você resgata, o que deixa mais dinheiro rendendo pelo caminho.' },
         { termo: 'IOF (na renda fixa)', cat: 'rf', definicao: 'Imposto que morde o rendimento em resgates feitos nos primeiros 30 DIAS: começa em 96% do lucro no primeiro dia e cai até zero no trigésimo.\n\nRegra prática: não resgatar antes de um mês. Passados os 30 dias, o IOF deixa de existir e sobra só o IR.' },
         { termo: 'Taxa de Custódia', cat: 'rf', definicao: 'Tarifa cobrada pela B3 para guardar seus títulos do Tesouro Direto: 0,20% ao ano sobre o valor investido.\n\nOs primeiros R$ 10 mil aplicados em Tesouro Selic são ISENTOS. A cobrança acontece na venda, no vencimento ou no pagamento de cupom — não é debitada da sua conta.' },
@@ -28208,7 +28245,7 @@
         { termo: 'Curva de Juros (DI futuro)', cat: 'rf', definicao: 'O conjunto de taxas que o mercado projeta para cada prazo — o "preço do tempo". É negociada na B3 e é ela que define quanto um prefixado ou um IPCA+ paga hoje.\n\nQuando a curva sobe, os títulos já emitidos perdem valor de mercado; quando cai, ganham.' },
         { termo: 'Home Equity (Crédito com Garantia de Imóvel)', cat: 'geral', definicao: 'Empréstimo em que você dá um imóvel seu como garantia. Por ter garantia, os juros costumam ser bem menores que os do crédito pessoal ou do cartão, e o prazo é longo — em geral de 10 a 20 anos.\n\nO banco empresta só uma parte do valor do imóvel (é comum ficar em torno de 60%), e o dinheiro pode ser usado para qualquer fim: quitar dívidas caras, reformar, investir no negócio.\n\nO risco é sério: a garantia é feita por alienação fiduciária, então, se as parcelas deixarem de ser pagas, o banco pode retomar o imóvel pela via extrajudicial, sem processo longo na Justiça. Faz sentido para trocar dívida cara por dívida barata; não para consumo.\n\nAntes de contratar, compare o Custo Efetivo Total (CET), que soma juros, seguros, avaliação do imóvel e registro em cartório.' },
         { termo: 'Índice de Basileia', cat: 'rf', definicao: 'Mede quanto capital próprio um banco tem para absorver perdas, em relação aos riscos que assumiu. Quanto maior, mais folga.\n\nMínimo exigido no Brasil: 10,5% — 8% de Patrimônio de Referência mais 2,5% do adicional de conservação. Bancos sistêmicos precisam de mais. Os 11% que muita fonte ainda cita são da regra antiga, de 1994.\n\nÉ o indicador mais direto para comparar a solidez de quem emite o CDB que você está pensando em comprar. Veja a tabela no menu Mercado.' },
-        { termo: 'Rentabilidade Bruta e Líquida', cat: 'rf', definicao: 'Bruta é o que o título anuncia; líquida é o que sobra depois de IR, IOF e taxas — e é a única que interessa comparar.\n\nÉ por isso que um LCI a 90% do CDI pode bater um CDB a 105%: o LCI é isento de IR e o CDB, num resgate em menos de seis meses, entrega 22,5% do lucro para a Receita.' },
+        { termo: 'Rentabilidade Bruta e Líquida', cat: 'rf', definicao: 'Bruta é o que o título anuncia; líquida é o que sobra depois de IR, IOF e taxas — e é a única que interessa comparar.\n\nÉ por isso que um LCI a 90% do CDI pode bater um CDB a 105%: um LCI emitido até 31/12/2026 é isento de IR, enquanto o CDB, num resgate em menos de seis meses, entrega 22,5% do lucro para a Receita. Já um LCI emitido a partir de 2027 tem 5% de IR fixo pela Lei 15.588/2026 — ainda assim normalmente menor que a alíquota do CDB.' },
         { termo: 'Direito de Subscrição', cat: 'acoes', definicao: 'Direito de preferência que você ganha, como acionista, de comprar as novas ações quando uma empresa aumenta capital — numa proporção equivalente à sua posição atual e por um preço predeterminado (preço de emissão), geralmente abaixo do valor de mercado. Existe para evitar que o aumento de capital DILUA sua participação na empresa.\n\nA empresa define um prazo para o exercício; passado esse prazo, o direito expira. Os detalhes de cada operação (data de corte, percentual a que você tem direito, preço de emissão, prazo para negociar ou exercer) ficam no site da B3, em Eventos Corporativos.\n\nPara exercer, basta avisar sua corretora dentro do prazo e ter o dinheiro em conta — não é obrigatório. Quem não quiser comprar pode vender o direito pelo home broker, geralmente dentro de 30 dias: o código muda temporariamente, trocando o último dígito da ação por 1 (ordinária) ou 2 (preferencial).\n\nNo Imposto de Renda, exercer o direito muda o preço médio da sua posição (soma o preço de emissão ao custo já pago). Já a VENDA do direito paga 15% de IR sobre o valor líquido recebido, recolhido via DARF — diferente da venda de ações, não tem isenção para vendas até R$ 20 mil no mês.' },
 
         // --- Ações ---
@@ -29714,14 +29751,14 @@
         'tj-referencia': 'O título do Tesouro Selic usado como comparação nesse prazo, escolhido automaticamente pelo vencimento mais próximo disponível hoje.',
         'tj-tesouro-liquido': 'Quanto o Tesouro Selic realmente rende ao ano, já descontados o Imposto de Renda (pela alíquota do prazo) e a taxa de custódia da B3 — é o "dinheiro de verdade" que sobra no bolso no final.',
         'tj-cdb-rdb-precisa': 'A taxa bruta mínima (em % do CDI) que um CDB ou RDB — que pagam o mesmo IR do Tesouro — precisam render pra empatar com o Tesouro líquido desta linha.\n\nAbaixo disso, o título privado rende menos que o público e ainda carrega risco de crédito à toa.',
-        'tj-lci-lca-precisa': 'A taxa bruta mínima (em % do CDI) que um LCI ou LCA — isentos de Imposto de Renda — precisam render pra empatar com o mesmo Tesouro líquido.\n\nComo não tem imposto a descontar, a taxa bruta necessária é menor que a do CDB/RDB da coluna ao lado.',
+        'tj-lci-lca-precisa': 'A taxa bruta mínima (em % do CDI) que um LCI ou LCA emitido até 31/12/2026 — isento de Imposto de Renda — precisa render pra empatar com o mesmo Tesouro líquido.\n\nComo não tem imposto a descontar, a taxa bruta necessária é menor que a do CDB/RDB da coluna ao lado. Isso vale só pro estoque antigo: um LCI/LCA emitido a partir de 1º/1/2027 tem 5% de IR fixo pela Lei 15.588/2026, então precisa de uma taxa bruta um pouco maior que esta coluna pra empatar — esta tabela não calcula esse caso.',
 
         // --- "Qual é uma taxa justa hoje?" (tabela prefixado e IPCA+) ---
         'tj-titulo-publico': 'O título do Tesouro Direto (Prefixado ou IPCA+) usado como referência nesta linha, escolhido pelo vencimento mais parecido com o prazo da sua oferta.',
         'tj-prazo-titulo': 'Tempo até o vencimento deste título público, em anos — é o prazo que faz sentido comparar com uma oferta de CDB/LCI de duração parecida.',
         'tj-taxa-hoje-titulo': 'A taxa de compra deste título, negociada no Tesouro Direto hoje.',
         'tj-cdb-mais-que': 'A taxa mínima que um CDB de prazo parecido precisa pagar pra empatar com este título público — abaixo disso, está cobrando o risco de crédito de uma empresa/banco sem remunerar por isso.',
-        'tj-lci-cri-cra-mais-que': 'A taxa mínima que um título isento de Imposto de Renda (LCI, LCA, CRI ou CRA) de prazo parecido precisa pagar — já descontando o imposto que o título público paga e que esses isentos não pagam.',
+        'tj-lci-cri-cra-mais-que': 'A taxa mínima que um título isento de Imposto de Renda (LCI, LCA, CRI ou CRA emitido até 31/12/2026) de prazo parecido precisa pagar — já descontando o imposto que o título público paga e que esses isentos não pagam.\n\nIsso vale só pro estoque antigo: um papel emitido a partir de 1º/1/2027 tem 5% de IR fixo pela Lei 15.588/2026, então precisa de uma taxa bruta um pouco maior que esta coluna pra empatar — esta tabela não calcula esse caso.',
 
         // --- Lei 15.588/2026 (fim da isenção de LCI/LCA/CRI/CRA/LIG) ---
         'lei-15588-novo-regime': 'A Lei 15.588/2026 (sancionada em 15/12/2026) acaba com a isenção de Imposto de Renda de LCI, LCA, CRI, CRA e LIG para pessoa física — mas só nos papéis EMITIDOS a partir de 1º/1/2027.\n\nEsses passam a ter 5% de IR fixo sobre o rendimento, retido na fonte, qualquer que seja o prazo (ao contrário do CDB, não há tabela regressiva).\n\nPapéis emitidos e integralizados até 31/12/2026 continuam isentos, mesmo revendidos depois no mercado secundário — a isenção acompanha o título, não a data da operação. Por isso marque esta opção só se a oferta que você está avaliando for, de fato, de um papel novo (emitido em 2027 ou depois).',
