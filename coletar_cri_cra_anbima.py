@@ -33,6 +33,14 @@ robô mantém essas linhas (com os campos de taxa em None) em vez de
 descartar, porque "existe mas não negociou hoje" é informação diferente
 de "não existe".
 
+Um papel pode não negociar no dia mais recente da janela mas ter
+negociado (com taxa indicativa real) 2 ou 3 dias úteis antes — descartar
+esse preço e mostrar "—" jogaria fora informação que a ANBIMA já deu.
+Por isso cada papel carrega o preço do seu PRÓPRIO dia mais recente com
+taxa indicativa dentro da janela (campo "data_preco"), que pode ficar
+atrás do "data_base" geral do arquivo quando o papel simplesmente não
+negociou nesse último dia.
+
 Como foi descoberto (não documentado publicamente)
 -----------------------------------------------------
 A página https://data.anbima.com.br/busca/certificado-de-recebiveis
@@ -54,7 +62,8 @@ Parâmetros: filtroTermo="" e filtroData="" (deixar os dois em branco não
             exige adivinhar data, diferente do arquivo de debêntures —
             mas também NÃO devolve só um dia: vem uma SÉRIE dos últimos
             ~5 dias úteis, com cada papel repetido uma vez por dia. O
-            robô fica só com a data mais recente — ver interpretar()).
+            robô escolhe, PARA CADA PAPEL, o dia mais recente da janela
+            em que ele tem taxa indicativa — ver interpretar()).
 Encoding:  latin-1 (ISO-8859-1). Linhas terminam em \n (não \r\n, ao
            contrário do arquivo de CRI da B3 — ver coletar_cri.py).
 Separador: ; (ponto e vírgula). Decimais: vírgula. Ausente: campo vazio.
@@ -358,17 +367,38 @@ def interpretar(texto):
     # O arquivo NÃO traz só o último dia: vem uma série de ~5 dias úteis
     # (confirmado rodando contra o arquivo real — 1671 linhas pra 336
     # papéis distintos, igual ao padrão achado antes na planilha que o
-    # usuário exportou do site da ANBIMA). O site quer uma FOTO de hoje,
-    # não uma série histórica, então fica só a data mais recente.
+    # usuário exportou do site da ANBIMA). "data_base" continua sendo o
+    # dia mais recente do arquivo inteiro (usado só pro rótulo "dados de
+    # DD/MM/AAAA" da tela) — mas CADA PAPEL escolhe, dentro da janela, o
+    # dia mais recente em que TEM taxa indicativa, não necessariamente o
+    # data_base geral. Achado com um caso real: CRA025009EZ (vencimento
+    # 2065) não negociou em 28/12/2026 (data_base), mas tinha taxa
+    # indicativa de IPCA + 9,7563% publicada em 24/12/2026, dentro da
+    # mesma janela — a versão antiga descartava esse preço e mostrava
+    # "—". Se nenhum dia da janela tiver taxa indicativa pro papel, fica
+    # a linha do dia mais recente mesmo (mantém o comportamento de listar
+    # o papel, com os campos de taxa em None).
     if not papeis:
         return [], None, ignoradas
     data_mais_recente = max(p["data_ref"] for p in papeis)
-    papeis_do_dia = [p for p in papeis if p["data_ref"] == data_mais_recente]
-    for p in papeis_do_dia:
-        del p["data_ref"]
     data_base = datetime.fromisoformat(data_mais_recente).strftime("%d/%m/%Y")
 
-    return papeis_do_dia, data_base, ignoradas
+    por_codigo = {}
+    for p in papeis:
+        por_codigo.setdefault(p["codigo"], []).append(p)
+
+    papeis_escolhidos = []
+    for linhas_do_papel in por_codigo.values():
+        linhas_do_papel.sort(key=lambda p: p["data_ref"], reverse=True)
+        escolhida = next(
+            (p for p in linhas_do_papel if p["taxa_indicativa"] is not None),
+            linhas_do_papel[0],
+        )
+        data_preco = escolhida.pop("data_ref")
+        escolhida["data_preco"] = datetime.fromisoformat(data_preco).strftime("%d/%m/%Y")
+        papeis_escolhidos.append(escolhida)
+
+    return papeis_escolhidos, data_base, ignoradas
 
 
 # ---------------------------------------------------------------------
@@ -410,12 +440,15 @@ def main():
             "Taxas INDICATIVAS do mercado secundário de CRI e CRA, publicadas pela ANBIMA. "
             "É a referência de onde o papel está sendo negociado entre instituições — NÃO é uma "
             "oferta disponível para compra nem preço de emissão nova. A ANBIMA não precifica todo "
-            "papel todo dia: muitos CRIs e CRAs aparecem aqui com os campos de taxa em branco "
-            "(não negociaram nesse dia) — isso não significa que o papel deixou de existir. "
-            "'indexador'/'spread' vêm do texto de 'rotulo_indexador' (a coluna Índice/Correção do "
-            "arquivo da ANBIMA) — é a correção CONTRATADA, não a taxa de mercado de hoje; para isso "
-            "use 'taxa_indicativa'. 'tipo' (CRI ou CRA) é inferido pelo padrão do código, a ANBIMA "
-            "não publica essa classificação explicitamente."
+            "papel todo dia: alguns CRIs e CRAs aparecem aqui com os campos de taxa em branco "
+            "(não negociaram em NENHUM dia da janela coletada) — isso não significa que o papel "
+            "deixou de existir. Cada papel traz o preço do seu PRÓPRIO dia mais recente com taxa "
+            "indicativa dentro da janela de ~5 dias úteis que a ANBIMA publica — 'data_preco' diz "
+            "qual é esse dia, que pode ficar atrás do 'data_base' geral do arquivo quando o papel "
+            "não negociou no último dia. 'indexador'/'spread' vêm do texto de 'rotulo_indexador' (a "
+            "coluna Índice/Correção do arquivo da ANBIMA) — é a correção CONTRATADA, não a taxa de "
+            "mercado de hoje; para isso use 'taxa_indicativa'. 'tipo' (CRI ou CRA) é inferido pelo "
+            "padrão do código, a ANBIMA não publica essa classificação explicitamente."
         ),
         "fonte": "ANBIMA — Taxas de CRI e CRA (mercado secundário)",
         "fonte_url": URL_FONTE,
