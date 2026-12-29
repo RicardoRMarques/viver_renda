@@ -10903,6 +10903,13 @@
               <input type="date" id="mcrtRfDataVencimento" aria-label="Data de vencimento (opcional)" style="width:100%; margin-top:2px;" />
             </label>
           </div>
+          <div id="mcrtCampoNovoRegimeWrap" hidden style="margin-top:8px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:400; font-size:0.82rem;">
+              <input type="checkbox" id="mcrtRfNovoRegime" style="width:16px; height:16px;" />
+              Emitida a partir de 2027 (perde a isenção — IR de 5% fixo)
+              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>
+            </label>
+          </div>
         </div>
 
         <div class="carteira-resumo-card carteira-resumo-destaque" style="margin-top:14px;">
@@ -16371,21 +16378,30 @@
         return ((1 + rf.ipcaAnual() / 100) * (1 + taxa / 100) - 1) * 100; // ipca
       }
 
-      function mcrtSimularRendaFixa(valorAplicado, taxaAnualPct, dias, tributado) {
+      function mcrtSimularRendaFixa(valorAplicado, taxaAnualPct, dias, tributado, aliquotaFixaPct) {
         const bruto = valorAplicado * Math.pow(1 + taxaAnualPct / 100, Math.max(dias, 0) / 365);
         const rendimento = bruto - valorAplicado;
         const rf = window.vrRendaFixa;
-        const aliquota = tributado && rf && rendimento > 0 ? rf.aliquotaIrRegressiva(Math.max(dias, 1)) : 0;
+        const aliquota = tributado && rendimento > 0
+          ? (typeof aliquotaFixaPct === 'number' ? aliquotaFixaPct : (rf ? rf.aliquotaIrRegressiva(Math.max(dias, 1)) : 0))
+          : 0;
         const ir = rendimento > 0 ? rendimento * aliquota / 100 : 0;
         const liquido = bruto - ir;
         return { bruto, rendimento, aliquota, ir, liquido };
       }
 
       const MCRT_RF_TIPO_LABEL = { cdb: 'CDB', lci: 'LCI', lca: 'LCA', tesouro: 'Tesouro Direto', debenture: 'Debênture' };
-      // LCI/LCA são isentas de IR para pessoa física; os demais seguem a
-      // tabela regressiva — mesma regra já usada em simularProduto() na
-      // Calculadora de Renda Fixa.
-      const mcrtRfEhTributado = (tipo) => tipo !== 'lci' && tipo !== 'lca';
+      // CDB/Tesouro/Debênture seguem a tabela regressiva, sem mudança da
+      // lei nova. LCI/LCA: isentas se emitidas e integralizadas até
+      // 31/12/2026 (mesmo revendidas depois no secundário — a isenção
+      // acompanha o TÍTULO, não a data de aplicação do investidor), mas a
+      // Lei 15.588/2026 cobra 5% fixo nas emitidas a partir de 2027. Como
+      // "data de aplicação" (quando o investidor comprou) não é o mesmo
+      // que "data de emissão" do papel — dá pra comprar no secundário, em
+      // 2027, um papel emitido antes do corte, que continua isento — isso
+      // é um checkbox por lançamento (l.novoRegime2027), não inferido
+      // automaticamente pela data de aplicação.
+      const mcrtRfEhTributado = (l) => (l.tipo === 'lci' || l.tipo === 'lca') ? !!l.novoRegime2027 : true;
 
       function mcrtRfIndexadorLabel(indexador, taxa) {
         if (indexador === 'cdi') return `${hgFormatNumero(taxa)}% do CDI`;
@@ -16394,14 +16410,16 @@
         return `Selic + ${hgFormatNumero(taxa)}% a.a.`;
       }
 
+      const ALIQUOTA_FIXA_LEI_15588_PCT = 5;
       function mcrtRfCalcularLinha(l) {
         const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
         const aplicacao = new Date(l.dataAplicacao + 'T00:00:00');
         const dias = Math.round((hoje - aplicacao) / 86400000);
         const taxaAnualPct = mcrtTaxaAnualDe(l.indexador, l.taxa);
-        const tributado = mcrtRfEhTributado(l.tipo);
-        const calc = mcrtSimularRendaFixa(l.valor, taxaAnualPct, dias, tributado);
-        return { ...l, dias, taxaAnualPct, tributado, ...calc };
+        const tributado = mcrtRfEhTributado(l);
+        const ehNovoRegime = (l.tipo === 'lci' || l.tipo === 'lca') && !!l.novoRegime2027;
+        const calc = mcrtSimularRendaFixa(l.valor, taxaAnualPct, dias, tributado, ehNovoRegime ? ALIQUOTA_FIXA_LEI_15588_PCT : undefined);
+        return { ...l, dias, taxaAnualPct, tributado, novoRegime2027Ativo: ehNovoRegime, ...calc };
       }
 
       function mcrtRfConstruirLinha(l) {
@@ -16414,7 +16432,7 @@
         const strEmissor = document.createElement('strong'); strEmissor.textContent = l.emissor || '—';
         const spanTipo = document.createElement('span');
         spanTipo.style.cssText = 'font-size:0.7rem; color:var(--muted); font-weight:400;';
-        spanTipo.textContent = MCRT_RF_TIPO_LABEL[l.tipo] || l.tipo;
+        spanTipo.textContent = (MCRT_RF_TIPO_LABEL[l.tipo] || l.tipo) + (calc.novoRegime2027Ativo ? ' · 5% IR (emitida 2027+)' : '');
         tdTitulo.appendChild(strEmissor); tdTitulo.appendChild(document.createElement('br')); tdTitulo.appendChild(spanTipo);
         tr.appendChild(tdTitulo);
 
@@ -16497,7 +16515,7 @@
             const up = await cliente.from('minha_carteira_renda_fixa').upsert(mcrtRendaFixaLista.map((l, i) => ({
               id: l.id, user_id: userId, emissor: l.emissor, tipo_titulo: l.tipo, indexador: l.indexador, taxa: l.taxa,
               data_aplicacao: l.dataAplicacao, data_vencimento: l.dataVencimento || null, valor: l.valor, ordem: i,
-              updated_at: new Date().toISOString(),
+              novo_regime_2027: !!l.novoRegime2027, updated_at: new Date().toISOString(),
             })));
             if (up.error) throw up.error;
           }
@@ -16532,6 +16550,7 @@
         const campoDataAplicacao = document.getElementById('mcrtRfDataAplicacao');
         const campoDataVencimento = document.getElementById('mcrtRfDataVencimento');
         const campoValor = document.getElementById('mcrtRfValor');
+        const campoNovoRegime = document.getElementById('mcrtRfNovoRegime');
 
         const emissor = campoEmissor.value.trim();
         const tipo = campoTipo.value;
@@ -16540,6 +16559,7 @@
         const dataAplicacao = campoDataAplicacao.value;
         const dataVencimento = campoDataVencimento.value || null;
         const valor = Number(campoValor.value);
+        const novoRegime2027 = (tipo === 'lci' || tipo === 'lca') && !!campoNovoRegime?.checked;
 
         if (!emissor) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o emissor.'; campoEmissor.focus(); return false; }
         if (!dataAplicacao) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe a data de aplicação.'; campoDataAplicacao.focus(); return false; }
@@ -16547,10 +16567,11 @@
         if (!(valor > 0)) { statusEl.className = 'hg-status erro'; statusEl.textContent = 'Informe o valor aplicado.'; campoValor.focus(); return false; }
 
         mcrtRendaFixaLista.push({
-          id: mcNovoId(), emissor, tipo, indexador, taxa, dataAplicacao, dataVencimento, valor,
+          id: mcNovoId(), emissor, tipo, indexador, taxa, dataAplicacao, dataVencimento, valor, novoRegime2027,
           ordem: mcrtRendaFixaLista.length,
         });
         ['mcrtRfEmissor', 'mcrtRfTaxa', 'mcrtRfDataAplicacao', 'mcrtRfDataVencimento', 'mcrtRfValor'].forEach(id => { document.getElementById(id).value = ''; });
+        if (campoNovoRegime) campoNovoRegime.checked = false;
         statusEl.textContent = '';
         await mcrtRfAposMudar();
         return true;
@@ -16593,7 +16614,7 @@
 
               const { data: dataRf, error: errorRf } = await cliente
                 .from('minha_carteira_renda_fixa')
-                .select('id, emissor, tipo_titulo, indexador, taxa, data_aplicacao, data_vencimento, valor, ordem')
+                .select('id, emissor, tipo_titulo, indexador, taxa, data_aplicacao, data_vencimento, valor, ordem, novo_regime_2027')
                 .eq('user_id', session.user.id)
                 .order('data_aplicacao')
                 .order('ordem');
@@ -16603,6 +16624,7 @@
                     await cliente.from('minha_carteira_renda_fixa').upsert(salvosRf.map((l, i) => ({
                       id: l.id, user_id: session.user.id, emissor: l.emissor, tipo_titulo: l.tipo, indexador: l.indexador,
                       taxa: l.taxa, data_aplicacao: l.dataAplicacao, data_vencimento: l.dataVencimento || null, valor: l.valor, ordem: i,
+                      novo_regime_2027: !!l.novoRegime2027,
                     })));
                   } catch (e) { /* segue com o que já tinha localmente */ }
                 } else {
@@ -16610,7 +16632,7 @@
                     id: d.id, emissor: d.emissor, tipo: d.tipo_titulo, indexador: d.indexador, taxa: Number(d.taxa),
                     dataAplicacao: String(d.data_aplicacao).slice(0, 10),
                     dataVencimento: d.data_vencimento ? String(d.data_vencimento).slice(0, 10) : null,
-                    valor: Number(d.valor), ordem: d.ordem ?? i,
+                    valor: Number(d.valor), ordem: d.ordem ?? i, novoRegime2027: !!d.novo_regime_2027,
                   }));
                 }
               }
@@ -16671,6 +16693,16 @@
         addCamposAcoesFiis.hidden = ehRf;
         addCamposRf.hidden = !ehRf;
         mcrtAddAtualizarValorTotal();
+        mcrtAtualizarCampoNovoRegime();
+      }
+
+      // Lei 15.588/2026: só LCI/LCA (dentro do popup de Renda Fixa) têm o
+      // checkbox do novo regime — CDB/Tesouro/Debênture já são sempre
+      // tributados pela tabela regressiva, sem mudança da lei nova.
+      function mcrtAtualizarCampoNovoRegime() {
+        const campo = document.getElementById('mcrtCampoNovoRegimeWrap');
+        const tipo = document.getElementById('mcrtRfTipo')?.value;
+        if (campo) campo.hidden = tipo !== 'lci' && tipo !== 'lca';
       }
 
       function mcrtAddAbrir() {
@@ -16690,6 +16722,7 @@
       ['mcrtLQtd', 'mcrtLPreco', 'mcrtLCustos', 'mcrtRfValor'].forEach(id => {
         document.getElementById(id)?.addEventListener('input', mcrtAddAtualizarValorTotal);
       });
+      document.getElementById('mcrtRfTipo')?.addEventListener('change', mcrtAtualizarCampoNovoRegime);
       document.getElementById('mcrtAddConfirmar')?.addEventListener('click', async () => {
         const ok = addTipoAtivo.value === 'renda-fixa' ? await mcrtRfLancar() : await mcLancar();
         if (ok) mcrtAddFechar();
