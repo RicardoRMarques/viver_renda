@@ -433,6 +433,35 @@ def _normalizar_num_br(valor):
         return None
 
 
+def _buscar_fundamentus_com_retry(url, headers, tentativas=4, espera_base=20):
+    """GET com retry e backoff crescente, só pro Fundamentus.
+
+    Achado em produção (29/12/2026): a requisição falha com HTTP 403
+    intermitentemente — não em todo dia (histórico de execuções mostra
+    sucesso na maioria), e não por falta de User-Agent (confirmado rodando
+    a MESMA requisição, com o MESMO header, de fora do runner do GitHub
+    Actions: responde 200 normalmente, com a tabela de verdade). O site
+    roda atrás de Cloudflare ("server: cloudflare" no header da resposta),
+    então o padrão mais provável é bloqueio/desafio de reputação de IP dos
+    runners do Actions — não um bug no código daqui. Como não dá pra saber
+    de antemão se o bloqueio já caiu, a mitigação possível é tentar de
+    novo com uma espera maior que a de requisitar() (que é pra falha de
+    rede passageira, não pra bloqueio de um WAF)."""
+    ultimo_erro = None
+    for tentativa in range(1, tentativas + 1):
+        try:
+            resp = requests.get(url, headers=headers, timeout=TIMEOUT)
+            resp.raise_for_status()
+            return resp
+        except requests.exceptions.RequestException as e:
+            ultimo_erro = e
+            if tentativa < tentativas:
+                espera = espera_base * tentativa
+                log(f"  falha ({tentativa}/{tentativas}) em {url}: {e} — tentando de novo em {espera}s")
+                time.sleep(espera)
+    raise RuntimeError(f"Fundamentus: desisti após {tentativas} tentativas: {ultimo_erro}") from ultimo_erro
+
+
 def buscar_fiis_fundamentus():
     """A página fii_resultado.php do Fundamentus devolve TODOS os FIIs
     negociados numa tabela HTML só — muito mais simples que bater ticker
@@ -451,8 +480,7 @@ def buscar_fiis_fundamentus():
             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
         )
     }
-    resp = requests.get(url, headers=headers, timeout=TIMEOUT)
-    resp.raise_for_status()
+    resp = _buscar_fundamentus_com_retry(url, headers)
     # O Fundamentus é um site antigo e serve as páginas em ISO-8859-1
     # (Latin-1), não em UTF-8 — forçar UTF-8 aqui é o que corrompia os
     # acentos ("Híbrido" virava "H�brido"). requests já detecta isso

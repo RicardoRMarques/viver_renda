@@ -1,15 +1,15 @@
 {
- "_leia_me": "Taxas INDICATIVAS do mercado secundário de CRI e CRA, publicadas pela ANBIMA. É a referência de onde o papel está sendo negociado entre instituições — NÃO é uma oferta disponível para compra nem preço de emissão nova. A ANBIMA não precifica todo papel todo dia: muitos CRIs e CRAs aparecem aqui com os campos de taxa em branco (não negociaram nesse dia) — isso não significa que o papel deixou de existir. 'indexador'/'spread' vêm do texto de 'rotulo_indexador' (a coluna Índice/Correção do arquivo da ANBIMA) — é a correção CONTRATADA, não a taxa de mercado de hoje; para isso use 'taxa_indicativa'. 'tipo' (CRI ou CRA) é inferido pelo padrão do código, a ANBIMA não publica essa classificação explicitamente.",
+ "_leia_me": "Taxas INDICATIVAS do mercado secundário de CRI e CRA, publicadas pela ANBIMA. É a referência de onde o papel está sendo negociado entre instituições — NÃO é uma oferta disponível para compra nem preço de emissão nova. A ANBIMA não precifica todo papel todo dia: alguns CRIs e CRAs aparecem aqui com os campos de taxa em branco (não negociaram em NENHUM dia da janela coletada) — isso não significa que o papel deixou de existir. Cada papel traz o preço do seu PRÓPRIO dia mais recente com taxa indicativa dentro da janela de ~5 dias úteis que a ANBIMA publica — 'data_preco' diz qual é esse dia, que pode ficar atrás do 'data_base' geral do arquivo quando o papel não negociou no último dia. 'indexador'/'spread' vêm do texto de 'rotulo_indexador' (a coluna Índice/Correção do arquivo da ANBIMA) — é a correção CONTRATADA, não a taxa de mercado de hoje; para isso use 'taxa_indicativa'. 'tipo' (CRI ou CRA) é inferido pelo padrão do código, a ANBIMA não publica essa classificação explicitamente.",
  "fonte": "ANBIMA — Taxas de CRI e CRA (mercado secundário)",
  "fonte_url": "https://www.anbima.com.br/pt_br/informar/precos-e-indices/precos/taxas-de-cri-e-cra/taxas-de-cri-e-cra.htm",
  "data_base": "28/12/2026",
- "atualizado_em": "2026-12-29T04:39:47+00:00",
- "total": 318,
- "total_cri": 117,
+ "atualizado_em": "2026-12-29T17:28:49+00:00",
+ "total": 320,
+ "total_cri": 119,
  "total_cra": 201,
- "com_taxa_indicativa": 237,
+ "com_taxa_indicativa": 281,
  "por_indexador": {
-  "di": 137,
+  "di": 139,
   "ipca": 130,
   "outro": 51
  },
@@ -34,7 +34,8 @@
    "pct_par": 86.9,
    "duration": 670.35,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -56,7 +57,8 @@
    "pct_par": 88.24,
    "duration": 637.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -78,7 +80,8 @@
    "pct_par": 86.98,
    "duration": 667.13,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -100,7 +103,8 @@
    "pct_par": 83.58,
    "duration": 866.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -122,7 +126,8 @@
    "pct_par": 82.71,
    "duration": 951.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -144,7 +149,8 @@
    "pct_par": 90.57,
    "duration": 605.88,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -166,7 +172,8 @@
    "pct_par": 91.36,
    "duration": 917.88,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -188,7 +195,31 @@
    "pct_par": 95.53,
    "duration": 634.52,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA026000MD",
+   "risco_credito": "Caramuru Alimentos S.A.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "1ª",
+   "emissao": "441ª",
+   "vencimento": "2031-02-15",
+   "indexador": "di",
+   "pct_indexador": 109.5,
+   "spread": null,
+   "rotulo_indexador": "109,5% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 119.9327,
+   "desvio_padrao": 1.26,
+   "pu": 1011.80236419,
+   "pct_par": 96.38,
+   "duration": 700.92,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "22/12/2026"
   },
   {
    "tipo": "CRA",
@@ -210,7 +241,31 @@
    "pct_par": 93.01,
    "duration": 985.72,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA025003UZ",
+   "risco_credito": "COOXUPÉ - COOPERATIVA REGIONAL DE",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
+   "serie": "2ª",
+   "emissao": "101ª",
+   "vencimento": "2030-06-17",
+   "indexador": "di",
+   "pct_indexador": 107.5,
+   "spread": null,
+   "rotulo_indexador": "107,5% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 117.6882,
+   "desvio_padrao": null,
+   "pu": 972.26971796,
+   "pct_par": 96.86,
+   "duration": 625.03,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -232,7 +287,8 @@
    "pct_par": 95.61,
    "duration": 906.44,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -254,7 +310,8 @@
    "pct_par": 97.34,
    "duration": 541.29,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -276,7 +333,8 @@
    "pct_par": 94.26,
    "duration": 1013.49,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -298,7 +356,8 @@
    "pct_par": 99.77,
    "duration": 500.9,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -320,7 +379,8 @@
    "pct_par": 99.98,
    "duration": 71.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -342,7 +402,31 @@
    "pct_par": 106.69,
    "duration": 1115.8,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300NRL",
+   "risco_credito": "BANCO BTG PACTUAL S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "218ª",
+   "vencimento": "2033-11-16",
+   "indexador": "di",
+   "pct_indexador": 107.0,
+   "spread": null,
+   "rotulo_indexador": "107% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 97.1755,
+   "desvio_padrao": null,
+   "pu": 1075.04109346,
+   "pct_par": 105.94,
+   "duration": 1163.23,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -364,7 +448,31 @@
    "pct_par": 107.03,
    "duration": 1074.15,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300TSB",
+   "risco_credito": "BANCO BTG PACTUAL S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "124ª",
+   "vencimento": "2033-12-15",
+   "indexador": "di",
+   "pct_indexador": 105.0,
+   "spread": null,
+   "rotulo_indexador": "105% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 96.1088,
+   "desvio_padrao": null,
+   "pu": 1058.86287556,
+   "pct_par": 105.49,
+   "duration": 1189.92,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -386,7 +494,8 @@
    "pct_par": 100.97,
    "duration": 336.44,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -408,7 +517,31 @@
    "pct_par": 100.2,
    "duration": 52.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300209",
+   "risco_credito": "ENGELHART CTP",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
+   "serie": "1ª",
+   "emissao": "83ª",
+   "vencimento": "2027-01-15",
+   "indexador": "di",
+   "pct_indexador": 103.0,
+   "spread": null,
+   "rotulo_indexador": "103% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 93.0204,
+   "desvio_padrao": null,
+   "pu": 1061.67562951,
+   "pct_par": 100.07,
+   "duration": 14.0,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -430,7 +563,8 @@
    "pct_par": 74.17,
    "duration": 927.1,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -452,7 +586,8 @@
    "pct_par": 80.87,
    "duration": 692.83,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -474,7 +609,8 @@
    "pct_par": 84.47,
    "duration": 1061.02,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -496,7 +632,8 @@
    "pct_par": 86.33,
    "duration": 900.01,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -518,7 +655,8 @@
    "pct_par": 81.62,
    "duration": 1044.59,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -540,7 +678,8 @@
    "pct_par": 82.69,
    "duration": 941.33,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -562,7 +701,8 @@
    "pct_par": 90.2,
    "duration": 650.38,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -584,7 +724,8 @@
    "pct_par": 88.07,
    "duration": 604.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -606,7 +747,8 @@
    "pct_par": 81.17,
    "duration": 1064.77,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -628,7 +770,8 @@
    "pct_par": 86.87,
    "duration": 483.53,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -650,7 +793,8 @@
    "pct_par": 79.79,
    "duration": 802.19,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -672,7 +816,8 @@
    "pct_par": 78.91,
    "duration": 1020.48,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -694,7 +839,8 @@
    "pct_par": 83.88,
    "duration": 914.16,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -716,7 +862,8 @@
    "pct_par": 82.14,
    "duration": 909.52,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -738,7 +885,8 @@
    "pct_par": 80.72,
    "duration": 855.51,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -760,7 +908,8 @@
    "pct_par": 80.67,
    "duration": 731.04,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -782,7 +931,8 @@
    "pct_par": 81.75,
    "duration": 874.99,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -804,7 +954,8 @@
    "pct_par": 95.66,
    "duration": 152.52,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -826,7 +977,8 @@
    "pct_par": 92.07,
    "duration": 675.7,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -848,7 +1000,8 @@
    "pct_par": 84.24,
    "duration": 1031.09,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -870,7 +1023,8 @@
    "pct_par": 97.8,
    "duration": 623.18,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -892,7 +1046,8 @@
    "pct_par": 87.4,
    "duration": 692.12,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -914,7 +1069,8 @@
    "pct_par": 88.96,
    "duration": 705.89,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -936,7 +1092,8 @@
    "pct_par": 78.0,
    "duration": 661.72,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -958,7 +1115,31 @@
    "pct_par": 91.58,
    "duration": 963.42,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA025007KE",
+   "risco_credito": "Cereal Comércio Exportação e Representação Agropecuária S.A.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
+   "serie": "2ª",
+   "emissao": "406ª",
+   "vencimento": "2032-09-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 17.5766,
+   "desvio_padrao": null,
+   "pu": 940.99605063,
+   "pct_par": 90.68,
+   "duration": 912.41,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -980,7 +1161,8 @@
    "pct_par": 91.26,
    "duration": 906.11,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1002,7 +1184,31 @@
    "pct_par": 70.33,
    "duration": 919.05,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA0250018L",
+   "risco_credito": "MARFRIG GLOBAL FOODS S.A",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
+   "serie": "5ª",
+   "emissao": "387ª",
+   "vencimento": "2045-04-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 8.3405,
+   "rotulo_indexador": "IPCA + 8,3405%",
+   "taxa_compra": null,
+   "taxa_venda": 13.1648,
+   "taxa_indicativa": 16.9028,
+   "desvio_padrao": 2.41,
+   "pu": 591.44729864,
+   "pct_par": 54.38,
+   "duration": 1691.56,
+   "referencia_ntnb": "15/05/2035",
+   "pct_reune": null,
+   "data_preco": "22/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1024,7 +1230,8 @@
    "pct_par": 91.68,
    "duration": 617.9,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1046,7 +1253,8 @@
    "pct_par": 97.07,
    "duration": 615.96,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1068,7 +1276,8 @@
    "pct_par": 55.21,
    "duration": 1698.95,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1090,7 +1299,8 @@
    "pct_par": 95.61,
    "duration": 891.21,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1112,7 +1322,8 @@
    "pct_par": 59.64,
    "duration": 1620.32,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1134,7 +1345,54 @@
    "pct_par": 56.63,
    "duration": 1633.1,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA024007PT",
+   "risco_credito": "Sorocaba Refrescos S.A",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
+   "serie": "1ª",
+   "emissao": "342ª",
+   "vencimento": "2031-08-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 16.1606,
+   "desvio_padrao": null,
+   "pu": 940.08740306,
+   "pct_par": 90.19,
+   "duration": 793.12,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA025008ND",
+   "risco_credito": "São Salvador Alimentos S.A.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "412ª",
+   "vencimento": "2033-10-17",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 15.9118,
+   "desvio_padrao": null,
+   "pu": 959.12279383,
+   "pct_par": 93.52,
+   "duration": 1113.94,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1156,7 +1414,8 @@
    "pct_par": 66.39,
    "duration": 1385.73,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1178,7 +1437,8 @@
    "pct_par": 67.53,
    "duration": 1188.02,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1200,7 +1460,8 @@
    "pct_par": 67.82,
    "duration": 1257.08,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1222,7 +1483,8 @@
    "pct_par": 74.25,
    "duration": 976.11,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1244,7 +1506,8 @@
    "pct_par": 62.04,
    "duration": 1652.2,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1266,7 +1529,31 @@
    "pct_par": 67.69,
    "duration": 1404.93,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA025007KK",
+   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "192ª",
+   "vencimento": "2032-09-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 15.3842,
+   "desvio_padrao": null,
+   "pu": 991.71996287,
+   "pct_par": 95.65,
+   "duration": 994.76,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1288,7 +1575,31 @@
    "pct_par": 86.46,
    "duration": 371.05,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02500AHU",
+   "risco_credito": "C. Vale - Cooperativa Agroindustrial",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "417ª",
+   "vencimento": "2030-11-18",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 15.2918,
+   "desvio_padrao": null,
+   "pu": 1004.50104004,
+   "pct_par": 98.97,
+   "duration": 768.55,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1310,7 +1621,8 @@
    "pct_par": 89.54,
    "duration": 316.49,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1332,7 +1644,8 @@
    "pct_par": 70.57,
    "duration": 1247.21,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1354,7 +1667,8 @@
    "pct_par": 76.77,
    "duration": 926.05,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1376,7 +1690,8 @@
    "pct_par": 86.03,
    "duration": 569.4,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1398,7 +1713,8 @@
    "pct_par": 79.87,
    "duration": 789.22,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1420,7 +1736,8 @@
    "pct_par": 71.28,
    "duration": 973.68,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1442,7 +1759,8 @@
    "pct_par": 84.84,
    "duration": 634.11,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1464,7 +1782,8 @@
    "pct_par": 79.39,
    "duration": 732.5,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1486,7 +1805,8 @@
    "pct_par": 84.58,
    "duration": 703.11,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1508,7 +1828,54 @@
    "pct_par": 76.5,
    "duration": 782.73,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA022004S9",
+   "risco_credito": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "93ª",
+   "vencimento": "2037-05-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.9739,
+   "rotulo_indexador": "IPCA + 6,9739%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 13.5815,
+   "desvio_padrao": null,
+   "pu": 818.12519351,
+   "pct_par": 67.06,
+   "duration": 1599.4,
+   "referencia_ntnb": "15/05/2035",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300NX8",
+   "risco_credito": "BTG Pactual III",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "4ª",
+   "emissao": "218ª",
+   "vencimento": "2033-11-16",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 13.4554,
+   "desvio_padrao": null,
+   "pu": 975.57523798,
+   "pct_par": 96.33,
+   "duration": 1192.33,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1530,7 +1897,8 @@
    "pct_par": 81.1,
    "duration": 849.46,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1552,7 +1920,8 @@
    "pct_par": 85.04,
    "duration": 569.38,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1574,7 +1943,8 @@
    "pct_par": 94.82,
    "duration": 1163.35,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1596,7 +1966,8 @@
    "pct_par": 83.25,
    "duration": 759.19,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1618,7 +1989,8 @@
    "pct_par": 95.46,
    "duration": 258.24,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1640,7 +2012,31 @@
    "pct_par": 85.42,
    "duration": 656.19,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA024006Y2",
+   "risco_credito": null,
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
+   "serie": "2ª",
+   "emissao": "333ª",
+   "vencimento": "2031-07-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.7553,
+   "rotulo_indexador": "IPCA + 6,7553%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 12.0389,
+   "desvio_padrao": null,
+   "pu": 971.62451771,
+   "pct_par": 84.67,
+   "duration": 858.95,
+   "referencia_ntnb": "15/08/2030",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1662,7 +2058,8 @@
    "pct_par": 93.78,
    "duration": 620.19,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1684,7 +2081,8 @@
    "pct_par": 91.51,
    "duration": 716.33,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1706,7 +2104,8 @@
    "pct_par": 95.67,
    "duration": 321.05,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1728,7 +2127,8 @@
    "pct_par": 90.74,
    "duration": 589.03,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1750,7 +2150,8 @@
    "pct_par": 93.01,
    "duration": 757.03,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1772,7 +2173,8 @@
    "pct_par": 97.48,
    "duration": 133.77,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1794,7 +2196,8 @@
    "pct_par": 74.58,
    "duration": 2182.78,
    "referencia_ntnb": "15/08/2040",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1816,7 +2219,8 @@
    "pct_par": 75.71,
    "duration": 2184.3,
    "referencia_ntnb": "15/08/2040",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1838,7 +2242,8 @@
    "pct_par": 96.23,
    "duration": 344.1,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1860,7 +2265,8 @@
    "pct_par": 97.73,
    "duration": 241.07,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1882,7 +2288,8 @@
    "pct_par": 96.54,
    "duration": 356.61,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1904,7 +2311,31 @@
    "pct_par": 87.7,
    "duration": 1295.24,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA025009EZ",
+   "risco_credito": "Seara Alimentos Ltda.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "4ª",
+   "emissao": "419ª",
+   "vencimento": "2065-10-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 8.0313,
+   "rotulo_indexador": "IPCA + 8,0313%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 9.7563,
+   "desvio_padrao": null,
+   "pu": 890.87445791,
+   "pct_par": 83.38,
+   "duration": 2686.99,
+   "referencia_ntnb": "15/08/2050",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1926,7 +2357,8 @@
    "pct_par": 83.49,
    "duration": 1818.98,
    "referencia_ntnb": "15/05/2037",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1948,7 +2380,8 @@
    "pct_par": 82.5,
    "duration": 1727.39,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1970,7 +2403,8 @@
    "pct_par": 99.14,
    "duration": 389.1,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -1992,7 +2426,31 @@
    "pct_par": 82.08,
    "duration": 1927.74,
    "referencia_ntnb": "15/05/2037",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA0250080Y",
+   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "3ª",
+   "emissao": "192ª",
+   "vencimento": "2040-09-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 7.6,
+   "rotulo_indexador": "IPCA + 7,6%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 9.5006,
+   "desvio_padrao": null,
+   "pu": 930.43419874,
+   "pct_par": 86.32,
+   "duration": 2063.33,
+   "referencia_ntnb": "15/05/2037",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2014,7 +2472,8 @@
    "pct_par": 91.77,
    "duration": 884.44,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2036,7 +2495,8 @@
    "pct_par": 86.1,
    "duration": 1455.46,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2058,7 +2518,8 @@
    "pct_par": 96.55,
    "duration": 1120.26,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2080,7 +2541,8 @@
    "pct_par": 89.25,
    "duration": 1173.64,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2102,7 +2564,8 @@
    "pct_par": 95.45,
    "duration": 836.82,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2124,7 +2587,8 @@
    "pct_par": 87.89,
    "duration": 1483.13,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2146,7 +2610,31 @@
    "pct_par": 90.9,
    "duration": 1006.94,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA0250080X",
+   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "2ª",
+   "emissao": "192ª",
+   "vencimento": "2035-09-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 7.7281,
+   "rotulo_indexador": "IPCA + 7,7281%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 8.9415,
+   "desvio_padrao": null,
+   "pu": 1004.43522256,
+   "pct_par": 93.15,
+   "duration": 1582.95,
+   "referencia_ntnb": "15/05/2035",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2168,7 +2656,8 @@
    "pct_par": 91.35,
    "duration": 919.02,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2190,7 +2679,8 @@
    "pct_par": 94.53,
    "duration": 822.91,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2212,7 +2702,8 @@
    "pct_par": 97.56,
    "duration": 154.8,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2234,7 +2725,31 @@
    "pct_par": 90.81,
    "duration": 844.72,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02200795",
+   "risco_credito": "ADUBOS ARAGUAIA INDÚSTRIA E COMÉRCIO LTDA.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
+   "serie": "1ª",
+   "emissao": "175ª",
+   "vencimento": "2027-07-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 8.1191,
+   "rotulo_indexador": "IPCA + 8,1191%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 8.2938,
+   "desvio_padrao": null,
+   "pu": 623.74797235,
+   "pct_par": 99.91,
+   "duration": 133.25,
+   "referencia_ntnb": "15/05/2027",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2256,7 +2771,8 @@
    "pct_par": 89.1,
    "duration": 740.13,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2278,7 +2794,8 @@
    "pct_par": 90.51,
    "duration": 795.94,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2300,7 +2817,8 @@
    "pct_par": 92.41,
    "duration": 984.13,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2322,7 +2840,8 @@
    "pct_par": 95.35,
    "duration": 297.95,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2344,7 +2863,8 @@
    "pct_par": 96.83,
    "duration": 405.26,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2366,7 +2886,8 @@
    "pct_par": 99.69,
    "duration": 383.06,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2388,7 +2909,8 @@
    "pct_par": 93.86,
    "duration": 1467.4,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2410,7 +2932,8 @@
    "pct_par": 98.0,
    "duration": 412.0,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2432,7 +2955,8 @@
    "pct_par": 95.73,
    "duration": 414.28,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2454,7 +2978,31 @@
    "pct_par": 98.87,
    "duration": 176.55,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300CYS",
+   "risco_credito": "BANCO BTG PACTUAL S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "3ª",
+   "emissao": "92ª",
+   "vencimento": "2033-07-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.4338,
+   "rotulo_indexador": "IPCA + 6,4338%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.3265,
+   "desvio_padrao": null,
+   "pu": 1144.76500821,
+   "pct_par": 95.69,
+   "duration": 1324.91,
+   "referencia_ntnb": "15/05/2033",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2476,7 +3024,8 @@
    "pct_par": 97.33,
    "duration": 285.32,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2498,7 +3047,8 @@
    "pct_par": 95.44,
    "duration": 349.67,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2520,7 +3070,8 @@
    "pct_par": 97.83,
    "duration": 150.05,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2542,7 +3093,8 @@
    "pct_par": 99.99,
    "duration": 52.0,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2564,7 +3116,8 @@
    "pct_par": 87.67,
    "duration": 761.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2586,7 +3139,8 @@
    "pct_par": 83.01,
    "duration": 950.45,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2608,7 +3162,8 @@
    "pct_par": 99.78,
    "duration": 52.0,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2630,7 +3185,8 @@
    "pct_par": 81.13,
    "duration": 1104.5,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2652,7 +3208,8 @@
    "pct_par": 93.02,
    "duration": 472.69,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2674,7 +3231,8 @@
    "pct_par": 85.03,
    "duration": 929.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2696,7 +3254,8 @@
    "pct_par": 85.4,
    "duration": 895.46,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2718,7 +3277,8 @@
    "pct_par": 93.34,
    "duration": 473.65,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2740,7 +3300,8 @@
    "pct_par": 92.2,
    "duration": 537.38,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2762,7 +3323,8 @@
    "pct_par": 95.82,
    "duration": 768.45,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2784,7 +3346,8 @@
    "pct_par": 86.85,
    "duration": 876.94,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2806,7 +3369,8 @@
    "pct_par": 96.72,
    "duration": 594.06,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2828,7 +3392,31 @@
    "pct_par": 96.95,
    "duration": 567.53,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA02300S8P",
+   "risco_credito": "FS INDÚSTRIA DE BIOCOMBUSTÍVEIS LTDA.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "297ª",
+   "vencimento": "2030-06-17",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 2.0,
+   "rotulo_indexador": "DI + 2%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 4.2474,
+   "desvio_padrao": null,
+   "pu": 946.78536712,
+   "pct_par": 94.29,
+   "duration": 676.37,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2850,7 +3438,8 @@
    "pct_par": 94.24,
    "duration": 425.29,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2872,7 +3461,31 @@
    "pct_par": 96.3,
    "duration": 359.88,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA024000B7",
+   "risco_credito": "FS INDÚSTRIA DE BIOCOMBUSTÍVEIS LTDA.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "310ª",
+   "vencimento": "2030-07-15",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 2.0,
+   "rotulo_indexador": "DI + 2%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 4.1489,
+   "desvio_padrao": null,
+   "pu": 948.30778772,
+   "pct_par": 94.44,
+   "duration": 687.74,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2894,7 +3507,8 @@
    "pct_par": 93.38,
    "duration": 611.07,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2916,7 +3530,8 @@
    "pct_par": 98.57,
    "duration": 466.58,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2938,7 +3553,8 @@
    "pct_par": 97.78,
    "duration": 239.99,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2960,7 +3576,31 @@
    "pct_par": 101.23,
    "duration": 374.18,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRA",
+   "codigo": "CRA022000RU",
+   "risco_credito": "MADERO INDÚSTRIA E COMÉRCIO S.A.",
+   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "serie": "2ª",
+   "emissao": "141ª",
+   "vencimento": "2027-03-15",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 3.5,
+   "rotulo_indexador": "DI + 3,5%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 2.9153,
+   "desvio_padrao": null,
+   "pu": 70.13454964,
+   "pct_par": 100.07,
+   "duration": 33.0,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -2982,7 +3622,8 @@
    "pct_par": 94.3,
    "duration": 606.71,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3004,7 +3645,8 @@
    "pct_par": 102.16,
    "duration": 210.39,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3026,7 +3668,8 @@
    "pct_par": 98.21,
    "duration": 382.33,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3048,7 +3691,8 @@
    "pct_par": 100.32,
    "duration": 270.17,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3070,7 +3714,8 @@
    "pct_par": 94.43,
    "duration": 907.08,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3092,7 +3737,8 @@
    "pct_par": 99.09,
    "duration": 394.69,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3114,7 +3760,8 @@
    "pct_par": 99.73,
    "duration": 227.18,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3136,7 +3783,8 @@
    "pct_par": 98.03,
    "duration": 605.28,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3158,7 +3806,8 @@
    "pct_par": 99.8,
    "duration": 173.82,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3180,7 +3829,8 @@
    "pct_par": 100.28,
    "duration": 301.78,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3202,7 +3852,8 @@
    "pct_par": 99.1,
    "duration": 612.68,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3224,7 +3875,8 @@
    "pct_par": 99.14,
    "duration": 352.71,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3246,7 +3898,8 @@
    "pct_par": 98.98,
    "duration": 432.43,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3268,7 +3921,8 @@
    "pct_par": 96.39,
    "duration": 1057.7,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3290,7 +3944,8 @@
    "pct_par": 100.83,
    "duration": 306.24,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3312,7 +3967,8 @@
    "pct_par": 100.91,
    "duration": 443.97,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3334,7 +3990,8 @@
    "pct_par": 101.67,
    "duration": 232.71,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3356,7 +4013,8 @@
    "pct_par": 100.22,
    "duration": 150.56,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3378,7 +4036,8 @@
    "pct_par": 101.33,
    "duration": 451.93,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3400,7 +4059,8 @@
    "pct_par": 100.32,
    "duration": 391.38,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3422,7 +4082,8 @@
    "pct_par": 100.57,
    "duration": 157.53,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3444,51 +4105,54 @@
    "pct_par": 100.36,
    "duration": 385.23,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
-   "codigo": "CRA022000RU",
-   "risco_credito": "MADERO INDÚSTRIA E COMÉRCIO S.A.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "codigo": "CRA02300GCY",
+   "risco_credito": "IPIRANGA PRODUTOS DE PETRÓLEO S.A.",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
    "serie": "2ª",
-   "emissao": "141ª",
-   "vencimento": "2027-03-15",
+   "emissao": "88ª",
+   "vencimento": "2027-07-16",
    "indexador": "di",
    "pct_indexador": null,
-   "spread": 3.5,
-   "rotulo_indexador": "DI + 3,5%",
+   "spread": 0.7,
+   "rotulo_indexador": "DI + 0,7%",
    "taxa_compra": null,
    "taxa_venda": null,
-   "taxa_indicativa": null,
+   "taxa_indicativa": 0.4573,
    "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
+   "pu": 1026.7914154,
+   "pct_par": 100.13,
+   "duration": 133.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
-   "codigo": "CRA022004S9",
-   "risco_credito": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
+   "codigo": "CRA02300NRM",
+   "risco_credito": "BANCO BTG PACTUAL S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
    "serie": "2ª",
-   "emissao": "93ª",
-   "vencimento": "2037-05-15",
-   "indexador": "ipca",
+   "emissao": "218ª",
+   "vencimento": "2033-11-16",
+   "indexador": "di",
    "pct_indexador": null,
-   "spread": 6.9739,
-   "rotulo_indexador": "IPCA + 6,9739%",
+   "spread": 0.8,
+   "rotulo_indexador": "DI + 0,8%",
    "taxa_compra": null,
    "taxa_venda": null,
-   "taxa_indicativa": null,
+   "taxa_indicativa": -0.0231,
    "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pu": 1053.48925217,
+   "pct_par": 103.83,
+   "duration": 1159.77,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3510,7 +4174,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3532,7 +4197,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3554,51 +4220,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02200795",
-   "risco_credito": "ADUBOS ARAGUAIA INDÚSTRIA E COMÉRCIO LTDA.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
-   "serie": "1ª",
-   "emissao": "175ª",
-   "vencimento": "2027-07-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 8.1191,
-   "rotulo_indexador": "IPCA + 8,1191%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300209",
-   "risco_credito": "ENGELHART CTP",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "serie": "1ª",
-   "emissao": "83ª",
-   "vencimento": "2027-01-15",
-   "indexador": "di",
-   "pct_indexador": 103.0,
-   "spread": null,
-   "rotulo_indexador": "103% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3620,161 +4243,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300CYS",
-   "risco_credito": "BANCO BTG PACTUAL S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "3ª",
-   "emissao": "92ª",
-   "vencimento": "2033-07-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.4338,
-   "rotulo_indexador": "IPCA + 6,4338%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300GCY",
-   "risco_credito": "IPIRANGA PRODUTOS DE PETRÓLEO S.A.",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "serie": "2ª",
-   "emissao": "88ª",
-   "vencimento": "2027-07-16",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 0.7,
-   "rotulo_indexador": "DI + 0,7%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300NRL",
-   "risco_credito": "BANCO BTG PACTUAL S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "218ª",
-   "vencimento": "2033-11-16",
-   "indexador": "di",
-   "pct_indexador": 107.0,
-   "spread": null,
-   "rotulo_indexador": "107% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300NRM",
-   "risco_credito": "BANCO BTG PACTUAL S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "218ª",
-   "vencimento": "2033-11-16",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 0.8,
-   "rotulo_indexador": "DI + 0,8%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300NX8",
-   "risco_credito": "BTG Pactual III",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "4ª",
-   "emissao": "218ª",
-   "vencimento": "2033-11-16",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300S8P",
-   "risco_credito": "FS INDÚSTRIA DE BIOCOMBUSTÍVEIS LTDA.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "2ª",
-   "emissao": "297ª",
-   "vencimento": "2030-06-17",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 2.0,
-   "rotulo_indexador": "DI + 2%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02300TSB",
-   "risco_credito": "BANCO BTG PACTUAL S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "124ª",
-   "vencimento": "2033-12-15",
-   "indexador": "di",
-   "pct_indexador": 105.0,
-   "spread": null,
-   "rotulo_indexador": "105% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3796,29 +4266,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA024000B7",
-   "risco_credito": "FS INDÚSTRIA DE BIOCOMBUSTÍVEIS LTDA.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "2ª",
-   "emissao": "310ª",
-   "vencimento": "2030-07-15",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 2.0,
-   "rotulo_indexador": "DI + 2%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3840,7 +4289,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3862,7 +4312,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3884,7 +4335,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3906,51 +4358,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA024006Y2",
-   "risco_credito": null,
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
-   "serie": "2ª",
-   "emissao": "333ª",
-   "vencimento": "2031-07-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.7553,
-   "rotulo_indexador": "IPCA + 6,7553%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA024007PT",
-   "risco_credito": "Sorocaba Refrescos S.A",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
-   "serie": "1ª",
-   "emissao": "342ª",
-   "vencimento": "2031-08-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3972,7 +4381,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -3994,7 +4404,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4016,29 +4427,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA0250018L",
-   "risco_credito": "MARFRIG GLOBAL FOODS S.A",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
-   "serie": "5ª",
-   "emissao": "387ª",
-   "vencimento": "2045-04-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 8.3405,
-   "rotulo_indexador": "IPCA + 8,3405%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4060,29 +4450,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA025003UZ",
-   "risco_credito": "COOXUPÉ - COOPERATIVA REGIONAL DE",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "serie": "2ª",
-   "emissao": "101ª",
-   "vencimento": "2030-06-17",
-   "indexador": "di",
-   "pct_indexador": 107.5,
-   "spread": null,
-   "rotulo_indexador": "107,5% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4104,95 +4473,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA025007KE",
-   "risco_credito": "Cereal Comércio Exportação e Representação Agropecuária S.A.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITÓRIOS DO AGRONEGÓCIO S.A.",
-   "serie": "2ª",
-   "emissao": "406ª",
-   "vencimento": "2032-09-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA025007KK",
-   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "192ª",
-   "vencimento": "2032-09-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA0250080X",
-   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "192ª",
-   "vencimento": "2035-09-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 7.7281,
-   "rotulo_indexador": "IPCA + 7,7281%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA0250080Y",
-   "risco_credito": "ELDORADO BRASIL CELULOSE S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "3ª",
-   "emissao": "192ª",
-   "vencimento": "2040-09-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 7.6,
-   "rotulo_indexador": "IPCA + 7,6%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2037",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4214,7 +4496,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4236,51 +4519,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA025008ND",
-   "risco_credito": "São Salvador Alimentos S.A.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "2ª",
-   "emissao": "412ª",
-   "vencimento": "2033-10-17",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA025009EZ",
-   "risco_credito": "Seara Alimentos Ltda.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "4ª",
-   "emissao": "419ª",
-   "vencimento": "2065-10-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 8.0313,
-   "rotulo_indexador": "IPCA + 8,0313%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2050",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4302,51 +4542,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA02500AHU",
-   "risco_credito": "C. Vale - Cooperativa Agroindustrial",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "2ª",
-   "emissao": "417ª",
-   "vencimento": "2030-11-18",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRA",
-   "codigo": "CRA026000MD",
-   "risco_credito": "Caramuru Alimentos S.A.",
-   "emissor": "ECO SECURITIZADORA DE DIREITOS CREDITORIOS DO AGRONEGOCIO S.A.",
-   "serie": "1ª",
-   "emissao": "441ª",
-   "vencimento": "2031-02-15",
-   "indexador": "di",
-   "pct_indexador": 109.5,
-   "spread": null,
-   "rotulo_indexador": "109,5% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4368,7 +4565,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4390,7 +4588,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4412,7 +4611,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRA",
@@ -4434,7 +4634,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4456,7 +4657,8 @@
    "pct_par": 92.56,
    "duration": 580.61,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4478,7 +4680,8 @@
    "pct_par": 97.06,
    "duration": 737.87,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4500,7 +4703,8 @@
    "pct_par": 96.07,
    "duration": 838.43,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4522,7 +4726,8 @@
    "pct_par": 99.05,
    "duration": 709.47,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4544,7 +4749,8 @@
    "pct_par": 97.12,
    "duration": 696.16,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4566,7 +4772,8 @@
    "pct_par": 98.48,
    "duration": 863.78,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4588,7 +4795,8 @@
    "pct_par": 100.37,
    "duration": 694.39,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4610,7 +4818,8 @@
    "pct_par": 98.24,
    "duration": 930.02,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4632,7 +4841,8 @@
    "pct_par": 96.55,
    "duration": 1250.83,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4654,7 +4864,8 @@
    "pct_par": 97.13,
    "duration": 1063.94,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4676,7 +4887,8 @@
    "pct_par": 100.01,
    "duration": 756.73,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4698,7 +4910,8 @@
    "pct_par": 98.21,
    "duration": 912.71,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4720,7 +4933,8 @@
    "pct_par": 98.71,
    "duration": 682.53,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4742,7 +4956,8 @@
    "pct_par": 100.6,
    "duration": 529.18,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4764,7 +4979,8 @@
    "pct_par": 98.99,
    "duration": 505.19,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4786,7 +5002,8 @@
    "pct_par": 98.79,
    "duration": 821.82,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4808,7 +5025,8 @@
    "pct_par": 100.12,
    "duration": 104.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4830,7 +5048,31 @@
    "pct_par": 101.37,
    "duration": 500.43,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23K0019201",
+   "risco_credito": "DIRECIONAL ENGENHARIA S.A.",
+   "emissor": "TRUE SECURITIZADORA S/A",
+   "serie": "2ª",
+   "emissao": "241ª",
+   "vencimento": "2028-11-16",
+   "indexador": "di",
+   "pct_indexador": 106.5,
+   "spread": null,
+   "rotulo_indexador": "106,5% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 99.5,
+   "desvio_padrao": null,
+   "pu": 1029.92059721,
+   "pct_par": 101.5,
+   "duration": 427.75,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4852,7 +5094,8 @@
    "pct_par": 102.0,
    "duration": 605.33,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4874,7 +5117,8 @@
    "pct_par": 99.88,
    "duration": 189.3,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4896,7 +5140,8 @@
    "pct_par": 100.08,
    "duration": 425.31,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4918,7 +5163,8 @@
    "pct_par": 99.13,
    "duration": 644.9,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4940,7 +5186,31 @@
    "pct_par": 100.02,
    "duration": 307.72,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22J0346710",
+   "risco_credito": "BANCO BTG PACTUAL S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "63ª",
+   "vencimento": "2027-01-15",
+   "indexador": "di",
+   "pct_indexador": 104.0,
+   "spread": null,
+   "rotulo_indexador": "104% do DI",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 91.951,
+   "desvio_padrao": null,
+   "pu": 1062.46042542,
+   "pct_par": 100.09,
+   "duration": 14.0,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4962,7 +5232,8 @@
    "pct_par": 57.46,
    "duration": 658.38,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -4984,7 +5255,8 @@
    "pct_par": 81.1,
    "duration": 232.97,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5006,7 +5278,8 @@
    "pct_par": 57.42,
    "duration": 948.1,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5028,7 +5301,100 @@
    "pct_par": 54.59,
    "duration": 1244.01,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "24A2721829",
+   "risco_credito": "DIAGNÓSTICOS DA AMÉRICA S.A",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
+   "serie": "4ª",
+   "emissao": "124ª",
+   "vencimento": "2031-01-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 18.6131,
+   "desvio_padrao": null,
+   "pu": 919.8538514,
+   "pct_par": 87.17,
+   "duration": 684.92,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "24A2715837",
+   "risco_credito": "DIAGNÓSTICOS DA AMÉRICA S.A.",
+   "emissor": "VERT COMPANHIA SECURITIZADORA",
+   "serie": "2ª",
+   "emissao": "124ª",
+   "vencimento": "2029-01-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 18.2523,
+   "desvio_padrao": null,
+   "pu": 961.18342555,
+   "pct_par": 91.29,
+   "duration": 442.51,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22F0009409",
+   "risco_credito": "GJA INDÚSTRIAS S.A.",
+   "emissor": "RIZA SECURITIZADORA S.A.",
+   "serie": "1ª",
+   "emissao": "5ª",
+   "vencimento": "2029-06-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.5,
+   "rotulo_indexador": "IPCA + 6,5%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 17.4656,
+   "desvio_padrao": null,
+   "pu": 1010.50085733,
+   "pct_par": 83.68,
+   "duration": 453.83,
+   "referencia_ntnb": "15/08/2028",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22B0006022",
+   "risco_credito": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
+   "emissor": "RIZA SECURITIZADORA S.A.",
+   "serie": "442ª",
+   "emissao": "4ª",
+   "vencimento": "2029-02-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.5954,
+   "rotulo_indexador": "IPCA + 6,5954%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 16.9423,
+   "desvio_padrao": null,
+   "pu": 1115.41634011,
+   "pct_par": 86.89,
+   "duration": 378.6,
+   "referencia_ntnb": "15/08/2028",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5050,7 +5416,8 @@
    "pct_par": 97.87,
    "duration": 130.17,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5072,7 +5439,8 @@
    "pct_par": 96.37,
    "duration": 736.35,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5094,7 +5462,54 @@
    "pct_par": 83.01,
    "duration": 591.13,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23K0022041",
+   "risco_credito": "Cogna",
+   "emissor": "TRUE SECURITIZADORA S/A",
+   "serie": "2ª",
+   "emissao": "242ª",
+   "vencimento": "2028-11-15",
+   "indexador": "outro",
+   "pct_indexador": null,
+   "spread": null,
+   "rotulo_indexador": "",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 15.0247,
+   "desvio_padrao": null,
+   "pu": 984.28567898,
+   "pct_par": 97.19,
+   "duration": 322.36,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22E1095384",
+   "risco_credito": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "32ª",
+   "vencimento": "2030-09-16",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.4802,
+   "rotulo_indexador": "IPCA + 6,4802%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 14.8808,
+   "desvio_padrao": null,
+   "pu": 1016.90017195,
+   "pct_par": 83.12,
+   "duration": 605.0,
+   "referencia_ntnb": "15/05/2029",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5116,7 +5531,8 @@
    "pct_par": 95.41,
    "duration": 413.12,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5138,7 +5554,8 @@
    "pct_par": 94.64,
    "duration": 793.29,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5160,7 +5577,8 @@
    "pct_par": 101.83,
    "duration": 749.64,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5182,7 +5600,8 @@
    "pct_par": 93.88,
    "duration": 624.07,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5204,7 +5623,8 @@
    "pct_par": 76.85,
    "duration": 1143.0,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5226,7 +5646,8 @@
    "pct_par": 92.4,
    "duration": 355.14,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5248,7 +5669,8 @@
    "pct_par": 80.64,
    "duration": 877.37,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5270,7 +5692,8 @@
    "pct_par": 86.14,
    "duration": 638.44,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5292,7 +5715,8 @@
    "pct_par": 80.25,
    "duration": 1002.44,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5314,7 +5738,8 @@
    "pct_par": 82.81,
    "duration": 845.68,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5336,7 +5761,8 @@
    "pct_par": 85.88,
    "duration": 987.0,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5358,7 +5784,8 @@
    "pct_par": 92.14,
    "duration": 512.01,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5380,7 +5807,31 @@
    "pct_par": 91.3,
    "duration": 432.68,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22C1362141",
+   "risco_credito": "MATEUS SUPERMERCADOS S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "3ª",
+   "vencimento": "2034-07-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.3423,
+   "rotulo_indexador": "IPCA + 6,3423%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 10.7402,
+   "desvio_padrao": null,
+   "pu": 802.33599651,
+   "pct_par": 87.95,
+   "duration": 775.59,
+   "referencia_ntnb": "15/08/2030",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5402,7 +5853,8 @@
    "pct_par": 91.86,
    "duration": 619.86,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5424,7 +5876,8 @@
    "pct_par": 95.42,
    "duration": 291.91,
    "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5446,7 +5899,8 @@
    "pct_par": 93.77,
    "duration": 773.94,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5468,7 +5922,8 @@
    "pct_par": 92.87,
    "duration": 1336.46,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5490,7 +5945,8 @@
    "pct_par": 92.09,
    "duration": 974.56,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5512,7 +5968,31 @@
    "pct_par": 93.75,
    "duration": 1051.99,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22E1321749",
+   "risco_credito": "COGNA EDUCAÇÃO S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "2ª",
+   "emissao": "49ª",
+   "vencimento": "2029-07-16",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 7.9273,
+   "rotulo_indexador": "IPCA + 7,9273%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 8.6196,
+   "desvio_padrao": null,
+   "pu": 1232.48591941,
+   "pct_par": 98.82,
+   "duration": 466.47,
+   "referencia_ntnb": "15/08/2028",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5534,7 +6014,8 @@
    "pct_par": 93.39,
    "duration": 1510.04,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5556,7 +6037,8 @@
    "pct_par": 94.58,
    "duration": 872.95,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5578,7 +6060,8 @@
    "pct_par": 93.09,
    "duration": 987.72,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5600,7 +6083,8 @@
    "pct_par": 86.51,
    "duration": 1720.57,
    "referencia_ntnb": "15/05/2035",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5622,7 +6106,8 @@
    "pct_par": 97.8,
    "duration": 1012.0,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5644,7 +6129,31 @@
    "pct_par": 92.9,
    "duration": 1163.34,
    "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23L1737623",
+   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "2ª",
+   "emissao": "245ª",
+   "vencimento": "2038-12-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.9527,
+   "rotulo_indexador": "IPCA + 6,9527%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 8.2296,
+   "desvio_padrao": null,
+   "pu": 1050.9292658,
+   "pct_par": 91.21,
+   "duration": 1931.65,
+   "referencia_ntnb": "15/05/2037",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5666,7 +6175,31 @@
    "pct_par": 92.26,
    "duration": 893.53,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23L1737622",
+   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "245ª",
+   "vencimento": "2033-12-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.6941,
+   "rotulo_indexador": "IPCA + 6,6941%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.9759,
+   "desvio_padrao": null,
+   "pu": 1085.75439679,
+   "pct_par": 94.24,
+   "duration": 1246.47,
+   "referencia_ntnb": "15/08/2032",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5688,7 +6221,8 @@
    "pct_par": 95.07,
    "duration": 808.01,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5710,7 +6244,77 @@
    "pct_par": 96.49,
    "duration": 604.2,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22D1289008",
+   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "509ª",
+   "emissao": "1ª",
+   "vencimento": "2032-06-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.01,
+   "rotulo_indexador": "IPCA + 6,01%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.865,
+   "desvio_padrao": null,
+   "pu": 1130.49271426,
+   "pct_par": 93.41,
+   "duration": 986.22,
+   "referencia_ntnb": "15/05/2031",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "24E1835896",
+   "risco_credito": "HSL",
+   "emissor": "TRUE SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "321ª",
+   "vencimento": "2034-06-15",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 6.6075,
+   "rotulo_indexador": "IPCA + 6,6075%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.833,
+   "desvio_padrao": null,
+   "pu": 1076.11838235,
+   "pct_par": 96.19,
+   "duration": 848.95,
+   "referencia_ntnb": "15/08/2030",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "21G0065100",
+   "risco_credito": "ALIANSCE SONAE SHOPPING CENTERS S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "347ª",
+   "emissao": "1ª",
+   "vencimento": "2028-07-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 4.6197,
+   "rotulo_indexador": "IPCA + 4,6197%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.6838,
+   "desvio_padrao": null,
+   "pu": 1284.82769653,
+   "pct_par": 95.78,
+   "duration": 376.55,
+   "referencia_ntnb": "15/08/2028",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5732,7 +6336,31 @@
    "pct_par": 96.19,
    "duration": 581.63,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "21D0694886",
+   "risco_credito": "CONSTRUTORA TENDA S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "378ª",
+   "emissao": "1ª",
+   "vencimento": "2028-04-17",
+   "indexador": "ipca",
+   "pct_indexador": null,
+   "spread": 5.3621,
+   "rotulo_indexador": "IPCA + 5,3621%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 7.505,
+   "desvio_padrao": null,
+   "pu": 904.81182777,
+   "pct_par": 98.45,
+   "duration": 195.46,
+   "referencia_ntnb": "15/05/2027",
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5754,7 +6382,8 @@
    "pct_par": 94.74,
    "duration": 1264.43,
    "referencia_ntnb": "15/05/2033",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5776,7 +6405,8 @@
    "pct_par": 98.01,
    "duration": 738.59,
    "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5798,7 +6428,8 @@
    "pct_par": 99.77,
    "duration": 114.24,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5820,7 +6451,8 @@
    "pct_par": 99.21,
    "duration": 194.78,
    "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5842,7 +6474,8 @@
    "pct_par": 97.41,
    "duration": 192.71,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5864,7 +6497,8 @@
    "pct_par": 95.87,
    "duration": 429.43,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5886,7 +6520,8 @@
    "pct_par": 95.93,
    "duration": 402.07,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5908,7 +6543,8 @@
    "pct_par": 98.56,
    "duration": 233.56,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5930,7 +6566,77 @@
    "pct_par": 99.28,
    "duration": 226.29,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22E1315701",
+   "risco_credito": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "40ª",
+   "vencimento": "2028-09-18",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 0.9,
+   "rotulo_indexador": "DI + 0,9%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 1.4089,
+   "desvio_padrao": null,
+   "pu": 839.27458037,
+   "pct_par": 99.59,
+   "duration": 206.44,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23H1023846",
+   "risco_credito": "BR PROPERTIES S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "179ª",
+   "vencimento": "2026-12-23",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 2.0,
+   "rotulo_indexador": "DI + 2%",
+   "taxa_compra": 1.529,
+   "taxa_venda": 1.1468,
+   "taxa_indicativa": 1.3214,
+   "desvio_padrao": 0.32,
+   "pu": 921.72798135,
+   "pct_par": 69.67,
+   "duration": 1.0,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "22/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23F0012002",
+   "risco_credito": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES S.A.",
+   "emissor": "OPEA SECURITIZADORA S/A",
+   "serie": "1ª",
+   "emissao": "167ª",
+   "vencimento": "2028-06-26",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 1.7,
+   "rotulo_indexador": "DI + 1,7%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 0.9591,
+   "desvio_padrao": null,
+   "pu": 694.58441743,
+   "pct_par": 100.66,
+   "duration": 225.82,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5952,7 +6658,8 @@
    "pct_par": 100.08,
    "duration": 298.97,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5974,7 +6681,8 @@
    "pct_par": 100.29,
    "duration": 79.63,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -5996,7 +6704,31 @@
    "pct_par": 100.2,
    "duration": 604.39,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "23C0247388",
+   "risco_credito": "LOCALIZA RENT A CAR S.A.",
+   "emissor": "RIZA SECURITIZADORA S.A.",
+   "serie": "1ª",
+   "emissao": "89ª",
+   "vencimento": "2028-03-10",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 1.25,
+   "rotulo_indexador": "DI + 1,25%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": 0.4951,
+   "desvio_padrao": null,
+   "pu": 1049.61117536,
+   "pct_par": 100.83,
+   "duration": 278.51,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "24/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6018,7 +6750,8 @@
    "pct_par": 100.15,
    "duration": 150.92,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6040,7 +6773,8 @@
    "pct_par": 101.76,
    "duration": 649.54,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6062,7 +6796,8 @@
    "pct_par": 102.55,
    "duration": 643.93,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6084,7 +6819,8 @@
    "pct_par": 100.03,
    "duration": 115.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6106,7 +6842,8 @@
    "pct_par": 100.27,
    "duration": 109.0,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6128,7 +6865,8 @@
    "pct_par": 100.91,
    "duration": 449.93,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6150,7 +6888,8 @@
    "pct_par": 100.79,
    "duration": 426.99,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6172,7 +6911,8 @@
    "pct_par": 100.3,
    "duration": 171.94,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6194,7 +6934,8 @@
    "pct_par": 101.14,
    "duration": 363.11,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6216,205 +6957,8 @@
    "pct_par": 100.09,
    "duration": 47.0,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "21D0694886",
-   "risco_credito": "CONSTRUTORA TENDA S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "378ª",
-   "emissao": "1ª",
-   "vencimento": "2028-04-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 5.3621,
-   "rotulo_indexador": "IPCA + 5,3621%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2027",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "21G0065100",
-   "risco_credito": "ALIANSCE SONAE SHOPPING CENTERS S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "347ª",
-   "emissao": "1ª",
-   "vencimento": "2028-07-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 4.6197,
-   "rotulo_indexador": "IPCA + 4,6197%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22B0006022",
-   "risco_credito": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
-   "emissor": "RIZA SECURITIZADORA S.A.",
-   "serie": "442ª",
-   "emissao": "4ª",
-   "vencimento": "2029-02-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.5954,
-   "rotulo_indexador": "IPCA + 6,5954%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22C1362141",
-   "risco_credito": "MATEUS SUPERMERCADOS S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "3ª",
-   "vencimento": "2034-07-17",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.3423,
-   "rotulo_indexador": "IPCA + 6,3423%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22D1289008",
-   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "509ª",
-   "emissao": "1ª",
-   "vencimento": "2032-06-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.01,
-   "rotulo_indexador": "IPCA + 6,01%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22E1095384",
-   "risco_credito": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "32ª",
-   "vencimento": "2030-09-16",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.4802,
-   "rotulo_indexador": "IPCA + 6,4802%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22E1315701",
-   "risco_credito": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "40ª",
-   "vencimento": "2028-09-18",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 0.9,
-   "rotulo_indexador": "DI + 0,9%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22E1321749",
-   "risco_credito": "COGNA EDUCAÇÃO S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "49ª",
-   "vencimento": "2029-07-16",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 7.9273,
-   "rotulo_indexador": "IPCA + 7,9273%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22F0009409",
-   "risco_credito": "GJA INDÚSTRIAS S.A.",
-   "emissor": "RIZA SECURITIZADORA S.A.",
-   "serie": "1ª",
-   "emissao": "5ª",
-   "vencimento": "2029-06-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.5,
-   "rotulo_indexador": "IPCA + 6,5%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2028",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6436,29 +6980,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2037",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "22J0346710",
-   "risco_credito": "BANCO BTG PACTUAL S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "63ª",
-   "vencimento": "2027-01-15",
-   "indexador": "di",
-   "pct_indexador": 104.0,
-   "spread": null,
-   "rotulo_indexador": "104% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6480,7 +7003,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6502,7 +7026,31 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2031",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
+  },
+  {
+   "tipo": "CRI",
+   "codigo": "22L1212138",
+   "risco_credito": "LAR COOPERATIVA AGROINDUSTRIAL",
+   "emissor": "HABITASEC SECURITIZADORA S.A.",
+   "serie": "2ª",
+   "emissao": "17ª",
+   "vencimento": "2034-12-19",
+   "indexador": "di",
+   "pct_indexador": null,
+   "spread": 2.45,
+   "rotulo_indexador": "DI + 2,45%",
+   "taxa_compra": null,
+   "taxa_venda": null,
+   "taxa_indicativa": null,
+   "desvio_padrao": null,
+   "pu": null,
+   "pct_par": null,
+   "duration": null,
+   "referencia_ntnb": null,
+   "pct_reune": null,
+   "data_preco": "21/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6524,51 +7072,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23C0247388",
-   "risco_credito": "LOCALIZA RENT A CAR S.A.",
-   "emissor": "RIZA SECURITIZADORA S.A.",
-   "serie": "1ª",
-   "emissao": "89ª",
-   "vencimento": "2028-03-10",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 1.25,
-   "rotulo_indexador": "DI + 1,25%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23F0012002",
-   "risco_credito": "LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "167ª",
-   "vencimento": "2028-06-26",
-   "indexador": "di",
-   "pct_indexador": null,
-   "spread": 1.7,
-   "rotulo_indexador": "DI + 1,7%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6590,139 +7095,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23K0019201",
-   "risco_credito": "DIRECIONAL ENGENHARIA S.A.",
-   "emissor": "TRUE SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "241ª",
-   "vencimento": "2028-11-16",
-   "indexador": "di",
-   "pct_indexador": 106.5,
-   "spread": null,
-   "rotulo_indexador": "106,5% do DI",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23K0022041",
-   "risco_credito": "Cogna",
-   "emissor": "TRUE SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "242ª",
-   "vencimento": "2028-11-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23L1737622",
-   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "245ª",
-   "vencimento": "2033-12-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.6941,
-   "rotulo_indexador": "IPCA + 6,6941%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2032",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "23L1737623",
-   "risco_credito": "REDE D'OR SÃO LUIZ S.A.",
-   "emissor": "OPEA SECURITIZADORA S/A",
-   "serie": "2ª",
-   "emissao": "245ª",
-   "vencimento": "2038-12-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.9527,
-   "rotulo_indexador": "IPCA + 6,9527%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/05/2037",
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "24A2715837",
-   "risco_credito": "DIAGNÓSTICOS DA AMÉRICA S.A.",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "serie": "2ª",
-   "emissao": "124ª",
-   "vencimento": "2029-01-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "24A2721829",
-   "risco_credito": "DIAGNÓSTICOS DA AMÉRICA S.A",
-   "emissor": "VERT COMPANHIA SECURITIZADORA",
-   "serie": "4ª",
-   "emissao": "124ª",
-   "vencimento": "2031-01-15",
-   "indexador": "outro",
-   "pct_indexador": null,
-   "spread": null,
-   "rotulo_indexador": "",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6744,29 +7118,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
-  },
-  {
-   "tipo": "CRI",
-   "codigo": "24E1835896",
-   "risco_credito": "HSL",
-   "emissor": "TRUE SECURITIZADORA S/A",
-   "serie": "1ª",
-   "emissao": "321ª",
-   "vencimento": "2034-06-15",
-   "indexador": "ipca",
-   "pct_indexador": null,
-   "spread": 6.6075,
-   "rotulo_indexador": "IPCA + 6,6075%",
-   "taxa_compra": null,
-   "taxa_venda": null,
-   "taxa_indicativa": null,
-   "desvio_padrao": null,
-   "pu": null,
-   "pct_par": null,
-   "duration": null,
-   "referencia_ntnb": "15/08/2030",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6788,7 +7141,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": "15/05/2029",
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6810,7 +7164,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6832,7 +7187,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6854,7 +7210,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6876,7 +7233,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6898,7 +7256,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6920,7 +7279,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6942,7 +7302,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6964,7 +7325,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -6986,7 +7348,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   },
   {
    "tipo": "CRI",
@@ -7008,7 +7371,8 @@
    "pct_par": null,
    "duration": null,
    "referencia_ntnb": null,
-   "pct_reune": null
+   "pct_reune": null,
+   "data_preco": "28/12/2026"
   }
  ]
 }
