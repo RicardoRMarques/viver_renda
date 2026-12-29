@@ -4475,6 +4475,11 @@
     .deb-tabela tbody tr:nth-child(odd) { background: var(--zebra); }
     .deb-tabela td.deb-num { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
     .deb-tabela td.deb-taxa { font-weight: 700; color: var(--accent); }
+    /* Marca papéis de CRI/CRA cujo preço veio de um dia anterior ao
+       data_base geral do arquivo (o papel não negociou no dia mais
+       recente, mas negociou alguns dias antes, dentro da janela que a
+       ANBIMA publica) — ver coletar_cri_cra_anbima.py. */
+    .deb-preco-antigo { font-weight: 400; color: var(--muted); cursor: help; }
     /* Nome de empresa é longo e empurrava a tabela para 1200px de largura.
        Corta com reticências e o nome inteiro fica no title. */
     .deb-tabela td.deb-emissor { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
@@ -25599,6 +25604,10 @@
           const emissao = c.data_emissao ? c.data_emissao.split('-').reverse().join('/') : '—';
           const venc = c.data_vencimento ? c.data_vencimento.split('-').reverse().join('/') : '—';
           const semTaxaHoje = typeof c.pct_par !== 'number';
+          const precoDesatualizado = typeof c.taxa_indicativa === 'number' && c.data_preco && dados.data_base_anbima && c.data_preco !== dados.data_base_anbima;
+          const marcaPrecoAntigo = precoDesatualizado
+            ? ` <span class="deb-preco-antigo" title="Esse papel não negociou em ${dados.data_base_anbima} (data mais recente coletada) — a taxa mostrada é do último preço que a ANBIMA publicou pra ele, em ${c.data_preco}.">(${c.data_preco})</span>`
+            : '';
           return `
             <tr>
               <td class="deb-num" title="ISIN: ${c.isin || '—'}">${c.anbima_tem_dados
@@ -25608,7 +25617,7 @@
               <td class="deb-num">${emissao}</td>
               <td class="deb-num">${venc}</td>
               <td class="deb-num deb-taxa">${c.rotulo_remuneracao || '—'}</td>
-              <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}</td>
+              <td class="deb-num deb-taxa">${rotuloTaxaIndicativa(c)}${marcaPrecoAntigo}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${formatarVolume(c.volume_emissao)}</td>
               <td class="deb-num"><input type="text" inputmode="decimal" class="cri-input-saldo" placeholder="10.000,00" style="width:135px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
@@ -25694,8 +25703,11 @@
             não uma taxa de mercado secundário atualizada — a B3 não publica isso para CRI. "Taxa hoje (ANBIMA)"
             é a taxa indicativa de mercado secundário${dados.data_base_anbima ? ` do dia ${dados.data_base_anbima}` : ''},
             quando a ANBIMA precifica o papel — a maioria dos CRIs cadastrados na B3 mostra "—" porque a ANBIMA
-            não negocia todo papel todo dia. Passe o mouse ou toque no código para ver o ISIN completo; quando o
-            código vem como link, clique pra ver o histórico de preços desse papel direto no site da ANBIMA.
+            não negocia todo papel todo dia. Uma data entre parênteses do lado da taxa (ex.: "(24/12/2026)")
+            indica que o papel não negociou no dia mais recente coletado, mas a taxa mostrada é o último preço
+            real que a ANBIMA publicou pra ele, nessa data. Passe o mouse ou toque no código para ver o ISIN
+            completo; quando o código vem como link, clique pra ver o histórico de preços desse papel direto
+            no site da ANBIMA.
             As colunas "Seu saldo" e "Valor de mercado hoje" são uma calculadora: digite o saldo que sua
             corretora mostra (normalmente "na curva", pela taxa contratada) e vemos uma estimativa de quanto
             esse papel valeria se fosse vendido agora, pelo preço de mercado — não considera cupom pro-rata
@@ -25727,6 +25739,10 @@
                   const p = porCodigo.get(c.codigo);
                   c.taxa_indicativa = p ? p.taxa_indicativa : null;
                   c.pct_par = p ? p.pct_par : null;
+                  // Dia a que esse preço se refere — pode ficar atrás do
+                  // data_base_anbima geral quando o papel não negociou no
+                  // dia mais recente (ver coletar_cri_cra_anbima.py).
+                  c.data_preco = p ? p.data_preco : null;
                   // true mesmo quando taxa_indicativa é null (papel listado pela
                   // ANBIMA mas sem negócio no dia) — ainda assim existe um link
                   // válido pra ele na busca da ANBIMA (ver montarTabela).
@@ -26639,13 +26655,17 @@
         const linhas = daPagina.map(c => {
           const venc = c.vencimento ? c.vencimento.split('-').reverse().join('/') : '—';
           const semTaxaHoje = typeof c.pct_par !== 'number';
+          const precoDesatualizado = typeof c.taxa_indicativa === 'number' && c.data_preco && dados.data_base && c.data_preco !== dados.data_base;
+          const marcaPrecoAntigo = precoDesatualizado
+            ? ` <span class="deb-preco-antigo" title="Esse papel não negociou em ${dados.data_base} (data mais recente coletada) — a taxa mostrada é do último preço que a ANBIMA publicou pra ele, em ${c.data_preco}.">(${c.data_preco})</span>`
+            : '';
           return `
             <tr>
               <td class="deb-num"><a href="${linkAnbima(c.codigo)}" class="deb-link-codigo" target="_blank" rel="noopener noreferrer" title="Ver este papel no site da ANBIMA">${c.codigo}</a></td>
               <td class="deb-emissor" title="${c.emissor || ''}">${c.risco_credito || '—'}</td>
               <td class="deb-num">${venc}</td>
               <td class="deb-num">${c.rotulo_indexador || '—'}</td>
-              <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}</td>
+              <td class="deb-num deb-taxa">${rotuloTaxa(c, c.taxa_indicativa)}${marcaPrecoAntigo}</td>
               <td class="deb-num">${typeof c.pct_par === 'number' ? hgFormatNumero(c.pct_par) + '%' : '—'}</td>
               <td class="deb-num">${typeof c.duration === 'number' ? hgFormatNumero(c.duration) + ' dias' : '—'}</td>
               <td class="deb-num"><input type="text" inputmode="decimal" class="cra-input-saldo" placeholder="10.000,00" style="width:135px; text-align:right;" ${semTaxaHoje ? 'title="Esse papel não tem % do par hoje — a ANBIMA não precificou, então o Valor hoje não dá pra calcular (vai ficar em \u2014 mesmo preenchendo o saldo)."' : ''}></td>
@@ -26722,8 +26742,10 @@
         rodapeEl.innerHTML = `
           <p class="tj-rodape">
             Fonte: ${dados.fonte || 'ANBIMA'}${dados.data_base ? ` — dados de ${dados.data_base}` : ''}. "Taxa hoje" é a
-            taxa indicativa de mercado secundário; "—" significa que a ANBIMA lista o papel mas ele não negociou o
-            bastante nesse dia para ter preço. Não existe cadastro público de emissão de CRA como o da B3 para CRI,
+            taxa indicativa de mercado secundário; "—" significa que a ANBIMA lista o papel mas ele não negociou em
+            nenhum dos últimos dias úteis disponíveis. Uma data entre parênteses do lado da taxa (ex.: "(24/12/2026)")
+            indica que o papel não negociou no dia mais recente coletado, mas a taxa mostrada é o último preço real
+            que a ANBIMA publicou pra ele, nessa data. Não existe cadastro público de emissão de CRA como o da B3 para CRI,
             então esta tela só mostra os papéis que a ANBIMA efetivamente precifica. Clique no código pra ver o
             histórico de preços desse papel direto no site da ANBIMA e confirmar que ele existe de verdade.
             As colunas "Seu saldo" e "Valor de mercado hoje" são uma calculadora: digite o saldo que sua
