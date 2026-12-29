@@ -7892,6 +7892,14 @@
             </select>
           </div>
 
+          <div class="calc-campo" id="irCampoNovoRegimeWrap" hidden>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:400;">
+              <input type="checkbox" id="irLciNovoRegime" style="width:16px; height:16px;" />
+              Emitido a partir de 2027 (perde a isenção — IR de 5% fixo)
+              <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button>
+            </label>
+          </div>
+
           <div class="fire-form-grid">
             <div class="calc-campo">
               <label for="irValorCompra">Valor investido (compra)</label>
@@ -7968,10 +7976,10 @@
                   <tr><td>FIIs (rendimentos mensais)</td><td>Isento*</td></tr>
                   <tr><td>FIIs (venda de cotas c/ lucro)</td><td>20%, sem faixa de isenção</td></tr>
                   <tr><td>FI-Infra (rendimentos e venda de cotas)</td><td>Isento**</td></tr>
-                  <tr><td>LCI</td><td>Isento</td></tr>
-                  <tr><td>LCA</td><td>Isento</td></tr>
-                  <tr><td>CRI</td><td>Isento</td></tr>
-                  <tr><td>CRA</td><td>Isento</td></tr>
+                  <tr><td>LCI <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></td><td>Isento até 2026 · 5% fixo se emitida a partir de 2027</td></tr>
+                  <tr><td>LCA <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></td><td>Isento até 2026 · 5% fixo se emitida a partir de 2027</td></tr>
+                  <tr><td>CRI <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></td><td>Isento até 2026 · 5% fixo se emitido a partir de 2027</td></tr>
+                  <tr><td>CRA <button type="button" class="hg-info-btn hg-info-vermelho" data-glossario="lei-15588-novo-regime" aria-label="O que mudou?" title="">?</button></td><td>Isento até 2026 · 5% fixo se emitido a partir de 2027</td></tr>
                   <tr><td>LH (Letra Hipotecária)</td><td>Isento</td></tr>
                   <tr><td>CDCA (Cert. de Direitos Creditórios do Agronegócio)</td><td>Isento</td></tr>
                   <tr><td>CDA (Certificado de Depósito Agropecuário)</td><td>Isento</td></tr>
@@ -28795,6 +28803,8 @@
       const inTotalVendidoMes = document.getElementById('irTotalVendidoMes');
       const campoDayTradeWrap = document.getElementById('irCampoDayTradeWrap');
       const inDayTrade = document.getElementById('irDayTrade');
+      const campoNovoRegimeWrap = document.getElementById('irCampoNovoRegimeWrap');
+      const inLciNovoRegime = document.getElementById('irLciNovoRegime');
       const btnCalcular = document.getElementById('irBtnCalcular');
       const btnLimpar = document.getElementById('irBtnLimpar');
       const btnPdf = document.getElementById('irBtnPdf');
@@ -28829,6 +28839,7 @@
         campoValorTotalHojeWrap.hidden = !temDatas || !inResgateParcial.checked;
         campoTotalVendidoWrap.hidden = tipo !== 'acoes';
         campoDayTradeWrap.hidden = tipo !== 'acoes' && tipo !== 'etf';
+        campoNovoRegimeWrap.hidden = tipo !== 'lci_lca';
       }
       selTipo.addEventListener('change', atualizarCamposVisiveis);
       inResgateParcial.addEventListener('change', atualizarCamposVisiveis);
@@ -28899,8 +28910,19 @@
         let comeCotasDatas = [];
 
         if (tipo === 'lci_lca') {
-          aliquota = 0;
-          motivo = 'LCI, LCA, CRI e CRA são isentos de Imposto de Renda para pessoa física, qualquer que seja o prazo.';
+          // Lei 15.588/2026: LCI, LCA, CRI e CRA emitidos a partir de
+          // 1º/1/2027 perdem a isenção — 5% de IR fixo, retido na fonte,
+          // independente do prazo (não há tabela regressiva pra eles, ao
+          // contrário do CDB). Papéis emitidos e integralizados até
+          // 31/12/2026 continuam isentos, mesmo revendidos depois no
+          // secundário — por isso é um checkbox (o usuário sabe se o papel
+          // concreto que tem na mão é de antes ou depois do corte), não uma
+          // mudança automática de regra por data de aplicação/resgate.
+          const novoRegime = inLciNovoRegime.checked;
+          aliquota = novoRegime ? 5 : 0;
+          motivo = novoRegime
+            ? 'A Lei 15.588/2026 acaba com a isenção de LCI, LCA, CRI e CRA emitidos a partir de 1º/1/2027: 5% de IR fixo sobre o rendimento, retido na fonte, qualquer que seja o prazo.'
+            : 'LCI, LCA, CRI e CRA emitidos e integralizados até 31/12/2026 são isentos de Imposto de Renda para pessoa física, qualquer que seja o prazo — mesmo revendidos depois no mercado secundário (Lei 15.588/2026).';
         } else if (tipo === 'cdb_tesouro' || tipo === 'fundo_di') {
           const dataApl = hgParseDataBr(inDataAplicacao.value);
           const dataRes = hgParseDataBr(inDataResgate.value);
@@ -29070,6 +29092,7 @@
         inDataResgate.value = '';
         inDayTrade.checked = false;
         inResgateParcial.checked = false;
+        inLciNovoRegime.checked = false;
         inValorTotalHoje.value = '';
         inValorTotalHoje.dataset.centavos = '0';
         atualizarCamposVisiveis();
@@ -29592,7 +29615,7 @@
         'ir-units-sem-isencao': 'Apesar do ticker parecido e de "andar junto" com a ação na tela, a Unit (TAEE11, SANB11, SAPR11, KLBN11...) juridicamente não é uma ação — é um Certificado de Depósito de Ações (CDA), um papel que empacota 2 ou mais ações (ON+PN) da mesma empresa num único código.\n\nA isenção de R$ 20 mil/mês da Lei 11.033/2004 vale só para ações. A Receita Federal já restringiu essa isenção pra ETFs e bônus de subscrição (Solução de Consulta Cosit nº 145/2021) e pra BDRs (SC Cosit nº 39/2022), por não serem literalmente "ações" — e o Manual do ReVar (a calculadora oficial da Receita/B3) agrupa a Unit na mesma categoria, fora da isenção.\n\nNa prática: todo lucro na venda de Units é tributado (15%, ou 20% em day-trade), não importa quanto foi vendido no mês — não existe faixa isenta. Quem declarou Units como se fossem ações isentas pode ter que corrigir e a Receita pode cobrar retroativo de até 5 anos — vale confirmar com um contador.',
         'ir-etf-sem-isencao': 'Um ETF (BOVA11, IVVB11, SMAL11...) é uma cota de fundo de índice negociada em bolsa — juridicamente um fundo, não uma ação, mesmo comprando e vendendo pelo home broker como se fosse uma.\n\nA isenção de R$ 20 mil/mês da Lei 11.033/2004 vale só para ações. A Receita Federal confirmou que ETFs ficam FORA dela na Solução de Consulta Cosit nº 145/2021 — mesma lógica aplicada depois a Units e BDRs.\n\nNa prática: todo lucro na venda de cotas de ETF é tributado em 15% (20% em day-trade), não importa quanto foi vendido no mês — não existe faixa isenta, mesmo vendendo um valor pequeno. Isso vale para os ETFs de renda variável (ações); ETFs de renda fixa seguem um regime próprio, parecido com o de fundos de renda fixa, não coberto aqui.',
         'ir-lf-sem-fgc': 'A Letra Financeira (LF) é um título de dívida emitido só por instituições financeiras maiores (bancos, não financeiras menores) — criada pela Lei 12.249/2010 e hoje regulada pela Resolução CMN nº 5.007/2022.\n\nNo Imposto de Renda, segue exatamente a mesma tabela regressiva do CDB (22,5% a 15% pelo prazo, sem isenção) — mas tem duas diferenças importantes: prazo mínimo de 24 meses, com resgate antecipado proibido por norma (por isso o IOF de 30 dias nunca chega a incidir na prática), e valor mínimo de aplicação de R$ 50.000 (a versão subordinada, usada pelos bancos para compor capital regulatório, exige R$ 300.000 e prazo mínimo de 5 anos).\n\nA diferença que mais importa pra quem investe: a LF NÃO tem garantia do FGC — diferente de CDB, RDB, LCI, LCA, LC e LH, que são cobertos até R$ 250 mil por CPF/instituição. Quem garante o pagamento é só a solidez do banco emissor.',
-        'ir-tipos-investimento': 'CDB / LC / LF / Tesouro Direto / Fundo DI: investimentos de renda fixa "tradicionais". CDB é emitido por bancos; LC (Letra de Câmbio) é o equivalente emitido por financeiras; LF (Letra Financeira) é parecida com o CDB, mas emitida só por bancos maiores, com prazo mínimo de 2 anos, valor mínimo de R$ 50 mil e SEM garantia do FGC; Tesouro Direto é título público (Selic, IPCA+ ou Prefixado); Fundo DI busca acompanhar o CDI. Todos seguem a mesma tabela regressiva de IR, por isso ficam juntos aqui.\n\nLCI / LCA: títulos de crédito imobiliário/agronegócio, emitidos por bancos. Isentos de IR para pessoa física.\n\nAções: participação em empresas negociadas na B3 (ex: PETR4, VALE3). Tem faixa de isenção de IR pra vendas de até R$ 20.000/mês (fora day-trade).\n\nETFs: cotas de fundos de índice negociadas em bolsa (ex: BOVA11, IVVB11). Mesma alíquota das ações (15%, ou 20% em day-trade), mas SEM a faixa de isenção de R$ 20.000/mês — a Receita Federal já confirmou isso (Cosit nº 145/2021).\n\nFundos Imobiliários (FIIs): fundos que investem em imóveis ou papéis do setor imobiliário (ex: HGLG11, MXRF11). Aqui a calculadora trata do IR na venda de cotas com lucro — os rendimentos mensais distribuídos são tratados à parte (geralmente isentos).\n\nFI-Infra: fundos que investem em debêntures incentivadas de infraestrutura (ex: DIVS11, JURO11). Diferente do FII, aqui tanto os rendimentos quanto o ganho de capital na venda de cotas são isentos de IR para pessoa física (Lei 12.431/2011).',
+        'ir-tipos-investimento': 'CDB / LC / LF / Tesouro Direto / Fundo DI: investimentos de renda fixa "tradicionais". CDB é emitido por bancos; LC (Letra de Câmbio) é o equivalente emitido por financeiras; LF (Letra Financeira) é parecida com o CDB, mas emitida só por bancos maiores, com prazo mínimo de 2 anos, valor mínimo de R$ 50 mil e SEM garantia do FGC; Tesouro Direto é título público (Selic, IPCA+ ou Prefixado); Fundo DI busca acompanhar o CDI. Todos seguem a mesma tabela regressiva de IR, por isso ficam juntos aqui.\n\nLCI / LCA / CRI / CRA: títulos de crédito imobiliário/agronegócio (LCI/LCA, emitidos por bancos) e certificados de recebíveis (CRI/CRA, emitidos por securitizadoras). Isentos de IR para pessoa física se emitidos e integralizados até 31/12/2026, mesmo revendidos depois — a Lei 15.588/2026 acaba com essa isenção nos papéis emitidos a partir de 2027, que passam a ter 5% de IR fixo sobre o rendimento, retido na fonte, qualquer que seja o prazo. Marque o checkbox "Emitido a partir de 2027" nesta calculadora se for o caso do seu papel.\n\nAções: participação em empresas negociadas na B3 (ex: PETR4, VALE3). Tem faixa de isenção de IR pra vendas de até R$ 20.000/mês (fora day-trade).\n\nETFs: cotas de fundos de índice negociadas em bolsa (ex: BOVA11, IVVB11). Mesma alíquota das ações (15%, ou 20% em day-trade), mas SEM a faixa de isenção de R$ 20.000/mês — a Receita Federal já confirmou isso (Cosit nº 145/2021).\n\nFundos Imobiliários (FIIs): fundos que investem em imóveis ou papéis do setor imobiliário (ex: HGLG11, MXRF11). Aqui a calculadora trata do IR na venda de cotas com lucro — os rendimentos mensais distribuídos são tratados à parte (geralmente isentos).\n\nFI-Infra: fundos que investem em debêntures incentivadas de infraestrutura (ex: DIVS11, JURO11). Diferente do FII, aqui tanto os rendimentos quanto o ganho de capital na venda de cotas são isentos de IR para pessoa física (Lei 12.431/2011).',
         'alertas-email': 'Cadastre seu e-mail no topo do site, no botão "Entrar", para receber o e-mail dos Alertas.\n\nNão esqueça de conferir a caixa de Spam/Lixo Eletrônico, caso o e-mail não apareça na caixa de entrada principal.',
         'pl-indicador': 'P/L = Preço sobre o Lucro.\n\nIndica quantos anos de lucro atual seriam necessários para "pagar" o preço da ação, ou quanto o mercado está disposto a pagar por cada R$ 1 de lucro anual.\n\nCálculo: preço atual da ação / lucro por ação (LPA)',
         'pvp-indicador': 'P/VP = Preço sobre o Valor Patrimonial.\n\nIndica quanto o mercado está disposto a pagar pelo patrimônio da empresa ou fundo. Abaixo de 1, indica que está sendo negociado por menos do que vale "no papel".\n\nCálculo: preço/cotação atual ÷ valor patrimonial por ação (ou cota)',
