@@ -2,403 +2,403 @@
  "_leia_me": "Três curvas da Estrutura a Termo da Taxa de Juros (ETTJ), publicadas diariamente pela ANBIMA. 'taxa' é a curva PREFIXADA — o mercado se refere a ela como \"curva de juros\", \"curva do DI futuro\" ou \"curva pré\" (nos contratos futuros negociados na B3, cada vencimento tem um código DI1 + letra do mês + ano, ex: DI1F27 = janeiro/2027 — a ETTJ da ANBIMA é a versão dessa mesma curva já ajustada por modelo, suave, a partir desses títulos). 'taxa_ipca' é a curva REAL (acima da inflação) — a mesma lógica, mas a partir dos títulos indexados ao IPCA (as NTN-B/Tesouro IPCA+); só existe a partir dos vértices mais longos (grosso modo, 2 anos em diante), por isso vem None nos vértices curtos. 'inflacao_implicita' é a inflação que o mercado está precificando para cada prazo, calculada pela própria ANBIMA (não por este robô) pela equação de Fisher: (1+prefixada)/(1+real) − 1 — por isso só existe onde as outras duas também existem. Cada ponto em 'pontos' é um vértice (prazo em dias úteis — 252 é aproximadamente 1 ano), ajustado pelo modelo da própria ANBIMA (Svensson/Nelson-Siegel) a partir dos títulos públicos negociados no dia. Quando a curva prefixada sobe (sobretudo nos vértices mais longos), FIIs tendem a cair — a renda fixa fica mais atraente na comparação; quando recua, o movimento costuma ser o oposto. Ver seção 'Juros Futuros x Fundos Imobiliários' em viverderenda.dev.br.",
  "fonte": "ANBIMA — Estrutura a Termo da Taxa de Juros (ETTJ): prefixada, IPCA e inflação implícita",
  "fonte_url": "https://www.anbima.com.br/informacoes/est-termo/",
- "data_referencia": "2026-12-29",
- "atualizado_em": "2026-12-30T03:32:06+00:00",
+ "data_referencia": "2026-12-30",
+ "atualizado_em": "2026-12-31T03:42:29+00:00",
  "pontos": [
   {
    "dias": 126,
-   "taxa": 13.518,
-   "taxa_ipca": 3.5074,
-   "inflacao_implicita": 9.6713
+   "taxa": 13.5055,
+   "taxa_ipca": 3.5123,
+   "inflacao_implicita": 9.6541
   },
   {
    "dias": 252,
-   "taxa": 13.3586,
-   "taxa_ipca": 5.423,
-   "inflacao_implicita": 7.5273
+   "taxa": 13.3032,
+   "taxa_ipca": 5.3842,
+   "inflacao_implicita": 7.5144
   },
   {
    "dias": 378,
-   "taxa": 13.3244,
-   "taxa_ipca": 6.3424,
-   "inflacao_implicita": 6.5655
+   "taxa": 13.2543,
+   "taxa_ipca": 6.2695,
+   "inflacao_implicita": 6.5727
   },
   {
    "dias": 504,
-   "taxa": 13.3626,
-   "taxa_ipca": 6.7958,
-   "inflacao_implicita": 6.1489
+   "taxa": 13.2933,
+   "taxa_ipca": 6.709,
+   "inflacao_implicita": 6.1703
   },
   {
    "dias": 630,
-   "taxa": 13.4388,
-   "taxa_ipca": 7.0293,
-   "inflacao_implicita": 5.9885
+   "taxa": 13.3782,
+   "taxa_ipca": 6.9429,
+   "inflacao_implicita": 6.0175
   },
   {
    "dias": 756,
-   "taxa": 13.5313,
-   "taxa_ipca": 7.1574,
-   "inflacao_implicita": 5.9481
+   "taxa": 13.4828,
+   "taxa_ipca": 7.0788,
+   "inflacao_implicita": 5.9806
   },
   {
    "dias": 882,
-   "taxa": 13.6264,
-   "taxa_ipca": 7.2335,
-   "inflacao_implicita": 5.9616
+   "taxa": 13.591,
+   "taxa_ipca": 7.1654,
+   "inflacao_implicita": 5.9959
   },
   {
    "dias": 1008,
-   "taxa": 13.7161,
-   "taxa_ipca": 7.2828,
-   "inflacao_implicita": 5.9965
+   "taxa": 13.6936,
+   "taxa_ipca": 7.2254,
+   "inflacao_implicita": 6.0323
   },
   {
    "dias": 1134,
-   "taxa": 13.7959,
-   "taxa_ipca": 7.3172,
-   "inflacao_implicita": 6.0369
+   "taxa": 13.7854,
+   "taxa_ipca": 7.2694,
+   "inflacao_implicita": 6.0744
   },
   {
    "dias": 1260,
-   "taxa": 13.8636,
-   "taxa_ipca": 7.3425,
-   "inflacao_implicita": 6.075
+   "taxa": 13.8641,
+   "taxa_ipca": 7.303,
+   "inflacao_implicita": 6.1145
   },
   {
    "dias": 1386,
-   "taxa": 13.9187,
-   "taxa_ipca": 7.3617,
-   "inflacao_implicita": 6.1073
+   "taxa": 13.9291,
+   "taxa_ipca": 7.3291,
+   "inflacao_implicita": 6.1493
   },
   {
    "dias": 1512,
-   "taxa": 13.9612,
-   "taxa_ipca": 7.3763,
-   "inflacao_implicita": 6.1325
+   "taxa": 13.9805,
+   "taxa_ipca": 7.3494,
+   "inflacao_implicita": 6.1771
   },
   {
    "dias": 1638,
-   "taxa": 13.992,
-   "taxa_ipca": 7.3873,
-   "inflacao_implicita": 6.1503
+   "taxa": 14.0193,
+   "taxa_ipca": 7.3652,
+   "inflacao_implicita": 6.1976
   },
   {
    "dias": 1764,
-   "taxa": 14.012,
-   "taxa_ipca": 7.3952,
-   "inflacao_implicita": 6.1611
+   "taxa": 14.0466,
+   "taxa_ipca": 7.3771,
+   "inflacao_implicita": 6.2112
   },
   {
    "dias": 1890,
-   "taxa": 14.0224,
-   "taxa_ipca": 7.4007,
-   "inflacao_implicita": 6.1654
+   "taxa": 14.0637,
+   "taxa_ipca": 7.3859,
+   "inflacao_implicita": 6.2185
   },
   {
    "dias": 2016,
-   "taxa": 14.0243,
-   "taxa_ipca": 7.4039,
-   "inflacao_implicita": 6.164
+   "taxa": 14.0719,
+   "taxa_ipca": 7.392,
+   "inflacao_implicita": 6.2201
   },
   {
    "dias": 2142,
-   "taxa": 14.0188,
-   "taxa_ipca": 7.4052,
-   "inflacao_implicita": 6.1576
+   "taxa": 14.0723,
+   "taxa_ipca": 7.3959,
+   "inflacao_implicita": 6.2166
   },
   {
    "dias": 2268,
-   "taxa": 14.007,
-   "taxa_ipca": 7.4049,
-   "inflacao_implicita": 6.1469
+   "taxa": 14.0661,
+   "taxa_ipca": 7.3978,
+   "inflacao_implicita": 6.2089
   },
   {
    "dias": 2394,
-   "taxa": 13.9899,
-   "taxa_ipca": 7.4032,
-   "inflacao_implicita": 6.1326
+   "taxa": 14.0544,
+   "taxa_ipca": 7.3981,
+   "inflacao_implicita": 6.1977
   },
   {
    "dias": 2520,
    "taxa": null,
-   "taxa_ipca": 7.4003,
+   "taxa_ipca": 7.397,
    "inflacao_implicita": null
   },
   {
    "dias": 2646,
    "taxa": null,
-   "taxa_ipca": 7.3963,
+   "taxa_ipca": 7.3947,
    "inflacao_implicita": null
   },
   {
    "dias": 2772,
    "taxa": null,
-   "taxa_ipca": 7.3914,
+   "taxa_ipca": 7.3915,
    "inflacao_implicita": null
   },
   {
    "dias": 2898,
    "taxa": null,
-   "taxa_ipca": 7.3858,
+   "taxa_ipca": 7.3874,
    "inflacao_implicita": null
   },
   {
    "dias": 3024,
    "taxa": null,
-   "taxa_ipca": 7.3795,
+   "taxa_ipca": 7.3826,
    "inflacao_implicita": null
   },
   {
    "dias": 3150,
    "taxa": null,
-   "taxa_ipca": 7.3727,
+   "taxa_ipca": 7.3773,
    "inflacao_implicita": null
   },
   {
    "dias": 3276,
    "taxa": null,
-   "taxa_ipca": 7.3655,
+   "taxa_ipca": 7.3716,
    "inflacao_implicita": null
   },
   {
    "dias": 3402,
    "taxa": null,
-   "taxa_ipca": 7.3579,
+   "taxa_ipca": 7.3654,
    "inflacao_implicita": null
   },
   {
    "dias": 3528,
    "taxa": null,
-   "taxa_ipca": 7.3501,
+   "taxa_ipca": 7.359,
    "inflacao_implicita": null
   },
   {
    "dias": 3654,
    "taxa": null,
-   "taxa_ipca": 7.342,
+   "taxa_ipca": 7.3523,
    "inflacao_implicita": null
   },
   {
    "dias": 3780,
    "taxa": null,
-   "taxa_ipca": 7.3338,
+   "taxa_ipca": 7.3455,
    "inflacao_implicita": null
   },
   {
    "dias": 3906,
    "taxa": null,
-   "taxa_ipca": 7.3255,
+   "taxa_ipca": 7.3386,
    "inflacao_implicita": null
   },
   {
    "dias": 4032,
    "taxa": null,
-   "taxa_ipca": 7.3171,
+   "taxa_ipca": 7.3316,
    "inflacao_implicita": null
   },
   {
    "dias": 4158,
    "taxa": null,
-   "taxa_ipca": 7.3086,
+   "taxa_ipca": 7.3246,
    "inflacao_implicita": null
   },
   {
    "dias": 4284,
    "taxa": null,
-   "taxa_ipca": 7.3002,
+   "taxa_ipca": 7.3175,
    "inflacao_implicita": null
   },
   {
    "dias": 4410,
    "taxa": null,
-   "taxa_ipca": 7.2918,
+   "taxa_ipca": 7.3105,
    "inflacao_implicita": null
   },
   {
    "dias": 4536,
    "taxa": null,
-   "taxa_ipca": 7.2835,
+   "taxa_ipca": 7.3036,
    "inflacao_implicita": null
   },
   {
    "dias": 4662,
    "taxa": null,
-   "taxa_ipca": 7.2752,
+   "taxa_ipca": 7.2967,
    "inflacao_implicita": null
   },
   {
    "dias": 4788,
    "taxa": null,
-   "taxa_ipca": 7.267,
+   "taxa_ipca": 7.2899,
    "inflacao_implicita": null
   },
   {
    "dias": 4914,
    "taxa": null,
-   "taxa_ipca": 7.259,
+   "taxa_ipca": 7.2832,
    "inflacao_implicita": null
   },
   {
    "dias": 5040,
    "taxa": null,
-   "taxa_ipca": 7.251,
+   "taxa_ipca": 7.2766,
    "inflacao_implicita": null
   },
   {
    "dias": 5166,
    "taxa": null,
-   "taxa_ipca": 7.2432,
+   "taxa_ipca": 7.2701,
    "inflacao_implicita": null
   },
   {
    "dias": 5292,
    "taxa": null,
-   "taxa_ipca": 7.2355,
+   "taxa_ipca": 7.2638,
    "inflacao_implicita": null
   },
   {
    "dias": 5418,
    "taxa": null,
-   "taxa_ipca": 7.228,
+   "taxa_ipca": 7.2575,
    "inflacao_implicita": null
   },
   {
    "dias": 5544,
    "taxa": null,
-   "taxa_ipca": 7.2206,
+   "taxa_ipca": 7.2514,
    "inflacao_implicita": null
   },
   {
    "dias": 5670,
    "taxa": null,
-   "taxa_ipca": 7.2133,
+   "taxa_ipca": 7.2455,
    "inflacao_implicita": null
   },
   {
    "dias": 5796,
    "taxa": null,
-   "taxa_ipca": 7.2063,
+   "taxa_ipca": 7.2396,
    "inflacao_implicita": null
   },
   {
    "dias": 5922,
    "taxa": null,
-   "taxa_ipca": 7.1993,
+   "taxa_ipca": 7.2339,
    "inflacao_implicita": null
   },
   {
    "dias": 6048,
    "taxa": null,
-   "taxa_ipca": 7.1925,
+   "taxa_ipca": 7.2284,
    "inflacao_implicita": null
   },
   {
    "dias": 6174,
    "taxa": null,
-   "taxa_ipca": 7.1859,
+   "taxa_ipca": 7.223,
    "inflacao_implicita": null
   },
   {
    "dias": 6300,
    "taxa": null,
-   "taxa_ipca": 7.1794,
+   "taxa_ipca": 7.2177,
    "inflacao_implicita": null
   },
   {
    "dias": 6426,
    "taxa": null,
-   "taxa_ipca": 7.1731,
+   "taxa_ipca": 7.2125,
    "inflacao_implicita": null
   },
   {
    "dias": 6552,
    "taxa": null,
-   "taxa_ipca": 7.167,
+   "taxa_ipca": 7.2075,
    "inflacao_implicita": null
   },
   {
    "dias": 6678,
    "taxa": null,
-   "taxa_ipca": 7.1609,
+   "taxa_ipca": 7.2026,
    "inflacao_implicita": null
   },
   {
    "dias": 6804,
    "taxa": null,
-   "taxa_ipca": 7.1551,
+   "taxa_ipca": 7.1979,
    "inflacao_implicita": null
   },
   {
    "dias": 6930,
    "taxa": null,
-   "taxa_ipca": 7.1494,
+   "taxa_ipca": 7.1932,
    "inflacao_implicita": null
   },
   {
    "dias": 7056,
    "taxa": null,
-   "taxa_ipca": 7.1438,
+   "taxa_ipca": 7.1887,
    "inflacao_implicita": null
   },
   {
    "dias": 7182,
    "taxa": null,
-   "taxa_ipca": 7.1383,
+   "taxa_ipca": 7.1843,
    "inflacao_implicita": null
   },
   {
    "dias": 7308,
    "taxa": null,
-   "taxa_ipca": 7.133,
+   "taxa_ipca": 7.1801,
    "inflacao_implicita": null
   },
   {
    "dias": 7434,
    "taxa": null,
-   "taxa_ipca": 7.1279,
+   "taxa_ipca": 7.1759,
    "inflacao_implicita": null
   },
   {
    "dias": 7560,
    "taxa": null,
-   "taxa_ipca": 7.1228,
+   "taxa_ipca": 7.1719,
    "inflacao_implicita": null
   },
   {
    "dias": 7686,
    "taxa": null,
-   "taxa_ipca": 7.1179,
+   "taxa_ipca": 7.1679,
    "inflacao_implicita": null
   },
   {
    "dias": 7812,
    "taxa": null,
-   "taxa_ipca": 7.1131,
+   "taxa_ipca": 7.1641,
    "inflacao_implicita": null
   },
   {
    "dias": 7938,
    "taxa": null,
-   "taxa_ipca": 7.1085,
+   "taxa_ipca": 7.1603,
    "inflacao_implicita": null
   },
   {
    "dias": 8064,
    "taxa": null,
-   "taxa_ipca": 7.1039,
+   "taxa_ipca": 7.1567,
    "inflacao_implicita": null
   },
   {
    "dias": 8190,
    "taxa": null,
-   "taxa_ipca": 7.0995,
+   "taxa_ipca": 7.1532,
    "inflacao_implicita": null
   },
   {
    "dias": 8316,
    "taxa": null,
-   "taxa_ipca": 7.0952,
+   "taxa_ipca": 7.1497,
    "inflacao_implicita": null
   }
  ]
